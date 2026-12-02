@@ -614,8 +614,13 @@
     try { return localStorage.getItem("inzira.admin.v1") === "1"; } catch (e) { return false; }
   }
 
+  function paidExpiry() {
+    // Only meaningful while the paid plan is actually active; a stale cached
+    // date must not leak onto a school seat.
+    return cloudPlan() === "full" ? planExpiry() : 0;
+  }
   function accessLabel() {
-    const exp = planExpiry();
+    const exp = paidExpiry();
     if (exp) return t("payUntil") + " " + fmtDate(exp);
     if (state.school && schoolName(state.school)) return schoolName(state.school);
     return t("planFull");
@@ -762,7 +767,7 @@
           ? `<div class="card payok">
               <div class="row-between">
                 <div class="grow"><div class="bold">✓ ${esc(accessLabel())}</div>
-                <div class="tiny muted">${planExpiry() ? esc(t("payDaysLeft")) + ": " + daysLeft(planExpiry()) : ""}</div></div>
+                <div class="tiny muted">${paidExpiry() ? esc(t("payDaysLeft")) + ": " + daysLeft(paidExpiry()) : ""}</div></div>
                 <button class="btn btn-ghost btn-sm" style="width:auto" data-act="go-pay">${esc(t("payRenew"))}</button>
               </div>
             </div>`
@@ -1657,7 +1662,7 @@
             ${isFull() ? `<span class="tiny bold" style="color:var(--ok)">✓ ${esc(t("payApproved"))}</span>` : ""}
           </div>
           ${isFull()
-            ? `<div class="small muted">${esc(accessLabel())}${planExpiry() ? " · " + daysLeft(planExpiry()) + " " + esc(t("payDaysLeft")) : ""}</div>
+            ? `<div class="small muted">${esc(accessLabel())}${paidExpiry() ? " · " + daysLeft(paidExpiry()) + " " + esc(t("payDaysLeft")) : ""}</div>
                <button class="btn btn-soft" style="margin-top:12px" data-act="go-pay">${esc(t("payRenew"))}</button>`
             : `<div class="small muted">${esc(t("paySub"))}</div>
                <button class="btn btn-primary" style="margin-top:12px" data-act="go-pay">${esc(t("payUnlock"))}</button>`}
@@ -1762,7 +1767,7 @@
     const u = authUser();
     const cloud = cloudReady();
     const full = isFull();
-    const exp = planExpiry();
+    const exp = paidExpiry();
     const chosen = planById(pay.plan);
 
     if (cloud && u && (!state.payRef || state.payPlan !== pay.plan)) {
