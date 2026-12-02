@@ -1,5 +1,11 @@
 # INZIRA — Vercel Deployment Readiness
 
+> **HISTORICAL — November 2026, version 0.14.1.** Kept for the image and caching
+> findings only. Current architecture, operations and release process are in
+> [15-architecture.md](../15-architecture.md), [16-operations.md](../16-operations.md)
+> and [17-qa-and-release.md](../17-qa-and-release.md). Numbers below are out of
+> date: the app is now 0.16.2 with 394 questions, lessons and payments.
+
 **Status:** **DEPLOYED.** The app is live at **https://menyamategeko.vercel.app** (`menyaamategeko.vercel.app` also works; GitHub `metm2911-ai/Inzira` → Vercel project `inzira1/inzira`). All approved changes are implemented and verified in production. See §B4 for what is done; §B5 for the few remaining manual items.
 
 - App version: `0.14.1-pilot` · service-worker cache `inzira-v24`

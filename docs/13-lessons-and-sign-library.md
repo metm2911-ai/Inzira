@@ -1,7 +1,6 @@
 # Lessons and sign library — sources, scope and review flags
 
-Status: built locally, **not deployed**. Version `0.15.0-pilot`, service worker
-`inzira-v25`.
+Status: built and deployed. Version `0.16.2-pilot`, service worker `inzira-v29`.
 
 This document records where the new teaching content comes from, what it
 deliberately leaves out, and every place where the question bank and the law
@@ -140,10 +139,12 @@ text above, cited to Ingingo 26, 28 and 31.
 ## 4. Still open
 
 - Instructor sign-off on the 15 lessons and on the 49 catalogue labels.
-- The 6 withheld questions (`bad_options` / `needs_key`) are still out of the
-  bank; 5 picture-answer questions and RW-0360 still need human patching.
+- The 10 withheld records (`duplicate` / `bad_options` / `needs_key`) are still
+  out of the bank; the 5 picture-answer questions and RW-0360 still need human
+  patching.
 - The 18 hand-drawn SVG replacements need a visual accuracy check. Those used in
   the catalogue are 229, 253, 254, 255, 369, 371, 374, 405, 414, 420 and 421
   (367 was dropped because it was drawn with a prohibition ring instead of the
   blue priority square).
-- Nothing here is deployed. Deployment waits for the owner's approval.
+- The lesson rewrite (rule → what you do → example → trap) is planned in
+  [18-roadmap.md](18-roadmap.md). The current text is accurate but dense.

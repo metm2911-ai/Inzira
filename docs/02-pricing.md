@@ -4,19 +4,29 @@ All prices in Rwandan francs (RWF), VAT-exclusive unless stated. Validity: pilot
 
 ## 1. Individual learners (B2C)
 
+Live prices. The 30-day pack is the anchor and the default selection.
+
 | Pack | Price | What they get | Positioning |
 |---|---|---|---|
-| **Free** | 0 | 2 mock exams, all signs, 30 practice questions | Hook |
-| **Premium 60** | **2,500** | Unlimited mocks for 60 days, all 257 questions, weak-topic drills, offline | "Half the price of one re-sit" |
-| **Crash 48h** | **1,000** | 48 hours unlimited, exam simulator, 40-question rapid drill | Sold the day they book a slot |
-| **Pass guarantee** | **4,000** | Premium + re-sit voucher if they complete the course and fail | Only after 85%+ pass rate is proven |
+| **Free** | 0 | 60-question spread (24 with pictures), all signs, all lessons, 1 mock | Hook |
+| **1 day** | **200** | Full bank, unlimited mocks, 1 day | Exam-eve impulse |
+| **7 days** | **700** | Same, 7 days | |
+| **30 days** | **1,500** | Same, 30 days | Anchor — 50 RWF/day |
+| **90 days** | **2,500** | Same, 90 days | "Until your test date" |
 
-Rules for the guarantee:
+Rules:
 
-- Complete at least 6 mock exams with a score of 14/20 or better on the last two.
-- Sit the real exam within 60 days of purchase.
-- Show the official result slip.
-- One claim per learner. Voucher covers the RWF 5,000 re-sit fee only.
+- Paid access is time-based from the moment of approval, and extends from the
+  later of now and the current expiry.
+- A re-sit costs RWF 5,000, so the 30-day pack is one third of one failure.
+- Payment is a MoMo transfer to 0781147055 (or `*182*8*1*857391#`) with an
+  `INZ-XXXXXX` reference; the learner submits the MoMo FT Id and an admin
+  approves it. See [14-payments.md](14-payments.md).
+- The tiers above are deliberately below the competitor's 100 RWF/day (3,000 per
+  30 days). Do not match it; beat it on evidence and on the school report.
+
+**Not offered yet:** the 48-hour crash pack, the pass guarantee, and any cash
+referral. Each needs pass-rate evidence before it is honest to sell.
 
 ## 2. Driving schools (B2B)
 

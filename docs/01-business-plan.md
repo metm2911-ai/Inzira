@@ -2,7 +2,7 @@
 
 **One line:** Inzira is the Kinyarwanda-first, offline driving-theory coach that gets learners to 12/20 — sold through driving schools, not ads.
 
-**Status:** working product (PWA) + 257-question bank parsed from the official-style booklet. Pilot-ready.
+**Status:** live product (PWA) with 394 verified questions, 15 gazette-cited lessons, 69 sign cards, accounts, school seats and MoMo payments. Pilot-ready, pending instructor review of the answer keys.
 
 ---
 
@@ -56,27 +56,31 @@ That is a healthy lean business (roughly USD 85–100k/year), not a venture-scal
 
 ## 4. Product
 
-**Shipped now (v0.9 pilot):**
+**Shipped now (v0.16 pilot):**
 
-- Installable PWA, offline after first load, ~300 KB total
-- 257 exam-style questions in Kinyarwanda, parsed from the official-style bank
+- Installable PWA, offline after first load; the shell is ~300 KB and the whole
+  bundle with images is ~2.5 MB
+- 394 verified exam-style questions in Kinyarwanda, 124 of them with the exam's
+  own sign pictures
 - Exact exam simulator: 20 questions, 20 minutes, 12/20, no feedback until submit
-- Practice mode by topic with a rule card after every answer
-- 20 illustrated road signs with meanings in RW / EN / FR
-- Readiness score, streak, per-topic accuracy, weak-topic detection
-- Local progress storage (no account, no server, no data risk)
-- School unlock codes
+- Practice by topic, picture drill, readiness score, weak-topic detection
+- 15 lessons written from the Official Gazette, each citing its article
+- 69 sign cards: 20 teaching cards plus 49 from the exam bank, filterable by family
+- Accounts by email or phone + password, with cross-device progress sync
+- School codes that unlock the full app offline and can be revoked
+- Consumer payments by MoMo with admin approval
 
-**Next (only after pilot evidence):**
+**Next (in order):**
 
-1. Instructor-reviewed answer explanations for every question
-2. Sign images extracted and matched to the picture-based questions (~74 currently held back)
-3. English and French question translations
-4. School dashboard (web): cohort progress, predicted pass rate, weak topics
-5. MoMo / Airtel paywall
-6. USSD/SMS companion for feature phones
+1. Professional UI: Lucide icons, themes, first-run flow, calmer layout
+2. Lessons rewritten for comprehension: rule → what you do → example → trap
+3. Wrong answers that open the exact lesson block that explains the mistake
+4. A tighter free tier (the current one is too generous to convert)
+5. Google sign-in and password reset
+6. Payment automation: SMS forwarder, then the merchant API
+7. Instructor review at scale, with per-question articles
 
-**Deliberately not built yet:** accounts, social feed, gamified leaderboards, ads. They add cost and risk before the core promise is proven.
+**Deliberately not built:** social feed, leaderboards, ads, native apps.
 
 ## 5. Business model
 

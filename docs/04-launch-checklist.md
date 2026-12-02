@@ -14,7 +14,7 @@ Every task has an owner and a done-test. If a week's done-test fails, fix it bef
 ## Weeks 3–4 — Prepare the pilot
 
 - [ ] Deploy the app to a real URL (see README).
-- [ ] Load the 257-question bank; instructor reviews the first 100 questions.
+- [ ] Load the verified bank (394 questions) and have the instructor review the first 100.
 - [ ] Print 200 co-branded QR cards for the two schools.
 - [ ] Set up a WhatsApp Business number and a simple spreadsheet for results.
 - [ ] Write the 4-message onboarding sequence (below).
@@ -41,8 +41,8 @@ Every task has an owner and a done-test. If a week's done-test fails, fix it bef
 
 - [ ] Sign 10 schools at the Starter or Standard tier.
 - [ ] Launch the referral loop (7 days premium for both sides).
-- [ ] Launch the RWF 1,000 crash pack.
-- [ ] Turn on MoMo/Airtel collection.
+- [ ] Launch the 1-day 200 RWF pack for exam-eve buyers.
+- [ ] Turn on MoMo collection (manual approval is already live; API later).
 - [ ] Publish the result sheet on WhatsApp, TikTok and at exam centres.
 - [ ] **Done-test:** RWF 1M collected or contracted.
 

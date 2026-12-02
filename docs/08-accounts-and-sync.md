@@ -115,7 +115,7 @@ and cross-device sync.
 ## What is and is not gated
 
 - **Free (no account needed):** study a 60-question spread that *includes 24
-  picture questions*, the sign library, and one mock exam.
+  picture questions*, the whole sign library, all 15 lessons, and one mock exam.
 - **Full (account + payment / school code):** all 394 questions, the full
   124-question picture drill, and unlimited mock exams.
 - **Soft gate warning:** in a static build the full bank is downloaded to the

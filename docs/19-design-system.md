@@ -1,0 +1,157 @@
+# Design system
+
+Status: **draft**, written before the UI rebuild. The app does not implement all
+of this yet; the gap is listed at the end.
+
+## 1. What the interface has to do
+
+A learner arrives knowing nothing about the app, often on a borrowed phone, in
+Kinyarwanda, on a slow connection. Three questions must be answered without
+effort:
+
+1. **What is this?** A place to practise the driving-theory exam.
+2. **What do I do now?** One obvious next action.
+3. **Is it working?** Evidence that they are getting closer to passing.
+
+Every screen is judged against those three. Decoration that does not serve them
+is removed.
+
+## 2. Principles
+
+- **One primary action per screen.** If two buttons compete, one is wrong.
+- **Show, don't explain.** A progress ring beats a paragraph about progress.
+- **Kinyarwanda first.** The layout must survive the longer Kinyarwanda strings;
+  never truncate a label to fit.
+- **Truthful.** No fake urgency, no invented scores, no "you will pass".
+- **Calm colours, strong type.** The subject is serious; the interface should be
+  quiet.
+
+## 3. Tokens
+
+Existing variables in `styles.css` are the base. The rebuild keeps the names and
+revises the values.
+
+### Colour
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--bg` | `#f4f6fa` | `#0b1520` | page |
+| `--card` | `#ffffff` | `#13202e` | surfaces |
+| `--ink` | `#0f2233` | `#eef4fa` | text |
+| `--muted` | `#5d7085` | `#9fb2c6` | secondary text |
+| `--line` | `#e2e8f0` | `#223347` | borders |
+| `--brand` | `#0b4f8a` | `#4a9fe0` | primary action |
+| `--accent` | `#f7c600` | `#f7c600` | attention, brand mark |
+| `--ok` / `--bad` | `#17784a` / `#c8102e` | `#4ecf8f` / `#ff6b81` | feedback |
+
+Only `--brand` and `--accent` are allowed to carry meaning. Everything else is
+neutral. Feedback colours are reserved for right/wrong and payment states.
+
+### Type
+
+System stack only — no web fonts, because they cost a round trip on 3G.
+
+| Role | Size | Weight | Line height |
+|---|---|---|---|
+| Screen title | 26 | 700 | 1.2 |
+| Section title | 17 | 650 | 1.35 |
+| Body | 15–16 | 400 | 1.5–1.65 |
+| Meta | 12–13 | 500 | 1.4 |
+| Number (score, price) | 22–40 | 800 | 1.05, tabular |
+
+### Space and shape
+
+- 4 px base; use 8, 12, 16, 18, 24, 32.
+- Radius: 12 (small), 16 (cards), 18 (hero), 99 (pills).
+- Tap target: 44 px minimum, 48 for the bottom bar.
+- Shadow: one soft level, never a hard drop.
+
+## 4. Icons
+
+**Lucide**, vendored. Not a dependency loaded at runtime: a small JS map of only
+the icons used, generated once and committed, with the ISC licence text.
+
+```js
+// data/icons.js
+window.ICON = {
+  home: '<path d="..."/>',
+  book: '<path d="..."/>',
+  // ~24 entries
+};
+// helper: icon("home", 20) -> inline <svg class="ico">
+```
+
+Rules:
+
+- 24×24 viewBox, `stroke="currentColor"`, `stroke-width="2"`, round caps.
+- Icons never carry information alone: always a label or an `aria-label`.
+- No mixing: no hand-drawn SVG next to Lucide.
+
+Replacement map: home, book-open, map (signs), bar-chart, user, settings, arrow-left,
+arrow-right, check, x, clock, lock, unlock, credit-card, copy, refresh, chevron-right,
+chevron-left, play, rotate-ccw, alert-triangle, info, shield, smartphone.
+
+## 5. Themes
+
+`state.theme`: `auto` | `light` | `dark`, default `auto`, persisted.
+
+- `auto` follows `prefers-color-scheme`.
+- The choice is applied as `data-theme` on `<html>`, and the CSS variables switch
+  on that attribute rather than only on the media query.
+- A three-way control lives in Settings, not in the top bar.
+- Changing the theme must not reload the app.
+
+## 6. Layout
+
+- Single column, max 640 px, 18 px side padding.
+- Sticky top bar: brand, account, language. No more than these three.
+- Bottom bar: **Ahabanza · Kwiga · Ibimenyetso · Imibare**, 4 items with icon and
+  label. Settings is reached from the top bar, not the bottom bar.
+- Content scrolls under the bars; 110 px bottom padding so nothing hides behind
+  the tab bar.
+- Cards are for grouped content, not for wrapping every element.
+
+## 7. Components
+
+| Component | Rules |
+|---|---|
+| `btn` | One primary per view; `btn-soft` for secondary; `btn-ghost` for tertiary |
+| `seg` | Two to three options maximum; used for Questions/Lessons and sign groups |
+| `chip` | Filters only; never for navigation |
+| `option` | Full-width; letter badge; correct/wrong states after answering |
+| `explain` | Correct answer first, then the rule, then the article, then links |
+| `pay-cta` | Brand background, price on the right, one line of promise |
+| `vcard` | Admin only; green/red/amber with a word, not just a colour |
+
+## 8. Onboarding
+
+First run only, three screens, skippable:
+
+1. **Iki ni iki?** Practice for the driving-theory exam. Not the exam itself.
+2. **Ubu buryo bukora gute?** Mock → see your weak topic → read the lesson →
+   repeat.
+3. **Tangira** — one button: take the first mock, or start free practice.
+
+The onboarding is a screen in `app.js`, not a separate file, so it works offline.
+
+## 9. Accessibility
+
+- Contrast ≥ 4.5:1 for body text in both themes.
+- Never colour alone: right/wrong also use a tick/cross and a word.
+- Focus ring visible on every interactive element.
+- `aria-label` on icon-only buttons; `role="tab"`/`aria-selected` on tabs.
+- Text can be zoomed to 200% without clipping.
+- Respect `prefers-reduced-motion` for transitions.
+
+## 10. Gap between this document and the app
+
+| Area | Now | Target |
+|---|---|---|
+| Icons | hand-drawn inline SVG | vendored Lucide set |
+| Themes | follows the OS only | Auto / Light / Dark |
+| Bottom bar | 4 items, no Settings | same, Settings moved to top bar |
+| Onboarding | none | 3 skippable screens |
+| Home | hero + ring + 4 quick actions | one next action + ring + continue |
+| Lessons | one long scroll | blocks with anchors |
+| Wrong answer | topic rule + lesson link | exact block + article |
+| Type scale | roughly applied | tokens used everywhere |

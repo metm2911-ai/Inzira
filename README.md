@@ -1,213 +1,175 @@
 # Inzira
 
-**Live app:** https://menyamategeko.vercel.app  (canonical — every other spelling/alias redirects here)
+**Live:** https://menyamategeko.vercel.app — Kinyarwanda-first, offline driving-theory
+trainer for Rwanda's provisional licence exam.
 
-Kinyarwanda-first, offline driving-theory trainer for Rwanda's provisional licence exam.
-
-- **20 questions · 20 minutes · 12/20 to pass** — same shape as the real test
-- 394 exam-style questions parsed from the official-style bank (397 numbered items;
-  the other 3 are picture-answer questions and one item with no answer key in the source)
-- 124 of those questions show the actual sign from the source PDF, plus a
-  dedicated "Ibibazo bifite amafoto" picture drill
-- 20 illustrated road signs with meanings in Kinyarwanda, English and French
-- Readiness score, weak-topic drills, streaks, per-topic accuracy
-- Installable PWA, works fully offline after install (~2.5 MB including every sign
-  image; the app shell itself is ~300 KB)
-- Optional accounts (email or phone + password, no SMS) — study offline for free,
-  sign in to sync progress and unlock the full bank/mock exams
-- No tracking third parties; progress stays on the device until you sign in
-
-> Inzira is an independent study aid. It is **not** endorsed by the Rwanda National Police (RNP).
+Inzira is a **rehearsal tool**. It does not sit the national exam, issue a licence or
+speak for the Rwanda National Police. It teaches the law, drills the question styles
+and tells a learner whether they look ready.
 
 ---
 
-## Run it
+## Status
 
-No build step. Any static server works:
+| | |
+|---|---|
+| App version | `0.16.2-pilot` |
+| Service worker | `inzira-v29` |
+| Questions | 394 verified, 124 with the exam's own sign images |
+| Content source | Official Gazette, *Livre du Maître — Code de la Route* |
+| Lessons | 15, each citing its `Ingingo` |
+| Sign library | 69 cards: 20 teaching cards + 49 exam pictures |
+| Accounts | Supabase (GoTrue + PostgREST), email or phone + password |
+| Payments | MoMo reference + manual admin approval (no API yet) |
+| Cost to run | RWF 0 on free tiers |
+
+## What a learner gets
+
+- **Mock exam** in the real shape: 20 questions, 20 minutes, 12/20 to pass, no
+  feedback until submission.
+- **Practice** by topic, plus a picture drill for the 124 image questions.
+- **15 lessons** written from the gazette, with the article number beside every rule.
+- **69 sign cards**, filterable by family (warning, prohibition, mandatory,
+  priority, information, lights).
+- **Readiness score**, weak-topic drills, streaks and per-topic accuracy.
+- **Offline** after the first load: the whole bank and every image are cached.
+- **Accounts** for cross-device sync. Studying works without one.
+
+## Free and paid
+
+Free: a 60-question spread that includes 24 picture questions, the sign library,
+all lessons and one mock exam.
+
+Paid: all 394 questions, the full picture drill and unlimited mocks.
+
+| Plan | Price |
+|---|---|
+| 1 day | 200 RWF |
+| 7 days | 700 RWF |
+| 30 days | 1 500 RWF |
+| 90 days | 2 500 RWF |
+
+Payment is a MoMo transfer to **0781147055** (or `*182*8*1*857391#`) with the
+learner's `INZ-XXXXXX` code. The learner submits the MoMo **FT Id**; an admin
+approves it after matching the SMS. See [docs/14](docs/14-payments.md).
+
+Schools buy seats and hand out a code; `?school=CODE` unlocks the full app
+offline. See [docs/09](docs/09-school-onboarding.md).
+
+## Quick start
+
+No build step, no dependencies, no bundler.
 
 ```powershell
 cd inzira
 python -m http.server 4173
+# http://127.0.0.1:4173
 ```
 
-Open http://127.0.0.1:4173.
-
-> Opening `index.html` directly with `file://` works for a quick look, but the service worker and install prompt need `http://` or `https://`.
-
-## Deploy it
-
-The app is pure static files — no build step, no dependencies.
-
-**Vercel (recommended)**
-
-1. Push the `inzira` folder to a GitHub repo (`git init && git add -A && git commit -m "Inzira"`, then push).
-   Or deploy straight from the CLI: `npx vercel --prod` inside `inzira/`.
-2. On Vercel → **Add New → Project → Import** the repo, and set:
-   - Framework Preset: **Other**
-   - Root Directory: `.` (or `inzira` if you deployed the whole workspace)
-   - Build Command: **empty** (no build), Output Directory: default
-3. `vercel.json` (cache headers for `sw.js`, manifest MIME type) and
-   `.vercelignore` (keeps `docs/`, build tools and raw JSON off the public site)
-   are already in the folder and are picked up automatically.
-
-Other static hosts (**Cloudflare Pages**, **Netlify**, **GitHub Pages**) also work
-— no build command, output = the `inzira` folder.
-
-After deploying, bump `CACHE` in `sw.js` (currently `inzira-v24`) whenever you
-change files or the question bank, so installed users get the update. The in-app
-Settings button **Reba niba hari ibishya** forces a refresh too.
-
-## Accounts, plans and the database
-
-The app runs **local-first**: no account is needed to study, and progress is
-stored on the device. Signing in adds cross-device sync and the full unlock.
-
-- **Local mode (default, $0):** accounts and progress live in `localStorage`.
-  Nothing leaves the phone. Good for a single-device pilot.
-- **Cloud mode (Supabase free tier, $0 to start):** paste your project URL and
-  anon key into `data/cloud.config.js` to switch on real accounts + sync. No
-  credit card required. Full setup and the SQL are in
-  [docs/08-accounts-and-sync.md](docs/08-accounts-and-sync.md).
-
-**Plans:** *free* = a 60-question spread that includes 24 picture questions, the
-sign library and one mock exam. *full* = all 394 questions, the full picture
-drill and unlimited mock exams. The **school code** (below) is the manual
-unlock until Mobile Money is wired up.
-
-Identity is email **or** phone plus a password — never SMS, so there is no
-per-message cost.
-
-## Schools (B2B)
-
-A school gets a code and a link. A student who opens
-`https://menyamategeko.vercel.app/?school=KIGALI01` — or scans its QR — gets the
-full app instantly, offline, with no typing. Codes live in **`data/schools.js`**
-(name, seats, expiry, active), so you add or revoke a school by editing one file.
-The monthly per-school report is **`supabase/reports.sql`**.
-
-Full playbook: [docs/09-school-onboarding.md](docs/09-school-onboarding.md).
-
-## Editing or adding questions
-
-Content is editable without touching the app code, and human edits survive
-re-parsing the PDF.
-
-**From the app:** open **Settings → Umwarimu (reviewer)**, enter a reviewer code
-(`UMWARIMU` or `REVIEW2026`), then tap **Fungura ikibaho cy'umwarimu**. This
-opens `tools/review.html` — locked behind the code so learners never see it.
-
-**Directly:**
-
-```powershell
-python -m http.server 4173
-# then open http://127.0.0.1:4173/tools/review.html
-```
-
-Pick a question, fix its text / options / correct answer, add or replace its
-picture (upload from your computer — no folders needed), hide it, or add a new
-one, then **download `overrides.json`** into `data/` and run:
-
-```powershell
-python tools/build_data.py
-```
-
-See [docs/07-content-editing.md](docs/07-content-editing.md) for the full
-`overrides.json` format and the content pipeline.
+`file://` works for a quick look, but the service worker and install prompt need
+`http://` or `https://`.
 
 ## Project layout
 
 ```
-inzira/
-├─ index.html            app shell
-├─ styles.css            design system, light + dark
-├─ app.js                all app logic (vanilla JS, no dependencies)
-├─ auth.js               accounts: local + Supabase behind one API
-├─ sync.js               progress pull/push/merge
-├─ manifest.webmanifest  PWA metadata
-├─ sw.js                 offline cache (pre-caches all 124 question images)
-├─ vercel.json           Vercel headers (sw.js cache, manifest MIME type)
-├─ .vercelignore         keeps docs/, build tools and raw JSON off the public site
-├─ assets/               icons
-├─ data/
-│  ├─ cloud.config.js    add Supabase url + anon key to switch on cloud accounts
-│  ├─ bank.js            generated question bundle (do not edit)
-│  ├─ precache.js        generated image list for the service worker (do not edit)
-│  ├─ overrides.json     human edits: patch / hide / add (see docs/07)
-│  ├─ signs.js           sign library (SVG + RW/EN/FR text)
-│  ├─ questions.rw.json  full parsed bank with review status
-│  ├─ questions_raw.txt  raw PDF text (reference)
-│  └─ parse_report.txt   parser summary
-├─ assets/q/             sign images extracted from the PDF
-├─ tools/
-│  ├─ parse_questions.py PDF → JSON (font + colour aware, native-resolution images)
-│  ├─ build_data.py      JSON + overrides.json → bank.js + precache.js
-│  ├─ review.html        point-and-click reviewer for teachers
-│  └─ make_icons.py      PWA icons
-└─ docs/
-   ├─ 01-business-plan.md
-   ├─ 02-pricing.md
-   ├─ 03-school-pilot-agreement.md
-   ├─ 04-launch-checklist.md
-   ├─ 05-content-review.md
-   ├─ 06-brand-and-claims.md
-   ├─ 07-content-editing.md
-   └─ 08-accounts-and-sync.md
+index.html            app shell and script order
+styles.css            design tokens + every rule (light/dark)
+app.js                all UI and app logic
+auth.js               accounts: local mode and Supabase behind one API
+sync.js               progress pull/push/merge, profile, payments API
+sw.js                 offline cache and update behaviour
+data/
+  bank.js             generated question bundle (do not edit)
+  precache.js         generated image list for the SW (do not edit)
+  signs.js            20 hand-drawn teaching cards
+  signs.bank.js       generated 49-card exam catalogue (do not edit)
+  lessons.js          15 lessons, article-cited
+  schools.js          school registry (name, seats, expiry, active)
+  cloud.config.js     Supabase URL + anon key (public by design)
+  overrides.json      human edits: patch / hide / add questions
+  questions.rw.json   full parsed bank with review status
+tools/
+  parse_questions.py  PDF -> JSON (images at native resolution)
+  build_data.py       JSON + overrides -> bank.js + precache.js
+  build_sign_catalogue.py  bank -> signs.bank.js
+  apply_sql.py        run a migration against Postgres
+  review.html         teacher reviewer (in-app, code-gated)
+assets/               icons, question images, promo kit
+supabase/             schema, migrations, cohort report SQL
+docs/                 see docs/00-index.md
 ```
 
-## Update the question bank
+## Content pipeline
 
-1. Edit `data/questions.rw.json` (or add `data/overrides.json` — see `docs/05-content-review.md`).
-2. Rebuild:
+The PDF is the source of truth for the bank, the gazette for the lessons.
+
+```
+questions-1.pdf
+  -> tools/parse_questions.py   -> data/questions.rw.json   (404 records)
+  -> data/overrides.json        (human patches, applied after parsing)
+  -> tools/build_data.py        -> data/bank.js + data/precache.js
+```
+
+Only `status: "verified"` records ship: 394 of 404. The other ten stay in the
+JSON for review. The gazette is **not** parsed into the app at runtime; the
+lessons are hand-written from it and cite the article numbers.
+
+Editing questions does not require code. Open **Settings → Umwarimu**, enter a
+reviewer code, and use `tools/review.html`, or edit `data/overrides.json`
+directly. Full format: [docs/07](docs/07-content-editing.md).
+
+## Deploy
+
+Push to `main`; Vercel builds nothing and publishes the folder.
 
 ```powershell
-python tools\parse_questions.py   # only if the source PDF changed (re-extracts images)
-python tools\build_data.py        # regenerate data/bank.js + data/precache.js
+git push origin main
 ```
 
-The build prints a **quality gate**: any picture whose source is under 160 px
-(too small to ever look sharp) is listed for replacement.
+`.vercelignore` keeps `docs/`, Python tools, SQL and raw JSON off the public
+site. `tools/review.html` is published on purpose so the in-app reviewer link
+works.
 
-3. Bump the service-worker cache version (`inzira-v24` → `inzira-v25`) and reload twice.
+After changing any cached file, bump `CACHE` in `sw.js`. Otherwise installed
+users keep the old shell until the worker updates.
 
-Only records with `status: "verified"` reach the app. Everything else stays in the JSON for review.
+**Database migrations are not automatic.** Apply them deliberately:
 
-## How scoring works
-
-- Exam: 20 random questions, 20-minute timer, no feedback until submit, pass at 12/20.
-- Readiness (0–100): weighted mix of your last five mock scores and overall practice accuracy, scaled by how much evidence exists. It is deliberately conservative — a new user starts at 0.
-- Weak topics: topics with 3+ answers, sorted by accuracy.
-
-## School codes (pilot)
-
-Codes are in `app.js`:
-
-```js
-const SCHOOL_CODES = { "INZIRA2026": "Pilot", "KIGALI01": "Pilot" };
+```powershell
+$env:INZIRA_PG = "postgresql://postgres.<ref>:<password>@<pooler>:5432/postgres"
+python tools/apply_sql.py supabase/migrations/<file>.sql --dry-run
+python tools/apply_sql.py supabase/migrations/<file>.sql
 ```
 
-This is a pilot mechanism, not security. Replace it with server-side licence checks before you sell seats at scale.
+## Security model, stated plainly
+
+- The free/paid gate is **client-side**. The full bank ships to every device; a
+  determined user can read it. Gating is a conversion mechanism, not a lock.
+- Payments are **claims** until an admin matches the MoMo FT Id against the SMS
+  on the receiving phone. The app never approves from what the learner types.
+- The Supabase anon key is public by design; RLS is what protects rows.
+  `payments` is readable by its owner and by admins only, and only admins can
+  approve.
+- The database password and deployment token are **not** in this repository.
 
 ## Known limitations
 
-- Questions are Kinyarwanda only; English/French UI exists but question text does not.
-- 6 records are held back: 5 picture-answer questions (their choices are images)
-  and 1 with no answer key in the source — 394 of 397 ship.
-- **Sign images are sharp.** The 18 study images that came from tiny bitmaps in
-  the PDF (a 62 px traffic light, 80 px narrow-road signs, a 142 px warning
-  triangle) are replaced with hand-drawn vector art in `assets/q/clean/`, wired in
-  through `data/overrides.json`. They stay sharp at any size or screen density.
-  Vector art is editable without code - see `docs/07-content-editing.md`.
-- Explanations are topic-level rule cards, not per-question reasoning.
-- The free/full split is enforced **client-side** in a static build, so a
-  determined user can read the full bank. Real content gating needs the bank
-  served from the server per entitlement.
-- No Mobile Money yet — the school code is the manual unlock.
-- Cloud sync needs a Supabase key in `data/cloud.config.js`; until then accounts
-  and progress are device-only.
+- Questions are Kinyarwanda only; the UI is RW/EN/FR.
+- Per-question explanations do not exist. The bank has none, and none are
+  invented: a wrong answer shows the correct option, the topic rule, the article
+  numbers and a link to the lesson. Precise per-question reasoning is a review
+  task, not something to fabricate.
+- Six records are held back (5 with picture options, 1 without a key).
+- The free tier is still generous; shrinking it is a product decision, tracked in
+  [docs/18](docs/18-roadmap.md).
+- No Google sign-in, no password reset yet.
+- No merchant API: approval is manual.
 
-Each of these is a deliberate pilot trade-off, documented in `docs/05-content-review.md`
-and `docs/08-accounts-and-sync.md`.
+## Docs
 
-## License
+Start at [docs/00-index.md](docs/00-index.md). Everything about the product,
+content, database, payments, operations and release process is there.
 
-Proprietary. All rights reserved until a licence is chosen.
+## Licence
+
+Proprietary. All rights reserved.

@@ -6,28 +6,33 @@ The question bank is the moat, so the review process matters more than the code.
 
 `C:\Users\User\Downloads\questions-1.pdf` — 113 pages, 433 numbered items, Kinyarwanda, with the correct option wrapped in parentheses, e.g. `(c)`.
 
-The parser (`tools/parse_questions.py`) produced **407 records**. Their status:
+The parser (`tools/parse_questions.py`) produced **404 records**. Their status:
 
 | Status | Count | Meaning | Usable in the app? |
 |---|---|---|---|
-| `verified` | 257 | 4 options, exactly one marked answer, no picture needed | Yes |
-| `needs_image` | 74 | Refers to a sign/picture that is not in the text | No (held back) |
-| `needs_key` | 42 | No answer marked in the PDF (mostly items 324–386) | No |
-| `bad_options` | 29 | Options merged by the PDF layout | No |
-| `duplicate` | 5 | Same question appears twice | No |
+| `verified` | 394 | Four options, exactly one marked answer, image extracted where needed | Yes |
+| `duplicate` | 4 | The same question appears twice in the PDF | No |
+| `bad_options` | 5 | Options merged by the PDF layout; the key is unusable as printed | No |
+| `needs_key` | 1 | No answer marked in the PDF | No |
 
-Only `verified` records are shipped. The rest stay in `data/questions.rw.json` so nothing is lost.
+Of the 394 shipped, **124 carry the exam's own sign image**; the rest are text-only.
+The 130th image found in the PDF belongs to a withheld record.
+
+Only `verified` records are shipped. The other ten stay in `data/questions.rw.json`
+so nothing is lost, and each is listed for repair in
+[13-lessons-and-sign-library.md](13-lessons-and-sign-library.md).
 
 ## The three review passes
 
 ### Pass 1 — mechanical (no instructor needed)
 
-Goal: recover as many `needs_key` and `bad_options` records as possible.
+Goal: recover as many of the ten held-back records as possible.
 
 1. Open the PDF page for each record (the JSON keeps `source_number`).
 2. For `needs_key`: find the correct option and add it to `data/overrides.json`.
 3. For `bad_options`: retype the four options cleanly.
-4. For `needs_image`: export the sign image, save it to `assets/signs/`, and set `image` in the override.
+4. For picture-answer questions, replace the option images with text or a single
+   clear image; the app's options are text-only.
 
 Override format:
 
@@ -35,15 +40,19 @@ Override format:
 {
   "RW-0294": { "answer": "a" },
   "RW-0195": { "options": ["...", "...", "...", "..."], "answer": "b" },
-  "RW-0229": { "image": "assets/signs/229.png", "answer": "c" }
+  "RW-0229": { "image": "assets/q/229.png", "answer": "c" }
 }
 ```
+
+Images live in `assets/q/`. Native-resolution extraction now covers all 124 image
+questions, so `needs_image` is no longer a status: a picture is either extracted
+or the record is withheld.
 
 Then rebuild:
 
 ```powershell
-python tools\parse_questions.py
 python tools\build_data.py
+python tools\build_sign_catalogue.py
 ```
 
 ### Pass 2 — instructor review (the important one)
@@ -61,7 +70,7 @@ Record the decision in `data/overrides.json`:
 { "RW-0031": { "review": "ok", "reviewer": "J. Mugisha", "date": "2026-11-24" } }
 ```
 
-Anything not marked `ok` is excluded at build time. **Better to ship 180 solid questions than 257 shaky ones.**
+Anything not marked `ok` is excluded at build time. **Better to ship 394 solid questions than 400 shaky ones.**
 
 ### Pass 3 — exam-blueprint check
 
@@ -84,7 +93,7 @@ and check the topic counts it prints. If a topic is thin, the exam will feel wro
 
 ## Acceptance criteria before a paid launch
 
-- [ ] ≥ 200 questions with `review: "ok"`
+- [ ] ≥ 394 questions with `review: "ok"`
 - [ ] every topic has ≥ 15 reviewed questions
 - [ ] no question has two defensible answers
 - [ ] Kinyarwanda checked by a native speaker who is also a driver

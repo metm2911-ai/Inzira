@@ -16,6 +16,5 @@ data/drafts/
 data/overrides.json
 data/CHANGELOG.md
 README.md
-INZIRA-VERCEL-DEPLOYMENT-READINESS.md
 
 # tools/review.html is intentionally published so the in-app "Umwarimu" link works.
