@@ -37,42 +37,66 @@ try {
 </head>
 <body>
 <div class="app">
-  <header class="topbar">
-    <div class="brand">
+  <aside class="sidebar" aria-label="Ibice by'porogaramu">
+    <div class="side-brand">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#f7c600"/><path d="M16 25V8" stroke="#0b4f8a" stroke-width="4" stroke-linecap="round"/><path d="M9 15l7-8 7 8" stroke="#0b4f8a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
       </span>
       <div class="brand-text">
         <strong>Inzira</strong>
-        <small id="brandSub">Menya amategeko. Tsinda ikizamini.</small>
+        <small>Menya amategeko</small>
       </div>
     </div>
-    <div class="top-actions">
-      <button class="icon-btn" id="accountBtn" aria-label="Konti"><span data-ico="user" data-size="20"></span></button>
-      <button class="icon-btn" id="langBtn" aria-label="Hindura ururimi">RW</button>
+    <nav class="side-nav">
+      <button class="side-item active" data-nav="home"><span class="s-ico" data-ico="home" data-size="20"></span><span>Ahabanza</span></button>
+      <button class="side-item" data-nav="practice"><span class="s-ico" data-ico="book-open" data-size="20"></span><span>Kwiga</span></button>
+      <button class="side-item" data-nav="signs"><span class="s-ico" data-ico="map" data-size="20"></span><span>Ibyapa</span></button>
+      <button class="side-item" data-nav="stats"><span class="s-ico" data-ico="bar-chart-3" data-size="20"></span><span>Amanota</span></button>
+    </nav>
+    <div class="side-foot">
+      <button class="side-item" data-nav="account"><span class="s-ico" data-ico="user" data-size="20"></span><span>Konti</span></button>
+      <button class="side-item" data-nav="settings"><span class="s-ico" data-ico="settings" data-size="20"></span><span>Igenamiterere</span></button>
     </div>
-  </header>
+  </aside>
 
-  <main id="view" tabindex="-1"></main>
+  <div class="main">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#f7c600"/><path d="M16 25V8" stroke="#0b4f8a" stroke-width="4" stroke-linecap="round"/><path d="M9 15l7-8 7 8" stroke="#0b4f8a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        </span>
+        <div class="brand-text">
+          <strong>Inzira</strong>
+          <small id="brandSub">Menya amategeko. Tsinda ikizamini.</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="accountBtn" aria-label="Konti"><span data-ico="user" data-size="20"></span></button>
+        <button class="icon-btn" id="langBtn" aria-label="Hindura ururimi">RW</button>
+      </div>
+    </header>
 
-  <nav class="tabbar" aria-label="Ibice by'porogaramu">
-    <button data-nav="home" class="tab active">
-      <span class="tab-ico" data-ico="home" data-size="22"></span>
-      <span>Ahabanza</span>
-    </button>
-    <button data-nav="practice" class="tab">
-      <span class="tab-ico" data-ico="book-open" data-size="22"></span>
-      <span>Kwiga</span>
-    </button>
-    <button data-nav="signs" class="tab">
-      <span class="tab-ico" data-ico="map" data-size="22"></span>
-      <span>Ibyapa</span>
-    </button>
-    <button data-nav="stats" class="tab">
-      <span class="tab-ico" data-ico="bar-chart-3" data-size="22"></span>
-      <span>Amanota</span>
-    </button>
-  </nav>
+    <main id="view" tabindex="-1"></main>
+
+    <nav class="tabbar" aria-label="Ibice by'porogaramu">
+      <button data-nav="home" class="tab active">
+        <span class="tab-ico" data-ico="home" data-size="22"></span>
+        <span>Ahabanza</span>
+      </button>
+      <button data-nav="practice" class="tab">
+        <span class="tab-ico" data-ico="book-open" data-size="22"></span>
+        <span>Kwiga</span>
+      </button>
+      <button data-nav="signs" class="tab">
+        <span class="tab-ico" data-ico="map" data-size="22"></span>
+        <span>Ibyapa</span>
+      </button>
+      <button data-nav="stats" class="tab">
+        <span class="tab-ico" data-ico="bar-chart-3" data-size="22"></span>
+        <span>Amanota</span>
+      </button>
+    </nav>
+  </div>
 </div>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>

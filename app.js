@@ -830,8 +830,9 @@
     // The renew toggle is a one-screen choice; leaving the pay screen resets it.
     if (screen !== "pay") state.renew = false;
     document.querySelector(".tabbar")?.classList.remove("hide");
+    document.querySelector(".sidebar")?.classList.remove("hide");
     current = screen;
-    document.querySelectorAll(".tab").forEach((b) => {
+    document.querySelectorAll(".tab, .side-item[data-nav]").forEach((b) => {
       b.classList.toggle("active", b.dataset.nav === screen);
     });
     render();
@@ -840,6 +841,7 @@
   }
 
   function render() {
+    view.dataset.screen = current;
     if (current === "home") return renderHome();
     if (current === "welcome") return renderWelcome();
     if (current === "practice") return practice ? renderPractice() : renderPracticePicker();
@@ -869,6 +871,7 @@
     const s = steps[welcomeStep] || steps[0];
     const last = welcomeStep === steps.length - 1;
     document.querySelector(".tabbar")?.classList.add("hide");
+    document.querySelector(".sidebar")?.classList.add("hide");
     view.innerHTML = `
       <div class="welcome">
         <div class="w-ico">${ico(s.icon, "ico")}</div>
@@ -886,6 +889,7 @@
     state.onboarded = true;
     save();
     document.querySelector(".tabbar")?.classList.remove("hide");
+    document.querySelector(".sidebar")?.classList.remove("hide");
     welcomeStep = 0;
     nav("home");
   }
@@ -914,94 +918,103 @@
     const pathPct = Math.round((read / LESSONS.length) * 100);
 
     view.innerHTML = `
-      <div class="stack">
-        <div class="home-hello">
+      <div class="home">
+        <header class="home-head">
           <div class="grow">
-            <div class="tiny muted bold" style="text-transform:uppercase;letter-spacing:.08em">${esc(t("greeting"))}${name ? ", " + esc(name) : ""}</div>
+            <div class="eyebrow">${esc(t("greeting"))}${name ? ", " + esc(name) : ""}</div>
             <h1 class="home-title">${esc(t("heroTitle"))}</h1>
           </div>
           <div class="streak-chip" title="${esc(t("streak"))}">
             ${ico("flame", "ico")}<b>${state.streak || 0}</b>
           </div>
-        </div>
+        </header>
 
-        <button class="next-card" data-act="${esc(next.act)}">
-          <span class="nxt-ico">${ico(next.icon, "ico")}</span>
-          <span class="grow">
-            <span class="nxt-label">${esc(t("nextStep"))}</span>
-            <strong>${esc(t(next.key))}${next.sub ? " · " + esc(next.sub) : ""}</strong>
-          </span>
-          <span class="nxt-go">${ico("arrow-right", "ico")}</span>
-        </button>
+        <div class="home-cols">
+          <div class="home-main">
+            <button class="next-card" data-act="${esc(next.act)}">
+              <span class="nxt-ico">${ico(next.icon, "ico")}</span>
+              <span class="grow">
+                <span class="nxt-label">${esc(t("nextStep"))}</span>
+                <strong>${esc(t(next.key))}${next.sub ? " · " + esc(next.sub) : ""}</strong>
+              </span>
+              <span class="nxt-go">${ico("arrow-right", "ico")}</span>
+            </button>
 
-        <div class="home-actions">
-          <button class="btn btn-primary" data-act="start-exam">${esc(t("startExam"))}</button>
-          <button class="btn btn-ghost" data-act="go-lessons">${esc(t("lessons"))}</button>
-        </div>
-
-        <div class="card">
-          <div class="readiness">
-            <div class="ring" role="img" aria-label="${esc(t("readiness"))}: ${r}%">
-              <svg viewBox="0 0 100 100">
-                <circle class="track" cx="50" cy="50" r="46" fill="none" stroke-width="9"/>
-                <circle class="bar" cx="50" cy="50" r="46" fill="none" stroke-width="9"
-                  stroke-dasharray="${circumference.toFixed(1)}"
-                  stroke-dashoffset="${(circumference - dash).toFixed(1)}"/>
-              </svg>
-              <div class="val"><strong>${r}%</strong><small>${esc(readinessLabel(r))}</small></div>
+            <div class="home-actions">
+              <button class="btn btn-primary" data-act="start-exam">${esc(t("startExam"))}</button>
+              <button class="btn btn-ghost" data-act="go-lessons">${esc(t("lessons"))}</button>
             </div>
-            <div class="grow">
-              <div class="tiny muted bold" style="text-transform:uppercase;letter-spacing:.08em">${esc(t("readiness"))}</div>
-              <div class="bold" style="font-size:17px;margin-top:2px">${last ? esc(t("lastExam")) + ": " + last.score + "/" + last.total : esc(t("noExam"))}</div>
-              <div class="small muted" style="margin-top:2px">${esc(t("answered"))}: ${state.answered || 0} · ${esc(t("best"))}: ${state.exams.length ? Math.max.apply(null, state.exams.map((e) => e.score)) : "—"}</div>
-            </div>
-          </div>
-        </div>
 
-        <button class="card path-card" data-act="go-lessons">
-          <div class="row-between">
-            <span class="bold">${esc(t("pathTitle"))}</span>
-            <span class="tiny muted">${read}/${LESSONS.length} ${esc(t("lessonsProgress"))}</span>
-          </div>
-          <div class="progress" style="margin-top:10px"><i style="width:${pathPct}%"></i></div>
-          <div class="small muted" style="margin-top:8px">${esc(nextLesson ? nextLesson.title[state.lang] || nextLesson.title.rw : t("pathSub"))}</div>
-        </button>
-
-        ${isFull()
-          ? `<div class="card payok">
-              <div class="row-between">
-                <div class="grow"><div class="bold">✓ ${esc(accessLabel())}</div>
-                <div class="tiny muted">${paidExpiry() ? esc(t("payDaysLeft")) + ": " + daysLeft(paidExpiry()) : ""}</div></div>
-                <button class="btn btn-ghost btn-sm" style="width:auto" data-act="go-pay">${esc(t("payRenew"))}</button>
+            <div>
+              <div class="block-head">
+                <h2>${esc(t("pathTitle"))}</h2>
+                <span class="tiny muted">${read}/${LESSONS.length} ${esc(t("lessonsProgress"))}</span>
               </div>
-            </div>`
-          : `<button class="pay-cta" data-act="go-pay">
-              <span class="grow"><strong>${esc(t("payUnlock"))}</strong><span class="tiny">${esc(t("paySub"))}</span></span>
-              <span class="pcta">${money(planById("month").amount)} Frw</span>
-            </button>`}
+              <button class="card path-card" data-act="go-lessons">
+                <div class="progress"><i style="width:${pathPct}%"></i></div>
+                <div class="small muted" style="margin-top:10px">${esc(nextLesson ? nextLesson.title[state.lang] || nextLesson.title.rw : t("pathSub"))}</div>
+              </button>
+            </div>
 
-        <div class="quick-grid">
-          <button class="quick" data-act="go-practice">
-            <span class="qico">${ico("pencil", "ico")}</span>
-            <strong>${esc(t("practice"))}</strong><span>${esc(t("practiceSub"))}</span>
-          </button>
-          <button class="quick" data-act="go-signs">
-            <span class="qico">${ico("map", "ico")}</span>
-            <strong>${esc(t("signsTitle"))}</strong><span>${esc(t("signsSub"))}</span>
-          </button>
-          <button class="quick" data-act="go-stats">
-            <span class="qico">${ico("bar-chart-3", "ico")}</span>
-            <strong>${esc(t("navStats"))}</strong><span>${esc(readinessLabel(r))}</span>
-          </button>
-          <button class="quick" data-act="go-settings">
-            <span class="qico">${ico("settings", "ico")}</span>
-            <strong>${esc(t("settings"))}</strong><span>${esc(t("language"))} · ${esc(t("theme"))}</span>
-          </button>
-        </div>
+            <div>
+              <div class="block-head"><h2>${esc(t("practice"))}</h2></div>
+              <div class="quick-grid">
+                <button class="quick" data-act="go-practice">
+                  <span class="qico">${ico("pencil", "ico")}</span>
+                  <strong>${esc(t("practice"))}</strong><span>${esc(t("practiceSub"))}</span>
+                </button>
+                <button class="quick" data-act="go-signs">
+                  <span class="qico">${ico("map", "ico")}</span>
+                  <strong>${esc(t("signsTitle"))}</strong><span>${esc(t("signsSub"))}</span>
+                </button>
+                <button class="quick" data-act="go-stats">
+                  <span class="qico">${ico("bar-chart-3", "ico")}</span>
+                  <strong>${esc(t("navStats"))}</strong><span>${esc(readinessLabel(r))}</span>
+                </button>
+                <button class="quick" data-act="go-settings">
+                  <span class="qico">${ico("settings", "ico")}</span>
+                  <strong>${esc(t("settings"))}</strong><span>${esc(t("language"))} · ${esc(t("theme"))}</span>
+                </button>
+              </div>
+            </div>
+          </div>
 
-        <div class="banner">
-          ${ico("info", "bico")}
-          <div>${esc(t("pilotNote"))}</div>
+          <aside class="home-rail">
+            <div class="card">
+              <div class="readiness">
+                <div class="ring" role="img" aria-label="${esc(t("readiness"))}: ${r}%">
+                  <svg viewBox="0 0 100 100">
+                    <circle class="track" cx="50" cy="50" r="46" fill="none" stroke-width="9"/>
+                    <circle class="bar" cx="50" cy="50" r="46" fill="none" stroke-width="9"
+                      stroke-dasharray="${circumference.toFixed(1)}"
+                      stroke-dashoffset="${(circumference - dash).toFixed(1)}"/>
+                  </svg>
+                  <div class="val"><strong>${r}%</strong><small>${esc(readinessLabel(r))}</small></div>
+                </div>
+                <div class="grow">
+                  <div class="eyebrow">${esc(t("readiness"))}</div>
+                  <div class="bold" style="font-size:17px;margin-top:2px">${last ? last.score + "/" + last.total : esc(t("noExam"))}</div>
+                  <div class="small muted" style="margin-top:2px">${esc(t("answered"))}: ${state.answered || 0} · ${esc(t("best"))}: ${state.exams.length ? Math.max.apply(null, state.exams.map((e) => e.score)) : "—"}</div>
+                </div>
+              </div>
+            </div>
+
+            ${isFull()
+              ? `<div class="card payok">
+                  <div class="bold">✓ ${esc(accessLabel())}</div>
+                  <div class="tiny muted" style="margin-top:4px">${paidExpiry() ? esc(t("payDaysLeft")) + ": " + daysLeft(paidExpiry()) : ""}</div>
+                  <button class="btn btn-ghost btn-sm" style="margin-top:12px" data-act="go-pay">${esc(t("payRenew"))}</button>
+                </div>`
+              : `<button class="pay-cta" data-act="go-pay">
+                  <span class="grow"><strong>${esc(t("payUnlock"))}</strong><span class="tiny">${esc(t("paySub"))}</span></span>
+                  <span class="pcta">${money(planById("month").amount)} Frw</span>
+                </button>`}
+
+            <div class="banner">
+              ${ico("info", "bico")}
+              <div>${esc(t("pilotNote"))}</div>
+            </div>
+          </aside>
         </div>
       </div>`;
   }
@@ -2429,7 +2442,7 @@
   }
 
   /* ------------------------------------------------------------------ wire */
-  document.querySelectorAll(".tab").forEach((btn) => {
+  document.querySelectorAll(".tab, .side-item[data-nav]").forEach((btn) => {
     btn.addEventListener("click", () => nav(btn.dataset.nav));
   });
 

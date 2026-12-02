@@ -1,5 +1,19 @@
 # Content changelog
 
+## 2026-12-02 — v0.19.0-pilot (responsive shell, dashboard layout)
+- **Desktop gets a real shell**: a 272 px sidebar (Ahabanza, Kwiga, Ibyapa,
+  Amanota, Konti, Igenamiterere); the bottom tab bar is removed at ≥1024 px. The
+  top bar keeps only account and language.
+- **Home is a dashboard**: greeting + streak, one next action, then a two-column
+  body — learning path and practice tiles on the left, a sticky 340 px rail with
+  readiness, plan and the pilot note.
+- **Widths and grids**: 900 px for reading screens, 1120 px for Home and signs;
+  topics, signs, plans and tiles fill the width; the lesson list goes two-column
+  at 760 px.
+- Fixed the onboarding to also hide the sidebar, and the CSS order bug that kept
+  the mobile bar visible on desktop.
+- Service-worker cache `inzira-v32`.
+
 ## 2026-12-02 — v0.18.0-pilot (onboarding + plainer Kinyarwanda)
 - **First-run tour**: three skippable screens (what Inzira is, how it works, what
   the free plan gives), shown once and stored in `state.onboarded`.

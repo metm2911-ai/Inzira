@@ -103,12 +103,27 @@ chevron-left, play, rotate-ccw, alert-triangle, info, shield, smartphone.
 
 ## 6. Layout
 
-- Single column, max 640 px, 18 px side padding.
-- Sticky top bar: brand, account, language. No more than these three.
-- Bottom bar: **Ahabanza · Kwiga · Ibimenyetso · Imibare**, 4 items with icon and
-  label. Settings is reached from the top bar, not the bottom bar.
-- Content scrolls under the bars; 110 px bottom padding so nothing hides behind
-  the tab bar.
+The shell is responsive, not a phone layout stretched onto every screen.
+
+| Width | Shell |
+|---|---|
+| **< 1024 px** (phone, small tablet) | Top bar with brand and actions, single column, fixed bottom bar: **Ahabanza · Kwiga · Ibyapa · Amanota** |
+| **≥ 1024 px** (desktop) | Fixed left **sidebar** (272 px) with the same four destinations plus Konti and Igenamiterere; top bar keeps only account and language; bottom bar is removed |
+
+Content rules:
+
+- `#view` is capped at **900 px** for reading screens and **1120 px** for Home and
+  the sign library, centred in the remaining width.
+- **Home** is a dashboard: full-width greeting, then two columns — the next action
+  and learning path on the left (up to 1fr), and a 340 px rail on the right with
+  readiness, plan and the pilot note. The rail becomes sticky on desktop and
+  falls below the main column on mobile.
+- Grids fill the available width: topics and signs use
+  `repeat(auto-fill, minmax(...))`, the four home tiles become one row on tablet
+  and up, and the lesson list becomes two columns at 760 px.
+- Nothing may scroll horizontally at any width.
+- Content scrolls under the bars; 112 px bottom padding on mobile so nothing hides
+  behind the tab bar.
 - Cards are for grouped content, not for wrapping every element.
 
 ## 7. Components

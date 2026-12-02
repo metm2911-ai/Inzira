@@ -70,13 +70,12 @@ body {
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; border: 0; background: none; }
 
-.app {
-  max-width: 640px;
-  margin: 0 auto;
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-}
+.app { min-height: 100dvh; display: block; }
+.main { min-height: 100dvh; display: flex; flex-direction: column; min-width: 0; }
+
+/* Desktop shell: a real sidebar, not a stretched phone. */
+.sidebar { display: none; }
+.side-brand { display: none; }
 
 /* ---------- top bar ---------- */
 .topbar {
@@ -116,11 +115,18 @@ button { cursor: pointer; border: 0; background: none; }
 }
 
 /* ---------- layout ---------- */
-#view { flex: 1; padding: 8px 18px 110px; outline: none; }
+#view {
+  flex: 1; width: 100%; max-width: 900px; margin: 0 auto;
+  padding: 10px 16px 112px; outline: none;
+}
+#view[data-screen="home"], #view[data-screen="signs"] { max-width: 1120px; }
+@media (min-width: 1024px) {
+  #view { padding: 6px 40px 64px; }
+}
 #view:focus { outline: none; }
 
 .screen-head { margin: 6px 0 16px; }
-.screen-head h1 { font-size: 26px; line-height: 1.2; margin: 0 0 4px; letter-spacing: -.5px; }
+.screen-head h1 { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.2; margin: 0 0 4px; letter-spacing: -.5px; }
 .screen-head p { margin: 0; color: var(--muted); font-size: 14px; }
 
 .card {
@@ -422,7 +428,8 @@ button { cursor: pointer; border: 0; background: none; }
 
 .next-card {
   display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
-  background: var(--brand); color: #fff; border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color: #fff; border-radius: var(--radius);
   padding: 16px; box-shadow: var(--shadow);
 }
 .next-card:active { transform: scale(.995); }
@@ -605,4 +612,65 @@ button { cursor: pointer; border: 0; background: none; }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
+}
+
+/* ---------- dashboard + responsive layout ---------- */
+.home-head { display: flex; align-items: flex-start; gap: 16px; margin: 4px 0 18px; }
+.home-title { font-size: clamp(24px, 3.2vw, 34px); line-height: 1.15; letter-spacing: -.6px; margin: 4px 0 0; }
+.eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.home-cols { display: grid; gap: 16px; }
+.home-main { display: grid; gap: 16px; min-width: 0; }
+.home-rail { display: grid; gap: 16px; align-content: start; }
+.block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 4px 2px 0; }
+.block-head h2 { font-size: 15px; margin: 0; letter-spacing: -.1px; }
+.block-head .link { font-size: 12px; font-weight: 700; color: var(--brand); }
+
+@media (min-width: 1024px) {
+  .home-cols { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
+  .home-rail { position: sticky; top: 84px; }
+}
+
+/* Grids that fill the width instead of staying phone-sized. */
+.topic-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.sign-grid { grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); }
+.plan-grid { grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); }
+@media (min-width: 760px) {
+  .quick-grid { grid-template-columns: repeat(4, 1fr); }
+  .lesson-list { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- desktop shell (kept last so it wins) ---------- */
+@media (min-width: 1024px) {
+  .app { display: grid; grid-template-columns: 272px minmax(0, 1fr); }
+  .sidebar {
+    display: flex; flex-direction: column; gap: 6px;
+    position: sticky; top: 0; height: 100dvh; padding: 22px 16px;
+    border-right: 1px solid var(--line);
+    background: color-mix(in srgb, var(--card) 50%, var(--bg));
+  }
+  .side-brand { display: flex; align-items: center; gap: 11px; padding: 4px 8px 20px; }
+  .side-nav { display: flex; flex-direction: column; gap: 3px; }
+  .side-item {
+    display: flex; align-items: center; gap: 12px; padding: 11px 12px;
+    border-radius: 12px; color: var(--muted); font-weight: 600; font-size: 14px;
+    text-align: left; width: 100%;
+  }
+  .side-item:hover { background: color-mix(in srgb, var(--brand) 7%, transparent); color: var(--ink); }
+  .side-item.active { background: color-mix(in srgb, var(--brand) 13%, var(--card)); color: var(--brand); }
+  .side-item .s-ico { display: inline-flex; }
+  .side-foot {
+    margin-top: auto; display: flex; flex-direction: column; gap: 3px;
+    padding-top: 12px; border-top: 1px solid var(--line);
+  }
+  .tabbar { display: none; }
+  .topbar { justify-content: flex-end; max-width: 1120px; width: 100%; margin: 0 auto; padding: 18px 40px 10px; }
+  .topbar .brand { display: none; }
+}
+
+@media (min-width: 1024px) {
+  .stack > * + * { margin-top: 18px; }
+  .next-card { padding: 20px 22px; }
+  .next-card strong { font-size: 18px; }
+  .screen-head { margin: 8px 0 20px; }
+  .sign-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
 }

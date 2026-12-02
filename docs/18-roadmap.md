@@ -2,6 +2,20 @@
 
 Living document. Ordered by value, not by enthusiasm.
 
+## Done in 0.19
+
+- **New responsive shell**: a 272 px sidebar with the four destinations plus
+  Konti and Igenamiterere on desktop; the bottom bar disappears there. Mobile
+  keeps the top bar and bottom bar, unchanged.
+- **Home is a dashboard**, not a stack of cards: greeting + streak, the next
+  action, then a two-column body — learning path and practice tiles on the left,
+  readiness/plan/pilot note in a sticky 340 px rail.
+- **Widths**: 900 px for reading screens, 1120 px for Home and signs; grids fill
+  the space (topics, signs, plans, tiles) and the lesson list becomes two columns
+  at 760 px.
+- **No horizontal scroll** at 390, 800 or 1280 px (checked in an iframe at each
+  width).
+
 ## Done in 0.17
 
 - **UI foundation** — Lucide icons vendored, Auto/Light/Dark themes, a home that
