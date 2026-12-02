@@ -12,6 +12,7 @@
   const base = (cfg.url || "").replace(/\/$/, "");
   const PROGRESS = cfg.progressTable || "progress";
   const PROFILES = cfg.profilesTable || "profiles";
+  const PAYMENTS = cfg.paymentsTable || "payments";
 
   function auth() { return window.INZIRA_AUTH; }
   function available() { return cloudOn && !!(auth() && auth().current()); }
@@ -39,14 +40,17 @@
   async function loadProfile() {
     if (!available()) return null;
     const id = userId();
-    try {
-      const rows = await api(`/rest/v1/${PROFILES}?id=eq.${id}&select=plan,name,phone,school_code`, { headers: headers(true) });
-      return rows && rows[0] ? rows[0] : null;
-    } catch (e) {
-      // The school_code column may not exist yet on this database; fall back.
-      const rows = await api(`/rest/v1/${PROFILES}?id=eq.${id}&select=plan,name,phone`, { headers: headers(true) });
-      return rows && rows[0] ? rows[0] : null;
+    const cols = ["plan", "name", "phone", "school_code", "plan_expires", "role"];
+    // Step down through the columns that may not exist on an older database.
+    for (let n = cols.length; n >= 3; n--) {
+      try {
+        const rows = await api(`/rest/v1/${PROFILES}?id=eq.${id}&select=${cols.slice(0, n).join(",")}`, { headers: headers(true) });
+        return rows && rows[0] ? rows[0] : null;
+      } catch (e) {
+        if (n === 3) throw e;
+      }
     }
+    return null;
   }
 
   // Merge fields onto the signed-in learner's own profile row (RLS: own row only).
@@ -110,5 +114,54 @@
     return true;
   }
 
-  window.INZIRA_SYNC = { available, pull, push, loadProfile, pushProfile, merge };
+  /* ----------------------------------------------------------- payments */
+  // A claim that the learner paid. The server only ever accepts 'pending'.
+  async function submitPayment(row) {
+    if (!available()) throw new Error("offline");
+    const id = userId();
+    const body = {
+      user_id: id,
+      plan: row.plan,
+      amount: row.amount,
+      ref: row.ref,
+      txn: row.txn || null,
+      phone: row.phone || null,
+      status: "pending"
+    };
+    const rows = await api(`/rest/v1/${PAYMENTS}?select=*`, {
+      method: "POST",
+      headers: Object.assign(headers(true), { "Prefer": "return=representation" }),
+      body: JSON.stringify(body)
+    });
+    return rows && rows[0] ? rows[0] : null;
+  }
+
+  // RLS decides the scope: own rows for a learner, every row for an admin.
+  async function listPayments(limit) {
+    if (!available()) return [];
+    return (await api(`/rest/v1/${PAYMENTS}?select=*&order=created_at.desc&limit=${limit || 50}`, { headers: headers(true) })) || [];
+  }
+
+  async function approvePayment(id) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/approve_payment`, {
+      method: "POST",
+      headers: headers(true),
+      body: JSON.stringify({ p_payment: id })
+    });
+  }
+
+  async function rejectPayment(id, note) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/reject_payment`, {
+      method: "POST",
+      headers: headers(true),
+      body: JSON.stringify({ p_payment: id, p_note: note || null })
+    });
+  }
+
+  window.INZIRA_SYNC = {
+    available, pull, push, merge, loadProfile, pushProfile,
+    submitPayment, listPayments, approvePayment, rejectPayment
+  };
 })();

@@ -336,10 +336,7 @@ button { cursor: pointer; border: 0; background: none; }
 .sign-detail .type { text-align: center; color: var(--muted); font-size: 13px; margin-bottom: 14px; }
 
 /* ---------- segmented control ---------- */
-.seg {
-  display: flex; gap: 4px; padding: 4px; margin: 4px 0 16px;
-  background: var(--line); border-radius: 14px;
-}
+.seg-tabs { margin: 4px 0 16px; }
 .seg-btn {
   flex: 1; min-height: 40px; padding: 8px 10px; border-radius: 10px;
   font-size: 13px; font-weight: 650; color: var(--muted);
@@ -390,6 +387,46 @@ button { cursor: pointer; border: 0; background: none; }
 .ansline { margin: 6px 0 8px; padding: 8px 10px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); }
 .explain p { margin: 0; }
 .explain .src { margin-top: 8px; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+
+/* ---------- payments ---------- */
+.pay-cta {
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+  background: var(--brand); color: #fff; border-radius: var(--radius);
+  padding: 14px 16px; box-shadow: var(--shadow);
+}
+.pay-cta strong { display: block; font-size: 15px; }
+.pay-cta .tiny { color: rgba(255,255,255,.85); }
+.pay-cta .pcta { flex: 0 0 auto; font-weight: 800; font-size: 14px; background: rgba(255,255,255,.16); padding: 8px 10px; border-radius: 10px; }
+.payok { border-color: color-mix(in srgb, var(--ok) 40%, var(--line)); }
+.unlocked { border-color: color-mix(in srgb, var(--ok) 45%, var(--line)); background: var(--ok-soft); }
+
+.plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 10px; }
+.plan {
+  position: relative; text-align: left; background: var(--card);
+  border: 1.5px solid var(--line); border-radius: 16px; padding: 14px;
+  display: flex; flex-direction: column; gap: 3px;
+}
+.plan.on { border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 14%, transparent); }
+.plan .pdays { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.plan .pamt { font-size: 22px; font-weight: 800; letter-spacing: -.5px; }
+.plan .pamt small { font-size: 12px; font-weight: 600; color: var(--muted); }
+.plan .ptag { position: absolute; top: -9px; right: 10px; background: var(--accent); color: #2a2100; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 99px; text-transform: uppercase; }
+
+.paybox .steps { margin: 0 0 4px; padding-left: 20px; font-size: 14px; }
+.paybox .steps li + li { margin-top: 6px; }
+.copy-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 16px; font-weight: 700; letter-spacing: .02em; }
+.mono.big { font-size: 20px; }
+.refbox { margin-top: 10px; padding: 12px; border-radius: 12px; background: var(--warn-soft); }
+
+.pay-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.pay-row:first-of-type { border-top: 0; padding-top: 0; }
+.pay-acts { display: flex; flex-direction: column; gap: 6px; flex: 0 0 auto; }
+.pchip { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
+.pchip.ok { background: var(--ok-soft); color: var(--ok); }
+.pchip.no { background: var(--bad-soft); color: var(--bad); }
+.pchip.wait { background: var(--warn-soft); color: #8a6d00; }
+@media (prefers-color-scheme: dark) { .pchip.wait { color: #f2c94c; } }
 
 /* ---------- stats ---------- */
 .stat-list { display: grid; gap: 1px; background: var(--line); border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }

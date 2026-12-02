@@ -85,7 +85,31 @@
       contentRw: "Ibisobanuro biri mu Kinyarwanda.",
       signsCurated: "Amasomo y'ibyapa", signsExam: "Ibyapa by'ikizamini",
       correctAnswer: "Igisubizo cy'ukuri", readLesson: "Soma isomo",
-      lessonsProgress: "wasomye", backLessons: "Amasomo"
+      lessonsProgress: "wasomye", backLessons: "Amasomo",
+      payTitle: "Fungura ibibazo byose", paySub: "Ibibazo 394, ibyapa byose, n'ibizamini bitagira umupaka.",
+      payChoose: "Hitamo igihe",
+      payUnlock: "Fungura byose", payPerDay: "ku munsi", payPopular: "Ikunzwe",
+      payHow: "Uko wishyura", payStepPay: "Ohereza", payStepPay2: "kuri MoMo.",
+      payStepTxn: "Andika nomero ya transaction yo mu SMS ya MoMo.",
+      payStepWait: "Twegera tukwemeze vuba (isaha imwe mu masaha y'akazi).",
+      payNumber: "Nomero ya MoMo", payCode: "Kode ya MoMo Pay", payName: "Izina",
+      payCopy: "Koporora", payCopied: "Byakoporowe",
+      payRef: "Kode yawe y'ubwishyu", payRefNote: "Iyandike mu ijambo ry'ubwishyu niba bishoboka.",
+      payPaid: "Nishyuye", payTxn: "Nomero ya transaction (SMS)", payTxnPh: "urugero 1234567890",
+      payPhone: "Telefone wakoresheje", payPhonePh: "07xx xxx xxx", paySend: "Ohereza",
+      payNeedTxn: "Andika nomero ya transaction.", payBusy: "Tegereza...",
+      payPending: "Twabonye ubwishyu bwawe", payPendingSub: "Tuzakwemeza vuba. Ushobora gukomeza kwiga ubu.",
+      payApproved: "Byemejwe", payRejected: "Byanzwe", payPendingTag: "Bitegereje",
+      payRejectedSub: "Reba niba nomero ya transaction ari yo, hanyuma wongere kohereza.",
+      payUntil: "Byose bifunguye kugeza", payDaysLeft: "iminsi isigaye",
+      paySignIn: "Injira mbere yo kwishyura", paySignInSub: "Ubwishyu bufitanye isano na konti yawe, kugira ngo ubushoboza bukurikire ku bindi bikoresho.",
+      payGoAccount: "Jya kuri konti", payOffline: "Nta internet. Ukeneye urusaku kugira ngo wohereze ubwishyu.",
+      payMine: "Ubwishyu bwanjye", payNone: "Nta bwishyu buhari.",
+      payRenew: "Ongeraho igihe", payErr: "Ntibyakunze. Ongera ugerageze.",
+      adminTitle: "Kwemeza ubwishyu", adminSub: "Reba nomero ya transaction mu SMS ya MoMo mbere yo kwemeza.",
+      adminEmpty: "Nta bwishyu butegereje.", adminApprove: "Emeza", adminReject: "Injiza mu kosa",
+      adminDone: "Byemejwe. Ubushoboza bwarongerewe.", adminRejected: "Byanzwe.",
+      adminPending: "Bitegereje", adminHistory: "Amateka", adminNeedAdmin: "Iyi paje ni iy'abayobozi gusa."
     },
     en: {
       tagline: "Learn the rules. Pass the test.",
@@ -157,7 +181,31 @@
       contentRw: "Lesson text is in Kinyarwanda.",
       signsCurated: "Teaching cards", signsExam: "Exam signs",
       correctAnswer: "Correct answer", readLesson: "Read the lesson",
-      lessonsProgress: "read", backLessons: "Lessons"
+      lessonsProgress: "read", backLessons: "Lessons",
+      payTitle: "Unlock every question", paySub: "394 questions, every sign, and unlimited mocks.",
+      payChoose: "Choose a duration",
+      payUnlock: "Unlock everything", payPerDay: "per day", payPopular: "Most popular",
+      payHow: "How to pay", payStepPay: "Send", payStepPay2: "by MoMo.",
+      payStepTxn: "Enter the transaction number from the MoMo SMS.",
+      payStepWait: "We check it and approve you shortly (within an hour in working hours).",
+      payNumber: "MoMo number", payCode: "MoMo Pay code", payName: "Name",
+      payCopy: "Copy", payCopied: "Copied",
+      payRef: "Your payment code", payRefNote: "Put it in the payment reason if you can.",
+      payPaid: "I have paid", payTxn: "Transaction number (SMS)", payTxnPh: "e.g. 1234567890",
+      payPhone: "Phone you paid with", payPhonePh: "07xx xxx xxx", paySend: "Submit",
+      payNeedTxn: "Enter the transaction number.", payBusy: "Working...",
+      payPending: "We have your payment", payPendingSub: "We will approve it shortly. You can keep studying meanwhile.",
+      payApproved: "Approved", payRejected: "Rejected", payPendingTag: "Pending",
+      payRejectedSub: "Check the transaction number and submit again.",
+      payUntil: "Everything unlocked until", payDaysLeft: "days left",
+      paySignIn: "Sign in before paying", paySignInSub: "Payments belong to your account, so access follows you to other devices.",
+      payGoAccount: "Go to account", payOffline: "No internet. You need a connection to submit a payment.",
+      payMine: "My payments", payNone: "No payments yet.",
+      payRenew: "Add time", payErr: "That did not work. Please try again.",
+      adminTitle: "Approve payments", adminSub: "Match the transaction number against the MoMo SMS before approving.",
+      adminEmpty: "No payments waiting.", adminApprove: "Approve", adminReject: "Reject",
+      adminDone: "Approved. Access extended.", adminRejected: "Rejected.",
+      adminPending: "Waiting", adminHistory: "History", adminNeedAdmin: "This page is for administrators."
     },
     fr: {
       tagline: "Apprenez le code. Réussissez l'examen.",
@@ -229,7 +277,31 @@
       contentRw: "Le texte de la leçon est en kinyarwanda.",
       signsCurated: "Fiches", signsExam: "Panneaux de l'examen",
       correctAnswer: "Bonne réponse", readLesson: "Lire la leçon",
-      lessonsProgress: "lues", backLessons: "Leçons"
+      lessonsProgress: "lues", backLessons: "Leçons",
+      payTitle: "Débloquer toutes les questions", paySub: "394 questions, tous les panneaux et des examens illimités.",
+      payChoose: "Choisissez une durée",
+      payUnlock: "Tout débloquer", payPerDay: "par jour", payPopular: "Le plus choisi",
+      payHow: "Comment payer", payStepPay: "Envoyez", payStepPay2: "par MoMo.",
+      payStepTxn: "Saisissez le numéro de transaction du SMS MoMo.",
+      payStepWait: "Nous vérifions et validons rapidement (dans l'heure aux heures ouvrables).",
+      payNumber: "Numéro MoMo", payCode: "Code MoMo Pay", payName: "Nom",
+      payCopy: "Copier", payCopied: "Copié",
+      payRef: "Votre code de paiement", payRefNote: "Indiquez-le comme motif si possible.",
+      payPaid: "J'ai payé", payTxn: "Numéro de transaction (SMS)", payTxnPh: "ex. 1234567890",
+      payPhone: "Téléphone utilisé", payPhonePh: "07xx xxx xxx", paySend: "Envoyer",
+      payNeedTxn: "Saisissez le numéro de transaction.", payBusy: "Patientez...",
+      payPending: "Paiement reçu", payPendingSub: "Nous allons le valider bientôt. Vous pouvez continuer à étudier.",
+      payApproved: "Validé", payRejected: "Refusé", payPendingTag: "En attente",
+      payRejectedSub: "Vérifiez le numéro de transaction et renvoyez.",
+      payUntil: "Tout est débloqué jusqu'au", payDaysLeft: "jours restants",
+      paySignIn: "Connectez-vous avant de payer", paySignInSub: "Le paiement est lié à votre compte, l'accès vous suit sur vos appareils.",
+      payGoAccount: "Aller au compte", payOffline: "Pas d'internet. Une connexion est nécessaire pour envoyer un paiement.",
+      payMine: "Mes paiements", payNone: "Aucun paiement.",
+      payRenew: "Ajouter du temps", payErr: "Cela n'a pas fonctionné. Réessayez.",
+      adminTitle: "Valider les paiements", adminSub: "Vérifiez le numéro de transaction avec le SMS MoMo avant de valider.",
+      adminEmpty: "Aucun paiement en attente.", adminApprove: "Valider", adminReject: "Refuser",
+      adminDone: "Validé. Accès prolongé.", adminRejected: "Refusé.",
+      adminPending: "En attente", adminHistory: "Historique", adminNeedAdmin: "Cette page est réservée aux administrateurs."
     }
   };
 
@@ -362,7 +434,8 @@
       save();
       const p = await window.INZIRA_SYNC.loadProfile();
       if (p) {
-        if (p.plan) applyPlan(p.plan);
+        if (p.plan) applyPlan(p.plan, p.plan_expires);
+        applyRole(p.role);
         // A school's unlock follows the account across devices.
         if (p.school_code && !state.premium) applySchool(p.school_code);
         else if (state.school && !p.school_code) pushSchoolToProfile();
@@ -375,8 +448,19 @@
     } catch (e) { return false; }
   }
   // The plan lives in the server profile; cache it so the gate is right on reload.
-  function applyPlan(plan) {
-    try { plan ? localStorage.setItem("inzira.plan.v1", plan) : localStorage.removeItem("inzira.plan.v1"); } catch (e) {}
+  function applyPlan(plan, expires) {
+    try {
+      if (plan) localStorage.setItem("inzira.plan.v1", plan);
+      else localStorage.removeItem("inzira.plan.v1");
+      if (expires) localStorage.setItem("inzira.plan.expires.v1", String(expires));
+      else localStorage.removeItem("inzira.plan.expires.v1");
+    } catch (e) { /* private mode: the gate falls back to the free tier */ }
+  }
+  function applyRole(role) {
+    try {
+      if (role === "admin") localStorage.setItem("inzira.admin.v1", "1");
+      else localStorage.removeItem("inzira.admin.v1");
+    } catch (e) { /* ignore */ }
   }
 
   function today() {
@@ -506,8 +590,68 @@
     return window.INZIRA_AUTH ? window.INZIRA_AUTH.mode() : "local";
   }
   function cloudPlan() {
-    try { return localStorage.getItem("inzira.plan.v1"); } catch (e) { return null; }
+    try {
+      const p = localStorage.getItem("inzira.plan.v1");
+      const exp = planExpiry();
+      // A time-limited unlock stops working the moment it expires, even offline.
+      if (p === "full" && exp && exp < Date.now()) return "free";
+      return p;
+    } catch (e) { return null; }
   }
+  function planExpiry() {
+    try { const v = localStorage.getItem("inzira.plan.expires.v1"); return v ? Date.parse(v) : 0; } catch (e) { return 0; }
+  }
+  function isAdmin() {
+    try { return localStorage.getItem("inzira.admin.v1") === "1"; } catch (e) { return false; }
+  }
+
+  /* -------------------------------------------------------------- payments */
+  // Prices are the single source of truth for the pay screen and the server row.
+  const PLANS = [
+    { id: "day",     days: 1,  amount: 200,  label: { rw: "Umunsi 1", en: "1 day", fr: "1 jour" } },
+    { id: "week",    days: 7,  amount: 700,  label: { rw: "Iminsi 7", en: "7 days", fr: "7 jours" } },
+    { id: "month",   days: 30, amount: 1500, label: { rw: "Ukwezi", en: "30 days", fr: "30 jours" }, popular: true },
+    { id: "quarter", days: 90, amount: 2500, label: { rw: "Amezi 3", en: "90 days", fr: "90 jours" } }
+  ];
+  const MOMO = {
+    number: "0781147055",
+    code: "*182*8*1*857391#",
+    name: "Inzira"
+  };
+
+  function planById(id) {
+    return PLANS.filter((p) => p.id === id)[0] || PLANS[2];
+  }
+  function money(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  }
+  function fmtDate(ms) {
+    if (!ms) return "—";
+    const d = new Date(ms);
+    const p2 = (n) => String(n).padStart(2, "0");
+    return p2(d.getDate()) + "/" + p2(d.getMonth() + 1) + "/" + d.getFullYear();
+  }
+  function daysLeft(ms) {
+    return Math.max(0, Math.ceil((ms - Date.now()) / 86400000));
+  }
+  // A short, readable claim code the learner types into the MoMo reason field.
+  function newRef() {
+    const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let out = "";
+    try {
+      const buf = new Uint8Array(6);
+      crypto.getRandomValues(buf);
+      for (let i = 0; i < 6; i++) out += A[buf[i] % A.length];
+    } catch (e) {
+      for (let i = 0; i < 6; i++) out += A[Math.floor(Math.random() * A.length)];
+    }
+    return "INZ-" + out;
+  }
+
+  let pay = { plan: "month", txn: "", phone: "", busy: false, error: null };
+  let payRows = null;   // null = not loaded yet
+  let adminRows = null;
+  let adminBusy = false;
 
   /* ------------------------------------------------------------- nav state */
   let current = "home";
@@ -525,6 +669,8 @@
       stopTimer();
       exam = null;
     }
+    // The renew toggle is a one-screen choice; leaving the pay screen resets it.
+    if (screen !== "pay") state.renew = false;
     current = screen;
     document.querySelectorAll(".tab").forEach((b) => {
       b.classList.toggle("active", b.dataset.nav === screen);
@@ -545,6 +691,8 @@
     if (current === "result") return renderResult();
     if (current === "sign") return renderSignDetail();
     if (current === "lesson") return renderLesson();
+    if (current === "pay") return renderPay();
+    if (current === "admin") return renderAdmin();
     if (current === "account") return renderAuth();
     renderHome();
   }
@@ -593,6 +741,19 @@
           <div class="kpi"><strong>${state.answered || 0}</strong><span>${esc(t("answered"))}</span></div>
           <div class="kpi"><strong>${state.exams.length ? Math.max.apply(null, state.exams.map((e) => e.score)) : "—"}</strong><span>${esc(t("best"))}</span></div>
         </div>
+
+        ${isFull()
+          ? `<div class="card payok">
+              <div class="row-between">
+                <div class="grow"><div class="bold">✓ ${esc(t("payUntil"))} ${esc(fmtDate(planExpiry()))}</div>
+                <div class="tiny muted">${planExpiry() ? esc(t("payDaysLeft")) + ": " + daysLeft(planExpiry()) : ""}</div></div>
+                <button class="btn btn-ghost btn-sm" style="width:auto" data-act="go-pay">${esc(t("payRenew"))}</button>
+              </div>
+            </div>`
+          : `<button class="pay-cta" data-act="go-pay">
+              <span class="grow"><strong>${esc(t("payUnlock"))}</strong><span class="tiny">${esc(t("paySub"))}</span></span>
+              <span class="pcta">${money(planById("month").amount)} Frw</span>
+            </button>`}
 
         <div class="quick-grid">
           <button class="quick" data-act="go-practice">
@@ -885,7 +1046,7 @@
 
   /* -------------------------------------------------------------- practice */
   function learnTabs() {
-    return `<div class="seg" role="tablist" aria-label="${esc(t("practice"))}">
+    return `<div class="seg seg-tabs" role="tablist" aria-label="${esc(t("practice"))}">
       <button class="seg-btn ${learnTab === "questions" ? "active" : ""}" data-learn="questions" role="tab" aria-selected="${learnTab === "questions"}">${esc(t("practice"))}</button>
       <button class="seg-btn ${learnTab === "lessons" ? "active" : ""}" data-learn="lessons" role="tab" aria-selected="${learnTab === "lessons"}">${esc(t("lessons"))} · ${LESSONS.length}</button>
     </div>`;
@@ -934,7 +1095,9 @@
 
       ${isFull() ? "" : `<div class="banner" style="margin-top:14px">
         <svg class="bico" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-6h2zm0-8h-2V7h2z" fill="currentColor"/></svg>
-        <div>${esc(t("paywallBank"))}</div>
+        <div>${esc(t("paywallBank"))}
+          <button class="btn btn-sm btn-primary" style="margin-top:10px;width:auto" data-act="go-pay">${esc(t("payUnlock"))}</button>
+        </div>
       </div>`}
       <button class="btn btn-soft" style="margin-top:14px" data-topic="__img">
         ${esc(t("imageDrill"))} (${pool.filter((q) => q.img).length})
@@ -1159,7 +1322,7 @@
       : groups.cards;
 
     view.innerHTML = `
-      <div class="seg" role="tablist" aria-label="${esc(t("signsTitle"))}">
+      <div class="seg seg-tabs" role="tablist" aria-label="${esc(t("signsTitle"))}">
         <button class="seg-btn ${signTab === "cards" ? "active" : ""}" data-sign-tab="cards" role="tab" aria-selected="${signTab === "cards"}">${esc(t("signsCurated"))} · ${groups.cards.length}</button>
         <button class="seg-btn ${signTab === "exam" ? "active" : ""}" data-sign-tab="exam" role="tab" aria-selected="${signTab === "exam"}">${esc(t("signsExam"))} · ${groups.exam.length}</button>
       </div>
@@ -1474,6 +1637,23 @@
 
         <div class="card">
           <div class="row-between" style="margin-bottom:10px">
+            <div class="bold">${esc(t("payTitle"))}</div>
+            ${isFull() ? `<span class="tiny bold" style="color:var(--ok)">✓ ${esc(t("payApproved"))}</span>` : ""}
+          </div>
+          ${isFull()
+            ? `<div class="small muted">${esc(t("payUntil"))} <b>${esc(fmtDate(planExpiry()))}</b>${planExpiry() ? " · " + daysLeft(planExpiry()) + " " + esc(t("payDaysLeft")) : ""}</div>
+               <button class="btn btn-soft" style="margin-top:12px" data-act="go-pay">${esc(t("payRenew"))}</button>`
+            : `<div class="small muted">${esc(t("paySub"))}</div>
+               <button class="btn btn-primary" style="margin-top:12px" data-act="go-pay">${esc(t("payUnlock"))}</button>`}
+        </div>
+
+        ${isAdmin() ? `<div class="card">
+          <div class="bold" style="margin-bottom:10px">${esc(t("adminTitle"))}</div>
+          <button class="btn btn-ghost" data-act="go-admin">${esc(t("adminTitle"))}</button>
+        </div>` : ""}
+
+        <div class="card">
+          <div class="row-between" style="margin-bottom:10px">
             <div class="bold">${esc(t("schoolCode"))}</div>
             <span class="tiny ${state.premium ? "bold" : "muted"}" style="color:${state.premium ? "var(--ok)" : ""}">
               ${state.premium ? "✓ " + esc(t("unlocked")) : ""}
@@ -1522,6 +1702,268 @@
 
         <button class="btn btn-danger" data-act="reset">${esc(t("reset"))}</button>
       </div>`;
+  }
+
+  /* --------------------------------------------------------------- pay */
+  const STATUS_KEY = { pending: "payPendingTag", approved: "payApproved", rejected: "payRejected" };
+
+  async function loadPayments(force) {
+    if (!cloudReady()) { payRows = []; return; }
+    if (payRows && !force) return;
+    try { payRows = await window.INZIRA_SYNC.listPayments(30) || []; }
+    catch (e) { if (!payRows) payRows = []; }
+  }
+  async function loadAdmin(force) {
+    if (!cloudReady()) { adminRows = []; return; }
+    if (adminRows && !force) return;
+    try { adminRows = await window.INZIRA_SYNC.listPayments(100) || []; }
+    catch (e) { if (!adminRows) adminRows = []; }
+  }
+
+  function statusChip(status) {
+    const cls = status === "approved" ? "ok" : status === "rejected" ? "no" : "wait";
+    return `<span class="pchip ${cls}">${esc(t(STATUS_KEY[status] || "payPendingTag"))}</span>`;
+  }
+  function paymentRow(p) {
+    const pl = planById(p.plan);
+    return `<div class="pay-row">
+      <div class="grow">
+        <div class="bold">${esc(pl.label[state.lang] || pl.label.rw)} · ${money(p.amount)} Frw</div>
+        <div class="tiny muted">${esc(p.ref || "")}${p.txn ? " · " + esc(p.txn) : ""}${p.phone ? " · " + esc(p.phone) : ""}</div>
+        <div class="tiny muted">${esc(String(p.created_at || "").slice(0, 10))}${p.note ? " · " + esc(p.note) : ""}</div>
+      </div>
+      ${statusChip(p.status)}
+    </div>`;
+  }
+  function copyRow(label, value) {
+    return `<div class="copy-row">
+      <div class="grow"><span class="tiny muted bold">${esc(label)}</span><div class="mono">${esc(value)}</div></div>
+      <button class="btn btn-ghost btn-sm" style="width:auto" data-copy="${esc(value)}">${esc(t("payCopy"))}</button>
+    </div>`;
+  }
+
+  function renderPay() {
+    const u = authUser();
+    const cloud = cloudReady();
+    const full = isFull();
+    const exp = planExpiry();
+    const chosen = planById(pay.plan);
+
+    if (cloud && u && (!state.payRef || state.payPlan !== pay.plan)) {
+      state.payRef = newRef();
+      state.payPlan = pay.plan;
+      save();
+    }
+    if (cloud && u && payRows === null) {
+      loadPayments(true).then(() => { if (current === "pay") renderPay(); });
+    }
+    const rows = payRows || [];
+    const pending = rows.filter((p) => p.status === "pending")[0] || null;
+
+    const plans = `<div class="plan-grid">
+      ${PLANS.map((p) => `<button class="plan ${pay.plan === p.id ? "on" : ""}" data-plan="${esc(p.id)}">
+        <span class="pdays">${esc(p.label[state.lang] || p.label.rw)}</span>
+        <span class="pamt">${money(p.amount)} <small>Frw</small></span>
+        <span class="tiny muted">${Math.round(p.amount / p.days)} Frw ${esc(t("payPerDay"))}</span>
+        ${p.popular ? `<span class="ptag">${esc(t("payPopular"))}</span>` : ""}
+      </button>`).join("")}
+    </div>`;
+
+    view.innerHTML = `
+      <div class="stack">
+        <button class="btn btn-sm btn-ghost" style="width:auto" data-act="go-home">← ${esc(t("back"))}</button>
+
+        <div class="screen-head">
+          <h1>${esc(t("payTitle"))}</h1>
+          <p>${esc(t("paySub"))}</p>
+        </div>
+
+        ${full ? `<div class="card unlocked">
+          <div class="bold">✓ ${esc(t("payUntil"))} ${esc(fmtDate(exp))}</div>
+          <div class="small muted" style="margin-top:4px">${exp ? esc(t("payDaysLeft")) + ": " + daysLeft(exp) : ""}</div>
+          <button class="btn btn-soft btn-sm" style="margin-top:12px;width:auto" data-act="toggle-renew">${esc(t("payRenew"))}</button>
+        </div>` : ""}
+
+        ${!u ? `<div class="card">
+          <div class="bold">${esc(t("paySignIn"))}</div>
+          <div class="small muted" style="margin-top:6px">${esc(t("paySignInSub"))}</div>
+          <button class="btn btn-primary" style="margin-top:12px" data-act="go-account">${esc(t("payGoAccount"))}</button>
+        </div>` : ""}
+
+        ${u && !cloud ? `<div class="card">
+          <div class="bold">${esc(t("payOffline"))}</div>
+        </div>` : ""}
+
+        ${u && cloud && (!full || state.renew) ? `
+          <div>
+            <div class="tiny muted bold" style="text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">${esc(t("payChoose"))}</div>
+            ${plans}
+          </div>
+
+          <div class="card paybox">
+            <div class="bold" style="margin-bottom:10px">${esc(t("payHow"))}</div>
+            <ol class="steps">
+              <li>${esc(t("payStepPay"))} <b>${money(chosen.amount)} Frw</b> ${esc(t("payStepPay2"))}</li>
+              <li>${esc(t("payStepTxn"))}</li>
+              <li>${esc(t("payStepWait"))}</li>
+            </ol>
+            ${copyRow(t("payNumber"), MOMO.number)}
+            ${copyRow(t("payCode"), MOMO.code)}
+            <div class="copy-row">
+              <div class="grow"><span class="tiny muted bold">${esc(t("payName"))}</span><div class="mono">${esc(MOMO.name)}</div></div>
+            </div>
+            <div class="refbox">
+              <span class="tiny muted bold">${esc(t("payRef"))}</span>
+              <div class="row-between" style="gap:8px">
+                <span class="mono big">${esc(state.payRef || "—")}</span>
+                <button class="btn btn-ghost btn-sm" style="width:auto" data-copy="${esc(state.payRef || "")}">${esc(t("payCopy"))}</button>
+              </div>
+              <div class="tiny muted">${esc(t("payRefNote"))}</div>
+            </div>
+          </div>
+
+          ${pending ? `<div class="card">
+            <div class="row-between"><span class="bold">${esc(t("payPending"))}</span>${statusChip("pending")}</div>
+            <div class="small muted" style="margin-top:6px">${esc(t("payPendingSub"))}</div>
+            <div class="divider"></div>
+            ${paymentRow(pending)}
+          </div>` : `<div class="card">
+            <div class="bold" style="margin-bottom:10px">${esc(t("payPaid"))}</div>
+            <div class="field">
+              <input id="payTxn" type="text" inputmode="numeric" autocomplete="off" placeholder="${esc(t("payTxnPh"))}">
+            </div>
+            <div class="tiny muted" style="margin:-4px 0 10px">${esc(t("payTxn"))}</div>
+            <div class="field">
+              <input id="payPhone" type="tel" inputmode="tel" autocomplete="off" placeholder="${esc(t("payPhonePh"))}" value="${esc((u && u.phone) || "")}">
+            </div>
+            <div class="tiny muted" style="margin:-4px 0 12px">${esc(t("payPhone"))}</div>
+            <button class="btn btn-primary" data-act="pay-submit" ${pay.busy ? "disabled" : ""}>${esc(pay.busy ? t("payBusy") : t("paySend"))}</button>
+          </div>`}
+        ` : ""}
+
+        ${u && cloud && rows.length ? `<div class="card">
+          <div class="bold" style="margin-bottom:10px">${esc(t("payMine"))}</div>
+          ${rows.slice(0, 8).map(paymentRow).join("")}
+        </div>` : ""}
+      </div>`;
+  }
+
+  async function submitPay() {
+    if (pay.busy) return;
+    const txnEl = $("#payTxn");
+    const txn = txnEl ? txnEl.value.trim() : "";
+    const phoneEl = $("#payPhone");
+    const phone = phoneEl ? phoneEl.value.trim() : "";
+    if (!txn) { toast(t("payNeedTxn")); return; }
+    const chosen = planById(pay.plan);
+    pay.busy = true;
+    renderPay();
+    try {
+      await window.INZIRA_SYNC.submitPayment({
+        plan: chosen.id, amount: chosen.amount,
+        ref: state.payRef || newRef(), txn, phone
+      });
+      state.payRef = null;
+      state.payPlan = null;
+      save();
+      pay.busy = false;
+      await loadPayments(true);
+      toast(t("payPending"));
+    } catch (e) {
+      pay.busy = false;
+      toast(t("payErr"));
+    }
+    if (current === "pay") renderPay();
+  }
+
+  function renderAdmin() {
+    if (!isAdmin()) {
+      view.innerHTML = `<div class="stack">
+        <button class="btn btn-sm btn-ghost" style="width:auto" data-act="go-settings">← ${esc(t("back"))}</button>
+        <div class="card muted">${esc(t("adminNeedAdmin"))}</div>
+      </div>`;
+      return;
+    }
+    if (cloudReady() && adminRows === null) {
+      loadAdmin(true).then(() => { if (current === "admin") renderAdmin(); });
+    }
+    const rows = adminRows || [];
+    const pending = rows.filter((p) => p.status === "pending");
+    const history = rows.filter((p) => p.status !== "pending").slice(0, 20);
+
+    view.innerHTML = `
+      <div class="stack">
+        <button class="btn btn-sm btn-ghost" style="width:auto" data-act="go-settings">← ${esc(t("back"))}</button>
+        <div class="screen-head">
+          <h1>${esc(t("adminTitle"))}</h1>
+          <p>${esc(t("adminSub"))}</p>
+        </div>
+
+        <div class="card">
+          <div class="row-between" style="margin-bottom:10px">
+            <span class="bold">${esc(t("adminPending"))} · ${pending.length}</span>
+            <button class="btn btn-ghost btn-sm" style="width:auto" data-act="admin-refresh">↻</button>
+          </div>
+          ${pending.length ? pending.map((p) => `
+            <div class="pay-row">
+              <div class="grow">
+                <div class="bold">${money(p.amount)} Frw · ${esc(planById(p.plan).label.rw)}</div>
+                <div class="small">txn: <b>${esc(p.txn || "—")}</b>${p.phone ? " · " + esc(p.phone) : ""}</div>
+                <div class="tiny muted">${esc(p.ref || "")} · ${esc(String(p.created_at || "").slice(0, 16).replace("T", " "))}</div>
+              </div>
+              <div class="pay-acts">
+                <button class="btn btn-primary btn-sm" style="width:auto" data-approve="${esc(p.id)}" ${adminBusy ? "disabled" : ""}>${esc(t("adminApprove"))}</button>
+                <button class="btn btn-danger btn-sm" style="width:auto" data-reject="${esc(p.id)}" ${adminBusy ? "disabled" : ""}>${esc(t("adminReject"))}</button>
+              </div>
+            </div>`).join("") : `<div class="small muted">${esc(t("adminEmpty"))}</div>`}
+        </div>
+
+        ${history.length ? `<div class="card">
+          <div class="bold" style="margin-bottom:10px">${esc(t("adminHistory"))}</div>
+          ${history.map(paymentRow).join("")}
+        </div>` : ""}
+      </div>`;
+  }
+
+  async function adminDecide(id, ok) {
+    if (adminBusy) return;
+    adminBusy = true;
+    renderAdmin();
+    try {
+      if (ok) {
+        await window.INZIRA_SYNC.approvePayment(id);
+        toast(t("adminDone"));
+        if (authUser()) pullSync();
+      } else {
+        await window.INZIRA_SYNC.rejectPayment(id, null);
+        toast(t("adminRejected"));
+      }
+      await loadAdmin(true);
+    } catch (e) {
+      toast(t("payErr"));
+    }
+    adminBusy = false;
+    if (current === "admin") renderAdmin();
+  }
+
+  function copyText(value) {
+    if (!value) return;
+    const done = () => toast(t("payCopied"));
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(done, () => {});
+        return;
+      }
+    } catch (e) { /* fall through */ }
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = value;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      done();
+    } catch (e) { /* nothing more we can do */ }
   }
 
   function unlock() {
@@ -1593,6 +2035,18 @@
     const family = e.target.closest("[data-family]");
     if (family) { signFamily = family.dataset.family; render(); return; }
 
+    const planBtn = e.target.closest("[data-plan]");
+    if (planBtn) { pay.plan = planBtn.dataset.plan; state.renew = true; renderPay(); return; }
+
+    const copy = e.target.closest("[data-copy]");
+    if (copy) { copyText(copy.dataset.copy); return; }
+
+    const approve = e.target.closest("[data-approve]");
+    if (approve) { adminDecide(approve.dataset.approve, true); return; }
+
+    const reject = e.target.closest("[data-reject]");
+    if (reject) { adminDecide(reject.dataset.reject, false); return; }
+
     const topic = e.target.closest("[data-topic]");
     if (topic) { startPractice(topic.dataset.topic); return; }
 
@@ -1608,6 +2062,11 @@
       case "go-practice": nav("practice"); break;
       case "go-signs": if (act.dataset.tab) signTab = act.dataset.tab; nav("signs"); break;
       case "back-lessons": nav("practice"); break;
+      case "go-pay": nav("pay"); break;
+      case "pay-submit": submitPay(); break;
+      case "toggle-renew": state.renew = true; renderPay(); break;
+      case "go-admin": nav("admin"); break;
+      case "admin-refresh": adminRows = null; renderAdmin(); break;
       case "go-weak": {
         const w = weakTopics();
         if (w.length) startPractice(w[0].key);

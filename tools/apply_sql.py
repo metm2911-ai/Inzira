@@ -110,6 +110,18 @@ def main():
                 "where schemaname = 'public' and tablename = 'profiles' order by 1"
             )
             profile_idx = [r[0] for r in cur.fetchall()]
+            cur.execute(
+                "select count(*) from information_schema.tables "
+                "where table_schema = 'public' and table_name = 'payments'"
+            )
+            has_payments = cur.fetchone()[0] > 0
+            cur.execute(
+                "select p.proname from pg_proc p "
+                "join pg_namespace n on n.oid = p.pronamespace "
+                "where n.nspname = 'public' "
+                "and p.proname in ('is_admin', 'approve_payment', 'reject_payment') order by 1"
+            )
+            pay_fns = [r[0] for r in cur.fetchall()]
     finally:
         conn.close()
 
@@ -119,6 +131,8 @@ def main():
     print(f"profiles indexes: {profile_idx}")
     print(f"rls policies    : {policies}")
     print(f"signup trigger  : {trigger or 'MISSING'}")
+    print(f"payments table  : {'yes' if has_payments else 'no'}")
+    print(f"payment funcs   : {pay_fns or 'none'}")
     if "school_code" not in profile_cols:
         print("warning: school_code column still missing")
         return 1
