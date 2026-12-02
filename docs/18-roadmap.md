@@ -11,6 +11,19 @@ Living document. Ordered by value, not by enthusiasm.
   or the right lesson when it does not.
 - **Free tier tightened** to 10 questions, 2 lessons, 10 sign cards, 1 mock.
 
+## Done in 0.18
+
+- **First-run tour** — three skippable screens explaining what the app is, how
+  it works and what is free.
+- **Plainer Kinyarwanda** across the UI, following
+  [20-kinyarwanda-style.md](20-kinyarwanda-style.md): *Ibyapa* instead of
+  *Ibimenyetso*, *Amanota* instead of *Imibare*, *Uko witeguye* instead of
+  *Ubushobozi bwo gutsinda*, *Bona byose* instead of *Fungura byuzuye*.
+- **A permanent exam button** on home (a beginner's next action points at a
+  lesson, which had hidden the mock).
+- **Result and exam-intro screens** rebuilt with the new tokens and icons: a
+  "what to do now" line that names the weakest topic and links to its lesson.
+
 ## In progress
 
 ### 1. Progressive path (Duolingo-style)

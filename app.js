@@ -19,15 +19,15 @@
   const I18N = {
     rw: {
       tagline: "Menya amategeko. Tsinda ikizamini.",
-      navHome: "Ahabanza", navPractice: "Kwiga", navSigns: "Ibimenyetso", navStats: "Imibare",
-      greeting: "Muraho", heroTitle: "Witegure ikizamini cy'ubushoferi",
-      readiness: "Ubushobozi bwo gutsinda", ready: "Witeguye",
-      almost: "Hafi yo kwitegura", notReady: "Ugikeneye kwiga",
+      navHome: "Ahabanza", navPractice: "Kwiga", navSigns: "Ibyapa", navStats: "Amanota",
+      greeting: "Muraho", heroTitle: "Witegure ikizamini cyo gutwara",
+      readiness: "Uko witeguye", ready: "Witeguye",
+      almost: "Uragera", notReady: "Ugikeneye kwiga",
       startExam: "Tangira ikizamini", startExamSub: "Ibibazo 20 · iminota 20 · 12/20 ni byo bisabwa",
-      practice: "Kwiga", practiceSub: "Ibibazo n'ibisobanuro",
-      signsTitle: "Ibimenyetso", signsSub: "Menya ibyapa byose",
-      weak: "Aho ntakomeye", weakSub: "Subiramo ibibazo bikugora",
-      streak: "Iminsi ikurikiranye", answered: "Ibibazo byasubijwe", best: "Amanota meza",
+      practice: "Kwiga", practiceSub: "Kora ibibazo, ubone igisubizo n'itegeko.",
+      signsTitle: "Ibyapa", signsSub: "Reba ibyapa byose n'ibisobanuro byabyo.",
+      weak: "Ibyo ugomba gusubiramo", weakSub: "Subiramo ibibazo bikugora",
+      streak: "Iminsi ikurikiranye", answered: "Ibibazo byasubijwe", best: "Amanota menshi",
       pilot: "Verisiyo y'igerageza",
       pilotNote: "Iri gerageza ni ubuntu. Kode y'ishuri irafungura ibintu byose.",
       continue: "Komeza",
@@ -48,8 +48,8 @@
       checkUpdates: "Reba niba hari ibishya", updatesDone: "Byongeye kugaruka.",
       guide: "Icyo wakwiye kumenya", nextQ: "Ikibazo gikurikira",
       correct: "Ni byo!", wrong: "Si byo",
-      signsHeading: "Ibimenyetso by'umuhanda", signsHeadingSub: "Kanda ku cyapa urebe ibisobanuro.",
-      statsTitle: "Imibare yawe", attempts: "Ikizamini cyakozwe", average: "Impuzandengo",
+      signsHeading: "Ibyapa by'umuhanda", signsHeadingSub: "Kanda ku cyapa urebe icyo gisobanura.",
+      statsTitle: "Amanota yawe", attempts: "Ikizamini cyakozwe", average: "Impuzandengo",
       accuracy: "Umusaruro w'ibibazo", weakTopics: "Ingingo zigikeneye imbaraga",
       noData: "Nta makuru arahari. Tangira ikizamini.",
       settings: "Igenamiterere", language: "Ururimi", schoolCode: "Kode y'ishuri",
@@ -61,9 +61,9 @@
       accountSub: "Injira kugira ngo amanota yawe aboneke kuri telefone zose, kandi ufungure ikizamini cyose.",
       haveAccount: "Usanzwe ufite konti? Injira", noAccount: "Nta konti ufite? Fungura",
       saveProfile: "Bika", profileSaved: "Byabitswe.", planFree: "Ubuntu", planFull: "Byuzuye",
-      upgrade: "Fungura byuzuye", paywallTitle: "Birenga ubuntu",
-      paywallMock: "Konti y'ubuntu ifite ikizamini kimwe. Fungura byuzuye kugira ukore ibizamini byinshi.",
-      paywallBank: "Konti y'ubuntu ibona ibibazo 10 n'amasomo 2. Fungura byuzuye kugira ubone ibibazo 394 byose.",
+      upgrade: "Bona byose", paywallTitle: "Bisaba kwishyura",
+      paywallMock: "Konti y'ubuntu ifite ikizamini kimwe. Bona byose kugira ukore ibizamini byinshi.",
+      paywallBank: "Konti y'ubuntu ibona ibibazo 10 n'amasomo 2. Bona byose kugira ubone ibibazo 394.",
       notSignedIn: "Ntiwinjiye", wrongCreds: "Imeyili/telefone cyangwa ijambo ry'ibanga sibyo.",
       acctExists: "Iyi konti isanzweho.", weakPassword: "Ijambo ry'ibanga rigomba nibura inyuguti 6.",
       needIdentity: "Shyiramo imeyili cyangwa telefone.", checkEmail: "Reba imeyili yawe wemeze konti.",
@@ -80,7 +80,7 @@
       lastExam: "Ikizamini giheruka", noExam: "Nta kizamini kirakorwa",
       needMore: "Kora ibizamini byinshi kugira ngo ubone ishusho nyayo.",
       weekGoal: "Intego y'iki cyumweru",
-      lessons: "Amasomo", lessonsSub: "Soma itegeko, ntukore gusa ibibazo.",
+      lessons: "Amasomo", lessonsSub: "Soma, reba urugero, hanyuma ukore ibibazo.",
       lesson: "Isomo", lessonsRead: "Amasomo yasomye", articles: "Ingingo z'itegeko",
       keyPoints: "Ibyo wibuka", practiceTopic: "Kora ibibazo kuri iyi ngingo",
       nextLesson: "Isomo rikurikira", prevLesson: "Isomo ribanza",
@@ -88,19 +88,23 @@
       signsCurated: "Amasomo y'ibyapa", signsExam: "Ibyapa by'ikizamini",
       correctAnswer: "Igisubizo cy'ukuri", readLesson: "Soma isomo",
       lessonsProgress: "wasomye", backLessons: "Amasomo",
-      theme: "Isura", themeAuto: "Ikurikiza telefone", themeLight: "Umucyo", themeDark: "Umwijima",
-      nextStep: "Icyo ukora ubu", nextFirst: "Tangira ikizamini cya mbere",
+      theme: "Isura", themeAuto: "Nk'uko telefone iri", themeLight: "Umucyo", themeDark: "Umwijima",
+      nextStep: "Kora iki ubu", nextFirst: "Tangira ikizamini cya mbere",
       nextWeak: "Komeza kwiga", nextMock: "Kora ikizamini",
       nextReady: "Witeguye — kora ikizamini cya nyuma", nextContinue: "Komeza",
-      pathTitle: "Intambwe zo kwiga", pathSub: "Soma isomo, hanyuma ukore ibibazo byaryo.",
+      welcome1Title: "Iki ni Inzira", welcome1Body: "Ni imyitozo y'ikizamini cyo gutwara mu Rwanda. Ntabwo ari ikizamini nyakuri.",
+      welcome2Title: "Uko ikora", welcome2Body: "Kora ikizamini, ubone aho ugwa, soma isomo, hanyuma ugerageze ukundi.",
+      welcome3Title: "Ibyo ufite ubuntu", welcome3Body: "Ibibazo 10, amasomo 2, ibyapa 10 n'ikizamini kimwe. Ibindi ubibona wishyuye.",
+      welcomeStart: "Tangira", welcomeSkip: "Simbuka", welcomeNext: "Komeza",
+      pathTitle: "Aho uri mu masomo", pathSub: "Soma isomo, hanyuma ukore ibibazo byaryo.",
       lawSays: "Icyo itegeko rivuga", whatYouDo: "Icyo ukora", example: "Urugero",
-      trap: "Icyitonderwa", whyWrong: "Icyo wakoze nabi", readThis: "Soma aha",
+      trap: "Icyitonderwa", whyWrong: "Icyatumye ukora ikosa", readThis: "Soma aha",
       practiseRule: "Kora ibindi bibazo kuri iyi ntegeko",
-      lockedLesson: "Isomo rifunguye nyuma y'iribanza", lockedSign: "Fungura ibyapa byose",
-      unlockMore: "Fungura ibindi", freeNote: "Ubu ufite umwanya muto w'ubuntu.",
-      payTitle: "Fungura ibibazo byose", paySub: "Ibibazo 394, ibyapa byose, n'ibizamini bitagira umupaka.",
+      lockedLesson: "Isomo rizafunguka nyuma y'iribanza", lockedSign: "Reba ibyapa byose",
+      unlockMore: "Bona ibindi", freeNote: "Ubu uri ku buntu buke.",
+      payTitle: "Bona ibibazo byose", paySub: "Ibibazo 394, ibyapa 69, n'ibizamini bitagira aho birangira.",
       payChoose: "Hitamo igihe",
-      payUnlock: "Fungura byose", payPerDay: "ku munsi", payPopular: "Ikunzwe",
+      payUnlock: "Bona byose", payPerDay: "ku munsi", payPopular: "Ikunzwe",
       payHow: "Uko wishyura", payStepPay: "Ohereza", payStepPay2: "kuri MoMo.",
       payStepTxn: "Andika nomero ya transaction yo mu SMS ya MoMo.",
       payStepWait: "Twegera tukwemeze vuba (isaha imwe mu masaha y'akazi).",
@@ -209,6 +213,10 @@
       nextStep: "Do this now", nextFirst: "Take your first mock exam",
       nextWeak: "Keep studying", nextMock: "Take a mock exam",
       nextReady: "You look ready — take a final mock", nextContinue: "Continue",
+      welcome1Title: "This is Inzira", welcome1Body: "Practice for Rwanda's driving-theory exam. It is not the real exam.",
+      welcome2Title: "How it works", welcome2Body: "Take a mock, see where you lose marks, read the lesson, then try again.",
+      welcome3Title: "What is free", welcome3Body: "10 questions, 2 lessons, 10 signs and one mock. The rest unlocks when you pay.",
+      welcomeStart: "Start", welcomeSkip: "Skip", welcomeNext: "Continue",
       pathTitle: "Learning path", pathSub: "Read a lesson, then practise its questions.",
       lawSays: "What the law says", whatYouDo: "What you do", example: "Example",
       trap: "Watch out", whyWrong: "What went wrong", readThis: "Read this",
@@ -326,6 +334,10 @@
       nextStep: "À faire maintenant", nextFirst: "Passez votre premier examen blanc",
       nextWeak: "Continuez à étudier", nextMock: "Passez un examen blanc",
       nextReady: "Vous semblez prêt — passez un dernier examen", nextContinue: "Continuer",
+      welcome1Title: "Voici Inzira", welcome1Body: "Un entraînement à l'examen théorique rwandais. Ce n'est pas l'examen réel.",
+      welcome2Title: "Comment ça marche", welcome2Body: "Passez un examen, voyez vos erreurs, lisez la leçon, puis recommencez.",
+      welcome3Title: "Ce qui est gratuit", welcome3Body: "10 questions, 2 leçons, 10 panneaux et un examen. Le reste se débloque en payant.",
+      welcomeStart: "Commencer", welcomeSkip: "Passer", welcomeNext: "Continuer",
       pathTitle: "Parcours d'apprentissage", pathSub: "Lisez une leçon, puis entraînez-vous sur ses questions.",
       lawSays: "Ce que dit la loi", whatYouDo: "Ce que vous faites", example: "Exemple",
       trap: "Attention", whyWrong: "Ce qui n'a pas marché", readThis: "Lisez ceci",
@@ -371,7 +383,7 @@
   };
 
   const TOPICS = {
-    signs:    { rw: "Ibimenyetso", en: "Signs", fr: "Panneaux", icon: "sign" },
+    signs:    { rw: "Ibyapa", en: "Signs", fr: "Panneaux", icon: "sign" },
     priority: { rw: "Uburenganzira", en: "Priority", fr: "Priorité", icon: "merge" },
     speed:    { rw: "Umuvuduko", en: "Speed", fr: "Vitesse", icon: "speed" },
     lights:   { rw: "Amatara", en: "Lights", fr: "Feux", icon: "light" },
@@ -467,6 +479,7 @@
     return {
       lang: "rw",
       theme: "auto",
+      onboarded: false,
       premium: false,
       school: null,
       reviewer: false,
@@ -816,6 +829,7 @@
     }
     // The renew toggle is a one-screen choice; leaving the pay screen resets it.
     if (screen !== "pay") state.renew = false;
+    document.querySelector(".tabbar")?.classList.remove("hide");
     current = screen;
     document.querySelectorAll(".tab").forEach((b) => {
       b.classList.toggle("active", b.dataset.nav === screen);
@@ -827,6 +841,7 @@
 
   function render() {
     if (current === "home") return renderHome();
+    if (current === "welcome") return renderWelcome();
     if (current === "practice") return practice ? renderPractice() : renderPracticePicker();
     if (current === "signs") return renderSigns();
     if (current === "stats") return renderStats();
@@ -843,6 +858,38 @@
   }
 
   /* ------------------------------------------------------------------ home */
+  let welcomeStep = 0;
+
+  function renderWelcome() {
+    const steps = [
+      { icon: "graduation-cap", t: "welcome1Title", b: "welcome1Body" },
+      { icon: "target", t: "welcome2Title", b: "welcome2Body" },
+      { icon: "unlock", t: "welcome3Title", b: "welcome3Body" }
+    ];
+    const s = steps[welcomeStep] || steps[0];
+    const last = welcomeStep === steps.length - 1;
+    document.querySelector(".tabbar")?.classList.add("hide");
+    view.innerHTML = `
+      <div class="welcome">
+        <div class="w-ico">${ico(s.icon, "ico")}</div>
+        <h1>${esc(t(s.t))}</h1>
+        <p>${esc(t(s.b))}</p>
+        <div class="w-dots">${steps.map((_, i) => `<i class="${i === welcomeStep ? "on" : ""}"></i>`).join("")}</div>
+        <div class="w-actions">
+          <button class="btn btn-primary" data-act="welcome-next">${esc(last ? t("welcomeStart") : t("welcomeNext"))}</button>
+          ${last ? "" : `<button class="btn btn-ghost" data-act="welcome-skip">${esc(t("welcomeSkip"))}</button>`}
+        </div>
+      </div>`;
+  }
+
+  function finishWelcome() {
+    state.onboarded = true;
+    save();
+    document.querySelector(".tabbar")?.classList.remove("hide");
+    welcomeStep = 0;
+    nav("home");
+  }
+
   function renderHome() {
     const r = readiness();
     const last = state.exams[state.exams.length - 1];
@@ -886,6 +933,11 @@
           </span>
           <span class="nxt-go">${ico("arrow-right", "ico")}</span>
         </button>
+
+        <div class="home-actions">
+          <button class="btn btn-primary" data-act="start-exam">${esc(t("startExam"))}</button>
+          <button class="btn btn-ghost" data-act="go-lessons">${esc(t("lessons"))}</button>
+        </div>
 
         <div class="card">
           <div class="readiness">
@@ -967,19 +1019,20 @@
   function renderExamIntro() {
     view.innerHTML = `
       <div class="stack">
+        <button class="btn btn-sm btn-ghost" style="width:auto" data-act="go-home">← ${esc(t("backHome"))}</button>
         <div class="screen-head">
           <h1>${esc(t("examTitle"))}</h1>
           <p>${esc(t("examIntro"))}</p>
         </div>
         <div class="card">
           <div class="stat-list">
-            <div class="stat-line"><span>${esc(t("questionCount"))}</span><b>20</b></div>
-            <div class="stat-line"><span>${esc(t("timeLeft"))}</span><b>20:00</b></div>
-            <div class="stat-line"><span>${esc(t("passMark"))}</span><b>12/20</b></div>
+            <div class="stat-line"><span class="stat-l"><span class="sico">${ico("list-checks", "ico")}</span>${esc(t("questionCount"))}</span><b>20</b></div>
+            <div class="stat-line"><span class="stat-l"><span class="sico">${ico("clock", "ico")}</span>${esc(t("timeLeft"))}</span><b>20:00</b></div>
+            <div class="stat-line"><span class="stat-l"><span class="sico">${ico("target", "ico")}</span>${esc(t("passMark"))}</span><b>12/20</b></div>
           </div>
         </div>
         <div class="banner">
-          <svg class="bico" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-6h2zm0-8h-2V7h2z" fill="currentColor"/></svg>
+          ${ico("info", "bico")}
           <div>${esc(state.lang === "rw" ? "Igihe gitangira guhita ukanda 'Tangira'. Nta bisobanuro bizagaragara kugeza ikizamini kirangiye." : state.lang === "fr" ? "Le chrono démarre dès que vous appuyez sur Commencer. Aucune correction avant la fin." : "The timer starts the moment you tap Start. No feedback until you submit.")}</div>
         </div>
         <button class="btn btn-primary" data-act="begin-exam">${esc(t("startNow"))}</button>
@@ -1185,6 +1238,21 @@
               </div>`).join("")}
           </div>
         </div>
+
+        ${(() => {
+          const weakest = topics[0];
+          const weakLesson = weakest ? lessonForTopic(weakest.key) : null;
+          const label = r.pass ? t("nextReady") : (weakest ? t("nextWeak") + ": " + topicName(weakest.key) : t("nextMock"));
+          return `<div class="card next-hint">
+            <div class="row-between" style="gap:10px">
+              <div class="grow">
+                <div class="tiny muted bold" style="text-transform:uppercase;letter-spacing:.07em">${esc(t("nextStep"))}</div>
+                <div class="bold" style="margin-top:2px">${esc(label)}</div>
+              </div>
+              ${!r.pass && weakLesson ? `<button class="btn btn-sm btn-primary" style="width:auto" data-lesson="${esc(weakLesson.id)}">${esc(t("readThis"))}</button>` : ""}
+            </div>
+          </div>`;
+        })()}
 
         <div class="row" style="gap:10px">
           <button class="btn btn-primary" data-act="start-exam">${esc(t("retry"))}</button>
@@ -2425,6 +2493,11 @@
     switch (act.dataset.act) {
       case "start-exam": openExamIntro(); break;
       case "begin-exam": startExam(); break;
+      case "welcome-next":
+        if (welcomeStep < 2) { welcomeStep++; renderWelcome(); }
+        else finishWelcome();
+        break;
+      case "welcome-skip": finishWelcome(); break;
       case "go-practice": nav("practice"); break;
       case "go-stats": nav("stats"); break;
       case "go-lessons": learnTab = "lessons"; nav("practice"); break;
@@ -2533,6 +2606,7 @@
     });
   }
 
+  if (!state.onboarded) current = "welcome";
   render();
   updateAccountBtn();
   if (autoSchoolName) toast(t("schoolWelcome") + ": " + autoSchoolName);

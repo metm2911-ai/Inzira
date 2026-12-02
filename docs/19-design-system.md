@@ -150,12 +150,12 @@ The onboarding is a screen in `app.js`, not a separate file, so it works offline
 | Icons | hand-drawn inline SVG | **vendored Lucide set** (37 icons) |
 | Themes | followed the OS only | **Auto / Light / Dark** in Settings |
 | Bottom bar | 4 items, Settings on Home | same, Settings via the home tile |
-| Onboarding | none | still none — next |
-| Home | hero + ring + 4 tiles | **one next action**, ring, path, tiles |
+| Onboarding | none | **3 skippable screens on first run** |
+| Home | hero + ring + 4 tiles | **one next action, exam button**, ring, path, tiles |
 | Lessons | one long scroll | **blocks: law / you do / example, anchored** |
 | Wrong answer | topic rule + lesson link | **topic rule + exact block when a rule matches** |
 | Free tier | 60 questions, all lessons | 10 questions, 2 lessons, 10 signs |
 
-Still to do: the first-run tour, a five-question check that unlocks the next
-lesson, and a full pass over the remaining screens (settings, result, pay) with
-the new tokens.
+Still to do: a five-question check that unlocks the next lesson, the spaced-review
+queue, and a pass over the remaining screens (settings, pay, stats) with the new
+tokens.

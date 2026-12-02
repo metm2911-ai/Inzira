@@ -14,6 +14,7 @@ with the code, the code wins — then fix the document in the same commit.
 | 17 | [QA and release](17-qa-and-release.md) | whoever ships | current |
 | 18 | [Roadmap and open decisions](18-roadmap.md) | owner | living |
 | 19 | [Design system](19-design-system.md) | design / front-end | draft |
+| 20 | [Kinyarwanda style](20-kinyarwanda-style.md) | anyone writing UI copy | current |
 
 ## Product and business
 

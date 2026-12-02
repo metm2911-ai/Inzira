@@ -1,5 +1,20 @@
 # Content changelog
 
+## 2026-12-02 — v0.18.0-pilot (onboarding + plainer Kinyarwanda)
+- **First-run tour**: three skippable screens (what Inzira is, how it works, what
+  the free plan gives), shown once and stored in `state.onboarded`.
+- **Kinyarwanda rewritten** to the plain register in
+  `docs/20-kinyarwanda-style.md`: *Ibyapa* (not *Ibimenyetso*) for road signs,
+  *Amanota* (not *Imibare*) for the stats tab, *Uko witeguye* for readiness,
+  *Bona byose* for the paid unlock, *Kora iki ubu* for the next action,
+  *Icyatumye ukora ikosa* instead of *Icyo wakoze nabi*, and the topic label for
+  signs now matches the content.
+- **Mock exam button** on home: a beginner's next action points at a lesson,
+  which had left no obvious way to start an exam.
+- **Result and exam-intro screens** rebuilt on the new tokens, with icons and a
+  "what to do now" line that names the weakest topic and links to its lesson.
+- Service-worker cache `inzira-v31`.
+
 ## 2026-12-02 — v0.17.0-pilot (learning loop + UI foundation)
 - **Lessons rewritten** as 15 short paths of 3–4 blocks. Each block has three
   parts: *Icyo itegeko rivuga* (the rule), *Icyo ukora* (what you do), *Urugero*
