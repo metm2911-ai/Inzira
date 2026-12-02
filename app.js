@@ -391,6 +391,12 @@
     docs:     { rw: "Inyandiko", en: "Documents", fr: "Documents", icon: "doc" }
   };
 
+  // One icon per topic, from the vendored Lucide set.
+  const TOPIC_ICON = {
+    signs: "map", priority: "flag", speed: "gauge",
+    lights: "lightbulb", safety: "shield-check", docs: "book-marked"
+  };
+
   /* Topic rules quoted from the Official Gazette (Livre du Maître — Code de la
    * Route). `art` is the article the rule comes from, so the answer panel can
    * show the source instead of an invented explanation. The bank has no
@@ -993,7 +999,7 @@
                 </div>
                 <div class="grow">
                   <div class="eyebrow">${esc(t("readiness"))}</div>
-                  <div class="bold" style="font-size:17px;margin-top:2px">${last ? last.score + "/" + last.total : esc(t("noExam"))}</div>
+                  <div class="lead">${last ? last.score + "/" + last.total : esc(t("noExam"))}</div>
                   <div class="small muted" style="margin-top:2px">${esc(t("answered"))}: ${state.answered || 0} · ${esc(t("best"))}: ${state.exams.length ? Math.max.apply(null, state.exams.map((e) => e.score)) : "—"}</div>
                 </div>
               </div>
@@ -1032,7 +1038,7 @@
   function renderExamIntro() {
     view.innerHTML = `
       <div class="stack">
-        <button class="btn btn-sm btn-ghost" style="width:auto" data-act="go-home">← ${esc(t("backHome"))}</button>
+        <button class="back-link" data-act="go-home">${ico("arrow-left", "ico")} ${esc(t("backHome"))}</button>
         <div class="screen-head">
           <h1>${esc(t("examTitle"))}</h1>
           <p>${esc(t("examIntro"))}</p>
@@ -1259,7 +1265,7 @@
           return `<div class="card next-hint">
             <div class="row-between" style="gap:10px">
               <div class="grow">
-                <div class="tiny muted bold" style="text-transform:uppercase;letter-spacing:.07em">${esc(t("nextStep"))}</div>
+                <div class="eyebrow">${esc(t("nextStep"))}</div>
                 <div class="bold" style="margin-top:2px">${esc(label)}</div>
               </div>
               ${!r.pass && weakLesson ? `<button class="btn btn-sm btn-primary" style="width:auto" data-lesson="${esc(weakLesson.id)}">${esc(t("readThis"))}</button>` : ""}
@@ -1314,24 +1320,24 @@
     const weak = weakTopics();
     const recommended = weak.length ? weak[0].key : null;
     const pool = practicePool();
-    const ids = new Set(pool.map((q) => q.id));
     const poolCount = (k) => pool.filter((q) => q.t === k).length;
+    const picCount = pool.filter((q) => q.img).length;
 
     view.innerHTML = `
       ${learnTabs()}
       <div class="screen-head">
-        <h1>${esc(t("practice"))}</h1>
+        <h1>${esc(t("chooseTopic"))}</h1>
         <p>${esc(t("practiceSub"))}</p>
       </div>
 
       ${recommended ? `
-        <div class="card" style="margin-bottom:14px">
-          <div class="row-between">
+        <div class="card next-hint" style="margin-bottom:16px">
+          <div class="row-between" style="gap:10px">
             <div class="grow">
-              <div class="tiny muted bold" style="text-transform:uppercase;letter-spacing:.08em">${esc(t("weak"))}</div>
+              <div class="eyebrow">${esc(t("weak"))}</div>
               <div class="bold" style="margin-top:2px">${esc(topicName(recommended))}</div>
             </div>
-            <button class="btn btn-primary btn-sm" data-topic="${recommended}">${esc(t("startNow"))}</button>
+            <button class="btn btn-primary btn-sm" style="width:auto" data-topic="${recommended}">${esc(t("startNow"))}</button>
           </div>
         </div>` : ""}
 
@@ -1339,26 +1345,31 @@
         ${keys.map((k) => {
           const s = state.topics[k] || { seen: 0, correct: 0 };
           const pct = s.seen ? Math.round((s.correct / s.seen) * 100) : 0;
-          const count = poolCount(k);
           return `
             <button class="topic" data-topic="${k}">
+              <span class="tile-ico">${ico(TOPIC_ICON[k] || "book-open", "ico")}</span>
               <strong>${esc(topicName(k))}</strong>
-              <span>${count} ${state.lang === "rw" ? "ibibazo" : "questions"}${s.seen ? " · " + pct + "%" : ""}</span>
+              <span>${poolCount(k)} ${state.lang === "rw" ? "ibibazo" : "questions"}${s.seen ? " · " + pct + "%" : ""}</span>
               <span class="tbar"><i style="width:${pct}%"></i></span>
             </button>`;
         }).join("")}
+        <button class="topic" data-topic="__img">
+          <span class="tile-ico">${ico("image", "ico")}</span>
+          <strong>${esc(t("imageDrill"))}</strong>
+          <span>${picCount} ${state.lang === "rw" ? "ibibazo" : "questions"}</span>
+        </button>
+        <button class="topic" data-topic="all">
+          <span class="tile-ico">${ico("list-checks", "ico")}</span>
+          <strong>${esc(t("allTopics"))}</strong>
+          <span>${pool.length} ${state.lang === "rw" ? "ibibazo" : "questions"}</span>
+        </button>
       </div>
 
-      ${isFull() ? "" : `<div class="banner" style="margin-top:14px">
-        <svg class="bico" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-6h2zm0-8h-2V7h2z" fill="currentColor"/></svg>
-        <div>${esc(t("paywallBank"))}
-          <button class="btn btn-sm btn-primary" style="margin-top:10px;width:auto" data-act="go-pay">${esc(t("payUnlock"))}</button>
-        </div>
-      </div>`}
-      <button class="btn btn-soft" style="margin-top:14px" data-topic="__img">
-        ${esc(t("imageDrill"))} (${pool.filter((q) => q.img).length})
-      </button>
-      <button class="btn btn-ghost" style="margin-top:10px" data-topic="all">${esc(t("allTopics"))} (${pool.length})</button>`;
+      ${isFull() ? "" : `<div class="locked-note">
+        ${ico("lock", "ico")}
+        <span class="grow">${esc(t("paywallBank"))}</span>
+        <button class="btn btn-sm btn-primary" style="width:auto" data-act="go-pay">${esc(t("unlockMore"))}</button>
+      </div>`}`;
   }
 
   function lessonRead(id) {
@@ -1378,7 +1389,7 @@
 
       <div class="card" style="margin-bottom:14px">
         <div class="row-between">
-          <span class="tiny muted bold" style="text-transform:uppercase;letter-spacing:.08em">${esc(t("lessonsRead"))}</span>
+          <span class="eyebrow">${esc(t("lessonsRead"))}</span>
           <span class="bold">${readCount}/${LESSONS.length}</span>
         </div>
         <div class="progress" style="margin-top:10px"><i style="width:${pct}%"></i></div>
@@ -1395,6 +1406,7 @@
               <span class="small muted">${esc(l.lede[state.lang] || l.lede.rw)}</span>
               <span class="tiny muted">${esc(t("articles"))}: ${l.articles.join(", ")}</span>
             </span>
+            <span class="lgo">${ico("chevron-right", "ico")}</span>
           </button>`;
         }).join("")}
       </div>
@@ -1435,10 +1447,10 @@
 
     view.innerHTML = `
       <div class="stack">
-        <button class="btn btn-sm btn-ghost" style="width:auto" data-act="back-lessons">← ${esc(t("backLessons"))}</button>
+        <button class="back-link" data-act="back-lessons">${ico("arrow-left", "ico")} ${esc(t("backLessons"))}</button>
 
         <div>
-          <div class="tiny muted bold" style="text-transform:uppercase;letter-spacing:.08em">${esc(t("lesson"))} ${l.n} · ${esc(topicName(l.topic))}</div>
+          <div class="eyebrow">${esc(t("lesson"))} ${l.n} · ${esc(topicName(l.topic))}</div>
           <h1 class="lesson-title">${esc(l.title[state.lang] || l.title.rw)}</h1>
           <p class="muted" style="margin:0">${esc(l.lede[state.lang] || l.lede.rw)}</p>
           <div class="chips" style="margin-top:10px">
@@ -1470,15 +1482,15 @@
         </div>
 
         <div class="card keybox">
-          <div class="tiny bold" style="text-transform:uppercase;letter-spacing:.08em">${esc(t("keyPoints"))}</div>
+          <div class="eyebrow">${esc(t("keyPoints"))}</div>
           <ul>${l.key.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
         </div>
 
         ${hasTopic ? `<button class="btn btn-primary" data-act="lesson-practice" data-topic="${esc(l.topic)}">${esc(t("practiceTopic"))}</button>` : ""}
 
         <div class="row-between">
-          ${prev ? `<button class="btn btn-sm btn-ghost" style="width:auto" data-lesson="${esc(prev.id)}">← ${esc(prev.title[state.lang] || prev.title.rw)}</button>` : "<span></span>"}
-          ${next ? `<button class="btn btn-sm btn-ghost" style="width:auto" data-lesson="${esc(next.id)}">${esc(next.title[state.lang] || next.title.rw)} →</button>` : "<span></span>"}
+          ${prev ? `<button class="btn btn-sm btn-ghost" style="width:auto" data-lesson="${esc(prev.id)}">${ico("arrow-left", "ico")} ${esc(prev.title[state.lang] || prev.title.rw)}</button>` : "<span></span>"}
+          ${next ? `<button class="btn btn-sm btn-ghost" style="width:auto" data-lesson="${esc(next.id)}">${esc(next.title[state.lang] || next.title.rw)} ${ico("arrow-right", "ico")}</button>` : "<span></span>"}
         </div>
       </div>`;
 
@@ -1628,7 +1640,7 @@
     view.innerHTML = `
       <div class="seg seg-tabs" role="tablist" aria-label="${esc(t("signsTitle"))}">
         <button class="seg-btn ${signTab === "cards" ? "active" : ""}" data-sign-tab="cards" role="tab" aria-selected="${signTab === "cards"}">${esc(t("signsCurated"))} · ${cards.length}</button>
-        <button class="seg-btn ${signTab === "exam" ? "active" : ""}" data-sign-tab="exam" role="tab" aria-selected="${signTab === "exam"}">${esc(t("signsExam"))} · ${examLocked ? "🔒" : groups.exam.length}</button>
+        <button class="seg-btn ${signTab === "exam" ? "active" : ""}" data-sign-tab="exam" role="tab" aria-selected="${signTab === "exam"}">${esc(t("signsExam"))} · ${examLocked ? ico("lock", "ico") : groups.exam.length}</button>
       </div>
 
       <div class="screen-head">
@@ -1672,13 +1684,13 @@
     const backTab = s.bank ? "exam" : "cards";
     view.innerHTML = `
       <div class="stack">
-        <button class="btn btn-sm btn-ghost" style="width:auto" data-act="go-signs" data-tab="${backTab}">← ${esc(t("back"))}</button>
+        <button class="back-link" data-act="go-signs" data-tab="${backTab}">${ico("arrow-left", "ico")} ${esc(t("back"))}</button>
         <div class="card sign-detail">
           <div class="big">${s.svg}</div>
           <h2>${esc(s.name[state.lang] || s.name.rw)}</h2>
           <div class="type">${esc(s.type[state.lang] || s.type.rw)}${s.bank ? " · " + esc(t("signsExam")) : ""}</div>
           <div class="divider"></div>
-          <p style="margin:0;font-size:15px">${esc(s.meaning[state.lang] || s.meaning.rw)}</p>
+          <p class="prose" style="margin:0">${esc(s.meaning[state.lang] || s.meaning.rw)}</p>
           ${s.article ? `<div class="src" style="margin-top:12px">${esc(t("articles"))}: ${esc(s.article)}</div>` : ""}
           ${s.ref ? `<div class="tiny muted" style="margin-top:6px">${esc(s.ref)}</div>` : ""}
         </div>
@@ -1724,7 +1736,7 @@
             return `
               <div class="bar-row">
                 <div class="bar-top"><span>${esc(topicName(k))}</span><span>${s.seen ? pct + "%" : "—"}</span></div>
-                <div class="bar-track"><i class="${pct >= 60 ? "ok" : "bad"}" style="width:${pct}%"></i></div>
+                <div class="bar-track"><i style="width:${pct}%"></i></div>
               </div>`;
           }).join("")}
         </div>
@@ -2095,7 +2107,7 @@
 
     view.innerHTML = `
       <div class="stack">
-        <button class="btn btn-sm btn-ghost" style="width:auto" data-act="go-home">← ${esc(t("back"))}</button>
+        <button class="back-link" data-act="go-home">${ico("arrow-left", "ico")} ${esc(t("back"))}</button>
 
         <div class="screen-head">
           <h1>${esc(t("payTitle"))}</h1>
@@ -2120,7 +2132,7 @@
 
         ${u && cloud && (!full || state.renew) ? `
           <div>
-            <div class="tiny muted bold" style="text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">${esc(t("payChoose"))}</div>
+            <div class="eyebrow" style="margin-bottom:8px">${esc(t("payChoose"))}</div>
             ${plans}
           </div>
 
@@ -2304,7 +2316,7 @@
   function renderAdmin() {
     if (!isAdmin()) {
       view.innerHTML = `<div class="stack">
-        <button class="btn btn-sm btn-ghost" style="width:auto" data-act="go-settings">← ${esc(t("back"))}</button>
+        <button class="back-link" data-act="go-settings">${ico("arrow-left", "ico")} ${esc(t("back"))}</button>
         <div class="card muted">${esc(t("adminNeedAdmin"))}</div>
       </div>`;
       return;
@@ -2318,7 +2330,7 @@
 
     view.innerHTML = `
       <div class="stack">
-        <button class="btn btn-sm btn-ghost" style="width:auto" data-act="go-settings">← ${esc(t("back"))}</button>
+        <button class="back-link" data-act="go-settings">${ico("arrow-left", "ico")} ${esc(t("back"))}</button>
         <div class="screen-head">
           <h1>${esc(t("adminTitle"))}</h1>
           <p>${esc(t("adminSub"))}</p>

@@ -1,5 +1,22 @@
 # Content changelog
 
+## 2026-12-02 — v0.20.0-pilot (one card system)
+- **Consistency pass.** Every content surface now uses the same recipe: same
+  18 px radius, same 1 px border, same subtle resting shadow, same 14–16 px
+  padding. This covers cards, topic tiles, home tiles, sign cards, lesson rows,
+  plans, KPIs and the stats list, which previously mixed 14/16/18 px radii and
+  had shadows on some surfaces but not others.
+- Grid gaps unified to 12 px; tile titles are 15 px / 650 everywhere.
+- **One segmented control.** The Questions/Lessons and sign tabs and the
+  auth/language/theme switches used two different styles and two different
+  active colours; they now share one, with the brand colour for the active item.
+- Replaced the last emoji lock and text arrows in the sign tab and lesson pager
+  with the vendored Lucide icons; added back-link and eyebrow helpers so headers
+  and back buttons match.
+- Tokens: added `--r-md` (12 px) and `--shadow-sm`; documented the single card
+  recipe in `docs/19`.
+- Service-worker cache `inzira-v34`.
+
 ## 2026-12-02 — v0.19.0-pilot (responsive shell, dashboard layout)
 - **Desktop gets a real shell**: a 272 px sidebar (Ahabanza, Kwiga, Ibyapa,
   Amanota, Konti, Igenamiterere); the bottom tab bar is removed at ≥1024 px. The

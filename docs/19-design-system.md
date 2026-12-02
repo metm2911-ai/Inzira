@@ -62,9 +62,28 @@ System stack only — no web fonts, because they cost a round trip on 3G.
 ### Space and shape
 
 - 4 px base; use 8, 12, 16, 18, 24, 32.
-- Radius: 12 (small), 16 (cards), 18 (hero), 99 (pills).
+- Radius: `--r-sm` 10 (icon tiles, chips), `--r-md` 12 (inputs, options,
+  segmented controls), `--radius` 18 (every card), 99 (pills).
 - Tap target: 44 px minimum, 48 for the bottom bar.
-- Shadow: one soft level, never a hard drop.
+- Shadow: two levels. `--shadow-sm` is the resting lift for every card;
+  `--shadow` is reserved for floating things (top bar, exam bar, the hero CTA).
+
+### One card recipe
+
+Every content surface uses the same recipe so screens do not drift apart:
+
+```css
+background: var(--card);
+border: 1px solid var(--line);
+border-radius: var(--radius);
+box-shadow: var(--shadow-sm);
+```
+
+This applies to `.card`, `.topic`, `.quick`, `.sign-card`, `.lesson-item`,
+`.plan`, `.kpi` and `.stat-list`. Grid gaps are 12 px. Tile titles are 15 px /
+650. Do not add a one-off radius, shadow or padding to a single screen; if a new
+kind of surface is needed, it is a new shared class in this file, not an inline
+style.
 
 ## 4. Icons
 
