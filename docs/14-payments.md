@@ -9,6 +9,35 @@ live database yet. No production row was changed.
 - Prices, number and code live in one place in `app.js`:
   `PLANS` and `MOMO`. Change them there, not in the views.
 
+## Verifying a payment (the admin screen)
+
+The admin screen has a **“Genzura SMS ya MoMo”** box. Paste the whole SMS that
+arrived on the phone that receives the money; the app extracts the FT Id and
+every amount in the message and compares them with the pending claims:
+
+| Result | Meaning | What the screen offers |
+|---|---|---|
+| **Byahuye** (green) | FT Id and amount both match a claim | Approve |
+| **FT Id irahari, ariko amafaranga ntahura** (red) | The FT Id exists but the amount does not match what was claimed | Reject |
+| **Nta bwishyu bufitanye iyi FT Id** (amber) | No claim carries that FT Id; any claim with the same amount is listed so a mistyped id can be spotted | Reject |
+
+It reads both formats MTN uses — `FT Id:` and `Financial Transaction Id:` — and
+keeps `ET Id` out of the match on purpose.
+
+### What this does and does not catch
+
+- Catches an **invented** FT Id: it is not in the SMS stream, so nothing matches.
+- Catches a **real FT Id used with the wrong amount or the wrong plan**, which is
+  what the row created on 02/12 was: the FT Id belongs to a 1 000 RWF transaction
+  from 30/11 while the claim asked for 90 days at 2 500 RWF.
+- Does **not** catch a real FT Id, from a payment that really was made, borrowed
+  from someone else or from another merchant, if the amount also matches. Closing
+  that needs either the payer's phone plus the date, or a server-side callback
+  (see the automation routes above).
+
+The rule stays the same: the SMS on the receiving phone is the source of truth,
+never the number the learner types. The box only removes the copying and mistakes.
+
 ## Which number the learner types
 
 A MoMo SMS can contain two identifiers:

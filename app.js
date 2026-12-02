@@ -112,6 +112,14 @@
       adminEmpty: "Nta bwishyu butegereje.", adminApprove: "Emeza", adminReject: "Injiza mu kosa",
       adminDone: "Byemejwe. Ubushoboza bwarongerewe.", adminRejected: "Byanzwe.",
       adminLess: "Amafaranga ari munsi y'igiciro",
+      verifyTitle: "Genzura SMS ya MoMo", verifySub: "Koporora SMS yahawe telefone yakiriye amafaranga, uyishyire hano. Tuzagereranya FT Id n'amafaranga n'ubwishyu butegereje.",
+      verifyPh: "Shyira SMS yose hano…", verifyBtn: "Genzura", verifyClear: "Siba",
+      verifyNeedInput: "Shyira SMS mbere.",
+      verifyNoFt: "Nta FT Id yabonetse muri iyi SMS.",
+      verifyOk: "Byahuye", verifyOkSub: "FT Id n'amafaranga bihura n'ubwishyu bukuri.",
+      verifyAmount: "FT Id irahari, ariko amafaranga ntahura", verifyAmountSub: "Iyi SMS ntihura n'ayo yanditswe. Ntukemere.",
+      verifyNone: "Nta bwishyu bufitanye iyi FT Id", verifyNoneSub: "Niba hari ubwishyu bufite amafaranga amwe, reba hepfo — wenda umunyeshuri yanditse FT Id nabi.",
+      verifyParsed: "Byabonetse",
       adminPending: "Bitegereje", adminHistory: "Amateka", adminNeedAdmin: "Iyi paje ni iy'abayobozi gusa."
     },
     en: {
@@ -211,6 +219,14 @@
       adminEmpty: "No payments waiting.", adminApprove: "Approve", adminReject: "Reject",
       adminDone: "Approved. Access extended.", adminRejected: "Rejected.",
       adminLess: "Amount below the price",
+      verifyTitle: "Check a MoMo SMS", verifySub: "Copy the SMS from the phone that received the money and paste it here. We compare its FT Id and amounts with the pending claims.",
+      verifyPh: "Paste the whole SMS here…", verifyBtn: "Check", verifyClear: "Clear",
+      verifyNeedInput: "Paste the SMS first.",
+      verifyNoFt: "No FT Id found in this SMS.",
+      verifyOk: "Matches", verifyOkSub: "The FT Id and the amount match a real pending claim.",
+      verifyAmount: "FT Id found, but the amount does not match", verifyAmountSub: "This SMS does not match what was claimed. Do not approve.",
+      verifyNone: "No claim carries this FT Id", verifyNoneSub: "If a claim has the same amount, check it below — the learner may have mistyped the FT Id.",
+      verifyParsed: "Found",
       adminPending: "Waiting", adminHistory: "History", adminNeedAdmin: "This page is for administrators."
     },
     fr: {
@@ -310,6 +326,14 @@
       adminEmpty: "Aucun paiement en attente.", adminApprove: "Valider", adminReject: "Refuser",
       adminDone: "Validé. Accès prolongé.", adminRejected: "Refusé.",
       adminLess: "Montant inférieur au prix",
+      verifyTitle: "Vérifier un SMS MoMo", verifySub: "Copiez le SMS reçu sur le téléphone qui encaisse, et collez-le ici. Nous comparons le FT Id et les montants avec les demandes en attente.",
+      verifyPh: "Collez le SMS complet ici…", verifyBtn: "Vérifier", verifyClear: "Effacer",
+      verifyNeedInput: "Collez d'abord le SMS.",
+      verifyNoFt: "Aucun FT Id dans ce SMS.",
+      verifyOk: "Correspond", verifyOkSub: "Le FT Id et le montant correspondent à une demande réelle.",
+      verifyAmount: "FT Id trouvé, mais le montant ne correspond pas", verifyAmountSub: "Ce SMS ne correspond pas à la demande. Ne validez pas.",
+      verifyNone: "Aucune demande ne porte ce FT Id", verifyNoneSub: "Si une demande a le même montant, vérifiez-la ci-dessous — l'apprenant a peut-être mal saisi le FT Id.",
+      verifyParsed: "Trouvé",
       adminPending: "En attente", adminHistory: "Historique", adminNeedAdmin: "Cette page est réservée aux administrateurs."
     }
   };
@@ -1911,6 +1935,93 @@
     if (current === "pay") renderPay();
   }
 
+  /* ------------------------------------------------- MoMo SMS verification */
+  // A learner's FT Id is only a claim. The admin pastes the SMS that arrived on
+  // the receiving phone; we pull out the FT Id and every amount in it, then show
+  // whether they match a pending claim. Nothing here approves by itself.
+  function parseSms(text) {
+    const s = String(text || "");
+    const ft = s.match(/(?:Financial\s+Transaction\s+Id|Transaction\s+Id|FT\s*Id|Tx\s*Id)\s*[:.]?\s*([A-Za-z0-9]+)/i);
+    const amounts = [];
+    const re = /([\d][\d,. ]{0,12})RWF/gi;
+    let m;
+    while ((m = re.exec(s))) {
+      const n = Number(m[1].replace(/[^\d]/g, ""));
+      if (n && amounts.indexOf(n) < 0) amounts.push(n);
+    }
+    const when = s.match(/(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}(?::\d{2})?)/);
+    return {
+      raw: s,
+      ftId: ft ? ft[1].toUpperCase() : null,
+      amounts,
+      when: when ? when[1] + " " + when[2] : null
+    };
+  }
+
+  let smsCheck = null;
+
+  function runVerify() {
+    const box = $("#smsBox");
+    const text = box ? box.value : "";
+    if (!text.trim()) { toast(t("verifyNeedInput")); return; }
+    const p = parseSms(text);
+    const pending = (adminRows || []).filter((r) => r.status === "pending");
+    const hit = p.ftId ? pending.filter((r) => normTxn(r.txn) === p.ftId)[0] : null;
+    const amountOk = hit ? p.amounts.indexOf(Number(hit.amount)) >= 0 : false;
+    const sameAmount = hit ? [] : pending.filter((r) => p.amounts.indexOf(Number(r.amount)) >= 0);
+    smsCheck = Object.assign({}, p, {
+      hitId: hit ? hit.id : null,
+      amountOk: amountOk,
+      sameAmount: sameAmount,
+      state: !p.ftId ? "nofid" : hit ? (amountOk ? "ok" : "amount") : "none"
+    });
+    renderAdmin();
+  }
+
+  function verifyCard() {
+    if (!smsCheck) return "";
+    const v = smsCheck;
+    const parsed = `<div class="tiny muted" style="margin-top:10px">
+      ${esc(t("verifyParsed"))}: FT Id <b>${esc(v.ftId || "—")}</b>
+      · ${esc(v.amounts.length ? v.amounts.join(" / ") + " Frw" : "—")}
+      ${v.when ? " · " + esc(v.when) : ""}
+    </div>`;
+
+    if (v.state === "nofid") {
+      return `<div class="vcard none"><div class="bold">${esc(t("verifyNoFt"))}</div></div>`;
+    }
+    if (v.state === "ok") {
+      const p = (adminRows || []).filter((r) => r.id === v.hitId)[0];
+      return `<div class="vcard ok">
+        <div class="bold">✓ ${esc(t("verifyOk"))}</div>
+        <div class="small" style="margin-top:4px">${esc(t("verifyOkSub"))}</div>
+        ${p ? `<div class="small" style="margin-top:6px">${money(p.amount)} Frw · ${esc(planById(p.plan).label.rw)} · ${esc(p.phone || "")}</div>` : ""}
+        <button class="btn btn-primary btn-sm" style="margin-top:10px;width:auto" data-approve="${esc(v.hitId)}" ${adminBusy ? "disabled" : ""}>${esc(t("adminApprove"))}</button>
+        ${parsed}
+      </div>`;
+    }
+    if (v.state === "amount") {
+      const p = (adminRows || []).filter((r) => r.id === v.hitId)[0];
+      return `<div class="vcard amount">
+        <div class="bold">${esc(t("verifyAmount"))}</div>
+        <div class="small" style="margin-top:4px">${esc(t("verifyAmountSub"))}</div>
+        ${p ? `<div class="small" style="margin-top:6px">SMS: <b>${esc(v.amounts.join(" / "))} Frw</b> · ${esc(t("payMine"))}: <b>${money(p.amount)} Frw</b></div>` : ""}
+        <button class="btn btn-danger btn-sm" style="margin-top:10px;width:auto" data-reject="${esc(v.hitId)}" ${adminBusy ? "disabled" : ""}>${esc(t("adminReject"))}</button>
+        ${parsed}
+      </div>`;
+    }
+    return `<div class="vcard none">
+      <div class="bold">${esc(t("verifyNone"))}</div>
+      <div class="small" style="margin-top:4px">${esc(t("verifyNoneSub"))}</div>
+      ${v.sameAmount.length ? `<div class="divider"></div>
+        ${v.sameAmount.map((p) => `<div class="small" style="margin-bottom:8px">
+          <b>${money(p.amount)} Frw</b> · FT Id ${esc(p.txn || "—")} · ${esc(p.phone || "")}
+          <button class="btn btn-danger btn-sm" style="width:auto;margin-left:6px" data-reject="${esc(p.id)}" ${adminBusy ? "disabled" : ""}>${esc(t("adminReject"))}</button>
+        </div>`).join("")}` : ""}
+      ${parsed}
+    </div>`;
+  }
+
   function renderAdmin() {
     if (!isAdmin()) {
       view.innerHTML = `<div class="stack">
@@ -1935,12 +2046,23 @@
         </div>
 
         <div class="card">
+          <div class="bold" style="margin-bottom:6px">${esc(t("verifyTitle"))}</div>
+          <div class="small muted" style="margin-bottom:10px">${esc(t("verifySub"))}</div>
+          <textarea id="smsBox" class="smsbox" rows="3" placeholder="${esc(t("verifyPh"))}">${esc(smsCheck ? smsCheck.raw : "")}</textarea>
+          <div class="row" style="margin-top:10px;gap:8px">
+            <button class="btn btn-primary btn-sm" style="width:auto" data-act="verify-sms">${esc(t("verifyBtn"))}</button>
+            <button class="btn btn-ghost btn-sm" style="width:auto" data-act="verify-clear">${esc(t("verifyClear"))}</button>
+          </div>
+          ${verifyCard()}
+        </div>
+
+        <div class="card">
           <div class="row-between" style="margin-bottom:10px">
             <span class="bold">${esc(t("adminPending"))} · ${pending.length}</span>
             <button class="btn btn-ghost btn-sm" style="width:auto" data-act="admin-refresh">↻</button>
           </div>
           ${pending.length ? pending.map((p) => `
-            <div class="pay-row">
+            <div class="pay-row ${smsCheck && smsCheck.hitId === p.id ? "hit" : ""}">
               <div class="grow">
                 <div class="bold">${money(p.amount)} Frw · ${esc(planById(p.plan).label.rw)}</div>
                 <div class="small">FT Id: <b>${esc(p.txn || "—")}</b>${p.phone ? " · " + esc(p.phone) : ""}</div>
@@ -1974,6 +2096,7 @@
         await window.INZIRA_SYNC.rejectPayment(id, null);
         toast(t("adminRejected"));
       }
+      smsCheck = null;
       await loadAdmin(true);
     } catch (e) {
       toast(t("payErr"));
@@ -2103,6 +2226,8 @@
       case "toggle-renew": state.renew = true; renderPay(); break;
       case "go-admin": nav("admin"); break;
       case "admin-refresh": adminRows = null; renderAdmin(); break;
+      case "verify-sms": runVerify(); break;
+      case "verify-clear": smsCheck = null; renderAdmin(); break;
       case "go-weak": {
         const w = weakTopics();
         if (w.length) startPractice(w[0].key);
