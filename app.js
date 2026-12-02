@@ -94,10 +94,12 @@
       payStepWait: "Twegera tukwemeze vuba (isaha imwe mu masaha y'akazi).",
       payNumber: "Nomero ya MoMo", payCode: "Kode ya MoMo Pay", payName: "Izina",
       payCopy: "Koporora", payCopied: "Byakoporowe",
-      payRef: "Kode yawe y'ubwishyu", payRefNote: "Iyandike mu ijambo ry'ubwishyu niba bishoboka.",
-      payPaid: "Nishyuye", payTxn: "Nomero ya transaction (SMS)", payTxnPh: "urugero 1234567890",
+      payRef: "Kode yawe y'ubwishyu", payRefNote: "Iyi kode igaragaza ubwishyu bwawe muri Inzira. Tuzayikoresha iyo duhuye kuri telefone.",
+      payPaid: "Nishyuye", payTxn: "Nomero ya transaction (FT Id)", payTxnPh: "urugero 12345678901",
+      payTxnHint: "Koresha «FT Id» iri mu SMS ya MoMo (imibare 10–11). Ntukoreshe «ET Id» ibanza na CMZ.",
+      payAmtSent: "Amafaranga wohereje (Frw)",
       payPhone: "Telefone wakoresheje", payPhonePh: "07xx xxx xxx", paySend: "Ohereza",
-      payNeedTxn: "Andika nomero ya transaction.", payBusy: "Tegereza...",
+      payNeedTxn: "Andika FT Id iri mu SMS ya MoMo.", payNeedAmt: "Andika amafaranga wohereje.", payBusy: "Tegereza...",
       payPending: "Twabonye ubwishyu bwawe", payPendingSub: "Tuzakwemeza vuba. Ushobora gukomeza kwiga ubu.",
       payApproved: "Byemejwe", payRejected: "Byanzwe", payPendingTag: "Bitegereje",
       payRejectedSub: "Reba niba nomero ya transaction ari yo, hanyuma wongere kohereza.",
@@ -109,6 +111,7 @@
       adminTitle: "Kwemeza ubwishyu", adminSub: "Reba nomero ya transaction mu SMS ya MoMo mbere yo kwemeza.",
       adminEmpty: "Nta bwishyu butegereje.", adminApprove: "Emeza", adminReject: "Injiza mu kosa",
       adminDone: "Byemejwe. Ubushoboza bwarongerewe.", adminRejected: "Byanzwe.",
+      adminLess: "Amafaranga ari munsi y'igiciro",
       adminPending: "Bitegereje", adminHistory: "Amateka", adminNeedAdmin: "Iyi paje ni iy'abayobozi gusa."
     },
     en: {
@@ -190,10 +193,12 @@
       payStepWait: "We check it and approve you shortly (within an hour in working hours).",
       payNumber: "MoMo number", payCode: "MoMo Pay code", payName: "Name",
       payCopy: "Copy", payCopied: "Copied",
-      payRef: "Your payment code", payRefNote: "Put it in the payment reason if you can.",
-      payPaid: "I have paid", payTxn: "Transaction number (SMS)", payTxnPh: "e.g. 1234567890",
+      payRef: "Your payment code", payRefNote: "This code identifies your payment inside Inzira. We use it if we need to contact you.",
+      payPaid: "I have paid", payTxn: "Transaction number (FT Id)", payTxnPh: "e.g. 12345678901",
+      payTxnHint: "Use the \"FT Id\" from the MoMo SMS (10–11 digits). Do not use the \"ET Id\" that starts with CMZ.",
+      payAmtSent: "Amount you sent (RWF)",
       payPhone: "Phone you paid with", payPhonePh: "07xx xxx xxx", paySend: "Submit",
-      payNeedTxn: "Enter the transaction number.", payBusy: "Working...",
+      payNeedTxn: "Enter the FT Id from the MoMo SMS.", payNeedAmt: "Enter the amount you sent.", payBusy: "Working...",
       payPending: "We have your payment", payPendingSub: "We will approve it shortly. You can keep studying meanwhile.",
       payApproved: "Approved", payRejected: "Rejected", payPendingTag: "Pending",
       payRejectedSub: "Check the transaction number and submit again.",
@@ -205,6 +210,7 @@
       adminTitle: "Approve payments", adminSub: "Match the transaction number against the MoMo SMS before approving.",
       adminEmpty: "No payments waiting.", adminApprove: "Approve", adminReject: "Reject",
       adminDone: "Approved. Access extended.", adminRejected: "Rejected.",
+      adminLess: "Amount below the price",
       adminPending: "Waiting", adminHistory: "History", adminNeedAdmin: "This page is for administrators."
     },
     fr: {
@@ -286,10 +292,12 @@
       payStepWait: "Nous vérifions et validons rapidement (dans l'heure aux heures ouvrables).",
       payNumber: "Numéro MoMo", payCode: "Code MoMo Pay", payName: "Nom",
       payCopy: "Copier", payCopied: "Copié",
-      payRef: "Votre code de paiement", payRefNote: "Indiquez-le comme motif si possible.",
-      payPaid: "J'ai payé", payTxn: "Numéro de transaction (SMS)", payTxnPh: "ex. 1234567890",
+      payRef: "Votre code de paiement", payRefNote: "Ce code identifie votre paiement dans Inzira. Nous l'utilisons si nous devons vous contacter.",
+      payPaid: "J'ai payé", payTxn: "Numéro de transaction (FT Id)", payTxnPh: "ex. 12345678901",
+      payTxnHint: "Utilisez le « FT Id » du SMS MoMo (10–11 chiffres). N'utilisez pas l'« ET Id » qui commence par CMZ.",
+      payAmtSent: "Montant envoyé (RWF)",
       payPhone: "Téléphone utilisé", payPhonePh: "07xx xxx xxx", paySend: "Envoyer",
-      payNeedTxn: "Saisissez le numéro de transaction.", payBusy: "Patientez...",
+      payNeedTxn: "Saisissez le FT Id du SMS MoMo.", payNeedAmt: "Saisissez le montant envoyé.", payBusy: "Patientez...",
       payPending: "Paiement reçu", payPendingSub: "Nous allons le valider bientôt. Vous pouvez continuer à étudier.",
       payApproved: "Validé", payRejected: "Refusé", payPendingTag: "En attente",
       payRejectedSub: "Vérifiez le numéro de transaction et renvoyez.",
@@ -301,6 +309,7 @@
       adminTitle: "Valider les paiements", adminSub: "Vérifiez le numéro de transaction avec le SMS MoMo avant de valider.",
       adminEmpty: "Aucun paiement en attente.", adminApprove: "Valider", adminReject: "Refuser",
       adminDone: "Validé. Accès prolongé.", adminRejected: "Refusé.",
+      adminLess: "Montant inférieur au prix",
       adminPending: "En attente", adminHistory: "Historique", adminNeedAdmin: "Cette page est réservée aux administrateurs."
     }
   };
@@ -1830,9 +1839,14 @@
           </div>` : `<div class="card">
             <div class="bold" style="margin-bottom:10px">${esc(t("payPaid"))}</div>
             <div class="field">
-              <input id="payTxn" type="text" inputmode="numeric" autocomplete="off" placeholder="${esc(t("payTxnPh"))}">
+              <input id="payTxn" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${esc(t("payTxnPh"))}">
             </div>
-            <div class="tiny muted" style="margin:-4px 0 10px">${esc(t("payTxn"))}</div>
+            <div class="tiny muted" style="margin:-4px 0 4px">${esc(t("payTxn"))}</div>
+            <div class="tiny muted" style="margin:0 0 12px">${esc(t("payTxnHint"))}</div>
+            <div class="field">
+              <input id="payAmount" type="text" inputmode="numeric" autocomplete="off" value="${esc(String(chosen.amount))}" aria-label="${esc(t("payAmtSent"))}">
+            </div>
+            <div class="tiny muted" style="margin:-4px 0 12px">${esc(t("payAmtSent"))}</div>
             <div class="field">
               <input id="payPhone" type="tel" inputmode="tel" autocomplete="off" placeholder="${esc(t("payPhonePh"))}" value="${esc((u && u.phone) || "")}">
             </div>
@@ -1848,19 +1862,28 @@
       </div>`;
   }
 
+  // MoMo shows the FT Id as 10–11 digits; some people paste the CMZ external id.
+  // We accept either but tell the learner to use the FT Id, the one that also
+  // appears on their own SMS and in the merchant statement.
+  function normTxn(s) {
+    return String(s || "").trim().replace(/\s+/g, "").toUpperCase();
+  }
+
   async function submitPay() {
     if (pay.busy) return;
-    const txnEl = $("#payTxn");
-    const txn = txnEl ? txnEl.value.trim() : "";
+    const txn = normTxn($("#payTxn") ? $("#payTxn").value : "");
+    const amtRaw = ($("#payAmount") ? $("#payAmount").value : "").replace(/[^\d]/g, "");
     const phoneEl = $("#payPhone");
     const phone = phoneEl ? phoneEl.value.trim() : "";
-    if (!txn) { toast(t("payNeedTxn")); return; }
+    if (txn.length < 6) { toast(t("payNeedTxn")); return; }
+    const amount = Number(amtRaw || 0);
+    if (!amount) { toast(t("payNeedAmt")); return; }
     const chosen = planById(pay.plan);
     pay.busy = true;
     renderPay();
     try {
       await window.INZIRA_SYNC.submitPayment({
-        plan: chosen.id, amount: chosen.amount,
+        plan: chosen.id, amount,
         ref: state.payRef || newRef(), txn, phone
       });
       state.payRef = null;
@@ -1908,8 +1931,9 @@
             <div class="pay-row">
               <div class="grow">
                 <div class="bold">${money(p.amount)} Frw · ${esc(planById(p.plan).label.rw)}</div>
-                <div class="small">txn: <b>${esc(p.txn || "—")}</b>${p.phone ? " · " + esc(p.phone) : ""}</div>
+                <div class="small">FT Id: <b>${esc(p.txn || "—")}</b>${p.phone ? " · " + esc(p.phone) : ""}</div>
                 <div class="tiny muted">${esc(p.ref || "")} · ${esc(String(p.created_at || "").slice(0, 16).replace("T", " "))}</div>
+                ${p.amount < planById(p.plan).amount ? `<div class="tiny bold" style="color:var(--bad)">${esc(t("adminLess"))} (${money(planById(p.plan).amount)} Frw)</div>` : ""}
               </div>
               <div class="pay-acts">
                 <button class="btn btn-primary btn-sm" style="width:auto" data-approve="${esc(p.id)}" ${adminBusy ? "disabled" : ""}>${esc(t("adminApprove"))}</button>

@@ -9,6 +9,35 @@ live database yet. No production row was changed.
 - Prices, number and code live in one place in `app.js`:
   `PLANS` and `MOMO`. Change them there, not in the views.
 
+## Which number the learner types
+
+A MoMo SMS can contain two identifiers:
+
+- **FT Id** — Financial Transaction ID, 10–11 digits, e.g. `32282885784`.
+  It appears on the sender's SMS **and** in the merchant statement, so it is the
+  one that can actually be verified.
+- **ET Id** — external id from the payment aggregator, e.g.
+  `CMZ17960231506802228`. It is generated on the merchant side and may not appear
+  on the learner's own SMS.
+
+The form asks for the **FT Id**, explains this in one line, and still accepts a
+pasted `CMZ…` id (normalised, whitespace removed, upper-cased) so nobody is
+blocked. The admin screen labels the field `FT Id` so the reviewer knows what to
+match against the MoMo statement.
+
+The `INZ-…` reference is an internal claim code, not something MoMo carries: a
+plain transfer has no reason field. It is shown to the learner, stored on the
+row, and used when the learner contacts support. The UI no longer suggests
+putting it in the payment reason.
+
+## Amount actually sent
+
+The form asks how much the learner sent, prefilled with the plan price, and that
+figure is stored in `payments.amount`. This makes an underpayment visible
+instead of hiding it behind the price: if someone sends 1 000 RWF for the
+1 500 RWF plan, the admin row shows the amount and flags it in red. The number of
+days is still decided by `plan`, not by what was paid.
+
 ## Prices
 
 | Plan id | Duration | Price | Per day |
