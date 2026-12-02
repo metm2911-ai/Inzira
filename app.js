@@ -614,6 +614,13 @@
     try { return localStorage.getItem("inzira.admin.v1") === "1"; } catch (e) { return false; }
   }
 
+  function accessLabel() {
+    const exp = planExpiry();
+    if (exp) return t("payUntil") + " " + fmtDate(exp);
+    if (state.school && schoolName(state.school)) return schoolName(state.school);
+    return t("planFull");
+  }
+
   /* -------------------------------------------------------------- payments */
   // Prices are the single source of truth for the pay screen and the server row.
   const PLANS = [
@@ -754,7 +761,7 @@
         ${isFull()
           ? `<div class="card payok">
               <div class="row-between">
-                <div class="grow"><div class="bold">✓ ${esc(t("payUntil"))} ${esc(fmtDate(planExpiry()))}</div>
+                <div class="grow"><div class="bold">✓ ${esc(accessLabel())}</div>
                 <div class="tiny muted">${planExpiry() ? esc(t("payDaysLeft")) + ": " + daysLeft(planExpiry()) : ""}</div></div>
                 <button class="btn btn-ghost btn-sm" style="width:auto" data-act="go-pay">${esc(t("payRenew"))}</button>
               </div>
@@ -1650,7 +1657,7 @@
             ${isFull() ? `<span class="tiny bold" style="color:var(--ok)">✓ ${esc(t("payApproved"))}</span>` : ""}
           </div>
           ${isFull()
-            ? `<div class="small muted">${esc(t("payUntil"))} <b>${esc(fmtDate(planExpiry()))}</b>${planExpiry() ? " · " + daysLeft(planExpiry()) + " " + esc(t("payDaysLeft")) : ""}</div>
+            ? `<div class="small muted">${esc(accessLabel())}${planExpiry() ? " · " + daysLeft(planExpiry()) + " " + esc(t("payDaysLeft")) : ""}</div>
                <button class="btn btn-soft" style="margin-top:12px" data-act="go-pay">${esc(t("payRenew"))}</button>`
             : `<div class="small muted">${esc(t("paySub"))}</div>
                <button class="btn btn-primary" style="margin-top:12px" data-act="go-pay">${esc(t("payUnlock"))}</button>`}
@@ -1788,7 +1795,7 @@
         </div>
 
         ${full ? `<div class="card unlocked">
-          <div class="bold">✓ ${esc(t("payUntil"))} ${esc(fmtDate(exp))}</div>
+          <div class="bold">✓ ${esc(accessLabel())}</div>
           <div class="small muted" style="margin-top:4px">${exp ? esc(t("payDaysLeft")) + ": " + daysLeft(exp) : ""}</div>
           <button class="btn btn-soft btn-sm" style="margin-top:12px;width:auto" data-act="toggle-renew">${esc(t("payRenew"))}</button>
         </div>` : ""}
