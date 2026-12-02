@@ -8,7 +8,7 @@ Live prices. The 30-day pack is the anchor and the default selection.
 
 | Pack | Price | What they get | Positioning |
 |---|---|---|---|
-| **Free** | 0 | 60-question spread (24 with pictures), all signs, all lessons, 1 mock | Hook |
+| **Free** | 0 | 10 questions (6 with pictures), 2 lessons, 10 sign cards, 1 mock | Hook |
 | **1 day** | **200** | Full bank, unlimited mocks, 1 day | Exam-eve impulse |
 | **7 days** | **700** | Same, 7 days | |
 | **30 days** | **1,500** | Same, 30 days | Anchor — 50 RWF/day |

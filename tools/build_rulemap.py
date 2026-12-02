@@ -1,0 +1,161 @@
+"""Map every question to the lesson block that best explains it.
+
+Reads data/bank.js and data/lessons.js, scores each question against the blocks
+of lessons in the same topic by weighted word overlap (rare words count more),
+and writes data/rulemap.js: { "RW-0001": "umuvuduko/outside", ... }.
+
+Questions with no overlap fall back to the first block of their topic's lesson,
+which is honest: the app then shows the topic rule, not a wrong block.
+"""
+import io
+import json
+import math
+import os
+import re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BANK = os.path.join(ROOT, "data", "bank.js")
+LESSONS = os.path.join(ROOT, "data", "lessons.js")
+OUT = os.path.join(ROOT, "data", "rulemap.js")
+
+STOP = set("""
+ni na cyangwa kuri mu ku ya cya bya wa ba aba ibi iyi aya cyane gusa ari kuba
+kugira ngo hanyuma mbere nyuma cyose bose ubu none rero kandi ariko nka nkuko
+wese we bo yo aho iki ikiya ibyo uru uyu iyi izi ziri biri kiri giri
+aba bari baba bose hamwe kimwe abandi undi indi
+""".split())
+
+
+def load_bank():
+    raw = io.open(BANK, encoding="utf-8").read()
+    start = raw.index("{")
+    return json.loads(raw[start:raw.rindex("}") + 1])["questions"]
+
+
+def load_lessons():
+    # lessons.js is JavaScript (unquoted keys), so let node evaluate it.
+    import subprocess
+    code = (
+        "global.window={};"
+        "require(process.argv[1]);"
+        "process.stdout.write(JSON.stringify(window.INZIRA_LESSONS));"
+    )
+    out = subprocess.check_output(["node", "-e", code, LESSONS], shell=False)
+    return json.loads(out.decode("utf-8"))
+
+
+def tokens(text):
+    words = re.findall(r"[a-zA-Zàâäéèêëîïôöùûüç]+", (text or "").lower())
+    out = []
+    for w in words:
+        if len(w) < 5 or w in STOP:
+            continue
+        # Crude stem: Kinyarwanda adds suffixes (kunyura / kunyuranaho), so a
+        # shared 6-letter prefix is a better signal than the whole word.
+        out.append(w[:6])
+    return out
+
+
+def load_signs():
+    import subprocess
+    path = os.path.join(ROOT, "data", "signs.bank.js")
+    code = (
+        "global.window={};"
+        "require(process.argv[1]);"
+        "process.stdout.write(JSON.stringify(window.SIGNS||{}));"
+    )
+    out = subprocess.check_output(["node", "-e", code, path], shell=False)
+    data = json.loads(out.decode("utf-8"))
+    return {v["ref"]: v["family"] for v in data.values() if v.get("bank") and v.get("ref")}
+
+
+FAMILY_BLOCK = {
+    "warning": ("ibyapa-iburira", "shape"),
+    "prohibition": ("ibyapa-bibuza", "shape"),
+    "mandatory": ("ibyapa-bibuza", "shape"),
+    "priority": ("inkomane", "right"),
+    "information": ("ibyapa-iyobora", "info"),
+    "lights": ("amatara", "colors"),
+}
+
+
+def main():
+    questions = load_bank()
+    lessons = load_lessons()
+    signs = load_signs()
+
+    blocks = []  # (lesson_id, lesson_topic, block_id, token set)
+    for lesson in lessons:
+        for block in lesson["blocks"]:
+            text = " ".join([block.get("t", ""), block.get("law", ""),
+                             block.get("do", ""), block.get("ex", "")])
+            blocks.append((lesson["id"], lesson["topic"], block["id"], set(tokens(text))))
+
+    df = {}
+    for _, _, _, toks in blocks:
+        for t in toks:
+            df[t] = df.get(t, 0) + 1
+    n = len(blocks)
+    idf = {t: math.log((n + 1) / (c + 1)) + 1 for t, c in df.items()}
+
+    # default block = first block of the first lesson in that topic
+    first_in_topic = {}
+    for lesson in lessons:
+        first_in_topic.setdefault(lesson["topic"], (lesson["id"], lesson["blocks"][0]["id"]))
+
+    mapping = {}
+    weak = []
+    for q in questions:
+        # A sign picture: its family is more reliable than the question wording.
+        family = signs.get(q["id"])
+        if q.get("img") and family in FAMILY_BLOCK:
+            lesson_id, block_id = FAMILY_BLOCK[family]
+            mapping[q["id"]] = lesson_id + "/" + block_id
+            continue
+
+        qt = set(tokens(q.get("q", "")))
+        # Prefer blocks in the same topic, but let a strong match elsewhere win:
+        # the bank's topic labels are coarse (overtaking questions can be "safety").
+        scored = []
+        for lesson_id, topic, block_id, toks in blocks:
+            score = sum(idf.get(t, 1.0) for t in (qt & toks))
+            if topic == q.get("t"):
+                score += 1.5
+            scored.append((score, lesson_id, block_id))
+        scored.sort(reverse=True)
+        best_score, lesson_id, block_id = scored[0]
+        second = scored[1][0] if len(scored) > 1 else 0.0
+        # Only link to an exact block when the match is strong and clearly ahead
+        # of the runner-up; otherwise point at the lesson, not a random paragraph.
+        if best_score >= 5.5 and (best_score - second) >= 1.0:
+            mapping[q["id"]] = lesson_id + "/" + block_id
+        else:
+            mapping[q["id"]] = lesson_id
+            weak.append(q["id"])
+
+    lines = [
+        "/* Inzira — generated by tools/build_rulemap.py. Do not edit by hand.",
+        " * Question id -> lesson id / block id, used to open the exact explanation",
+        " * after a wrong answer. data/rules.js takes precedence when it matches.",
+        " */",
+        "window.INZIRA_RULEMAP = " + json.dumps(mapping, ensure_ascii=False, separators=(",", ":")) + ";",
+        "",
+    ]
+    io.open(OUT, "w", encoding="utf-8", newline="\n").write("\n".join(lines))
+
+    print("mapped:", len(mapping), "| no keyword match (topic default):", len(weak))
+    # sample for eyeballing
+    by_id = {q["id"]: q for q in questions}
+    block_title = {}
+    for lesson in lessons:
+        for b in lesson["blocks"]:
+            block_title[lesson["id"] + "/" + b["id"]] = b["t"]
+    import random
+    random.seed(7)
+    for qid in random.sample(list(mapping), 12):
+        print(" ", qid, "->", mapping[qid], "|", block_title.get(mapping[qid]))
+        print("     Q:", by_id[qid]["q"][:80])
+
+
+if __name__ == "__main__":
+    main()

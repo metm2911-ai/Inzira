@@ -7,6 +7,8 @@
   const BANK = (window.INZIRA_BANK && window.INZIRA_BANK.questions) || [];
   const SIGNS = window.SIGNS || {};
   const LESSONS = window.INZIRA_LESSONS || [];
+  const RULES = window.INZIRA_RULES || [];
+  const RULEMAP = window.INZIRA_RULEMAP || {};
   const SCHOOLS = window.INZIRA_SCHOOLS || {};
   const STORE = "inzira.v1";
   const EXAM_SIZE = 20;
@@ -61,7 +63,7 @@
       saveProfile: "Bika", profileSaved: "Byabitswe.", planFree: "Ubuntu", planFull: "Byuzuye",
       upgrade: "Fungura byuzuye", paywallTitle: "Birenga ubuntu",
       paywallMock: "Konti y'ubuntu ifite ikizamini kimwe. Fungura byuzuye kugira ukore ibizamini byinshi.",
-      paywallBank: "Konti y'ubuntu ibona ibibazo 60. Fungura byuzuye kugira ubone ibibazo 394 byose.",
+      paywallBank: "Konti y'ubuntu ibona ibibazo 10 n'amasomo 2. Fungura byuzuye kugira ubone ibibazo 394 byose.",
       notSignedIn: "Ntiwinjiye", wrongCreds: "Imeyili/telefone cyangwa ijambo ry'ibanga sibyo.",
       acctExists: "Iyi konti isanzweho.", weakPassword: "Ijambo ry'ibanga rigomba nibura inyuguti 6.",
       needIdentity: "Shyiramo imeyili cyangwa telefone.", checkEmail: "Reba imeyili yawe wemeze konti.",
@@ -86,6 +88,16 @@
       signsCurated: "Amasomo y'ibyapa", signsExam: "Ibyapa by'ikizamini",
       correctAnswer: "Igisubizo cy'ukuri", readLesson: "Soma isomo",
       lessonsProgress: "wasomye", backLessons: "Amasomo",
+      theme: "Isura", themeAuto: "Ikurikiza telefone", themeLight: "Umucyo", themeDark: "Umwijima",
+      nextStep: "Icyo ukora ubu", nextFirst: "Tangira ikizamini cya mbere",
+      nextWeak: "Komeza kwiga", nextMock: "Kora ikizamini",
+      nextReady: "Witeguye — kora ikizamini cya nyuma", nextContinue: "Komeza",
+      pathTitle: "Intambwe zo kwiga", pathSub: "Soma isomo, hanyuma ukore ibibazo byaryo.",
+      lawSays: "Icyo itegeko rivuga", whatYouDo: "Icyo ukora", example: "Urugero",
+      trap: "Icyitonderwa", whyWrong: "Icyo wakoze nabi", readThis: "Soma aha",
+      practiseRule: "Kora ibindi bibazo kuri iyi ntegeko",
+      lockedLesson: "Isomo rifunguye nyuma y'iribanza", lockedSign: "Fungura ibyapa byose",
+      unlockMore: "Fungura ibindi", freeNote: "Ubu ufite umwanya muto w'ubuntu.",
       payTitle: "Fungura ibibazo byose", paySub: "Ibibazo 394, ibyapa byose, n'ibizamini bitagira umupaka.",
       payChoose: "Hitamo igihe",
       payUnlock: "Fungura byose", payPerDay: "ku munsi", payPopular: "Ikunzwe",
@@ -168,7 +180,7 @@
       saveProfile: "Save", profileSaved: "Saved.", planFree: "Free", planFull: "Full",
       upgrade: "Unlock full", paywallTitle: "Free limit reached",
       paywallMock: "A free account gets one mock exam. Unlock full to practise without limits.",
-      paywallBank: "A free account sees 60 questions. Unlock full to get all 394.",
+      paywallBank: "A free account sees 10 questions and 2 lessons. Unlock full to get all 394.",
       notSignedIn: "Not signed in", wrongCreds: "Wrong email/phone or password.",
       acctExists: "That account already exists.", weakPassword: "Password must be at least 6 characters.",
       needIdentity: "Add an email or a phone number.", checkEmail: "Check your email to confirm the account.",
@@ -193,6 +205,16 @@
       signsCurated: "Teaching cards", signsExam: "Exam signs",
       correctAnswer: "Correct answer", readLesson: "Read the lesson",
       lessonsProgress: "read", backLessons: "Lessons",
+      theme: "Appearance", themeAuto: "Follow device", themeLight: "Light", themeDark: "Dark",
+      nextStep: "Do this now", nextFirst: "Take your first mock exam",
+      nextWeak: "Keep studying", nextMock: "Take a mock exam",
+      nextReady: "You look ready — take a final mock", nextContinue: "Continue",
+      pathTitle: "Learning path", pathSub: "Read a lesson, then practise its questions.",
+      lawSays: "What the law says", whatYouDo: "What you do", example: "Example",
+      trap: "Watch out", whyWrong: "What went wrong", readThis: "Read this",
+      practiseRule: "Practise this rule",
+      lockedLesson: "Unlocks after the previous lesson", lockedSign: "Unlock all signs",
+      unlockMore: "Unlock more", freeNote: "You are on the limited free plan.",
       payTitle: "Unlock every question", paySub: "394 questions, every sign, and unlimited mocks.",
       payChoose: "Choose a duration",
       payUnlock: "Unlock everything", payPerDay: "per day", payPopular: "Most popular",
@@ -275,7 +297,7 @@
       saveProfile: "Enregistrer", profileSaved: "Enregistré.", planFree: "Gratuit", planFull: "Complet",
       upgrade: "Débloquer complet", paywallTitle: "Limite gratuite atteinte",
       paywallMock: "Un compte gratuit a un examen blanc. Débloquez le complet pour un accès illimité.",
-      paywallBank: "Un compte gratuit voit 60 questions. Débloquez le complet pour les 394.",
+      paywallBank: "Un compte gratuit voit 10 questions et 2 leçons. Débloquez le complet pour les 394.",
       notSignedIn: "Non connecté", wrongCreds: "E-mail/téléphone ou mot de passe incorrect.",
       acctExists: "Ce compte existe déjà.", weakPassword: "Le mot de passe doit faire au moins 6 caractères.",
       needIdentity: "Ajoutez un e-mail ou un téléphone.", checkEmail: "Vérifiez votre e-mail pour confirmer le compte.",
@@ -300,6 +322,16 @@
       signsCurated: "Fiches", signsExam: "Panneaux de l'examen",
       correctAnswer: "Bonne réponse", readLesson: "Lire la leçon",
       lessonsProgress: "lues", backLessons: "Leçons",
+      theme: "Apparence", themeAuto: "Suivre l'appareil", themeLight: "Clair", themeDark: "Sombre",
+      nextStep: "À faire maintenant", nextFirst: "Passez votre premier examen blanc",
+      nextWeak: "Continuez à étudier", nextMock: "Passez un examen blanc",
+      nextReady: "Vous semblez prêt — passez un dernier examen", nextContinue: "Continuer",
+      pathTitle: "Parcours d'apprentissage", pathSub: "Lisez une leçon, puis entraînez-vous sur ses questions.",
+      lawSays: "Ce que dit la loi", whatYouDo: "Ce que vous faites", example: "Exemple",
+      trap: "Attention", whyWrong: "Ce qui n'a pas marché", readThis: "Lisez ceci",
+      practiseRule: "S'entraîner sur cette règle",
+      lockedLesson: "Se débloque après la leçon précédente", lockedSign: "Débloquer tous les panneaux",
+      unlockMore: "Débloquer plus", freeNote: "Vous êtes sur le plan gratuit limité.",
       payTitle: "Débloquer toutes les questions", paySub: "394 questions, tous les panneaux et des examens illimités.",
       payChoose: "Choisissez une durée",
       payUnlock: "Tout débloquer", payPerDay: "par jour", payPopular: "Le plus choisi",
@@ -406,10 +438,35 @@
     return null;
   }
 
+  // Which lesson block explains this question? Hand-written rules win; then the
+  // generated map (tools/build_rulemap.py); then the topic's first lesson.
+  function ruleFor(q) {
+    const text = q.q || "";
+    for (let i = 0; i < RULES.length; i++) {
+      if (RULES[i].m.test(text)) return RULES[i];
+    }
+    const mapped = RULEMAP[q.id];
+    if (mapped) {
+      // The generated map is good at picking the lesson, not the paragraph, so
+      // it deliberately drops the block: a confidently wrong block is worse
+      // than a short trip to the top of the right lesson.
+      return { l: mapped.split("/")[0] };
+    }
+    return null;
+  }
+  function ruleBlock(rule) {
+    if (!rule) return null;
+    const lesson = LESSONS.filter((l) => l.id === rule.l)[0];
+    if (!lesson) return null;
+    const block = rule.b ? (lesson.blocks || []).filter((b) => b.id === rule.b)[0] : null;
+    return { lesson, block, article: rule.a || (lesson.articles || []).join(", ") };
+  }
+
   /* --------------------------------------------------------------- storage */
   function defaults() {
     return {
       lang: "rw",
+      theme: "auto",
       premium: false,
       school: null,
       reviewer: false,
@@ -521,6 +578,17 @@
   const view = $("#view");
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+  // Vendored Lucide icons (data/icons.js). Decorative by default.
+  const ico = (name, cls) => (window.icon ? window.icon(name, cls) : "");
+  function hydrateIcons(root) {
+    (root || document).querySelectorAll("[data-ico]").forEach((el) => {
+      const size = Number(el.getAttribute("data-size")) || 20;
+      el.innerHTML = ico(el.getAttribute("data-ico"));
+      const svg = el.firstElementChild;
+      if (svg) { svg.setAttribute("width", size); svg.setAttribute("height", size); }
+    });
+  }
+
   function t(key) {
     return (I18N[state.lang] && I18N[state.lang][key]) || I18N.rw[key] || key;
   }
@@ -539,6 +607,18 @@
     $("#brandSub").textContent = t("tagline");
     document.documentElement.lang = lang;
     render();
+  }
+
+  // Theme is applied as an attribute so it can be forced, not only follow the OS.
+  function applyTheme() {
+    const theme = state.theme || "auto";
+    document.documentElement.setAttribute("data-theme", theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      const dark = theme === "dark" ||
+        (theme === "auto" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      meta.setAttribute("content", dark ? "#0b1520" : "#0b4f8a");
+    }
   }
 
   function shuffle(arr) {
@@ -592,8 +672,12 @@
   }
 
   /* ------------------------------------------------------------- accounts */
-  const FREE_MOCKS = 1;    // mock exams a free account may sit
-  const FREE_SAMPLE = 60;  // questions a free account may practise
+  // The free tier is deliberately small: enough to prove the product, not
+  // enough to pass without paying. Change these three numbers, nothing else.
+  const FREE_MOCKS = 1;      // mock exams a free account may sit
+  const FREE_SAMPLE = 10;    // questions a free account may practise
+  const FREE_LESSONS = 2;    // lessons readable for free
+  const FREE_SIGNS = 10;     // teaching cards visible for free
 
   function authUser() {
     return window.INZIRA_AUTH && window.INZIRA_AUTH.current();
@@ -601,6 +685,9 @@
   function isFull() {
     const u = authUser();
     return (u && u.plan === "full") || state.premium || cloudPlan() === "full";
+  }
+  function lessonLocked(i) {
+    return !isFull() && i >= FREE_LESSONS;
   }
   function practicePool() {
     return isFull() ? BANK.slice() : freeSample();
@@ -611,13 +698,25 @@
     const step = arr.length / n;
     return Array.from({ length: n }, (_, i) => arr[Math.floor(i * step)]);
   }
-  // The free tier's question set: a spread across every topic that ALSO contains
-  // pictures, so a free learner always sees sign images (they are a key draw).
+  // The free tier's question set: one per topic first (so no topic shows zero),
+  // then fill with picture questions, because signs are the main draw.
   function freeSample() {
-    const withPic = BANK.filter((q) => q.img);
-    const textOnly = BANK.filter((q) => !q.img);
-    const picQuota = Math.min(24, withPic.length);
-    return even(withPic, picQuota).concat(even(textOnly, FREE_SAMPLE - picQuota));
+    const out = [];
+    const used = new Set();
+    Object.keys(TOPICS).forEach((k) => {
+      const list = BANK.filter((q) => q.t === k);
+      const pick = list.filter((q) => q.img)[0] || list[0];
+      if (pick && !used.has(pick.id)) { out.push(pick); used.add(pick.id); }
+    });
+    const rest = BANK.filter((q) => !used.has(q.id));
+    const pics = rest.filter((q) => q.img);
+    const text = rest.filter((q) => !q.img);
+    while (out.length < FREE_SAMPLE && (pics.length || text.length)) {
+      const q = pics.length ? pics.shift() : text.shift();
+      out.push(q);
+      used.add(q.id);
+    }
+    return out.slice(0, FREE_SAMPLE);
   }
   function authMode() {
     return window.INZIRA_AUTH ? window.INZIRA_AUTH.mode() : "local";
@@ -705,6 +804,7 @@
   let autoSchoolName = null; // set when ?school= unlock succeeds, for the welcome toast
   let learnTab = "questions"; // "questions" | "lessons"
   let activeLesson = null;
+  let lessonAnchor = null;    // block to scroll to after opening a lesson
   let signTab = "cards";      // "cards" (20 teaching cards) | "exam" (exam pictures)
   let signFamily = "all";     // filter inside the exam tab
 
@@ -747,20 +847,45 @@
     const r = readiness();
     const last = state.exams[state.exams.length - 1];
     const weak = weakTopics();
+    const u = authUser();
+    const name = (u && (u.name || "").split(" ")[0]) || "";
     const circumference = 2 * Math.PI * 46;
     const dash = (r / 100) * circumference;
 
+    // One action, chosen from what the learner actually needs next.
+    const nextLesson = LESSONS.filter((l, i) => !lessonLocked(i) && !lessonRead(l.id))[0] || null;
+    let next = { key: "nextFirst", act: "start-exam", icon: "play" };
+    if (state.exams.length) {
+      if (r >= 70) next = { key: "nextReady", act: "start-exam", icon: "trophy" };
+      else if (weak.length && weak[0].pct < 0.7) next = { key: "nextWeak", act: "go-weak", icon: "target", sub: topicName(weak[0].key) };
+      else next = { key: "nextMock", act: "start-exam", icon: "play" };
+    } else if (nextLesson) {
+      next = { key: "nextFirst", act: "lesson-next", icon: "graduation-cap" };
+    }
+
+    const read = LESSONS.filter((l) => lessonRead(l.id)).length;
+    const pathPct = Math.round((read / LESSONS.length) * 100);
+
     view.innerHTML = `
       <div class="stack">
-        <div class="card hero">
-          <div class="label">${esc(t("pilot"))} · ${BANK.length} ${state.lang === "rw" ? "ibibazo" : "questions"}</div>
-          <h2>${esc(t("heroTitle"))}</h2>
-          <p>${esc(t("examIntro"))}</p>
-          <button class="btn btn-accent" data-act="start-exam">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-            ${esc(t("startExam"))}
-          </button>
+        <div class="home-hello">
+          <div class="grow">
+            <div class="tiny muted bold" style="text-transform:uppercase;letter-spacing:.08em">${esc(t("greeting"))}${name ? ", " + esc(name) : ""}</div>
+            <h1 class="home-title">${esc(t("heroTitle"))}</h1>
+          </div>
+          <div class="streak-chip" title="${esc(t("streak"))}">
+            ${ico("flame", "ico")}<b>${state.streak || 0}</b>
+          </div>
         </div>
+
+        <button class="next-card" data-act="${esc(next.act)}">
+          <span class="nxt-ico">${ico(next.icon, "ico")}</span>
+          <span class="grow">
+            <span class="nxt-label">${esc(t("nextStep"))}</span>
+            <strong>${esc(t(next.key))}${next.sub ? " · " + esc(next.sub) : ""}</strong>
+          </span>
+          <span class="nxt-go">${ico("arrow-right", "ico")}</span>
+        </button>
 
         <div class="card">
           <div class="readiness">
@@ -776,16 +901,19 @@
             <div class="grow">
               <div class="tiny muted bold" style="text-transform:uppercase;letter-spacing:.08em">${esc(t("readiness"))}</div>
               <div class="bold" style="font-size:17px;margin-top:2px">${last ? esc(t("lastExam")) + ": " + last.score + "/" + last.total : esc(t("noExam"))}</div>
-              <div class="small muted" style="margin-top:2px">${esc(t("startExamSub"))}</div>
+              <div class="small muted" style="margin-top:2px">${esc(t("answered"))}: ${state.answered || 0} · ${esc(t("best"))}: ${state.exams.length ? Math.max.apply(null, state.exams.map((e) => e.score)) : "—"}</div>
             </div>
           </div>
         </div>
 
-        <div class="kpis">
-          <div class="kpi"><strong>${state.streak || 0}</strong><span>${esc(t("streak"))}</span></div>
-          <div class="kpi"><strong>${state.answered || 0}</strong><span>${esc(t("answered"))}</span></div>
-          <div class="kpi"><strong>${state.exams.length ? Math.max.apply(null, state.exams.map((e) => e.score)) : "—"}</strong><span>${esc(t("best"))}</span></div>
-        </div>
+        <button class="card path-card" data-act="go-lessons">
+          <div class="row-between">
+            <span class="bold">${esc(t("pathTitle"))}</span>
+            <span class="tiny muted">${read}/${LESSONS.length} ${esc(t("lessonsProgress"))}</span>
+          </div>
+          <div class="progress" style="margin-top:10px"><i style="width:${pathPct}%"></i></div>
+          <div class="small muted" style="margin-top:8px">${esc(nextLesson ? nextLesson.title[state.lang] || nextLesson.title.rw : t("pathSub"))}</div>
+        </button>
 
         ${isFull()
           ? `<div class="card payok">
@@ -802,25 +930,25 @@
 
         <div class="quick-grid">
           <button class="quick" data-act="go-practice">
-            <span class="qico"><svg viewBox="0 0 24 24"><path d="M4 5h16v3H4zM4 11h16v3H4zM4 17h10v3H4z" fill="currentColor"/></svg></span>
+            <span class="qico">${ico("pencil", "ico")}</span>
             <strong>${esc(t("practice"))}</strong><span>${esc(t("practiceSub"))}</span>
           </button>
           <button class="quick" data-act="go-signs">
-            <span class="qico"><svg viewBox="0 0 24 24"><path d="M12 2l9 4.5v6c0 5-3.8 8.6-9 9.5-5.2-.9-9-4.5-9-9.5v-6z" fill="currentColor"/></svg></span>
+            <span class="qico">${ico("map", "ico")}</span>
             <strong>${esc(t("signsTitle"))}</strong><span>${esc(t("signsSub"))}</span>
           </button>
-          <button class="quick" data-act="go-weak" ${weak.length ? "" : "disabled style=opacity:.55"}>
-            <span class="qico"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-2h2zm0-4h-2V7h2z" fill="currentColor"/></svg></span>
-            <strong>${esc(t("weak"))}</strong><span>${weak.length ? esc(weak.map((w) => topicName(w.key)).join(", ")) : esc(t("weakSub"))}</span>
+          <button class="quick" data-act="go-stats">
+            <span class="qico">${ico("bar-chart-3", "ico")}</span>
+            <strong>${esc(t("navStats"))}</strong><span>${esc(readinessLabel(r))}</span>
           </button>
           <button class="quick" data-act="go-settings">
-            <span class="qico"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 4 4 4 4 0 0 0-4-4zm8.9 4a7.9 7.9 0 0 1-.1 1.2l2 1.6-2 3.4-2.4-1a8 8 0 0 1-2 1.2l-.4 2.6h-4l-.4-2.6a8 8 0 0 1-2-1.2l-2.4 1-2-3.4 2-1.6A7.9 7.9 0 0 1 3.1 12a7.9 7.9 0 0 1 .1-1.2l-2-1.6 2-3.4 2.4 1a8 8 0 0 1 2-1.2L8.1 3h4l.4 2.6a8 8 0 0 1 2 1.2l2.4-1 2 3.4-2 1.6a7.9 7.9 0 0 1 .1 1.2z" fill="currentColor"/></svg></span>
-            <strong>${esc(t("settings"))}</strong><span>${esc(t("language"))} · ${esc(t("schoolCode"))}</span>
+            <span class="qico">${ico("settings", "ico")}</span>
+            <strong>${esc(t("settings"))}</strong><span>${esc(t("language"))} · ${esc(t("theme"))}</span>
           </button>
         </div>
 
         <div class="banner">
-          <svg class="bico" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-6h2zm0-8h-2V7h2z" fill="currentColor"/></svg>
+          ${ico("info", "bico")}
           <div>${esc(t("pilotNote"))}</div>
         </div>
       </div>`;
@@ -1071,6 +1199,7 @@
           ${exam.review.map((item, i) => {
             const chosen = item.chosen;
             const ok = chosen !== null && chosen === item.correctIndex;
+            const hit = ok ? null : ruleBlock(ruleFor({ q: item.q }));
             return `
               <div class="review-item">
                 <div class="row-between">
@@ -1083,6 +1212,7 @@
                   <div><b>✓ ${esc(item.options[item.correctIndex].text)}</b></div>
                   ${ok ? "" : `<div class="yours" style="margin-top:4px">✗ ${chosen === null ? "—" : esc(item.options[chosen].text)}</div>`}
                 </div>
+                ${hit ? `<button class="btn btn-sm btn-soft" style="margin-top:8px;width:auto" data-lesson="${esc(hit.lesson.id)}"${hit.block ? ` data-anchor="${esc(hit.block.id)}"` : ""}>${esc(hit.block ? t("readThis") : t("readLesson"))}${hit.block ? ": " + esc(hit.block.t) : ""}</button>` : ""}
               </div>`;
           }).join("")}
         </div>
@@ -1174,21 +1304,37 @@
       </div>
 
       <div class="lesson-list">
-        ${LESSONS.map((l) => `
-          <button class="lesson-item${lessonRead(l.id) ? " read" : ""}" data-lesson="${esc(l.id)}">
-            <span class="lnum">${lessonRead(l.id) ? "✓" : l.n}</span>
+        ${LESSONS.map((l, i) => {
+          const locked = lessonLocked(i);
+          return `
+          <button class="lesson-item${lessonRead(l.id) ? " read" : ""}${locked ? " locked" : ""}" data-lesson="${esc(l.id)}">
+            <span class="lnum">${locked ? ico("lock", "ico") : lessonRead(l.id) ? "✓" : l.n}</span>
             <span class="lbody">
               <strong>${esc(l.title[state.lang] || l.title.rw)}</strong>
               <span class="small muted">${esc(l.lede[state.lang] || l.lede.rw)}</span>
               <span class="tiny muted">${esc(t("articles"))}: ${l.articles.join(", ")}</span>
             </span>
-          </button>`).join("")}
-      </div>`;
+          </button>`;
+        }).join("")}
+      </div>
+
+      ${isFull() ? "" : `<div class="locked-note">
+        ${ico("lock", "ico")} <span class="grow">${esc(t("lockedLesson"))}</span>
+        <button class="btn btn-sm btn-primary" style="width:auto" data-act="go-pay">${esc(t("unlockMore"))}</button>
+      </div>`}`;
   }
 
-  function openLesson(id) {
-    const lesson = LESSONS.find((l) => l.id === id);
+  function openLesson(id, anchor) {
+    const idx = LESSONS.findIndex((l) => l.id === id);
+    const lesson = idx >= 0 ? LESSONS[idx] : null;
     if (!lesson) return nav("practice");
+    if (lessonLocked(idx)) {
+      toast(t("lockedLesson"));
+      nav("pay");
+      return;
+    }
+    activeLesson = id;
+    lessonAnchor = anchor || null;
     activeLesson = id;
     if (!state.lessons) state.lessons = {};
     state.lessons[id] = Date.now();
@@ -1220,11 +1366,25 @@
         </div>
 
         <div class="card lesson-body">
-          ${l.sections.map((s) => `
-            <div class="lesson-sec">
-              <h3>${esc(s.h)}</h3>
-              ${s.p ? `<p>${esc(s.p)}</p>` : ""}
-              ${s.list ? `<ul>${s.list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+          ${l.blocks.map((b) => `
+            <div class="lesson-sec" id="l-${esc(l.id)}-${esc(b.id)}">
+              <h3>${esc(b.t)}</h3>
+              <div class="blk law">
+                <span class="blk-label">${esc(t("lawSays"))}</span>
+                <p>${esc(b.law)}</p>
+              </div>
+              <div class="blk do">
+                <span class="blk-label">${esc(t("whatYouDo"))}</span>
+                <p>${esc(b.do)}</p>
+              </div>
+              ${b.ex ? `<div class="blk ex">
+                <span class="blk-label">${esc(t("example"))}</span>
+                <p>${esc(b.ex)}</p>
+              </div>` : ""}
+              ${b.trap ? `<div class="blk trap">
+                <span class="blk-label">${esc(t("trap"))}</span>
+                <p>${esc(b.trap)}</p>
+              </div>` : ""}
             </div>`).join("")}
         </div>
 
@@ -1240,9 +1400,20 @@
           ${next ? `<button class="btn btn-sm btn-ghost" style="width:auto" data-lesson="${esc(next.id)}">${esc(next.title[state.lang] || next.title.rw)} →</button>` : "<span></span>"}
         </div>
       </div>`;
+
+    // Arriving from a wrong answer: jump to the block that explains it.
+    if (lessonAnchor) {
+      const target = document.getElementById("l-" + activeLesson + "-" + lessonAnchor);
+      lessonAnchor = null;
+      if (target) {
+        setTimeout(() => target.scrollIntoView({ block: "start" }), 60);
+        target.classList.add("flash");
+      }
+    }
   }
 
   function startPractice(topic) {
+    if (topic === "__img" && !isFull()) { paywall("paywallBank"); return; }
     const base = practicePool();
     const ids = new Set(base.map((q) => q.id));
     let pool;
@@ -1294,7 +1465,11 @@
         const ok = picked !== null && prepared.options[picked].correct;
         const guide = GUIDE[q.t];
         const right = prepared.options.filter((o) => o.correct)[0];
-        const lesson = lessonForTopic(q.t);
+        const hit = ruleBlock(ruleFor(q));
+        const lesson = hit ? hit.lesson : lessonForTopic(q.t);
+        const article = guide ? guide.art : "";
+        const ruleText = prepared.e || (guide ? guide[state.lang] || guide.rw : "");
+        const blockTitle = hit && hit.block ? hit.block.t : "";
         const signKey = q.img ? signForQuestion(q.id) : null;
         return `
         <div class="explain">
@@ -1303,10 +1478,11 @@
             <span class="tiny muted bold">${esc(t("correctAnswer"))}</span>
             <div class="bold">${esc(right ? right.text : "—")}</div>
           </div>`}
-          <p>${esc(prepared.e || (guide ? guide[state.lang] || guide.rw : ""))}</p>
-          ${guide ? `<div class="src">${esc(t("articles"))}: ${esc(guide.art)}</div>` : ""}
+          ${!ok ? `<div class="whytitle">${esc(t("whyWrong"))}</div>` : ""}
+          <p>${esc(ruleText)}</p>
+          ${article ? `<div class="src">${esc(t("articles"))}: ${esc(article)}</div>` : ""}
           ${lesson || signKey ? `<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">
-            ${lesson ? `<button class="btn btn-sm btn-soft" data-lesson="${esc(lesson.id)}">${esc(t("readLesson"))}</button>` : ""}
+            ${lesson ? `<button class="btn btn-sm btn-soft" data-lesson="${esc(lesson.id)}"${hit && hit.block ? ` data-anchor="${esc(hit.block.id)}"` : ""}>${esc(hit && hit.block ? t("readThis") : t("readLesson"))}${blockTitle ? ": " + esc(blockTitle) : ""}</button>` : ""}
             ${signKey ? `<button class="btn btn-sm btn-ghost" data-sign="${esc(signKey)}">${esc(t("signsTitle"))}</button>` : ""}
           </div>` : ""}
         </div>
@@ -1362,14 +1538,16 @@
 
   function renderSigns() {
     const groups = signKeys();
+    const examLocked = !isFull();
+    const cards = groups.cards.slice(0, isFull() ? groups.cards.length : FREE_SIGNS);
     const keys = signTab === "exam"
       ? groups.exam.filter((k) => signFamily === "all" || SIGNS[k].family === signFamily)
-      : groups.cards;
+      : cards;
 
     view.innerHTML = `
       <div class="seg seg-tabs" role="tablist" aria-label="${esc(t("signsTitle"))}">
-        <button class="seg-btn ${signTab === "cards" ? "active" : ""}" data-sign-tab="cards" role="tab" aria-selected="${signTab === "cards"}">${esc(t("signsCurated"))} · ${groups.cards.length}</button>
-        <button class="seg-btn ${signTab === "exam" ? "active" : ""}" data-sign-tab="exam" role="tab" aria-selected="${signTab === "exam"}">${esc(t("signsExam"))} · ${groups.exam.length}</button>
+        <button class="seg-btn ${signTab === "cards" ? "active" : ""}" data-sign-tab="cards" role="tab" aria-selected="${signTab === "cards"}">${esc(t("signsCurated"))} · ${cards.length}</button>
+        <button class="seg-btn ${signTab === "exam" ? "active" : ""}" data-sign-tab="exam" role="tab" aria-selected="${signTab === "exam"}">${esc(t("signsExam"))} · ${examLocked ? "🔒" : groups.exam.length}</button>
       </div>
 
       <div class="screen-head">
@@ -1377,8 +1555,14 @@
         <p>${esc(t("signsHeadingSub"))}</p>
       </div>
 
-      ${signTab === "exam" ? `<div class="chips" style="margin-bottom:14px">
+      ${signTab === "exam" && !examLocked ? `<div class="chips" style="margin-bottom:14px">
         ${Object.keys(SIGN_FAMILIES).map((f) => `<button class="chip ${signFamily === f ? "on" : ""}" data-family="${f}">${esc(SIGN_FAMILIES[f][state.lang] || SIGN_FAMILIES[f].rw)}</button>`).join("")}
+      </div>` : ""}
+
+      ${signTab === "exam" && examLocked ? `<div class="card center locked-panel">
+        ${ico("lock", "ico")}
+        <div class="bold" style="margin-top:8px">${esc(t("lockedSign"))}</div>
+        <button class="btn btn-primary" style="margin-top:12px" data-act="go-pay">${esc(t("unlockMore"))}</button>
       </div>` : ""}
 
       ${keys.length ? `<div class="sign-grid">
@@ -1391,7 +1575,12 @@
               <span>${esc(s.type[state.lang] || s.type.rw)}</span>
             </button>`;
         }).join("")}
-      </div>` : `<div class="card center muted">${esc(t("noQuestions"))}</div>`}`;
+      </div>` : ""}
+
+      ${signTab === "cards" && !isFull() ? `<div class="locked-note" style="margin-top:14px">
+        ${ico("lock", "ico")} <span class="grow">${groups.cards.length - cards.length} ${esc(t("signsCurated")).toLowerCase()}</span>
+        <button class="btn btn-sm btn-primary" style="width:auto" data-act="go-pay">${esc(t("unlockMore"))}</button>
+      </div>` : ""}`;
   }
 
   let activeSign = null;
@@ -1603,14 +1792,14 @@
   // where the school code / future MoMo payment unlocks the full bank.
   function paywall(reasonKey) {
     view.innerHTML = `
-      <div class="screen-head">
-        <h1>${esc(t("paywallTitle"))}</h1>
-        <p>${esc(t("upgrade"))}</p>
-      </div>
-      <div class="card">
-        <div class="small" style="margin-bottom:14px">${esc(t(reasonKey))}</div>
-        <button class="btn btn-accent" data-act="go-account" style="margin-bottom:10px">${esc(authUser() ? t("upgrade") : t("signIn"))}</button>
-        <button class="btn btn-ghost" data-act="go-home">${esc(t("backHome"))}</button>
+      <div class="stack">
+        <div class="card center locked-panel">
+          ${ico("lock", "ico")}
+          <h2 style="margin:12px 0 6px">${esc(t("paywallTitle"))}</h2>
+          <p class="muted small" style="margin:0 0 16px">${esc(t(reasonKey))}</p>
+          <button class="btn btn-primary" data-act="go-pay">${esc(t("payUnlock"))}</button>
+          <button class="btn btn-ghost" style="margin-top:10px" data-act="go-home">${esc(t("backHome"))}</button>
+        </div>
       </div>`;
     current = "paywall";
     document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
@@ -1677,6 +1866,15 @@
             <button data-lang="rw" class="${state.lang === "rw" ? "active" : ""}">Kinyarwanda</button>
             <button data-lang="en" class="${state.lang === "en" ? "active" : ""}">English</button>
             <button data-lang="fr" class="${state.lang === "fr" ? "active" : ""}">Français</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="bold" style="margin-bottom:10px">${esc(t("theme"))}</div>
+          <div class="seg" id="themeSeg">
+            <button data-theme-set="auto" class="${(state.theme || "auto") === "auto" ? "active" : ""}">${esc(t("themeAuto"))}</button>
+            <button data-theme-set="light" class="${state.theme === "light" ? "active" : ""}">${esc(t("themeLight"))}</button>
+            <button data-theme-set="dark" class="${state.theme === "dark" ? "active" : ""}">${esc(t("themeDark"))}</button>
           </div>
         </div>
 
@@ -2186,7 +2384,7 @@
     if (learn) { learnTab = learn.dataset.learn; render(); return; }
 
     const lesson = e.target.closest("[data-lesson]");
-    if (lesson) { openLesson(lesson.dataset.lesson); return; }
+    if (lesson) { openLesson(lesson.dataset.lesson, lesson.dataset.anchor || null); return; }
 
     const signTabBtn = e.target.closest("[data-sign-tab]");
     if (signTabBtn) { signTab = signTabBtn.dataset.signTab; signFamily = "all"; render(); return; }
@@ -2212,6 +2410,15 @@
     const lang = e.target.closest("[data-lang]");
     if (lang) { setLang(lang.dataset.lang); return; }
 
+    const themeBtn = e.target.closest("[data-theme-set]");
+    if (themeBtn) {
+      state.theme = themeBtn.dataset.themeSet;
+      save();
+      applyTheme();
+      renderSettings();
+      return;
+    }
+
     const act = e.target.closest("[data-act]");
     if (!act) return;
 
@@ -2219,6 +2426,14 @@
       case "start-exam": openExamIntro(); break;
       case "begin-exam": startExam(); break;
       case "go-practice": nav("practice"); break;
+      case "go-stats": nav("stats"); break;
+      case "go-lessons": learnTab = "lessons"; nav("practice"); break;
+      case "lesson-next": {
+        const idx = LESSONS.findIndex((l, i) => !lessonLocked(i) && !lessonRead(l.id));
+        if (idx >= 0) openLesson(LESSONS[idx].id);
+        else nav("practice");
+        break;
+      }
       case "go-signs": if (act.dataset.tab) signTab = act.dataset.tab; nav("signs"); break;
       case "back-lessons": nav("practice"); break;
       case "go-pay": nav("pay"); break;
@@ -2299,6 +2514,14 @@
   $("#langBtn").textContent = state.lang.toUpperCase();
   $("#brandSub").textContent = t("tagline");
   if (state.lang !== "rw") document.documentElement.lang = state.lang;
+  applyTheme();
+  hydrateIcons();
+  if (window.matchMedia) {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    if (mq.addEventListener) mq.addEventListener("change", () => {
+      if ((state.theme || "auto") === "auto") applyTheme();
+    });
+  }
 
   const acctBtn = document.getElementById("accountBtn");
   if (acctBtn) acctBtn.addEventListener("click", () => nav("account"));

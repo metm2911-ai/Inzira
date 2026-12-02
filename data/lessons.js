@@ -2,48 +2,55 @@
  *
  * Source: "LIVRE DU MAITRE — CODE DE LA ROUTE", Igazeti ya Leta ya Repubulika
  * y'u Rwanda (Official Gazette). Every lesson cites the Ingingo (article) it
- * comes from. Nothing here is invented: where the law is silent, the lesson
- * says so or stays silent.
+ * comes from. Nothing here is invented.
  *
- * Content is Kinyarwanda-first for the pilot. en/fr exist for the title and
- * the one-line summary so the language switch still reads naturally.
+ * Structure: each lesson is a short path of blocks. A block teaches one idea in
+ * three steps — what the law says, what you do, one example — so a learner can
+ * stop after any block and have learned something usable. Blocks carry a stable
+ * id; data/rules.js points a wrong answer at the block that explains it.
+ *
+ * Kinyarwanda body for the pilot; titles and ledes also carry en/fr.
  */
 window.INZIRA_LESSONS = [
   {
     id: "inzira",
     n: 1,
     topic: "safety",
-    articles: [1, 2, 8, 10],
-    title: {
-      rw: "Inzira n'abayigendamo",
-      en: "The road and who uses it",
-      fr: "La route et ses usagers"
-    },
+    articles: [2, 8, 10],
+    title: { rw: "Inzira n'abayigendamo", en: "The road and who uses it", fr: "La route et ses usagers" },
     lede: {
-      rw: "Banza umenye icyo «inzira nyabagendwa» isobanura n'inshingano za buri wese uri kuri yo.",
-      en: "Start with what the law calls a public road, and who is responsible on it.",
-      fr: "Commençons par ce que la loi appelle une voie publique, et par la responsabilité de chacun."
+      rw: "Icyo itegeko rita «inzira», n'inshingano ya buri wese uri kuri yo.",
+      en: "What the law calls a road, and who is responsible on it.",
+      fr: "Ce que la loi appelle une route, et la responsabilité de chacun."
     },
-    sections: [
+    blocks: [
       {
-        h: "Inzira nyabagendwa ni iki?",
-        p: "Ingingo ya 2 isobanura «inzira nyabagendwa» nk'imbago zose z'imihanda minini, amabarabara, aho abantu nyamwinshi bahurira, aho imodoka zihagarara, inzira n'utuyira two ku muhanda, ibiraro n'ibyombo. Ni ahantu hose itegeko rigira icyo rivuga."
+        id: "public",
+        t: "Inzira nyabagendwa ni iki?",
+        law: "Ingingo ya 2: inzira nyabagendwa irimo imihanda minini, amabarabara, utuyira two ku muhanda, ibiraro, aho abantu bahurira n'aho imodoka zihagarara.",
+        do: "Menya ko amategeko akugenderaho aho uri hose ku muhanda, atari gusa ku muhanda munini.",
+        ex: "Utuyira two mu mudugudu na two ni inzira nyabagendwa: umuvuduko n'uburenganzira birakurikizwa."
       },
       {
-        h: "Umuhanda, igisate n'akayira",
-        list: [
-          "Umuhanda: igice cy'inzira nyabagendwa kigendwaho n'ibinyabiziga.",
-          "Igisate: kimwe mu bice bigabanyije umuhanda mu burebure; kigomba kuba kihagije ku buryo ibinyabiziga bibiri bibangikanye.",
-          "Akayira: inzira ifunganye yagenewe abanyamaguru cyangwa abagendera ku biziga bibiri."
-        ]
+        id: "parts",
+        t: "Umuhanda, igisate n'akayira",
+        law: "Umuhanda ni igice cy'inzira kigendwaho n'ibinyabiziga; igisate ni kimwe mu bice byawo mu burebure.",
+        do: "Guma mu gisate cyawe kandi utarenge umurongo ugabanya umuhanda.",
+        ex: "Umuhanda ufite ibisate bibiri: kimwe cyo kujya, ikindi cyo kuza."
       },
       {
-        h: "Ntukabangamire inzira",
-        p: "Ingingo ya 8 ibujije kubangamira kugenda mu muhanda: ntuboneke ibisate, amavuta, ibirahure, mazutu cyangwa ibintu byose bishobora gutera ibyago. Iyo ikinyabiziga gihagaze kubera impanuka, umuyobozi agomba gukora uko ashoboye kugira ngo inzira itagira inkomi."
+        id: "block",
+        t: "Ntukabangamire inzira",
+        law: "Ingingo ya 8: ntibyemewe kubangamira kugenda mu muhanda — n'amavuta, ibirahure cyangwa ibintu bishobora gutera ibyago.",
+        do: "Iyo uhagaze kubera impanuka, kora uko ushoboye ngo inzira itagire inkomi.",
+        ex: "Imodoka yapfuye: shyira ikimenyetso kure yayo, hanyuma uyikure ku muhanda vuba."
       },
       {
-        h: "Buri kinyabiziga kigomba uyobora",
-        p: "Ingingo ya 10: ikinyabiziga cyose cyangwa ibinyabiziga bikururana, iyo bigenda, bigomba kugira ubiyobora ushobora kukigenga igihe cyose. Inyamaswa zikurura cyangwa zigenderwaho na zo zisaba uwuziyobora."
+        id: "driver",
+        t: "Buri kinyabiziga kigomba uyobora",
+        law: "Ingingo ya 10: ikinyabiziga cyose cyangwa ibinyabiziga bikururana, iyo bigenda, bigomba kugira ubiyobora.",
+        do: "Nturekere ikinyabiziga kigenda nta muntu ukigenga.",
+        ex: "Ndetse n'inyamaswa ikurura igare isaba uwuziyobora."
       }
     ],
     key: [
@@ -56,86 +63,85 @@ window.INZIRA_LESSONS = [
     id: "umuyobozi",
     n: 2,
     topic: "safety",
-    articles: [10, 11, 13, 17, 26],
-    title: {
-      rw: "Umuyobozi n'inshingano ze",
-      en: "The driver's duties",
-      fr: "Les devoirs du conducteur"
-    },
+    articles: [10, 11, 13, 26],
+    title: { rw: "Umuyobozi n'inshingano ze", en: "The driver's duties", fr: "Les devoirs du conducteur" },
     lede: {
       rw: "Imyaka y'ifatizo, kugenga ikinyabiziga, no kutarengera ahantu hagenewe abandi.",
       en: "Minimum ages, staying in control, and keeping out of space reserved for others.",
       fr: "Âges minimum, maîtrise du véhicule, et respect des espaces réservés."
     },
-    sections: [
+    blocks: [
       {
-        h: "Imyaka y'ifatizo",
-        list: [
-          "Imyaka 20 ku bayobozi b'imodoka zo mu nzego C, D, E na F.",
-          "Imyaka 18 ku bayobozi b'ibinyabiziga byo mu nzego A na B.",
-          "Imyaka 15 ku velomoteri iyo uyitwaye wenyine, na 17 mu bindi bihe.",
-          "Imyaka 14 ku bayobora inyamaswa; imyaka 12 ku bayobora amatungo."
-        ]
+        id: "age",
+        t: "Imyaka y'ifatizo",
+        law: "Ingingo ya 11: imyaka 18 ku nzego A na B, imyaka 20 ku nzego C, D, E na F.",
+        do: "Ntutware ikinyabiziga kirenze uruhushya rwawe n'imyaka yawe.",
+        ex: "Ufite uruhushya B ntutwara imodoka y'abagenzi yo mu nzego D."
       },
       {
-        h: "Kugenga ikinyabiziga",
-        p: "Umuyobozi agomba kuba ashobora kuyobora no gukora ibyo ategetswe igihe cyose (ingingo ya 10). Ntagomba guterwa imbogamizi n'umubare w'abagenzi cyangwa ibintu bidatuma abona neza."
+        id: "control",
+        t: "Kugenga ikinyabiziga",
+        law: "Ingingo ya 10: umuyobozi agomba kugenga ikinyabiziga igihe cyose kandi agakora ibyo ategetswe.",
+        do: "Ntukemerere abagenzi benshi cyangwa ibintu bituma utabona neza cyangwa udashobora gukora.",
+        ex: "Imodoka yuzuye ku buryo udashobora kubona iburyo: ntuyigende."
       },
       {
-        h: "Ntukarengere abanyamaguru",
-        p: "Ingingo ya 13 ibujije kunyura mu nzira y'abanyamaguru, ku bwikinge, ku nkombe cyangwa mu duhanda tw'amagare. Izo ni ahantu hagenewe abandi, atari ibisate by'ikinyabiziga."
+        id: "pedestrians",
+        t: "Ntukarengere abanyamaguru",
+        law: "Ingingo ya 13: ntibyemewe kunyura mu nzira y'abanyamaguru, ku bwikinge cyangwa mu duhanda tw'amagare.",
+        do: "Hagarara aho babagenewe; ntuhagarare ku mwambuko.",
+        ex: "Kubika ku mwambuko w'abanyamaguru bibuza abandi kubona abambuka."
       },
       {
-        h: "Kwitonda n'umuvuduko",
-        p: "Ingingo ya 26 isaba kugabanya umuvuduko bitewe n'aho hameze, uko ubona, imimerere y'umuhanda n'ikirere, n'ubwishi bw'abagenda. Ugomba kuba ushobora guhagarara imbere y'inkomyi yose utabonye itunguranye."
+        id: "care",
+        t: "Kwitonda n'umuvuduko",
+        law: "Ingingo ya 26: umuvuduko ugomba guhura n'aho hameze, uko ubona, imimerere y'umuhanda n'ikirere.",
+        do: "Gabanya umuvuduko mu mvura, mu gihu no nijoro.",
+        ex: "Nijoro ku muhanda utarambaraye, 80 km/h ni byinshi n'iyo ari wo murongo."
       }
     ],
     key: [
-      "Imyaka y'ifatizo itandukanye ku nzego.",
+      "Imyaka 18 ku A na B; 20 ku C–F.",
       "Kugenga ikinyabiziga ni inshingano, atari uburenganzira.",
-      "Ntukinjire mu nzira y'abanyamaguru cyangwa ku bwikinge.",
-      "Umuvuduko ugomba kuba uhuye n'aho hameze."
+      "Ntukinjire mu nzira y'abanyamaguru cyangwa ku bwikinge."
     ]
   },
   {
     id: "ibyapa-amoko",
     n: 3,
     topic: "signs",
-    articles: [91, 92, 93, 97, 103],
-    title: {
-      rw: "Ibyapa: amoko n'uburenganzira",
-      en: "Signs: families and authority",
-      fr: "Panneaux : familles et autorité"
-    },
+    articles: [91, 92, 93],
+    title: { rw: "Ibyapa: amoko n'ububasha", en: "Signs: families and authority", fr: "Panneaux : familles et autorité" },
     lede: {
-      rw: "Ibyapa bitatu, urutonde rw'ububasha, n'aho bagishyira.",
+      rw: "Amoko atatu, urutonde rw'ububasha, n'aho bagishyira.",
       en: "Three families, which signal wins, and where signs are placed.",
       fr: "Trois familles, la hiérarchie des signaux, et leur implantation."
     },
-    sections: [
+    blocks: [
       {
-        h: "Ibyiciro bitatu by'ibimenyetso",
-        p: "Ingingo ya 91 igabanya ibimenyetso bigenga kugenda mu muhanda mu byiciro bitatu: ibyapa, ibimenyetso bimurika, n'ibimenyetso byo mu muhanda."
+        id: "families",
+        t: "Amoko atatu",
+        law: "Ingingo ya 91: ibimenyetso bigabanyijwe mu byapa, ibimenyetso bimurika n'ibimenyetso byo mu muhanda.",
+        do: "Menya icyapa ku ishusho yacyo mbere yo gusoma ibyanditse.",
+        ex: "Uruziga rutukura ni ubuza; mpandeshatu itukura ni iburira; uruziga rw'ubururu ni itegeko."
       },
       {
-        h: "Icyubahiro cy'ibimenyetso",
-        p: "Ibitegekwa n'amatara n'ibimenyetso bimurika birenga amategeko y'ugutambuka mbere; ibitegekwa n'ibyapa birenga ibimenyetso byo mu muhanda (ingingo ya 91, igika cya 2). Ibyapa bikomeza kubahirizwa n'iyo binyuranye n'andi mategeko (igika cya 3)."
+        id: "order",
+        t: "Icyubahiro cy'ibimenyetso",
+        law: "Ibitegekwa n'amatara n'ibimurika birenga ibyapa; ibyapa birenga ibimenyetso byo mu muhanda.",
+        do: "Iyo umukozi wa polisi ahagaritse itara, umukurikiza we, atari itara.",
+        ex: "Itara ry'icyatsi ariko umupolisi akuvuze ukuboko: uhagarara."
       },
       {
-        h: "Amoko y'ibyapa",
-        list: [
-          "A: ibyapa biburira n'ibyo gutambuka mbere.",
-          "B: ibyapa bibuza cyangwa bitegeka.",
-          "C: ibyapa ndanga (biyobora)."
-        ]
-      },
-      {
-        h: "Aho bishyirwa",
-        p: "Ibyapa bishyirwa iburyo bw'umuhanda; umusozo wo hasi ugomba kuba hagati ya m 1,50 na m 2,10 hejuru y'ubutaka, uretse ibyapa by'agateganyo (ingingo ya 92)."
+        id: "placement",
+        t: "Aho bishyirwa",
+        law: "Ingingo ya 92: ibyapa bishyirwa iburyo bw'umuhanda; umusozo wo hasi uri hagati ya m 1,50 na m 2,10.",
+        do: "Reba ibyapa ku ruhande rwawe rw'iburyo, aho bigomba kuba biri.",
+        ex: "Icyapa kiri iburyo ni icyo we; icy'ibumoso ni icy'abakurya."
       }
     ],
     key: [
-      "Amatara n'ibimenyetso bimurika > ibyapa > ibimenyetso byo mu muhanda.",
+      "Amatara n'ibimurika > ibyapa > ibimenyetso byo mu muhanda.",
       "Ibyapa bitatu: A iburira, B bibuza cyangwa bitegeka, C iyobora.",
       "Icyapa kigomba kugaragara kandi kigashyirwa ahantu haboneye."
     ]
@@ -145,32 +151,33 @@ window.INZIRA_LESSONS = [
     n: 4,
     topic: "signs",
     articles: [93, 94],
-    title: {
-      rw: "Ibyapa biburira",
-      en: "Warning signs",
-      fr: "Panneaux de danger"
-    },
+    title: { rw: "Ibyapa biburira", en: "Warning signs", fr: "Panneaux de danger" },
     lede: {
-      rw: "Mpandeshatu itukura ntibubuza urugendo: ikumenyesha icyago kandi ikutegeka kwitonda.",
+      rw: "Mpandeshatu itukura ntabuza urugendo: ikumenyesha icyago kandi ikutegeka kwitonda.",
       en: "A red triangle does not forbid the road: it warns and demands care.",
       fr: "Le triangle rouge n'interdit pas la route : il avertit et impose la prudence."
     },
-    sections: [
+    blocks: [
       {
-        h: "Imiterere",
-        p: "Icyapa kiburira gifite ishusho ya mpandeshatu ndinganire, ubuso bwera n'umurongo utukura. Ntibibuza urugendo: kikumenyesha icyago kandi kikutegeka kwitonda (ingingo ya 93)."
+        id: "shape",
+        t: "Imiterere",
+        law: "Ingingo ya 93: icyapa kiburira ni mpandeshatu ndinganire, ubuso bwera n'umurongo utukura; nticyibuza urugendo.",
+        do: "Gabanya umuvuduko kandi witegure guhagarara.",
+        ex: "Icyapa cy'urugendo rw'amakosa ntikibuza kunyura: kikubwira kwitonda."
       },
       {
-        h: "Aho gishyirwa",
-        p: "Hanze y'umujyi, icyapa kiburira gishyirwa muri m 150 kugeza kuri 200 mbere y'ahantu habi. Mu nsisiro, gishyirwa iruhande rw'aho habi (ingingo ya 94)."
+        id: "distance",
+        t: "Aho gishyirwa",
+        law: "Ingingo ya 94: hanze y'umujyi gishyirwa muri m 150 kugeza kuri 200 mbere y'icyago; mu nsisiro hafi yacyo.",
+        do: "Nturebe icyapa gusa: shakisha icyago ubwacyo imbere yawe.",
+        ex: "Mu mujyi icyapa kiri hafi y'ahantu habi kuko umuvuduko ari muto."
       },
       {
-        h: "Ibyapa by'ubwihariko",
-        p: "Ibyapa bimwe (urugero ibyerekeye amasangano n'umuhanda wa gari ya moshi) bishyirwa hafi y'ahantu biburira, kandi bishobora kubanzirizwa n'ibindi byapa byo kure. Icyapa cy'inyongera kigaragaza intera nyayo."
-      },
-      {
-        h: "Icyo ukora",
-        p: "Ubonye icyapa kiburira: gabanya umuvuduko, reba imbere, kandi witegure guhagarara. Ntukirengagize n'iyo utabona icyago ubwacyo."
+        id: "react",
+        t: "Icyo ukora",
+        law: "Icyapa kiburira kikutegeka kwitonda, atari guhagarara burundu.",
+        do: "Gabanya umuvuduko, reba imbere, witegure guhagarara niba ari ngombwa.",
+        ex: "Icyapa cy'abana hafi y'ishuri: 30 km/h cyangwa nke."
       }
     ],
     key: [
@@ -183,33 +190,41 @@ window.INZIRA_LESSONS = [
     id: "ibyapa-bibuza",
     n: 5,
     topic: "signs",
-    articles: [97, 98, 99, 100, 101],
-    title: {
-      rw: "Ibyapa bibuza n'ibitegeka",
-      en: "Prohibition and mandatory signs",
-      fr: "Panneaux d'interdiction et d'obligation"
-    },
+    articles: [97, 98, 99, 101],
+    title: { rw: "Ibyapa bibuza n'ibitegeka", en: "Prohibition and mandatory signs", fr: "Panneaux d'interdiction et d'obligation" },
     lede: {
       rw: "Uruziga rutukura rubuza; uruziga rw'ubururu rutegeka. Menya aho kikugera n'aho kirangirira.",
       en: "Red circle forbids; blue circle commands. Know where it starts and where it ends.",
       fr: "Le cercle rouge interdit ; le cercle bleu oblige. Sachez où il commence et où il finit."
     },
-    sections: [
+    blocks: [
       {
-        h: "Imiterere",
-        p: "Icyapa kibuza gifite uruziga rutukura n'ubuso bwera; icyapa gitegeka gifite uruziga rw'ubururu (ingingo ya 97). Ibyapa bibuza guhagarara cyangwa kubika ni ibyo mu bubururu."
+        id: "shape",
+        t: "Uruziga rutukura n'ubururu",
+        law: "Ingingo ya 97: icyapa kibuza gifite uruziga rutukura n'ubuso bwera; icyapa gitegeka gifite uruziga rw'ubururu.",
+        do: "Nturenze icyapa kibuza; kurikiza icyapa gitegeka nta kubaza.",
+        ex: "Uruziga rutukura rufite imodoka ebyiri = nta kunyura."
       },
       {
-        h: "Aho kikugera",
-        p: "Icyapa kibuza cyangwa gitegeka kikurikizwa guhera aho kishinze kugera ku nkomane ikurikiye (ingingo ya 98). Ntukirengagize n'iyo nta mundi ubona."
+        id: "range",
+        t: "Aho kikugera",
+        law: "Ingingo ya 98: ikubaho guhera aho kishinze kugeza ku nkomane ikurikiye.",
+        do: "Ntukirengagize n'iyo nta wundi ubona ku muhanda.",
+        ex: "Icyapa cy'umuvuduko 50 kiguma kubaho kugeza ku isangano."
       },
       {
-        h: "Kubika n'uguhagarara",
-        p: "Ibyapa C20a na C20b bishyirwa kuri buri ruhande rw'umuhanda, kandi nta ntera irenze m 100 hagati y'ibyapa bibiri (ingingo ya 99). Ibyapa C18 na C19 bishobora kugarukira ku byapa by'inyongera byerekana aho bitangira n'aho birangira (ingingo ya 100)."
+        id: "parking",
+        t: "Kubika n'uguhagarara",
+        law: "Ingingo ya 99: C20a na C20b bishyirwa kuri buri ruhande; nta ntera irenze m 100 hagati yabyo.",
+        do: "Reba impande zombi z'umuhanda mbere yo kubika.",
+        ex: "Kubika ibumoso bwa C20b ni ukurenga itegeko."
       },
       {
-        h: "Ibimenyetso byinshi ku cyapa kimwe",
-        p: "Iyo ibibujijwe byinshi bireba ahantu hamwe, bishobora gushyirwa ku cyapa kimwe, ariko ntibirenze bitatu (ingingo ya 101)."
+        id: "combine",
+        t: "Ibyapa byinshi ku cyapa kimwe",
+        law: "Ingingo ya 101: ibibujijwe byinshi bishobora kuba ku cyapa kimwe, ariko ntibirenze bitatu.",
+        do: "Soma ibyapa byose ku cyapa kimwe mbere yo gukomeza.",
+        ex: "Icyapa kimwe gishobora kubuza ibinyabiziga bitatu."
       }
     ],
     key: [
@@ -223,32 +238,33 @@ window.INZIRA_LESSONS = [
     n: 6,
     topic: "signs",
     articles: [103, 109, 110, 111],
-    title: {
-      rw: "Ibyapa biyobora n'ibimenyetso byo mu muhanda",
-      en: "Information signs and road markings",
-      fr: "Panneaux d'information et marquages"
-    },
+    title: { rw: "Ibyapa biyobora n'imirongo", en: "Information signs and road markings", fr: "Panneaux d'information et marquages" },
     lede: {
       rw: "Imirongo yera ni itegeko: umwe ntuwurenga, undi wurenga gusa mu gihe runaka.",
       en: "White lines are law: one you never cross, the other only to overtake or turn.",
       fr: "Les lignes blanches sont une loi : l'une ne se franchit jamais, l'autre seulement pour dépasser ou tourner."
     },
-    sections: [
+    blocks: [
       {
-        h: "Ibyapa biyobora",
-        p: "Ibyapa biyobora bifasha kumenya aho ujya, aho uhagarara n'aho wakwambuka. Bishyirwa ahantu haboneye kandi bigomba kuba byoroshye gusoma (ingingo ya 103)."
+        id: "info",
+        t: "Ibyapa biyobora",
+        law: "Ingingo ya 103: ibyapa biyobora bifasha kumenya aho ujya, aho uhagarara n'aho wakwambuka.",
+        do: "Bisome mbere y'isangano, ntuhitemo mu kanya.",
+        ex: "Icyapa cy'ibitaro kikwereka aho ujya; nticyongerera uburenganzira."
       },
       {
-        h: "Imirongo yo mu muhanda",
-        list: [
-          "Umurongo wera udacagaguye: ntuwurenga; ntukagende ibumoso bwawo iyo utandukanya ibyerekezo byombi.",
-          "Umurongo ucagaguye: wurenga gusa kunyura, gukata ibumoso, guhindukira cyangwa kujya mu kindi gice cy'umuhanda.",
-          "Iyo imirongo yombi ibangikanye, ukurikiza uwo uri hafi (ingingo ya 110)."
-        ]
+        id: "lines",
+        t: "Imirongo yo mu muhanda",
+        law: "Umurongo wera udacagaguye ntuwurenga; ucagaguye wurenga gusa kunyura, gukata cyangwa guhindura icyerekezo.",
+        do: "Reba umurongo uri hafi iyo ibiri bibangikanye.",
+        ex: "Umurongo ukomeye ibumoso, ucagaguye iburyo: urenga gusa ugiye kunyura."
       },
       {
-        h: "Aho guhagarara n'aho kwambuka",
-        p: "Umurongo mugari wera udacagaguye werekana aho guhagarara ku cyapa STOP cyangwa ku matara. Imirongo y'amasonga (mpandeshatu) yerekana aho gutanga inzira. Ahanyurwa n'abanyamaguru haciye imirongo yera iteganye (ingingo ya 111)."
+        id: "stop",
+        t: "Aho guhagarara",
+        law: "Umurongo mugari wera werekana aho guhagarara kuri STOP cyangwa ku matara; imirongo y'amasonga yerekana aho gutanga inzira.",
+        do: "Hagarara imbere y'umurongo, ntureka n'igice cy'imodoka kiwurenga.",
+        ex: "Ku cyapa STOP, hagarara burundu mbere y'umurongo."
       }
     ],
     key: [
@@ -261,43 +277,40 @@ window.INZIRA_LESSONS = [
     id: "amatara",
     n: 7,
     topic: "lights",
-    articles: [104, 105, 106, 107],
-    title: {
-      rw: "Amatara y'ibimenyetso bimurika",
-      en: "Traffic lights",
-      fr: "Feux de circulation"
-    },
+    articles: [105, 106, 107],
+    title: { rw: "Amatara y'ibimenyetso", en: "Traffic lights", fr: "Feux de circulation" },
     lede: {
       rw: "Itukura, umuhondo, icyatsi — n'icyo umuhondo umyatsa ushaka kukubwira.",
       en: "Red, amber, green — and what a flashing amber actually means.",
       fr: "Rouge, orange, vert — et ce que signifie vraiment l'orange clignotant."
     },
-    sections: [
+    blocks: [
       {
-        h: "Amabara",
-        list: [
-          "Itukura: birabujijwe kurenga icyo kimenyetso.",
-          "Umuhondo: tambuka umurongo wo guhagarara, keretse udashobora guhagarara nta byago.",
-          "Icyatsi: uburenganzira bwo kurenga icyo kimenyetso."
-        ]
+        id: "colors",
+        t: "Amabara",
+        law: "Itukura: birabujijwe kurenga; umuhondo: tambuka umurongo wo guhagarara keretse udashobora; icyatsi: uburenganzira bwo kurenga.",
+        do: "Ntwinjire mu isangano ku cyatsi niba utashobora guhagarara imbere y'indi modoka.",
+        ex: "Icyatsi ntigutuma urenga abanyamaguru ku mwambuko."
       },
       {
-        h: "Urutonde rw'amatara",
-        p: "Ku matara atatu: icyatsi, hanyuma umuhondo, hanyuma itukura, hanyuma icyatsi (ingingo ya 105). Ku matara abiri, itukura n'icyatsi byaka bikurikiranye."
+        id: "sequence",
+        t: "Urutonde rw'amatara",
+        law: "Ingingo ya 105: icyatsi, hanyuma umuhondo, hanyuma itukura, hanyuma icyatsi; ku matara abiri, itukura n'icyatsi byaka bikurikiranye.",
+        do: "Ntutangire ku muhondo usigaye: witegure guhagarara.",
+        ex: "Umuhondo ufite amasegonda abiri: ureke kwihuta."
       },
       {
-        h: "Umuhondo umyatsa",
-        p: "Umuhondo umyatsa usobanura kwitonda; ntuhindura amategeko y'ugutambuka mbere (ingingo ya 107). Ntukawuteke nk'icyatsi."
-      },
-      {
-        h: "Ibyerekezo",
-        p: "Uturangacyerekezo dutanga uburenganzira cyangwa bubuza gusa mu cyerekezo cyerekanwe. Ikimenyetso cy'umurongo (X itukura cyangwa akambi k'icyatsi) kigenga igisate cy'umuhanda (ingingo ya 106)."
+        id: "flashing",
+        t: "Umuhondo umyatsa",
+        law: "Ingingo ya 107: umuhondo umyatsa usobanura kwitonda; ntuhindura amategeko y'ugutambuka mbere.",
+        do: "Ntuwuteke nk'icyatsi; reba iburyo n'ibumoso mbere yo kurenga.",
+        ex: "Ku isangano rifite umuhondo umyatsa, uburenganzira bukurikiza ibyapa."
       }
     ],
     key: [
       "Itukura = hagarara; umuhondo = witegure; icyatsi = komeza.",
-      "Umuhondo umyatsa = kwitonda, ntabwo ari uburenganzira bwo gutambuka mbere.",
-      "Uturangacyerekezo tugira ico tubuza gusa mu cyerekezo cyabo."
+      "Umuhondo umyatsa = kwitonda, ntabwo ari uburenganzira.",
+      "Icyatsi ntigutuma urenga umunyamaguru."
     ]
   },
   {
@@ -305,28 +318,33 @@ window.INZIRA_LESSONS = [
     n: 8,
     topic: "safety",
     articles: [12, 19, 20],
-    title: {
-      rw: "Uruhande n'ibisikana",
-      en: "Keeping right and passing oncoming traffic",
-      fr: "Tenue à droite et croisement"
-    },
+    title: { rw: "Uruhande n'ibisikana", en: "Keeping right and passing oncoming traffic", fr: "Tenue à droite et croisement" },
     lede: {
       rw: "Genda iburyo; iyo uhuye n'undi, koroherana — kandi mu misozi, umanuka atanga inzira.",
       en: "Keep right; when you meet oncoming traffic, make room — downhill gives way.",
       fr: "Tenez la droite ; croisez en faisant de la place — la descente cède le passage."
     },
-    sections: [
+    blocks: [
       {
-        h: "Genda iburyo",
-        p: "Ingingo ya 12 isaba gukomeza kugenda ku ruhande rw'iburyo bw'umuhanda igihe cyose bishoboka, no kwegereza inkombe y'iburyo iyo uhuye n'undi cyangwa utabona neza."
+        id: "right",
+        t: "Genda iburyo",
+        law: "Ingingo ya 12: guma ku ruhande rw'iburyo igihe cyose bishoboka, kandi wegere inkombe iyo uhuye n'undi cyangwa utabona neza.",
+        do: "Ntugende hagati y'umuhanda n'iyo nta mundi uhari.",
+        ex: "Mu muhanda utarambaraye, ufata iburyo bwawe."
       },
       {
-        h: "Kubisikana",
-        p: "Kubisikana ni uguhura n'ikinyabiziga giturutse aho ujya, bitandukanye no kunyuranaho (ingingo ya 19). Iyo umuhanda utagihagije, abagenzi bagomba koroherana kugira ngo bahite (ingingo ya 20)."
+        id: "meet",
+        t: "Kubisikana",
+        law: "Ingingo ya 19: kubisikana ni uguhura n'ikinyabiziga giturutse aho ujya, bitandukanye no kunyuranaho.",
+        do: "Koroherana n'undi kugira ngo muhite nta gukoma.",
+        ex: "Imodoka nini n'igare: igare ryegera inkombe."
       },
       {
-        h: "Mu misozi",
-        p: "Aho kubisikana bigoye, umuyobozi umanuka agomba gushyira ku ruhande ikinyabiziga cye kugira ngo kizamuka kihite. Iyo byanze bikunze umwe agomba gusubira inyuma, ingingo ya 20 itanga urutonde rw'abo bisaba."
+        id: "hills",
+        t: "Mu misozi",
+        law: "Ingingo ya 20: iyo kubisikana bigoye, umanuka agomba gushyira ku ruhande ikinyabiziga cye kugira ngo kizamuka kihite.",
+        do: "Shyira ku ruhande uhagarare niba ari ngombwa; ntukomeze ku mupando utabona.",
+        ex: "Ku mupando muto, umanuka asubira inyuma ahereye."
       }
     ],
     key: [
@@ -340,32 +358,33 @@ window.INZIRA_LESSONS = [
     n: 9,
     topic: "safety",
     articles: [21, 22],
-    title: {
-      rw: "Kunyuranaho",
-      en: "Overtaking",
-      fr: "Dépassement"
-    },
+    title: { rw: "Kunyuranaho", en: "Overtaking", fr: "Dépassement" },
     lede: {
       rw: "Kunyura ibumoso; iburyo gusa mu gihe cyihariye. Kandi hari ahantu utanyura na rimwe.",
       en: "Overtake on the left; on the right only in a specific case. Some places are never safe.",
       fr: "Dépasser à gauche ; à droite seulement dans un cas précis. Certains endroits ne le permettent jamais."
     },
-    sections: [
+    blocks: [
       {
-        h: "Iburyo n'ibumoso",
-        p: "Kunyuranaho bisanzwe bikorerwa ibumoso. Bikorerwa iburyo gusa iyo ikinyabiziga kiri imbere cyerekanye ko kigiye gukata ibumoso (ingingo ya 21)."
+        id: "left",
+        t: "Iburyo n'ibumoso",
+        law: "Ingingo ya 21: kunyura bisanzwe bikorerwa ibumoso; iburyo gusa iyo uwo unyuraho agiye gukata ibumoso.",
+        do: "Ereka, reba mu ndorerwamo, hanyuma unyure.",
+        ex: "Ntunyure iburyo n'iyo umuhanda uhuze."
       },
       {
-        h: "Mbere yo kunyura",
-        p: "Ugomba kwiringira ko nta wundi uri kukunyura, ko icyo unyuraho kiterekanye gukata ibumoso, kandi ko igisate ugiye kunyuramo kitagira inkomi. Usiga umwanya wa cm 50 nibura; ku nyamaswa, abanyamaguru cyangwa ibinyamitende bibiri, ni m 1."
+        id: "space",
+        t: "Umwanya usigwa",
+        law: "Usiga nibura cm 50; ku banyamaguru, ku nyamaswa no ku binyamitende bibiri, ni m 1.",
+        do: "Reba ko igisate kiri imbere kirimo umwanya uhagije wo kunyura nta gukoma.",
+        ex: "Kunyura abanyamaguru hafi ni ugushyira ubuzima mu kaga."
       },
       {
-        h: "Aho bitemewe",
-        p: "Ntukanyure ku nkomane, ku iteme, ku mupando, aho abanyamaguru bambukira, mu gihu, cyangwa iyo umuhanda ufite ibyerekezo bibiri ari mubi cyane (ingingo ya 22). Ntukanyure n'iyo ukinyuraho cyerekanye ko kigiye gukata ibumoso."
-      },
-      {
-        h: "Iyo uri kunyurwa",
-        p: "Iyo ubonye ko hari undi ushaka kukunyura, wegera iburyo, ntongere umuvuduko, kandi umureke ahite."
+        id: "never",
+        t: "Aho utanyura",
+        law: "Ingingo ya 22: nta kunyura ku nkomane, ku iteme, ku mupando, aho abanyamaguru bambukira, mu gihu, cyangwa ku muhanda mubi cyane.",
+        do: "Tegereza aho ubona neza imbere; ntunyure ku mpuhwe.",
+        ex: "Iyo utabona imbere, ntunyura n'iyo umuhanda ubishaka."
       }
     ],
     key: [
@@ -379,68 +398,73 @@ window.INZIRA_LESSONS = [
     n: 10,
     topic: "priority",
     articles: [15, 16, 27],
-    title: {
-      rw: "Inkomane n'uburenganzira",
-      en: "Junctions and priority",
-      fr: "Intersections et priorité"
-    },
+    title: { rw: "Inkomane n'uburenganzira", en: "Junctions and priority", fr: "Intersections et priorité" },
     lede: {
       rw: "Nta cyapa, nta tara: tanga inzira iburyo. Ariko hari inzira zihariye zihindura ibi.",
       en: "No sign, no light: give way to the right. But some roads change that.",
       fr: "Sans panneau ni feu : priorité à droite. Mais certaines voies changent la règle."
     },
-    sections: [
+    blocks: [
       {
-        h: "Wegere isangano buhoro",
-        p: "Ingingo ya 15 isaba kugabanya umuvuduko no kureba neza mbere yo kwinjira mu isangano. N'iyo amatara yemera gutambuka, ntwinjira mu isangano niba udashobora guhagarara nta nkomi."
+        id: "slow",
+        t: "Wegere isangano buhoro",
+        law: "Ingingo ya 15: gabanya umuvuduko no kureba neza mbere yo kwinjira mu isangano.",
+        do: "Reba iburyo, ibumoso, hanyuma urebe iburyo ukomeye.",
+        ex: "N'iyo ufite uburenganzira, ntwinjira utabona."
       },
       {
-        h: "Tanga inzira iburyo",
-        p: "Ahatari ibyapa cyangwa amatara, tanga inzira ibinyabiziga biturutse iburyo (ingingo ya 16). Ibi ntibikurikizwa aho ibyapa B1, B2 cyangwa B22 cyangwa amatara bigenga ugutambuka mbere."
+        id: "right",
+        t: "Tanga inzira iburyo",
+        law: "Ingingo ya 16: ahatari ibyapa cyangwa amatara, tanga inzira ibinyabiziga biturutse iburyo.",
+        do: "Ntukirire urugendo iburyo n'iyo ufite umuvuduko munini.",
+        ex: "Imodoka ivuye iburyo ku isangano idafite icyapa: uyireka."
       },
       {
-        h: "Inzira zihariye",
-        p: "Uva mu nzira y'igitaka, mu kayira cyangwa ahantu hahana imbibi n'inzira nyabagendwa, utanga inzira ku bagenda mu nzira nyabagendwa (ingingo ya 15). Mu nkomane izenguruka, tanga inzira ku binyabiziga byamaze kwinjiramo (ingingo ya 16)."
-      },
-      {
-        h: "Abanyamaguru",
-        p: "Ku mwambuko w'abanyamaguru, gabanya umuvuduko kandi ureke umunyamaguru ahite iyo atambuka (ingingo ya 27)."
+        id: "special",
+        t: "Inzira zihariye",
+        law: "Uva mu kayira, mu nzira y'igitaka cyangwa ahantu hahana imbibi n'inzira nyabagendwa, utanga inzira; mu kizenguruka, tanga inzira abamaze kwinjiramo.",
+        do: "Hagarara mbere yo kwinjira mu nzira nyabagendwa.",
+        ex: "Uva ku nzira y'igitaka: utegereza umuhanda ube ubusa."
       }
     ],
     key: [
       "Nta cyapa cyangwa nta tara: tanga inzira iburyo.",
       "Uva mu kayira cyangwa mu nzira y'igitaka: utanga inzira.",
-      "Mu kizenguruka: tanga inzira abamaze kwinjiramo.",
-      "Ku mwambuko: abanyamaguru babanza."
+      "Mu kizenguruka: tanga inzira abamaze kwinjiramo."
     ]
   },
   {
     id: "icyerekezo",
     n: 11,
     topic: "safety",
-    articles: [17, 25, 44, 45, 46],
-    title: {
-      rw: "Guhindura icyerekezo",
-      en: "Turning and changing direction",
-      fr: "Tourner et changer de direction"
-    },
+    articles: [17, 25, 44, 45],
+    title: { rw: "Guhindura icyerekezo", en: "Turning and changing direction", fr: "Tourner et changer de direction" },
     lede: {
       rw: "Reba, erekena, gabanya umuvuduko — hanyuma uhindure. Kandi reka abandi bahite.",
       en: "Look, signal, slow down — then turn. And let others go first.",
       fr: "Regardez, signalez, ralentissez — puis tournez. Et laissez passer."
     },
-    sections: [
+    blocks: [
       {
-        h: "Erekana mbere",
-        p: "Mbere yo guhindura icyerekezo, hindura umuvuduko, reba mu ndorerwamo, werekane hakiri kare kandi ufashe umwanya ukwiye (ingingo ya 17 na 44)."
+        id: "signal",
+        t: "Erekana mbere",
+        law: "Ingingo ya 17 na 44: mbere yo guhindura icyerekezo, hindura umuvuduko, reba mu ndorerwamo, werekane hakiri kare kandi ufashe umwanya ukwiye.",
+        do: "Erekana nibura m 30 mbere y'aho uhindukira.",
+        ex: "Guhindura nta kimenyetso ni ukuvuga nabi ku bandi."
       },
       {
-        h: "Aho wihagararira",
-        p: "Gukata iburyo: wegera iburyo bw'umuhanda uko bishoboka. Gukata ibumoso: wegera umurongo ugabanya umuhanda mo kabiri cyangwa ibumoso bw'igisate, utarenga umurongo w'ibyerekezo bindi (ingingo ya 25)."
+        id: "position",
+        t: "Aho wihagararira",
+        law: "Ingingo ya 25: gukata iburyo, wegera iburyo; gukata ibumoso, wegera umurongo ugabanya umuhanda mo kabiri cyangwa ibumoso bw'igisate.",
+        do: "Ntukate ibumoso utabanje kureba mu ndorerwamo.",
+        ex: "Gukata ibumoso uva ku ruhande rw'iburyo ni akaga."
       },
       {
-        h: "Reka abandi bahite",
-        p: "Iyo uhindura icyerekezo, reka abanyamaguru n'ibinyabiziga bigenda mu muhanda uvuyemo bahite. Ikimenyetso cyawe ntigishobora kubeshya: kigomba gukomeza kugaragara kugeza uko uhinduye icyerekezo birangiye (ingingo ya 45 na 46)."
+        id: "yield",
+        t: "Reka abandi bahite",
+        law: "Ingingo ya 45 na 46: ikimenyetso kiguma kugaragara kugeza uko uhinduye icyerekezo birangiye; abanyamaguru n'abagenda mu muhanda uvuyemo bahita.",
+        do: "Reka abanyamaguru n'abandi bagenda bahite mbere yo guhindura.",
+        ex: "Uhinduye iburyo: abanyamaguru bambuka babanza."
       }
     ],
     key: [
@@ -453,47 +477,46 @@ window.INZIRA_LESSONS = [
     id: "umuvuduko",
     n: 12,
     topic: "speed",
-    articles: [26, 28, 30, 31],
-    title: {
-      rw: "Umuvuduko n'intera y'umutekano",
-      en: "Speed and safe distance",
-      fr: "Vitesse et distance de sécurité"
-    },
+    articles: [26, 28, 31],
+    title: { rw: "Umuvuduko n'intera y'umutekano", en: "Speed and safe distance", fr: "Vitesse et distance de sécurité" },
     lede: {
       rw: "Imivuduko ntarengwa, n'impamvu ituma umuvuduko wemewe na wo ushobora kuba mubi.",
       en: "The legal limits, and why a legal speed can still be too fast.",
       fr: "Les limites légales, et pourquoi une vitesse légale peut rester trop rapide."
     },
-    sections: [
+    blocks: [
       {
-        h: "Hanze y'umujyi",
-        list: [
-          "80 km/h: amapikipiki n'imodoka ziremereye ≤ 3500 kg, uretse amavatiri na tagisi n'ibinyabiziga bitwara abantu hamwe.",
-          "70 km/h: amavatiri y'ifasi na tagisi ≤ 3500 kg.",
-          "60 km/h: imodoka 3500–12500 kg n'ibinyabiziga bitwara abantu hamwe.",
-          "50 km/h: ibiremereye > 12500 kg na velomoteri.",
-          "25 km/h: ibinyabiziga by'ubuhinzi n'ibindi byihariye."
-        ]
+        id: "outside",
+        t: "Hanze y'umujyi",
+        law: "Ingingo ya 28: 80 km/h ku mapikipiki n'imodoka ≤ 3500 kg; 70 ku mavatiri na tagisi ≤ 3500 kg; 60 ku 3500–12500 kg n'ibinyabiziga bitwara abantu; 50 ku biremereye > 12500 kg na velomoteri; 25 ku buhinzi n'ibindi byihariye.",
+        do: "Menya icyiciro cy'ikinyabiziga cyawe mbere yo kuvuga umuvuduko.",
+        ex: "Tagisi ≤ 3500 kg: 70 km/h, atari 80."
       },
       {
-        h: "Mu nsisiro",
-        list: [
-          "50 km/h: imodoka zigenewe gutwara abantu gusa.",
-          "40 km/h: ibindi binyabiziga byose."
-        ]
+        id: "town",
+        t: "Mu nsisiro",
+        law: "Mu nsisiro: 50 km/h ku modoka zigenewe gutwara abantu gusa, 40 km/h ku bindi binyabiziga byose.",
+        do: "Mu mujyi witegereza abanyamaguru n'inkingo kuruta umubare ku mbaho.",
+        ex: "Imodoka itwara ibintu mu mujyi: 40 km/h."
       },
       {
-        h: "Umuvuduko uhuye n'ibihe",
-        p: "N'iyo utarenze umuvuduko ntarengwa, ugomba kuwugabanya kubera ibihu, imvura, ikigoroba, abantu ku muhanda cyangwa aho utabona neza (ingingo ya 26)."
+        id: "conditions",
+        t: "Ibihu n'imvura",
+        law: "Ingingo ya 26: n'iyo utarenze umuvuduko ntarengwa, ugomba kuwugabanya bitewe n'aho ubona, imvura, ikigoroba n'abantu ku muhanda.",
+        do: "Gabanya n'iyo utarenze ntarengwa.",
+        ex: "Mu mvura nyinshi, 50 km/h ishobora kuba byinshi."
       },
       {
-        h: "Intera y'umutekano",
-        p: "Siga intera ihagije kugira ngo uhagarare nta gukoma iyo ikinyabiziga kiri imbere gihagaze gitunguranye. Ibinyabiziga biremereye cyangwa birebire bisiga umwanya munini kugira ngo abandi bashobore kubinyura (ingingo ya 31)."
+        id: "gap",
+        t: "Intera y'umutekano",
+        law: "Ingingo ya 31: siga intera ihagije kugira ngo uhagarare nta gukoma iyo ikinyabiziga kiri imbere gihagaze gitunguranye.",
+        do: "Kurikira intera y'amasegonda abiri nibura; yongere mu mvura.",
+        ex: "Mu mvura, intera y'amasegonda abiri ntihagije."
       }
     ],
     key: [
       "80 hanze y'umujyi; 50 mu nsisiro ku modoka z'abantu.",
-      "Imivuduko yihariye: tagisi 70, ibiremereye 60, velomoteri 50.",
+      "Tagisi 70, ibiremereye 60, velomoteri 50, ubuhinzi 25.",
       "Umuvuduko ugomba guhura n'ibihe, atari umubare gusa.",
       "Siga intera ihagije yo guhagarara."
     ]
@@ -502,33 +525,41 @@ window.INZIRA_LESSONS = [
     id: "guhagarara",
     n: 13,
     topic: "safety",
-    articles: [32, 34, 35, 42, 43, 76, 77, 78, 79],
-    title: {
-      rw: "Guhagarara, kubika n'amatara",
-      en: "Stopping, parking and lights",
-      fr: "Arrêt, stationnement et feux"
-    },
+    articles: [32, 34, 42, 77],
+    title: { rw: "Guhagarara, kubika n'amatara", en: "Stopping, parking and lights", fr: "Arrêt, stationnement et feux" },
     lede: {
       rw: "Aho wemera guhagarara, n'uko umurika iyo bwije.",
       en: "Where you may stop, and how you light the vehicle after dark.",
       fr: "Où s'arrêter, et comment éclairer le véhicule la nuit."
     },
-    sections: [
+    blocks: [
       {
-        h: "Aho guhagarara",
-        p: "Ikinyabiziga cyose cyangwa inyamaswa ihagaze igomba kuba mu kuboko kw'iburyo hakurikijwe aho yaganaga, uretse ku muhanda w'icyerekezo kimwe. Ntukahagarare ku mwambuko w'abanyamaguru cyangwa hafi y'umurongo ugabanya umuhanda (ingingo ya 32)."
+        id: "where",
+        t: "Aho guhagarara",
+        law: "Ingingo ya 32: ikinyabiziga cyose cyangwa inyamaswa ihagaze igomba kuba mu kuboko kw'iburyo; ntuhagarare ku mwambuko w'abanyamaguru cyangwa hafi y'umurongo ugabanya umuhanda.",
+        do: "Reba ibyapa C20 mbere yo kubika.",
+        ex: "Kubika ku mwambuko bibuza abanyamaguru kubona imodoka."
       },
       {
-        h: "Aho kubika bibujijwe",
-        p: "Ntuhagarare ahagaragazwa n'ibyapa C20 cyangwa C20b (ingingo ya 34). Iyo umuyobozi adahari, umukozi ubifitiye ububasha ashobora gukura ikinyabiziga, ariko ibyangijwe bikabarwa kuri Leta gusa iyo cyashyizweho mu buryo bunyuranyije n'amategeko (ingingo ya 35)."
+        id: "parking",
+        t: "Aho kubika bibujijwe",
+        law: "Ingingo ya 34 na 35: C20 na C20b bibuza guhagarara; umukozi ubifitiye ububasha ashobora gukura ikinyabiziga.",
+        do: "Ntubicishe aho bibujijwe n'ubwo wihutira.",
+        ex: "Imodoka ihagaze aho ibujijwe ishobora gukurwa."
       },
       {
-        h: "Amatara nijoro",
-        p: "Kuva bwije kugeza bukeye, cyangwa iyo utabona neza muri m 200, ibinyabiziga bigomba kumurika: imbere urumuri rwera cyangwa rw'umuhondo, inyuma urutukura (ingingo ya 42)."
+        id: "lights",
+        t: "Amatara nijoro",
+        law: "Ingingo ya 42: kuva bwije kugeza bukeye, cyangwa iyo utabona muri m 200, murika urumuri rwera cyangwa rw'umuhondo imbere n'urutukura inyuma.",
+        do: "Murika n'iyo ubona neza mu mujyi.",
+        ex: "Utabonye muri m 200: murika."
       },
       {
-        h: "Amaremare n'amagufi",
-        p: "Amaremare akoreshwa nijoro aho ijuru rikeye kandi nta wundi uri imbere; ntakorewe mu mujyi cyangwa iyo uhuye n'abandi. Mu gihu cyangwa mvura nyinshi, koresha amagufi (ingingo ya 77 na 78)."
+        id: "beams",
+        t: "Amaremare n'amagufi",
+        law: "Ingingo ya 77 na 78: amaremare akoreshwa aho ijuru rikeye kandi nta wundi uri imbere; mu gihu cyangwa mvura nyinshi, koresha amagufi.",
+        do: "Hindura amagufi iyo uhuye n'undi.",
+        ex: "Amaremare ku modoka iri imbere bitera iparike."
       }
     ],
     key: [
@@ -542,33 +573,41 @@ window.INZIRA_LESSONS = [
     id: "abanyamaguru",
     n: 14,
     topic: "safety",
-    articles: [14, 27, 36, 37, 38],
-    title: {
-      rw: "Abanyamaguru n'ibinyabiziga by'ubutabazi",
-      en: "Pedestrians and emergency vehicles",
-      fr: "Piétons et véhicules d'urgence"
-    },
+    articles: [14, 27, 36, 38],
+    title: { rw: "Abanyamaguru n'ubutabazi", en: "Pedestrians and emergency vehicles", fr: "Piétons et véhicules d'urgence" },
     lede: {
       rw: "M 1 ku banyamaguru, 5 km/h iyo bidashoboka, n'uburyo bwo gutanga inzira ku butabazi.",
       en: "One metre for pedestrians, 5 km/h when you cannot, and how to clear the way for emergency vehicles.",
       fr: "Un mètre pour les piétons, 5 km/h sinon, et comment laisser passer les secours."
     },
-    sections: [
+    blocks: [
       {
-        h: "Intera ya m 1",
-        p: "Iyo unyuye iruhande rw'inkomi, siga nibura m 1 hagati yawe n'abanyamaguru. Iyo bidashoboka, gabanya umuvuduko utarengeje 5 km/h (ingingo ya 14)."
+        id: "meter",
+        t: "Intera ya m 1",
+        law: "Ingingo ya 14: iyo unyuye iruhande rw'inkomi, siga nibura m 1 hagati yawe n'abanyamaguru; bidashoboka, gabanya umuvuduko utarengeje 5 km/h.",
+        do: "Gabanya cyane iyo abanyamaguru bari ku nkombe.",
+        ex: "Kunyura umunyamaguru hafi ya m 1 ni akaga."
       },
       {
-        h: "Ku mwambuko",
-        p: "Ku mwambuko w'abanyamaguru, gabanya umuvuduko kandi ureke umunyamaguru ahite; bibaye ngombwa, hagarara (ingingo ya 27)."
+        id: "crossing",
+        t: "Ku mwambuko",
+        law: "Ingingo ya 27: ku mwambuko w'abanyamaguru, gabanya umuvuduko kandi ureke umunyamaguru ahite.",
+        do: "Hagarara niba ari ngombwa.",
+        ex: "N'iyo ufite icyatsi, umunyamaguru uri ku mwambuko abanza."
       },
       {
-        h: "Ibinyabiziga by'ubutabazi",
-        p: "Ibinyabiziga by'ubutabazi bikoresha amatara y'ubururu amyatsa n'ihoni ryihariye iyo biri mu butumwa bwihutirwa. Ubibonye, bigenze ku ruhande kandi, bibaye ngombwa, hagarara (ingingo ya 36 na 37)."
+        id: "emergency",
+        t: "Ibinyabiziga by'ubutabazi",
+        law: "Ingingo ya 36 na 37: ibinyabiziga by'ubutabazi biranga amatara y'ubururu amyatsa n'ihoni ryihariye.",
+        do: "Bigenze ku ruhande, hagarara niba ari ngombwa.",
+        ex: "Ambulansi iri inyuma: ntukayikureho umwanya."
       },
       {
-        h: "Imyirongo y'abanyeshuri n'abasirikare",
-        p: "Ntukinjire mu murongo w'abasirikare cyangwa uw'abanyeshuri bayobowe n'umwarimu, kandi ntukabakureho umwanya (ingingo ya 38)."
+        id: "groups",
+        t: "Imyirongo y'abanyeshuri n'abasirikare",
+        law: "Ingingo ya 38: ntukinjire mu murongo w'abasirikare cyangwa uw'abanyeshuri bayobowe n'umwarimu, kandi ntukabakureho umwanya.",
+        do: "Tegereza urangire.",
+        ex: "Abanyeshuri bambuka mu murongo: hagarara."
       }
     ],
     key: [
@@ -582,33 +621,41 @@ window.INZIRA_LESSONS = [
     id: "inyandiko",
     n: 15,
     topic: "docs",
-    articles: [10, 11, 121, 122, 141, 142],
-    title: {
-      rw: "Inyandiko, uruhushya n'isuzuma",
-      en: "Documents, licence and inspection",
-      fr: "Documents, permis et visite technique"
-    },
+    articles: [11, 121, 141, 142],
+    title: { rw: "Inyandiko, uruhushya n'isuzuma", en: "Documents, licence and inspection", fr: "Documents, permis et visite technique" },
     lede: {
       rw: "Uruhushya, iyandikwa ry'ikinyabiziga, n'isuzuma — ibyo ugeza ku kizamini.",
       en: "Licence, vehicle registration and inspection — what the exam expects you to carry.",
       fr: "Permis, carte grise et visite technique — ce que l'examen attend de vous."
     },
-    sections: [
+    blocks: [
       {
-        h: "Uruhushya rwo gutwara",
-        p: "Uruhushya rutangwa ku nzego zitandukanye (A, B, C, D, E, F), kandi imyaka y'ifatizo itandukanye: 18 ku A na B, 20 ku C–F (ingingo ya 11). Nta muntu uyobora ikinyabiziga nta ruhushya rukora."
+        id: "licence",
+        t: "Uruhushya rwo gutwara",
+        law: "Ingingo ya 11: uruhushya rutangwa ku nzego A–F; imyaka 18 ku A na B, 20 ku C–F.",
+        do: "Twaya uruhushya rukora gusa, kandi ruhuye n'icyiciro cy'ikinyabiziga.",
+        ex: "Uruhushya rwarangiye ntirukora."
       },
       {
-        h: "Iyandikwa ry'ikinyabiziga",
-        p: "Ikinyabiziga ntikigenda mu nzira nyabagendwa kitabanje kwandikwa mu gitabo cy'amashakiro, gisabwe na nyiracyo (ingingo ya 121 na 122). Ikarita iranga ikinyabiziga igomba kuba iri mu kinyabiziga."
+        id: "registration",
+        t: "Iyandikwa ry'ikinyabiziga",
+        law: "Ingingo ya 121 na 122: ikinyabiziga ntikigenda kitabanje kwandikwa mu gitabo cy'amashakiro, kandi kigomba kuba gifite ikarita.",
+        do: "Tunga ikarita y'ikinyabiziga mu modoka.",
+        ex: "Ikarita itari mu modoka ni ikosa."
       },
       {
-        h: "Isuzuma ry'ikinyabiziga",
-        p: "Isuzuma ni itegeko guhera ku myaka ibiri ikinyabiziga kimaze mu muhanda. Ibinyabiziga bitwara abagenzi, ibiremereye > 3,5 t n'iby'ibigo byigisha gutwara bisuzumwa buri mezi atandatu; ibindi buri mwaka (ingingo ya 141 na 142)."
+        id: "inspection",
+        t: "Isuzuma ry'ikinyabiziga",
+        law: "Ingingo ya 141 na 142: isuzuma ni itegeko guhera ku myaka ibiri; buri mezi 6 ku bitwara abagenzi, ibiremereye > 3,5 t n'iby'ibigo byigisha gutwara; buri mwaka ku bindi.",
+        do: "Menya itariki y'isuzuma ryawe ntuyirenze.",
+        ex: "Imodoka itwara abagenzi: buri mezi 6."
       },
       {
-        h: "Ibyo ugeza ku kizamini",
-        p: "Ujya ku kizamini uzane ibyangombwa bisabwa (urugero indangamuntu), kandi wige ibyapa n'amategeko. Inzira ntitanga uruhushya: uruhushya rutangwa n'ubuyobozi bubifitiye ububasha."
+        id: "exam",
+        t: "Ibyo ugeza ku kizamini",
+        law: "Uruhushya rutangwa n'ubuyobozi bubifitiye ububasha, atari ikigo cyigisha.",
+        do: "Zana indangamuntu n'ibyangombwa bisabwa.",
+        ex: "Inzira ntitanga uruhushya: ikwigisha gusa."
       }
     ],
     key: [

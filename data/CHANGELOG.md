@@ -1,5 +1,24 @@
 # Content changelog
 
+## 2026-12-02 — v0.17.0-pilot (learning loop + UI foundation)
+- **Lessons rewritten** as 15 short paths of 3–4 blocks. Each block has three
+  parts: *Icyo itegeko rivuga* (the rule), *Icyo ukora* (what you do), *Urugero*
+  (an example). Blocks carry stable ids and anchors.
+- **Wrong answers now teach.** The answer panel shows the correct option, the
+  topic rule and the article, plus a button that opens the block explaining the
+  mistake. Hand-written rules (`data/rules.js`) win; `data/rulemap.js`, generated
+  by `tools/build_rulemap.py`, picks the lesson when no rule matches. A
+  generated guess never claims to be the exact block.
+- **Mock review** links every wrong item to its explanation.
+- **Lucide icons** vendored in `data/icons.js` (37 icons, ISC), replacing the
+  hand-drawn paths in the tab bar, top bar and home.
+- **Themes**: Auto / Light / Dark in Settings, applied before first paint.
+- **Home** now leads with one next action (first mock, weak topic, or next
+  lesson), then readiness, the learning path, and the unlock card.
+- **Free tier tightened**: 10 questions (6 with pictures), 2 lessons, 10 sign
+  cards, 1 mock; the picture drill and the exam sign catalogue are paid.
+- Service-worker cache `inzira-v30`.
+
 ## 2026-12-02 — v0.16.2-pilot (SMS verifier, deployment, docs)
 - **Payments are live**: migration applied, `metm2992@gmail.com` promoted to
   `role = 'admin'`, QA account removed, 13/13 live checks passed (own-row insert,

@@ -24,6 +24,15 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
+<script>
+/* Apply the saved theme before the first paint, so there is no flash. */
+try {
+  var t = JSON.parse(localStorage.getItem("inzira.v1") || "{}").theme || "auto";
+  document.documentElement.setAttribute("data-theme", t);
+} catch (e) {
+  document.documentElement.setAttribute("data-theme", "auto");
+}
+</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -39,7 +48,7 @@
       </div>
     </div>
     <div class="top-actions">
-      <button class="icon-btn" id="accountBtn" aria-label="Konti">👤</button>
+      <button class="icon-btn" id="accountBtn" aria-label="Konti"><span data-ico="user" data-size="20"></span></button>
       <button class="icon-btn" id="langBtn" aria-label="Hindura ururimi">RW</button>
     </div>
   </header>
@@ -48,19 +57,19 @@
 
   <nav class="tabbar" aria-label="Ibice by'porogaramu">
     <button data-nav="home" class="tab active">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>
+      <span class="tab-ico" data-ico="home" data-size="22"></span>
       <span>Ahabanza</span>
     </button>
     <button data-nav="practice" class="tab">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v3H4zM4 11h16v3H4zM4 17h10v3H4z" fill="currentColor"/></svg>
+      <span class="tab-ico" data-ico="book-open" data-size="22"></span>
       <span>Kwiga</span>
     </button>
     <button data-nav="signs" class="tab">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 4.5v6c0 5-3.8 8.6-9 9.5-5.2-.9-9-4.5-9-9.5v-6z" fill="currentColor"/></svg>
+      <span class="tab-ico" data-ico="map" data-size="22"></span>
       <span>Ibimenyetso</span>
     </button>
     <button data-nav="stats" class="tab">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4V10H4zM10 20h4V4h-4zM16 20h4v-7h-4z" fill="currentColor"/></svg>
+      <span class="tab-ico" data-ico="bar-chart-3" data-size="22"></span>
       <span>Imibare</span>
     </button>
   </nav>
@@ -70,7 +79,10 @@
 
 <script src="data/cloud.config.js"></script>
 <script src="data/schools.js"></script>
+<script src="data/icons.js"></script>
 <script src="data/bank.js"></script>
+<script src="data/rules.js"></script>
+<script src="data/rulemap.js"></script>
 <script src="data/signs.js"></script>
 <script src="data/signs.bank.js"></script>
 <script src="data/lessons.js"></script>

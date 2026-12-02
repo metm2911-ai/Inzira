@@ -2,77 +2,53 @@
 
 Living document. Ordered by value, not by enthusiasm.
 
+## Done in 0.17
+
+- **UI foundation** — Lucide icons vendored, Auto/Light/Dark themes, a home that
+  leads with one next action and the learning path.
+- **Lessons rewritten** as short blocks (law → what you do → example), with
+  anchors; a wrong answer opens the block that explains it when a rule matches,
+  or the right lesson when it does not.
+- **Free tier tightened** to 10 questions, 2 lessons, 10 sign cards, 1 mock.
+
 ## In progress
 
-### 1. Professional UI
+### 1. Progressive path (Duolingo-style)
 
-The current interface works but reads as a prototype: one type scale, dense
-cards, icons drawn by hand, no first-run guidance. The goal is an app a
-17-year-old opens once and never needs explained.
+Duolingo works because of five things, and only some of them fit a driving exam:
 
-- Vendored **Lucide** icon set (ISC, no runtime dependency) replacing the
-  hand-drawn paths.
-- Theme control: **Auto / Light / Dark**, persisted, with the system default.
-- A calmer visual system: spacing scale, one accent, clearer hierarchy.
-- A first-run flow: what the exam is, what free gives you, one action.
-- Home answers "what should I do now?" with a single next action.
+| Duolingo | Transfers? | What it looks like in Inzira |
+|---|---|---|
+| One skill at a time | **Yes** | One lesson block at a time, then questions on just that block |
+| Immediate corrective feedback | **Yes** | Wrong answer → correct option + the rule + the exact block |
+| Spaced repetition | **Yes** | Missed questions return after 1, 3, 7 days |
+| A visible path with a next step | **Yes** | 15 units, locked until the previous check is passed |
+| Short sessions | **Yes** | 5-question check, 2 minutes |
+| Hearts / energy | **No** | It punishes the learner who most needs practice |
+| Leaderboards | **No** | No cohort, and it rewards speed over care |
+| Cartoon streak pressure | **Partly** | Keep the streak, never shame the learner |
 
-Design decisions and tokens: [19-design-system.md](19-design-system.md).
+Plan, in order:
 
-### 2. Lessons that teach
+1. **Unit check.** Each lesson ends with 5 questions from its topic. 4/5 marks it
+   complete and unlocks the next lesson; each miss links to the block that
+   explains it. (The data is already there: `data/rules.js`, `data/rulemap.js`.)
+2. **Review queue.** Store missed question ids with a due date; a short daily
+   review of 5 items, oldest first.
+3. **Exam simulation only unlocks at 12/20 twice**, so the mock stays the goal,
+   not the first thing a beginner meets.
 
-The 15 lessons are accurate but dense: they paraphrase the gazette in long
-paragraphs, with no example and no check. A learner reading them cannot tell what
-they are supposed to *do* at a junction.
-
-Rewrite each lesson into 4–6 short blocks:
-
-- **Icyo itegeko rivuga** — the rule, one or two sentences, article cited.
-- **Icyo ukora** — what the driver actually does, in the second person.
-- **Urugero** — one concrete situation on a Rwandan road.
-- **Icyitonderwa** — the trap the exam sets.
-
-End with three quick checks drawn from the bank for that lesson.
-
-### 3. Wrong answer → the exact rule
-
-Today a wrong answer shows the topic rule and a link to the lesson. That is not
-enough: it should open the **specific block** that explains the mistake.
-
-- Give every lesson block a stable anchor.
-- Add a small rule table: question keywords → lesson block + article.
-  It lives in `data/rules.js` so it can be edited without touching `app.js`.
-- After a wrong answer (practice *and* mock review), show the correct option, the
-  rule paragraph that governs it, the article, and a button that opens that block.
-- Fall back to the topic's first lesson when no rule matches.
+Not doing: hearts, gems, leagues, lives, timed pressure.
 
 ## Next
 
-### 4. Tighten the free tier
-
-The free plan currently gives 60 questions (24 with pictures), the whole sign
-library, all 15 lessons and one mock. That is enough to pass without paying.
-
-Proposal, pending a decision:
-
-| | Free | Paid |
-|---|---|---|
-| Questions | 25 (12 with pictures) | 394 |
-| Mock exams | 1 | unlimited |
-| Lessons | 3 | 15 |
-| Sign cards | 10 | 69 |
-| Picture drill | no | yes |
-
-The free tier must still show the product honestly: one full mock and three
-lessons are enough to prove the value.
-
-### 5. Sign-in quality
+### 2. Sign-in quality
 
 - Google sign-in.
 - Password reset by email.
 - Confirm the phone/email format at sign-up.
 
-### 6. Server-side gating (only if worth it)
+### 3. Server-side gating (only if worth it)
 
 The client-side gate ships the full bank to everyone. Real gating means serving
 questions per entitlement: a small function that returns the bank for a paid

@@ -145,13 +145,17 @@ The onboarding is a screen in `app.js`, not a separate file, so it works offline
 
 ## 10. Gap between this document and the app
 
-| Area | Now | Target |
+| Area | Before | Now |
 |---|---|---|
-| Icons | hand-drawn inline SVG | vendored Lucide set |
-| Themes | follows the OS only | Auto / Light / Dark |
-| Bottom bar | 4 items, no Settings | same, Settings moved to top bar |
-| Onboarding | none | 3 skippable screens |
-| Home | hero + ring + 4 quick actions | one next action + ring + continue |
-| Lessons | one long scroll | blocks with anchors |
-| Wrong answer | topic rule + lesson link | exact block + article |
-| Type scale | roughly applied | tokens used everywhere |
+| Icons | hand-drawn inline SVG | **vendored Lucide set** (37 icons) |
+| Themes | followed the OS only | **Auto / Light / Dark** in Settings |
+| Bottom bar | 4 items, Settings on Home | same, Settings via the home tile |
+| Onboarding | none | still none — next |
+| Home | hero + ring + 4 tiles | **one next action**, ring, path, tiles |
+| Lessons | one long scroll | **blocks: law / you do / example, anchored** |
+| Wrong answer | topic rule + lesson link | **topic rule + exact block when a rule matches** |
+| Free tier | 60 questions, all lessons | 10 questions, 2 lessons, 10 signs |
+
+Still to do: the first-run tour, a five-question check that unlocks the next
+lesson, and a full pass over the remaining screens (settings, result, pay) with
+the new tokens.
