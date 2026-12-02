@@ -324,14 +324,72 @@ button { cursor: pointer; border: 0; background: none; }
   padding: 12px; text-align: left; box-shadow: var(--shadow);
   display: flex; flex-direction: column; gap: 8px;
 }
-.sign-card .sig { width: 100%; aspect-ratio: 1; display: grid; place-items: center; background: #f2f4f7; border-radius: 12px; padding: 12px; }
+.sign-card .sig { width: 100%; aspect-ratio: 1; display: grid; place-items: center; background: #f2f4f7; border-radius: 12px; padding: 12px; overflow: hidden; }
 .sign-card .sig svg { width: 100%; height: 100%; }
+.sign-card .sig img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .sign-card strong { font-size: 13px; line-height: 1.25; }
 .sign-card span { font-size: 11px; color: var(--muted); }
-.sign-detail .big { width: 150px; height: 150px; margin: 0 auto 14px; display: grid; place-items: center; background: #f2f4f7; border-radius: 18px; padding: 18px; }
+.sign-detail .big { width: 190px; height: 190px; margin: 0 auto 14px; display: grid; place-items: center; background: #f2f4f7; border-radius: 18px; padding: 14px; }
 .sign-detail .big svg { width: 100%; height: 100%; }
+.sign-detail .big img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 10px; }
 .sign-detail h2 { margin: 0 0 4px; font-size: 22px; text-align: center; }
 .sign-detail .type { text-align: center; color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+
+/* ---------- segmented control ---------- */
+.seg {
+  display: flex; gap: 4px; padding: 4px; margin: 4px 0 16px;
+  background: var(--line); border-radius: 14px;
+}
+.seg-btn {
+  flex: 1; min-height: 40px; padding: 8px 10px; border-radius: 10px;
+  font-size: 13px; font-weight: 650; color: var(--muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.seg-btn.active { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(15,34,51,.12); }
+
+/* ---------- chips ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  padding: 6px 11px; border-radius: 99px; font-size: 12px; font-weight: 600;
+  background: var(--card); border: 1px solid var(--line); color: var(--muted);
+}
+.chip.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+/* ---------- lessons ---------- */
+.lesson-list { display: grid; gap: 10px; }
+.lesson-item {
+  display: flex; gap: 12px; align-items: flex-start; text-align: left;
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  padding: 14px; box-shadow: var(--shadow);
+}
+.lesson-item.read { border-color: color-mix(in srgb, var(--ok) 35%, var(--line)); }
+.lesson-item .lnum {
+  flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 13px; font-weight: 700;
+  background: color-mix(in srgb, var(--brand) 10%, var(--card)); color: var(--brand);
+}
+.lesson-item.read .lnum { background: var(--ok-soft); color: var(--ok); }
+.lesson-item .lbody { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.lesson-item .lbody strong { font-size: 15px; line-height: 1.3; }
+
+.lesson-title { font-size: 25px; line-height: 1.2; letter-spacing: -.5px; margin: 6px 0 6px; }
+.lesson-body { font-size: 15px; line-height: 1.65; }
+.lesson-sec + .lesson-sec { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.lesson-sec h3 { margin: 0 0 6px; font-size: 16px; letter-spacing: -.2px; }
+.lesson-sec p { margin: 0; }
+.lesson-sec ul { margin: 6px 0 0; padding-left: 20px; }
+.lesson-sec li + li { margin-top: 6px; }
+
+.keybox { background: var(--warn-soft); border-color: transparent; }
+.keybox > .tiny { color: #8a6d00; margin-bottom: 6px; }
+@media (prefers-color-scheme: dark) { .keybox > .tiny { color: #f2c94c; } }
+.keybox ul { margin: 0; padding-left: 20px; font-size: 14px; }
+.keybox li + li { margin-top: 6px; }
+
+/* ---------- answer panel ---------- */
+.ansline { margin: 6px 0 8px; padding: 8px 10px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); }
+.explain p { margin: 0; }
+.explain .src { margin-top: 8px; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
 
 /* ---------- stats ---------- */
 .stat-list { display: grid; gap: 1px; background: var(--line); border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }

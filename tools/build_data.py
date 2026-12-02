@@ -257,7 +257,7 @@ def main():
         used_ids.add(q["id"])
 
     payload = {
-        "version": "0.14.1-pilot",
+        "version": "0.15.0-pilot",
         "updated": date.today().isoformat(),
         "language": "rw",
         "count": len(questions),

@@ -1,7 +1,7 @@
 /* Inzira service worker - offline first.
  * Bump CACHE when you change any file in CORE or the question bank/images.
  */
-const CACHE = "inzira-v24";
+const CACHE = "inzira-v25";
 const CORE = [
   "./",
   "index.html",
@@ -14,6 +14,8 @@ const CORE = [
   "data/schools.js",
   "data/bank.js",
   "data/signs.js",
+  "data/signs.bank.js",
+  "data/lessons.js",
   "data/precache.js",
   "assets/icon.svg",
   "assets/icon-192.png",

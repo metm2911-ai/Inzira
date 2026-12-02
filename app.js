@@ -6,6 +6,7 @@
 
   const BANK = (window.INZIRA_BANK && window.INZIRA_BANK.questions) || [];
   const SIGNS = window.SIGNS || {};
+  const LESSONS = window.INZIRA_LESSONS || [];
   const SCHOOLS = window.INZIRA_SCHOOLS || {};
   const STORE = "inzira.v1";
   const EXAM_SIZE = 20;
@@ -76,7 +77,15 @@
       startNow: "Tangira", topicAll: "Byose",
       lastExam: "Ikizamini giheruka", noExam: "Nta kizamini kirakorwa",
       needMore: "Kora ibizamini byinshi kugira ngo ubone ishusho nyayo.",
-      weekGoal: "Intego y'iki cyumweru"
+      weekGoal: "Intego y'iki cyumweru",
+      lessons: "Amasomo", lessonsSub: "Soma itegeko, ntukore gusa ibibazo.",
+      lesson: "Isomo", lessonsRead: "Amasomo yasomye", articles: "Ingingo z'itegeko",
+      keyPoints: "Ibyo wibuka", practiceTopic: "Kora ibibazo kuri iyi ngingo",
+      nextLesson: "Isomo rikurikira", prevLesson: "Isomo ribanza",
+      contentRw: "Ibisobanuro biri mu Kinyarwanda.",
+      signsCurated: "Amasomo y'ibyapa", signsExam: "Ibyapa by'ikizamini",
+      correctAnswer: "Igisubizo cy'ukuri", readLesson: "Soma isomo",
+      lessonsProgress: "wasomye", backLessons: "Amasomo"
     },
     en: {
       tagline: "Learn the rules. Pass the test.",
@@ -140,7 +149,15 @@
       startNow: "Start", topicAll: "All",
       lastExam: "Last mock", noExam: "No mock yet",
       needMore: "Take a few more mocks to get a reliable picture.",
-      weekGoal: "This week's goal"
+      weekGoal: "This week's goal",
+      lessons: "Lessons", lessonsSub: "Read the law, not just the questions.",
+      lesson: "Lesson", lessonsRead: "Lessons read", articles: "Law articles",
+      keyPoints: "Key points", practiceTopic: "Practise this topic",
+      nextLesson: "Next lesson", prevLesson: "Previous lesson",
+      contentRw: "Lesson text is in Kinyarwanda.",
+      signsCurated: "Teaching cards", signsExam: "Exam signs",
+      correctAnswer: "Correct answer", readLesson: "Read the lesson",
+      lessonsProgress: "read", backLessons: "Lessons"
     },
     fr: {
       tagline: "Apprenez le code. Réussissez l'examen.",
@@ -204,7 +221,15 @@
       startNow: "Commencer", topicAll: "Tout",
       lastExam: "Dernier examen", noExam: "Aucun examen",
       needMore: "Faites encore quelques examens pour une vision fiable.",
-      weekGoal: "Objectif de la semaine"
+      weekGoal: "Objectif de la semaine",
+      lessons: "Leçons", lessonsSub: "Lisez la loi, pas seulement les questions.",
+      lesson: "Leçon", lessonsRead: "Leçons lues", articles: "Articles de loi",
+      keyPoints: "À retenir", practiceTopic: "S'entraîner sur ce thème",
+      nextLesson: "Leçon suivante", prevLesson: "Leçon précédente",
+      contentRw: "Le texte de la leçon est en kinyarwanda.",
+      signsCurated: "Fiches", signsExam: "Panneaux de l'examen",
+      correctAnswer: "Bonne réponse", readLesson: "Lire la leçon",
+      lessonsProgress: "lues", backLessons: "Leçons"
     }
   };
 
@@ -217,38 +242,64 @@
     docs:     { rw: "Inyandiko", en: "Documents", fr: "Documents", icon: "doc" }
   };
 
+  /* Topic rules quoted from the Official Gazette (Livre du Maître — Code de la
+   * Route). `art` is the article the rule comes from, so the answer panel can
+   * show the source instead of an invented explanation. The bank has no
+   * per-question explanations; this is the honest fallback. */
   const GUIDE = {
     signs: {
-      rw: "Ibyapa bigenda mu nzego: mpandeshatu y'umuhondo = iburira; uruziga rutukura = kubuza; uruziga rw'ubururu = itegeko; mpandeshatu ihinduranyije = tanga inzira. Ibarwa ry'ibyapa ni ryo shingiro ry'ikizamini.",
-      en: "Signs come in families: yellow triangle = warning; red circle = prohibition; blue circle = mandatory; inverted triangle = give way. Sign recognition is the backbone of the exam.",
-      fr: "Les panneaux ont des familles : triangle jaune = danger ; cercle rouge = interdiction ; cercle bleu = obligation ; triangle inversé = cédez le passage."
+      art: "91–93",
+      rw: "Ibyapa bigira amoko atatu: A iburira (mpandeshatu itukura, ubuso bwera), B ibuza cyangwa itegeka (uruziga rutukura cyangwa rw'ubururu), C iyobora. Icyapa kiburira nticyibuza urugendo: kikumenyesha icyago kandi kikutegeka kwitonda.",
+      en: "Signs fall into three families: A warning (red triangle, white face), B prohibition or mandatory (red or blue circle), C information. A warning sign does not forbid the road: it warns and demands care.",
+      fr: "Trois familles : A danger (triangle rouge, fond blanc), B interdiction ou obligation (cercle rouge ou bleu), C information. Un panneau de danger n'interdit pas la route : il avertit et impose la prudence."
     },
     priority: {
-      rw: "Urukurikirane rw'uburenganzira: umukozi wa polisi > amatara > ibyapa > ibimenyetso byo mu muhanda. Ahatari ikimenyetso, tanga inzira iburyo. Mu nkomane izenguruka, tanga inzira abasanzwe bazenguruka.",
-      en: "Priority order: police officer > traffic lights > signs > road markings. With no signs, give way to the right. At a roundabout, give way to traffic already circulating.",
-      fr: "Ordre de priorité : agent > feux > panneaux > marquages. Sans signalisation, priorité à droite. Au rond-point, cédez le passage aux véhicules engagés."
+      art: "15, 16, 27",
+      rw: "Ahatari ibyapa cyangwa amatara, tanga inzira ibinyabiziga biturutse iburyo. Uva mu kayira cyangwa mu nzira y'igitaka utanga inzira. Mu kizenguruka, tanga inzira abamaze kwinjiramo. Ku mwambuko w'abanyamaguru, umunyamaguru abanza.",
+      en: "With no signs or lights, give way to traffic from the right. Coming off a track or dirt road, you give way. At a roundabout, give way to traffic already circulating. At a pedestrian crossing, pedestrians go first.",
+      fr: "Sans panneaux ni feux, priorité à droite. En sortant d'un chemin de terre, vous cédez. Au rond-point, cédez aux véhicules engagés. Au passage piétons, le piéton passe d'abord."
     },
     speed: {
-      rw: "Mu mujyi 60 km/h; hanze y'umujyi 80 km/h; ibinyabiziga bitwara abantu n'ibintu 60 km/h. Icyapa kigabanya umuvuduko kigomba kwubahirizwa kugeza aho kirangirira. Mu mvura, gabanya umuvuduko.",
-      en: "Built-up areas 60 km/h; outside 80 km/h; public transport and goods vehicles 60 km/h. Obey lower posted limits until they end. Slow down in rain.",
-      fr: "Agglomération 60 km/h ; hors agglomération 80 km/h ; transport public et marchandises 60 km/h. Respectez les limites plus basses. Ralentissez sous la pluie."
+      art: "26, 28, 31",
+      rw: "Hanze y'umujyi: 80 km/h ku mapikipiki n'imodoka ≤ 3500 kg; 70 ku mavatiri na tagisi ≤ 3500 kg; 60 ku modoka 3500–12500 kg n'izitwara abantu hamwe; 50 ku biremereye > 12500 kg na velomoteri; 25 ku buhinzi n'ibindi byihariye. Mu nsisiro: 50 ku modoka z'abantu, 40 ku bindi. Umuvuduko ugomba kandi guhura n'ibihe n'aho ubona.",
+      en: "Outside built-up areas: 80 km/h for motorcycles and cars ≤ 3500 kg; 70 for taxis ≤ 3500 kg; 60 for 3500–12500 kg and public transport; 50 for over 12500 kg and mopeds; 25 for agricultural and special vehicles. In built-up areas: 50 for passenger cars, 40 for everything else. The limit is also capped by conditions and visibility.",
+      fr: "Hors agglomération : 80 km/h pour motos et voitures ≤ 3500 kg ; 70 pour taxis ≤ 3500 kg ; 60 pour 3500–12500 kg et transport public ; 50 au-delà de 12500 kg et cyclomoteurs ; 25 pour agricole et spécial. En agglomération : 50 pour voitures de tourisme, 40 pour les autres. La vitesse doit aussi s'adapter aux conditions."
     },
     lights: {
-      rw: "Mu mujyi no mu bantu koresha amatara y'amagufi (dipped). Amaremare (main beam) gusa ahatari abandi. Mu gihu cyangwa mvura ikaze, amagufi. Amatara y'urutoki (hazard) ni ayo kumenyesha panne gusa.",
-      en: "Use dipped headlights in town and around other traffic. Main beam only when alone on the road. In fog or heavy rain, use dipped lights. Hazard lights are for breakdowns only.",
-      fr: "Feux de croisement en ville et avec du trafic. Feux de route seulement seul sur la route. Brouillard ou forte pluie : feux de croisement. Feux de détresse : panne uniquement."
+      art: "42, 76–79, 104–107",
+      rw: "Kuva bwije kugeza bukeye, cyangwa iyo utabona muri m 200, koresha urumuri rwera cyangwa rw'umuhondo imbere n'urutukura inyuma. Mu mujyi no iyo uhuye n'abandi, koresha amagufi; amaremare gusa aho ijuru rikeye kandi nta wundi uri imbere. Ku matara: itukura = hagarara, umuhondo = witegure, icyatsi = komeza. Umuhondo umyatsa ni ukwitonda gusa.",
+      en: "From dusk to dawn, or when you cannot see 200 m, show white or yellow light in front and red behind. In town and around other traffic use dipped beams; main beam only when the road is clear. Lights: red = stop, amber = prepare, green = go. Flashing amber only means caution.",
+      fr: "Du crépuscule à l'aube, ou si vous ne voyez pas à 200 m : feu blanc ou jaune devant, rouge derrière. En ville et avec du trafic, feux de croisement ; feux de route seulement si la voie est libre. Feux : rouge = arrêt, orange = préparez-vous, vert = passez. Orange clignotant = prudence seulement."
     },
     safety: {
-      rw: "Umukandara kuri bose, nta telefone mu ntoki, nta alcohol mbere yo gutwara, hagarara uruhuke iyo unaniwe, tanga inzira ku banyamaguru n'ibinyabiziga by'ubutabazi. Intera y'umutekano: amasegonda 2.",
-      en: "Seat belts for everyone, no hand-held phone, zero alcohol before driving, stop and rest when tired, give way to pedestrians and emergency vehicles. Following distance: 2 seconds.",
-      fr: "Ceinture pour tous, pas de téléphone en main, zéro alcool, arrêtez-vous si fatigué, cédez aux piétons et véhicules d'urgence. Distance de sécurité : 2 secondes."
+      art: "10, 14, 26, 27, 36–38",
+      rw: "Umuyobozi agomba kugenga ikinyabiziga igihe cyose. Siga nibura m 1 ku banyamaguru; iyo bidashoboka, gabanya umuvuduko utarengeje 5 km/h. Ku mwambuko, umunyamaguru abanza. Ibinyabiziga by'ubutabazi biranga amatara y'ubururu n'ihoni: bigenze ku ruhande, hagarara niba ari ngombwa.",
+      en: "The driver must stay in control at all times. Leave at least 1 m when passing pedestrians; if you cannot, slow to 5 km/h or less. At a crossing, pedestrians go first. Emergency vehicles show blue flashing lights and a siren: move aside and stop if needed.",
+      fr: "Le conducteur doit garder la maîtrise en permanence. Laissez au moins 1 m en croisant des piétons ; sinon, ralentissez à 5 km/h maximum. Au passage piétons, le piéton passe d'abord. Véhicules d'urgence (bleu clignotant + sirène) : serrez et arrêtez-vous si nécessaire."
     },
     docs: {
-      rw: "Ugomba kugira: uruhushya rw'ubushoferi rukora, ikarita y'ikinyabiziga, icyemezo cy'isuzuma (visite technique), n'ubwishingizi. Uruhushya provisoire rusaba umuherekeza n'ikimenyetso cy'auto-école.",
-      en: "Carry: valid licence, vehicle registration, roadworthiness certificate and insurance. A provisional licence requires a supervisor and learner markings.",
-      fr: "Ayez : permis valide, carte grise, certificat de visite technique et assurance. Le permis provisoire exige un accompagnateur et le signe auto-école."
+      art: "11, 121, 122, 141, 142",
+      rw: "Uruhushya rutangwa ku nzego A–F: imyaka 18 ku A na B, 20 ku C–F. Ikinyabiziga kigomba kwandikwa mu gitabo cy'amashakiro kandi kigire ikarita. Isuzuma ni itegeko guhera ku myaka ibiri: buri mezi 6 ku bitwara abagenzi, ibiremereye > 3,5 t n'iby'ibigo byigisha gutwara; buri mwaka ku bindi.",
+      en: "Licences run from category A to F: 18 years for A and B, 20 for C–F. A vehicle must be registered and carry its card. Inspection is compulsory from two years old: every 6 months for public transport, over 3.5 t and driving schools; yearly for the rest.",
+      fr: "Permis des catégories A à F : 18 ans pour A et B, 20 pour C–F. Le véhicule doit être immatriculé et avoir sa carte. Visite technique obligatoire dès 2 ans : tous les 6 mois pour transport public, plus de 3,5 t et auto-écoles ; annuelle sinon."
     }
   };
+
+  /* First lesson that covers each topic, so an answer can point to reading. */
+  function lessonForTopic(topic) {
+    for (let i = 0; i < LESSONS.length; i++) {
+      if (LESSONS[i].topic === topic) return LESSONS[i];
+    }
+    return null;
+  }
+
+  function signForQuestion(id) {
+    const keys = Object.keys(SIGNS);
+    for (let i = 0; i < keys.length; i++) {
+      if (SIGNS[keys[i]].ref === id) return keys[i];
+    }
+    return null;
+  }
 
   /* --------------------------------------------------------------- storage */
   function defaults() {
@@ -263,7 +314,8 @@
       lastActive: null,
       topics: {},
       exams: [],
-      seen: {}
+      seen: {},
+      lessons: {}
     };
   }
 
@@ -361,6 +413,17 @@
     return t0 ? (t0[state.lang] || t0.rw) : key;
   }
 
+  // One place that changes the UI language, so the <html lang> attribute, the
+  // top-bar button and the tagline never drift out of sync.
+  function setLang(lang) {
+    state.lang = lang;
+    save();
+    $("#langBtn").textContent = lang.toUpperCase();
+    $("#brandSub").textContent = t("tagline");
+    document.documentElement.lang = lang;
+    render();
+  }
+
   function shuffle(arr) {
     const a = arr.slice();
     for (let i = a.length - 1; i > 0; i--) {
@@ -451,6 +514,10 @@
   let exam = null;      // live exam
   let practice = null;  // live practice session
   let autoSchoolName = null; // set when ?school= unlock succeeds, for the welcome toast
+  let learnTab = "questions"; // "questions" | "lessons"
+  let activeLesson = null;
+  let signTab = "cards";      // "cards" (20 teaching cards) | "exam" (exam pictures)
+  let signFamily = "all";     // filter inside the exam tab
 
   function nav(screen) {
     if (exam && screen !== "exam") {
@@ -477,6 +544,7 @@
     if (current === "exam") return renderExam();
     if (current === "result") return renderResult();
     if (current === "sign") return renderSignDetail();
+    if (current === "lesson") return renderLesson();
     if (current === "account") return renderAuth();
     renderHome();
   }
@@ -816,7 +884,15 @@
   }
 
   /* -------------------------------------------------------------- practice */
+  function learnTabs() {
+    return `<div class="seg" role="tablist" aria-label="${esc(t("practice"))}">
+      <button class="seg-btn ${learnTab === "questions" ? "active" : ""}" data-learn="questions" role="tab" aria-selected="${learnTab === "questions"}">${esc(t("practice"))}</button>
+      <button class="seg-btn ${learnTab === "lessons" ? "active" : ""}" data-learn="lessons" role="tab" aria-selected="${learnTab === "lessons"}">${esc(t("lessons"))} · ${LESSONS.length}</button>
+    </div>`;
+  }
+
   function renderPracticePicker() {
+    if (learnTab === "lessons") return renderLessons();
     const keys = Object.keys(TOPICS);
     const weak = weakTopics();
     const recommended = weak.length ? weak[0].key : null;
@@ -825,6 +901,7 @@
     const poolCount = (k) => pool.filter((q) => q.t === k).length;
 
     view.innerHTML = `
+      ${learnTabs()}
       <div class="screen-head">
         <h1>${esc(t("practice"))}</h1>
         <p>${esc(t("practiceSub"))}</p>
@@ -863,6 +940,98 @@
         ${esc(t("imageDrill"))} (${pool.filter((q) => q.img).length})
       </button>
       <button class="btn btn-ghost" style="margin-top:10px" data-topic="all">${esc(t("allTopics"))} (${pool.length})</button>`;
+  }
+
+  function lessonRead(id) {
+    return !!(state.lessons && state.lessons[id]);
+  }
+
+  function renderLessons() {
+    const readCount = LESSONS.filter((l) => lessonRead(l.id)).length;
+    const pct = LESSONS.length ? Math.round((readCount / LESSONS.length) * 100) : 0;
+
+    view.innerHTML = `
+      ${learnTabs()}
+      <div class="screen-head">
+        <h1>${esc(t("lessons"))}</h1>
+        <p>${esc(t("lessonsSub"))}</p>
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <div class="row-between">
+          <span class="tiny muted bold" style="text-transform:uppercase;letter-spacing:.08em">${esc(t("lessonsRead"))}</span>
+          <span class="bold">${readCount}/${LESSONS.length}</span>
+        </div>
+        <div class="progress" style="margin-top:10px"><i style="width:${pct}%"></i></div>
+      </div>
+
+      <div class="lesson-list">
+        ${LESSONS.map((l) => `
+          <button class="lesson-item${lessonRead(l.id) ? " read" : ""}" data-lesson="${esc(l.id)}">
+            <span class="lnum">${lessonRead(l.id) ? "✓" : l.n}</span>
+            <span class="lbody">
+              <strong>${esc(l.title[state.lang] || l.title.rw)}</strong>
+              <span class="small muted">${esc(l.lede[state.lang] || l.lede.rw)}</span>
+              <span class="tiny muted">${esc(t("articles"))}: ${l.articles.join(", ")}</span>
+            </span>
+          </button>`).join("")}
+      </div>`;
+  }
+
+  function openLesson(id) {
+    const lesson = LESSONS.find((l) => l.id === id);
+    if (!lesson) return nav("practice");
+    activeLesson = id;
+    if (!state.lessons) state.lessons = {};
+    state.lessons[id] = Date.now();
+    save();
+    current = "lesson";
+    render();
+    window.scrollTo({ top: 0 });
+  }
+
+  function renderLesson() {
+    const l = LESSONS.find((x) => x.id === activeLesson);
+    if (!l) return nav("practice");
+    const i = LESSONS.indexOf(l);
+    const prev = LESSONS[i - 1];
+    const next = LESSONS[i + 1];
+    const hasTopic = !!TOPICS[l.topic];
+
+    view.innerHTML = `
+      <div class="stack">
+        <button class="btn btn-sm btn-ghost" style="width:auto" data-act="back-lessons">← ${esc(t("backLessons"))}</button>
+
+        <div>
+          <div class="tiny muted bold" style="text-transform:uppercase;letter-spacing:.08em">${esc(t("lesson"))} ${l.n} · ${esc(topicName(l.topic))}</div>
+          <h1 class="lesson-title">${esc(l.title[state.lang] || l.title.rw)}</h1>
+          <p class="muted" style="margin:0">${esc(l.lede[state.lang] || l.lede.rw)}</p>
+          <div class="chips" style="margin-top:10px">
+            ${l.articles.map((a) => `<span class="chip">Ingingo ${a}</span>`).join("")}
+          </div>
+        </div>
+
+        <div class="card lesson-body">
+          ${l.sections.map((s) => `
+            <div class="lesson-sec">
+              <h3>${esc(s.h)}</h3>
+              ${s.p ? `<p>${esc(s.p)}</p>` : ""}
+              ${s.list ? `<ul>${s.list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+            </div>`).join("")}
+        </div>
+
+        <div class="card keybox">
+          <div class="tiny bold" style="text-transform:uppercase;letter-spacing:.08em">${esc(t("keyPoints"))}</div>
+          <ul>${l.key.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        </div>
+
+        ${hasTopic ? `<button class="btn btn-primary" data-act="lesson-practice" data-topic="${esc(l.topic)}">${esc(t("practiceTopic"))}</button>` : ""}
+
+        <div class="row-between">
+          ${prev ? `<button class="btn btn-sm btn-ghost" style="width:auto" data-lesson="${esc(prev.id)}">← ${esc(prev.title[state.lang] || prev.title.rw)}</button>` : "<span></span>"}
+          ${next ? `<button class="btn btn-sm btn-ghost" style="width:auto" data-lesson="${esc(next.id)}">${esc(next.title[state.lang] || next.title.rw)} →</button>` : "<span></span>"}
+        </div>
+      </div>`;
   }
 
   function startPractice(topic) {
@@ -913,13 +1082,28 @@
         }).join("")}
       </div>
 
-      ${practice.answered ? `
+      ${practice.answered ? (() => {
+        const ok = picked !== null && prepared.options[picked].correct;
+        const guide = GUIDE[q.t];
+        const right = prepared.options.filter((o) => o.correct)[0];
+        const lesson = lessonForTopic(q.t);
+        const signKey = q.img ? signForQuestion(q.id) : null;
+        return `
         <div class="explain">
-          <strong>${esc((picked !== null && prepared.options[picked].correct ? "✓ " + t("correct") : "✗ " + t("wrong")) + " · " + t("guide"))}</strong>
-          ${esc(prepared.e || (GUIDE[q.t] ? GUIDE[q.t][state.lang] || GUIDE[q.t].rw : ""))}
+          <strong>${ok ? "✓ " + esc(t("correct")) : "✗ " + esc(t("wrong"))}</strong>
+          ${ok ? "" : `<div class="ansline">
+            <span class="tiny muted bold">${esc(t("correctAnswer"))}</span>
+            <div class="bold">${esc(right ? right.text : "—")}</div>
+          </div>`}
+          <p>${esc(prepared.e || (guide ? guide[state.lang] || guide.rw : ""))}</p>
+          ${guide ? `<div class="src">${esc(t("articles"))}: ${esc(guide.art)}</div>` : ""}
+          ${lesson || signKey ? `<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">
+            ${lesson ? `<button class="btn btn-sm btn-soft" data-lesson="${esc(lesson.id)}">${esc(t("readLesson"))}</button>` : ""}
+            ${signKey ? `<button class="btn btn-sm btn-ghost" data-sign="${esc(signKey)}">${esc(t("signsTitle"))}</button>` : ""}
+          </div>` : ""}
         </div>
-        <button class="btn btn-primary" style="margin-top:14px" data-act="next-practice">${esc(t("nextQ"))}</button>
-      ` : ""}`;
+        <button class="btn btn-primary" style="margin-top:14px" data-act="next-practice">${esc(t("nextQ"))}</button>`;
+      })() : ""}`;
   }
 
   function answerPractice(i) {
@@ -950,14 +1134,46 @@
   }
 
   /* ----------------------------------------------------------------- signs */
+  const SIGN_FAMILIES = {
+    all:         { rw: "Byose", en: "All", fr: "Tous" },
+    warning:     { rw: "Iburira", en: "Warning", fr: "Danger" },
+    prohibition: { rw: "Kubuza", en: "Prohibition", fr: "Interdiction" },
+    mandatory:   { rw: "Gutegeka", en: "Mandatory", fr: "Obligation" },
+    priority:    { rw: "Uburenganzira", en: "Priority", fr: "Priorité" },
+    information: { rw: "Iyobora", en: "Information", fr: "Information" },
+    lights:      { rw: "Amatara", en: "Lights", fr: "Feux" }
+  };
+
+  function signKeys() {
+    const all = Object.keys(SIGNS);
+    return {
+      cards: all.filter((k) => !SIGNS[k].bank),
+      exam: all.filter((k) => SIGNS[k].bank)
+    };
+  }
+
   function renderSigns() {
-    const keys = Object.keys(SIGNS);
+    const groups = signKeys();
+    const keys = signTab === "exam"
+      ? groups.exam.filter((k) => signFamily === "all" || SIGNS[k].family === signFamily)
+      : groups.cards;
+
     view.innerHTML = `
+      <div class="seg" role="tablist" aria-label="${esc(t("signsTitle"))}">
+        <button class="seg-btn ${signTab === "cards" ? "active" : ""}" data-sign-tab="cards" role="tab" aria-selected="${signTab === "cards"}">${esc(t("signsCurated"))} · ${groups.cards.length}</button>
+        <button class="seg-btn ${signTab === "exam" ? "active" : ""}" data-sign-tab="exam" role="tab" aria-selected="${signTab === "exam"}">${esc(t("signsExam"))} · ${groups.exam.length}</button>
+      </div>
+
       <div class="screen-head">
         <h1>${esc(t("signsHeading"))}</h1>
         <p>${esc(t("signsHeadingSub"))}</p>
       </div>
-      <div class="sign-grid">
+
+      ${signTab === "exam" ? `<div class="chips" style="margin-bottom:14px">
+        ${Object.keys(SIGN_FAMILIES).map((f) => `<button class="chip ${signFamily === f ? "on" : ""}" data-family="${f}">${esc(SIGN_FAMILIES[f][state.lang] || SIGN_FAMILIES[f].rw)}</button>`).join("")}
+      </div>` : ""}
+
+      ${keys.length ? `<div class="sign-grid">
         ${keys.map((k) => {
           const s = SIGNS[k];
           return `
@@ -967,7 +1183,7 @@
               <span>${esc(s.type[state.lang] || s.type.rw)}</span>
             </button>`;
         }).join("")}
-      </div>`;
+      </div>` : `<div class="card center muted">${esc(t("noQuestions"))}</div>`}`;
   }
 
   let activeSign = null;
@@ -975,15 +1191,18 @@
   function renderSignDetail() {
     const s = SIGNS[activeSign];
     if (!s) return nav("signs");
+    const backTab = s.bank ? "exam" : "cards";
     view.innerHTML = `
       <div class="stack">
-        <button class="btn btn-sm btn-ghost" style="width:auto" data-act="go-signs">← ${esc(t("back"))}</button>
+        <button class="btn btn-sm btn-ghost" style="width:auto" data-act="go-signs" data-tab="${backTab}">← ${esc(t("back"))}</button>
         <div class="card sign-detail">
           <div class="big">${s.svg}</div>
           <h2>${esc(s.name[state.lang] || s.name.rw)}</h2>
-          <div class="type">${esc(s.type[state.lang] || s.type.rw)}</div>
+          <div class="type">${esc(s.type[state.lang] || s.type.rw)}${s.bank ? " · " + esc(t("signsExam")) : ""}</div>
           <div class="divider"></div>
           <p style="margin:0;font-size:15px">${esc(s.meaning[state.lang] || s.meaning.rw)}</p>
+          ${s.article ? `<div class="src" style="margin-top:12px">${esc(t("articles"))}: ${esc(s.article)}</div>` : ""}
+          ${s.ref ? `<div class="tiny muted" style="margin-top:6px">${esc(s.ref)}</div>` : ""}
         </div>
       </div>`;
   }
@@ -1349,11 +1568,7 @@
 
   $("#langBtn").addEventListener("click", () => {
     const order = ["rw", "en", "fr"];
-    state.lang = order[(order.indexOf(state.lang) + 1) % order.length];
-    save();
-    $("#langBtn").textContent = state.lang.toUpperCase();
-    $("#brandSub").textContent = t("tagline");
-    render();
+    setLang(order[(order.indexOf(state.lang) + 1) % order.length]);
   });
 
   view.addEventListener("click", (e) => {
@@ -1366,18 +1581,23 @@
     const sign = e.target.closest("[data-sign]");
     if (sign) { activeSign = sign.dataset.sign; current = "sign"; render(); window.scrollTo({ top: 0 }); return; }
 
+    const learn = e.target.closest("[data-learn]");
+    if (learn) { learnTab = learn.dataset.learn; render(); return; }
+
+    const lesson = e.target.closest("[data-lesson]");
+    if (lesson) { openLesson(lesson.dataset.lesson); return; }
+
+    const signTabBtn = e.target.closest("[data-sign-tab]");
+    if (signTabBtn) { signTab = signTabBtn.dataset.signTab; signFamily = "all"; render(); return; }
+
+    const family = e.target.closest("[data-family]");
+    if (family) { signFamily = family.dataset.family; render(); return; }
+
     const topic = e.target.closest("[data-topic]");
     if (topic) { startPractice(topic.dataset.topic); return; }
 
     const lang = e.target.closest("[data-lang]");
-    if (lang) {
-      state.lang = lang.dataset.lang;
-      save();
-      $("#langBtn").textContent = state.lang.toUpperCase();
-      $("#brandSub").textContent = t("tagline");
-      render();
-      return;
-    }
+    if (lang) { setLang(lang.dataset.lang); return; }
 
     const act = e.target.closest("[data-act]");
     if (!act) return;
@@ -1386,7 +1606,8 @@
       case "start-exam": openExamIntro(); break;
       case "begin-exam": startExam(); break;
       case "go-practice": nav("practice"); break;
-      case "go-signs": nav("signs"); break;
+      case "go-signs": if (act.dataset.tab) signTab = act.dataset.tab; nav("signs"); break;
+      case "back-lessons": nav("practice"); break;
       case "go-weak": {
         const w = weakTopics();
         if (w.length) startPractice(w[0].key);
