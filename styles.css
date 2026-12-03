@@ -1028,6 +1028,18 @@ button { cursor: pointer; border: 0; background: none; }
   .admin-thead.learner, .admin-trow.learner {
     grid-template-columns: minmax(150px, 1.3fr) 92px 122px 96px 82px 92px;
   }
+  .admin-thead.school, .admin-trow.school {
+    grid-template-columns: minmax(170px, 1.4fr) 96px 74px 92px 96px 82px 104px 34px;
+  }
+  .admin-thead.members, .admin-trow.members {
+    grid-template-columns: minmax(160px, 1.5fr) 110px 100px 120px;
+  }
+  .admin-thead.payments, .admin-trow.payments {
+    grid-template-columns: 120px minmax(140px, 1fr) 120px 100px 160px;
+  }
+  .admin-thead.reviews, .admin-trow.reviews {
+    grid-template-columns: 110px minmax(160px, 1.5fr) 100px 170px;
+  }
   .admin-trow { align-items: center; gap: 12px; }
   .acell[data-l]::before { display: none; }
   .aacts { justify-content: flex-end; }

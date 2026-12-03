@@ -2,6 +2,21 @@
 
 Living document. Ordered by value, not by enthusiasm.
 
+## Done in Phase 1 (school data foundation)
+
+- **School records, owner/instructor memberships, school payments and reviews**
+  tables with admin-only security-definer RPCs.
+- **Admin Schools tab**: list, detail, create/edit school, add/revoke staff,
+  record/decide payments, create/moderate reviews, CSV exports.
+- Payment approval updates seats/expiry/status as metadata only — no seat
+  enforcement and no learner access change.
+- Read-only RLS exposure; explicit revoke of default write grants; learners
+  cannot read or write school data.
+- Migration + rollback + `tools/phase1_school_tests.py` (26/26 in a rolled-back
+  transaction). Implementation record: `docs/24-phase1-school-foundation.md`.
+- Not in this phase: school login/dashboard, learner memberships, join/seat
+  enforcement, school-owner review submission.
+
 ## Done in 0.27 (Phase 0.5 — content separation + signed lease)
 
 - Anonymous visitors download only **20 questions, 2 lessons, 10 signs** and

@@ -1,6 +1,10 @@
-# Phase 1 — school schema design (design only)
+# Phase 1 — school schema design (design record)
 
-Status: **design only**. No school tables, dashboard or login are deployed.
+Status: **Phase 1 slice implemented in `docs/24-phase1-school-foundation.md`**.
+The full design below remains the longer-term plan; Phase 1 implements only the
+school records, owner/instructor memberships, payments, reviews and the admin
+Schools tab. Learner memberships, join/seat enforcement, school login and the
+dashboard are still deferred.
 
 ## 1. Goals
 

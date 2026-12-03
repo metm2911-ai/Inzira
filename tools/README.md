@@ -53,6 +53,19 @@ python tools/validate_links.py
   `private.lease_keys`. Do not commit either.
 - `data/lease.pub.js` is the public verification key and is safe to commit.
 
+## Phase 1 school tests
+
+```powershell
+$env:INZIRA_PG = "postgresql://..."
+python tools/phase1_school_tests.py
+python tools/phase0_security_tests.py
+python tools/phase05_security_tests.py
+```
+
+`phase1_school_tests.py` runs the school migration inside a transaction that is
+rolled back, so production is not changed. It checks RLS, admin RPCs, payment
+approval metadata, cross-school isolation and the rollback file.
+
 ## Auto-linked batches (step 1)
 
 - Sign pictures are linked from the sign catalogue (`data/signs.bank.js`) by

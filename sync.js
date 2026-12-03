@@ -194,9 +194,75 @@
     return (await api(`/rest/v1/${PROFILES}?select=*&order=created_at.desc&limit=${limit || 200}`, { headers: headers(true) })) || [];
   }
 
+  /* ------------------------------------------------------------ admin schools */
+  // Phase 1: school records, staff memberships, school payments and reviews.
+  // Every call is an admin-gated security-definer RPC.
+  async function adminSchools() {
+    if (!available()) return [];
+    return (await api(`/rest/v1/rpc/admin_schools`, { method: "POST", headers: headers(true), body: "{}" })) || [];
+  }
+  async function adminSchoolDetail(id) {
+    if (!available()) return null;
+    return api(`/rest/v1/rpc/admin_school_detail`, {
+      method: "POST", headers: headers(true), body: JSON.stringify({ p_school_id: id })
+    });
+  }
+  async function adminCreateSchool(row) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/admin_create_school`, {
+      method: "POST", headers: headers(true), body: JSON.stringify(row)
+    });
+  }
+  async function adminUpdateSchool(row) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/admin_update_school`, {
+      method: "POST", headers: headers(true), body: JSON.stringify(row)
+    });
+  }
+  async function adminUpsertSchoolMember(row) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/admin_upsert_school_member`, {
+      method: "POST", headers: headers(true), body: JSON.stringify(row)
+    });
+  }
+  async function adminRevokeSchoolMember(id) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/admin_revoke_school_member`, {
+      method: "POST", headers: headers(true), body: JSON.stringify({ p_member_id: id })
+    });
+  }
+  async function adminCreateSchoolPayment(row) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/admin_create_school_payment`, {
+      method: "POST", headers: headers(true), body: JSON.stringify(row)
+    });
+  }
+  async function adminDecideSchoolPayment(id, approve, note) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/admin_decide_school_payment`, {
+      method: "POST", headers: headers(true), body: JSON.stringify({ p_payment_id: id, p_approve: approve, p_note: note || null })
+    });
+  }
+  async function adminCreateSchoolReview(row) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/admin_create_school_review`, {
+      method: "POST", headers: headers(true), body: JSON.stringify(row)
+    });
+  }
+  async function adminDecideSchoolReview(id, status) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/admin_decide_school_review`, {
+      method: "POST", headers: headers(true), body: JSON.stringify({ p_review_id: id, p_status: status })
+    });
+  }
+
   window.INZIRA_SYNC = {
     available, pull, push, merge, loadProfile, updateProfile,
     entitlement, redeemSchoolCode,
-    submitPayment, listPayments, approvePayment, rejectPayment, listProfiles
+    submitPayment, listPayments, approvePayment, rejectPayment, listProfiles,
+    adminSchools, adminSchoolDetail, adminCreateSchool, adminUpdateSchool,
+    adminUpsertSchoolMember, adminRevokeSchoolMember,
+    adminCreateSchoolPayment, adminDecideSchoolPayment,
+    adminCreateSchoolReview, adminDecideSchoolReview
   };
 })();

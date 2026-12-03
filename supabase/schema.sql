@@ -173,6 +173,10 @@ grant select, insert, update on public.profiles to authenticated;
 -- Phase 0.5: then apply supabase/migrations/2026-12-03-phase05-content-lease.sql
 -- (pgsodium, private.lease_keys/private.content_keys, private.sign_lease and the
 -- signed get_entitlement) and run tools/setup_content_keys.py.
+--
+-- Phase 1: then apply supabase/migrations/2026-12-03-phase1-school-foundation.sql
+-- (schools, school_members owner/instructor only, school_payments,
+-- school_reviews and the admin school RPCs).
 grant select, insert, update, delete on public.progress to authenticated;
 grant select, insert, update on public.payments to authenticated;
 

@@ -1,5 +1,20 @@
 # Content changelog
 
+## 2026-12-03 — Phase 1 school data foundation (content stays 0.27.0-pilot)
+- Added `schools`, `school_members` (owner/instructor only), `school_payments`
+  and `school_reviews`, with admin-only security-definer RPCs and read-only RLS.
+- Added the admin **Schools** tab: school list/detail, create/edit school,
+  add/revoke staff, record/decide school payments, create/moderate reviews,
+  CSV exports.
+- Payment approval updates seats/expiry/status as metadata only; no seat
+  enforcement and no learner access change.
+- Migration and rollback:
+  `supabase/migrations/2026-12-03-phase1-school-foundation.sql` +
+  `.rollback.sql`. Tests: `tools/phase1_school_tests.py` (26/26 in a rolled-back
+  transaction). Docs: `docs/24-phase1-school-foundation.md`.
+- Content bundles unchanged; SW `v43` (app.js/sync.js only).
+- Not applied to production and not deployed.
+
 ## 2026-12-03 — v0.27.0-pilot (Phase 0.5: free/premium bundles + signed leases)
 - **Free bundle** (`data/free.js`): 20 questions, 2 lessons, 10 signs and 8
   images. This is the only content an anonymous visitor downloads.

@@ -216,7 +216,33 @@
       adminUnlinkedPictures: "Amafoto adafite isomo",
       adminFreeLearners: "Abiga b'ubuntu", adminPaidLearners: "Abiga bafite uburenganzira",
       adminPaidShort: "Yishyuwe",
-      adminPendingValue: "Agaciro k'ibitegereje"
+      adminPendingValue: "Agaciro k'ibitegereje",
+      adminSchoolNew: "Ishuri rishya", adminSchoolProfile: "Umwirondoro w'ishuri",
+      adminSchoolMembers: "Abakozi b'ishuri", adminSchoolPayments: "Ubwishyu bw'ishuri",
+      adminSchoolReviews: "Ibitekerezo", adminSchoolSeats: "Imyanya", adminSchoolStarts: "Itangira",
+      adminSchoolContacts: "Abo guhuza", adminSchoolNotes: "Ibisobanuro",
+      adminSchoolSave: "Bika", adminSchoolCreated: "Ishuri ryakozwe.",
+      adminSchoolUpdated: "Ishuri ryavuguruwe.", adminSchoolNoData: "Nta mashuri ahari.",
+      adminSchoolBridgeNote: "Guhindura kode hano ntibihindura uburyo bwo kwinjira muri Phase 1; server bridge iracyakoreshwa.",
+      adminSchoolCode: "Kode y'ishuri", adminCancel: "Reka",
+      adminMemberAdd: "Ongeraho umukozi", adminMemberRole: "Uruhare",
+      adminMemberSeat: "Nomero y'umwanya", adminMemberRevoke: "Kuraho",
+      adminMemberSaved: "Umukozi yabitswe.", adminMemberOnlyStaff: "Phase 1: owner na instructor gusa.",
+      adminMemberChoose: "Hitamo umukoresha",
+      adminRoleOwner: "Nyir'ishuri", adminRoleInstructor: "Umwarimu",
+      adminPayCreate: "Andika ubwishyu", adminPaySeats: "Imyanya yaguzwe",
+      adminPayMethod: "Uburyo", adminPayRef: "Ref", adminPaySaved: "Ubwishyu bwanditswe.",
+      adminPayApproved: "Ubwishyu bwemejwe.", adminPayRejected: "Ubwishyu bwanze.",
+      adminReviewCreate: "Andika igitekerezo", adminReviewRating: "Amanota (1-5)",
+      adminReviewBody: "Igitekerezo", adminReviewPublishName: "Emeza izina",
+      adminReviewPeriod: "Igihe", adminReviewPublish: "Tangaza", adminReviewHide: "Hisha",
+      adminReviewPending: "Bitegereje", adminReviewPublished: "Byatangajwe", adminReviewHidden: "Byahishwe",
+      adminReviewSaved: "Igitekerezo cyabitswe.",
+      adminKpiSchools: "Amashuri", adminKpiSchoolPending: "Ubwishyu bw'ishuri butegereje",
+      adminKpiSeats: "Imyanya y'ishuri", adminSearchSchools: "Shakisha ishuri...",
+      adminStatusPilot: "Pilot", adminStatusActive: "Bikora", adminStatusSuspended: "Byahagaritswe", adminStatusExpired: "Byarangiye",
+      adminExportSchools: "Kurura amashuri (CSV)", adminExportSchoolPayments: "Kurura ubwishyu bw'ishuri (CSV)",
+      adminExportSchoolReviews: "Kurura ibitekerezo (CSV)"
     },
     en: {
       tagline: "Learn the rules. Pass the test.",
@@ -412,7 +438,33 @@
       adminUnlinkedPictures: "Pictures without a lesson",
       adminFreeLearners: "Free learners", adminPaidLearners: "Paid learners",
       adminPaidShort: "Paid",
-      adminPendingValue: "Pending value"
+      adminPendingValue: "Pending value",
+      adminSchoolNew: "New school", adminSchoolProfile: "School profile",
+      adminSchoolMembers: "School staff", adminSchoolPayments: "School payments",
+      adminSchoolReviews: "Reviews", adminSchoolSeats: "Seats", adminSchoolStarts: "Starts",
+      adminSchoolContacts: "Contacts", adminSchoolNotes: "Notes",
+      adminSchoolSave: "Save", adminSchoolCreated: "School created.",
+      adminSchoolUpdated: "School updated.", adminSchoolNoData: "No schools yet.",
+      adminSchoolBridgeNote: "Changing the code here does not change access in Phase 1; the server bridge still decides.",
+      adminSchoolCode: "School code", adminCancel: "Cancel",
+      adminMemberAdd: "Add staff", adminMemberRole: "Role",
+      adminMemberSeat: "Seat no.", adminMemberRevoke: "Revoke",
+      adminMemberSaved: "Staff saved.", adminMemberOnlyStaff: "Phase 1: owner and instructor only.",
+      adminMemberChoose: "Choose a user",
+      adminRoleOwner: "Owner", adminRoleInstructor: "Instructor",
+      adminPayCreate: "Record payment", adminPaySeats: "Seats",
+      adminPayMethod: "Method", adminPayRef: "Ref", adminPaySaved: "Payment saved.",
+      adminPayApproved: "Payment approved.", adminPayRejected: "Payment rejected.",
+      adminReviewCreate: "Record review", adminReviewRating: "Rating (1-5)",
+      adminReviewBody: "Review", adminReviewPublishName: "Publish name",
+      adminReviewPeriod: "Period", adminReviewPublish: "Publish", adminReviewHide: "Hide",
+      adminReviewPending: "Pending", adminReviewPublished: "Published", adminReviewHidden: "Hidden",
+      adminReviewSaved: "Review saved.",
+      adminKpiSchools: "Schools", adminKpiSchoolPending: "Pending school payments",
+      adminKpiSeats: "School seats", adminSearchSchools: "Search school...",
+      adminStatusPilot: "Pilot", adminStatusActive: "Active", adminStatusSuspended: "Suspended", adminStatusExpired: "Expired",
+      adminExportSchools: "Export schools (CSV)", adminExportSchoolPayments: "Export school payments (CSV)",
+      adminExportSchoolReviews: "Export reviews (CSV)"
     },
     fr: {
       tagline: "Apprenez le code. Réussissez l'examen.",
@@ -607,7 +659,33 @@
       adminUnlinkedPictures: "Images sans leçon",
       adminFreeLearners: "Apprenants gratuits", adminPaidLearners: "Apprenants payants",
       adminPaidShort: "Payant",
-      adminPendingValue: "Montant en attente"
+      adminPendingValue: "Montant en attente",
+      adminSchoolNew: "Nouvelle école", adminSchoolProfile: "Profil de l'école",
+      adminSchoolMembers: "Personnel de l'école", adminSchoolPayments: "Paiements de l'école",
+      adminSchoolReviews: "Avis", adminSchoolSeats: "Places", adminSchoolStarts: "Début",
+      adminSchoolContacts: "Contacts", adminSchoolNotes: "Notes",
+      adminSchoolSave: "Enregistrer", adminSchoolCreated: "École créée.",
+      adminSchoolUpdated: "École mise à jour.", adminSchoolNoData: "Aucune école.",
+      adminSchoolBridgeNote: "Changer le code ici ne change pas l'accès en Phase 1 ; le pont serveur décide encore.",
+      adminSchoolCode: "Code école", adminCancel: "Annuler",
+      adminMemberAdd: "Ajouter un membre", adminMemberRole: "Rôle",
+      adminMemberSeat: "N° de place", adminMemberRevoke: "Révoquer",
+      adminMemberSaved: "Membre enregistré.", adminMemberOnlyStaff: "Phase 1 : propriétaire et moniteur uniquement.",
+      adminMemberChoose: "Choisir un utilisateur",
+      adminRoleOwner: "Propriétaire", adminRoleInstructor: "Moniteur",
+      adminPayCreate: "Enregistrer un paiement", adminPaySeats: "Places",
+      adminPayMethod: "Méthode", adminPayRef: "Réf", adminPaySaved: "Paiement enregistré.",
+      adminPayApproved: "Paiement validé.", adminPayRejected: "Paiement refusé.",
+      adminReviewCreate: "Enregistrer un avis", adminReviewRating: "Note (1-5)",
+      adminReviewBody: "Avis", adminReviewPublishName: "Publier le nom",
+      adminReviewPeriod: "Période", adminReviewPublish: "Publier", adminReviewHide: "Masquer",
+      adminReviewPending: "En attente", adminReviewPublished: "Publié", adminReviewHidden: "Masqué",
+      adminReviewSaved: "Avis enregistré.",
+      adminKpiSchools: "Écoles", adminKpiSchoolPending: "Paiements d'école en attente",
+      adminKpiSeats: "Places d'école", adminSearchSchools: "Rechercher une école...",
+      adminStatusPilot: "Pilote", adminStatusActive: "Actif", adminStatusSuspended: "Suspendu", adminStatusExpired: "Expiré",
+      adminExportSchools: "Exporter les écoles (CSV)", adminExportSchoolPayments: "Exporter les paiements d'école (CSV)",
+      adminExportSchoolReviews: "Exporter les avis (CSV)"
     }
   };
 
@@ -1387,6 +1465,14 @@
   let adminCacheKeys = null;
   let adminStorage = null;
   let adminLastLoaded = null;
+  let adminSchools = null;
+  let adminSchoolsError = false;
+  let adminSchoolsLoading = false;
+  let adminSchoolId = null;
+  let adminSchool = null;
+  let adminSchoolError = false;
+  let adminSchoolBusy = false;
+  let adminSchoolNew = false;
 
   /* ------------------------------------------------------------- nav state */
   let current = "home";
@@ -2836,6 +2922,14 @@
     adminCacheKeys = null;
     adminStorage = null;
     adminLastLoaded = null;
+    adminSchools = null;
+    adminSchoolsError = false;
+    adminSchoolsLoading = false;
+    adminSchoolId = null;
+    adminSchool = null;
+    adminSchoolError = false;
+    adminSchoolBusy = false;
+    adminSchoolNew = false;
   }
 
   async function loadAdmin(force) {
@@ -2871,6 +2965,54 @@
         adminStorage = est && est.usage ? est.usage : 0;
       }
     } catch (e) { adminStorage = null; }
+  }
+
+  async function loadAdminSchools(force) {
+    if (!cloudReady()) { adminSchools = []; adminSchoolsError = false; return; }
+    if (adminSchools && !force) return;
+    if (adminSchoolsLoading) return;
+    adminSchoolsLoading = true;
+    try {
+      adminSchools = await window.INZIRA_SYNC.adminSchools() || [];
+      adminSchoolsError = false;
+    } catch (e) {
+      adminSchools = [];
+      adminSchoolsError = true;
+    } finally {
+      adminSchoolsLoading = false;
+    }
+  }
+
+  async function loadAdminSchool(id) {
+    if (!cloudReady()) { adminSchool = null; adminSchoolError = true; return; }
+    adminSchoolError = false;
+    try {
+      adminSchool = await window.INZIRA_SYNC.adminSchoolDetail(id);
+    } catch (e) {
+      adminSchool = null;
+      adminSchoolError = true;
+    }
+  }
+
+  function schoolStatusLabel(status) {
+    const key = { pilot: "adminStatusPilot", active: "adminStatusActive", suspended: "adminStatusSuspended", expired: "adminStatusExpired" }[status];
+    return t(key || "adminStatus");
+  }
+  function schoolStatusChip(status) {
+    const cls = status === "active" ? "ok" : status === "suspended" || status === "expired" ? "no" : "wait";
+    return `<span class="pchip ${cls}">${esc(schoolStatusLabel(status))}</span>`;
+  }
+  function dateToIso(value) {
+    if (!value) return null;
+    const d = new Date(value + "T00:00:00Z");
+    return isNaN(d.getTime()) ? null : d.toISOString();
+  }
+  function schoolDate(value) {
+    if (!value) return "—";
+    const d = new Date(value);
+    if (isNaN(d.getTime())) return esc(String(value).slice(0, 10));
+    const p2 = (n) => String(n).padStart(2, "0");
+    return p2(d.getDate()) + "/" + p2(d.getMonth() + 1) + "/" + d.getFullYear();
   }
 
   function fmtBytes(n) {
@@ -3239,10 +3381,12 @@
   }
 
   function adminTabs(stats) {
+    const schoolPending = (adminSchools || []).reduce((n, s) => n + (Number(s.pendingPayments) || 0), 0);
     const tabs = [
       ["overview", "adminOverview", "layers", 0],
       ["payments", "adminPayments", "credit-card", stats.pending.length],
       ["learners", "adminLearners", "user", 0],
+      ["schools", "adminSchools", "map", schoolPending],
       ["content", "adminContent", "book-open", 0],
       ["system", "adminSystem", "settings", 0]
     ];
@@ -3542,6 +3686,429 @@
     </div>`;
   }
 
+  function schoolStatusOptions(selected) {
+    return ["pilot", "active", "suspended", "expired"].map((s) =>
+      `<option value="${s}" ${selected === s ? "selected" : ""}>${esc(schoolStatusLabel(s))}</option>`).join("");
+  }
+  function memberRoleOptions(selected) {
+    return [["owner", "adminRoleOwner"], ["instructor", "adminRoleInstructor"]].map(([v, k]) =>
+      `<option value="${v}" ${selected === v ? "selected" : ""}>${esc(t(k))}</option>`).join("");
+  }
+  function reviewStatusOptions(selected) {
+    return [["pending", "adminReviewPending"], ["published", "adminReviewPublished"], ["hidden", "adminReviewHidden"]].map(([v, k]) =>
+      `<option value="${v}" ${selected === v ? "selected" : ""}>${esc(t(k))}</option>`).join("");
+  }
+  function userOptions(selected) {
+    const list = adminProfiles || [];
+    if (!list.length) return `<option value="">—</option>`;
+    return list.map((p) => {
+      const label = (p.name || p.phone || String(p.id).slice(0, 8)) + (p.phone ? " · " + p.phone : "");
+      return `<option value="${esc(p.id)}" ${selected === p.id ? "selected" : ""}>${esc(label)}</option>`;
+    }).join("");
+  }
+  function memberStatusChip(status) {
+    const cls = status === "active" ? "ok" : "no";
+    return `<span class="pchip ${cls}">${esc(status === "active" ? t("adminStatusActive") : t("adminMemberRevoke"))}</span>`;
+  }
+  function reviewStatusChip(status) {
+    const cls = status === "published" ? "ok" : status === "hidden" ? "no" : "wait";
+    const key = { pending: "adminReviewPending", published: "adminReviewPublished", hidden: "adminReviewHidden" }[status] || "adminReviewPending";
+    return `<span class="pchip ${cls}">${esc(t(key))}</span>`;
+  }
+
+  function renderAdminSchoolCreateForm() {
+    return `<div class="admin-block" style="margin-bottom:12px">
+      <div class="admin-block-head"><h2>${esc(t("adminSchoolNew"))}</h2></div>
+      <div class="admin-toolbar">
+        <label class="field-col" style="flex:1;min-width:140px"><span>${esc(t("adminSchoolCode"))}</span><input id="ns_code" type="text" autocapitalize="characters" placeholder="KIGALI01"></label>
+        <label class="field-col" style="flex:2;min-width:180px"><span>${esc(t("adminName"))}</span><input id="ns_name" type="text" placeholder=""></label>
+        <label class="field-col" style="flex:1;min-width:160px"><span>${esc(t("adminRoleOwner"))}</span><select id="ns_owner">${userOptions(null)}</select></label>
+      </div>
+      <div class="admin-toolbar">
+        <label class="field-col" style="flex:1;min-width:150px"><span>${esc(t("adminSchoolContacts"))}</span><input id="ns_contact_name" type="text"></label>
+        <label class="field-col" style="flex:1;min-width:150px"><span>${esc(t("adminPhone"))}</span><input id="ns_contact_phone" type="text"></label>
+        <label class="field-col" style="flex:1;min-width:120px"><span>${esc(t("adminStatus"))}</span><select id="ns_status">${schoolStatusOptions("pilot")}</select></label>
+        <label class="field-col" style="flex:1;min-width:100px"><span>${esc(t("adminSchoolSeats"))}</span><input id="ns_seats" type="number" min="0" value="0"></label>
+      </div>
+      <div class="admin-toolbar">
+        <label class="field-col" style="flex:1;min-width:140px"><span>${esc(t("adminSchoolStarts"))}</span><input id="ns_starts" type="date"></label>
+        <label class="field-col" style="flex:1;min-width:140px"><span>${esc(t("adminExpires"))}</span><input id="ns_expires" type="date"></label>
+      </div>
+      <label class="field-col"><span>${esc(t("adminSchoolNotes"))}</span><input id="ns_notes" type="text"></label>
+      <div class="admin-actions">
+        <button class="btn btn-primary btn-sm" data-admin-school-create ${adminSchoolBusy ? "disabled" : ""}>${ico("check", "ico")} ${esc(t("adminSchoolSave"))}</button>
+        <button class="btn btn-ghost btn-sm" data-admin-school-cancel>${esc(t("adminCancel"))}</button>
+      </div>
+    </div>`;
+  }
+
+  function renderAdminSchools() {
+    if (!cloudReady()) return adminNote(t("adminOfflineNote"), true);
+    if (adminSchools === null) return adminLoadingCard();
+    if (adminSchoolsError) return adminNote(t("adminDirectoryLocked"), true);
+    const list = adminSchools || [];
+    const pending = list.reduce((n, s) => n + (Number(s.pendingPayments) || 0), 0);
+    const active = list.filter((s) => s.status === "active").length;
+    const seats = list.reduce((n, s) => n + (Number(s.seats) || 0), 0);
+    const rows = list.length ? list.map((s) => `
+      <div class="admin-trow school" data-admin-school-open="${esc(s.id)}" data-search="${esc([s.code, s.name, s.status, s.contactName, s.contactPhone].join(" ").toLowerCase())}">
+        <div class="acell" data-l="${esc(t("adminName"))}"><b>${esc(s.name || "—")}</b><small>${esc(s.code || "")}</small></div>
+        <div class="acell" data-l="${esc(t("adminStatus"))}">${schoolStatusChip(s.status)}</div>
+        <div class="acell" data-l="${esc(t("adminSchoolSeats"))}"><b>${Number(s.seats) || 0}</b></div>
+        <div class="acell" data-l="${esc(t("adminSchoolMembers"))}"><b>${Number(s.staff) || 0}</b></div>
+        <div class="acell" data-l="${esc(t("adminPayments"))}"><b>${Number(s.pendingPayments) || 0}</b></div>
+        <div class="acell" data-l="${esc(t("adminReviewCreate"))}"><b>${Number(s.reviews) || 0}</b></div>
+        <div class="acell" data-l="${esc(t("adminExpires"))}">${esc(schoolDate(s.expiresAt))}</div>
+        <div class="acell aacts">${ico("chevron-right", "ico")}</div>
+      </div>`).join("") : adminEmptyState("map", t("adminSchoolNoData"));
+
+    return `<div class="admin-stack">
+      <div class="admin-kpis">
+        ${kpiCard("map", list.length, t("adminKpiSchools"), null, "brand")}
+        ${kpiCard("check", active, t("adminStatusActive"), null, "")}
+        ${kpiCard("credit-card", pending, t("adminKpiSchoolPending"), null, pending ? "warn" : "")}
+        ${kpiCard("target", seats, t("adminKpiSeats"), null, "accent")}
+      </div>
+      <div class="admin-block">
+        <div class="admin-block-head">
+          <h2>${esc(t("adminSchools"))}</h2>
+          <div class="admin-actions">
+            <button class="btn btn-ghost btn-sm" data-act="admin-export-schools">${ico("arrow-right", "ico")} ${esc(t("adminExportSchools"))}</button>
+            <button class="btn btn-primary btn-sm" data-admin-school-new>${ico("flag", "ico")} ${esc(t("adminSchoolNew"))}</button>
+          </div>
+        </div>
+        ${adminSchoolNew ? renderAdminSchoolCreateForm() : ""}
+        <div class="admin-toolbar">
+          <label class="admin-search">${ico("search", "ico")}<input id="adminSchoolSearch" type="search" aria-label="${esc(t("adminSearchSchools"))}" placeholder="${esc(t("adminSearchSchools"))}"></label>
+        </div>
+        <div class="admin-table">
+          <div class="admin-thead school">
+            <span>${esc(t("adminName"))}</span><span>${esc(t("adminStatus"))}</span><span>${esc(t("adminSchoolSeats"))}</span>
+            <span>${esc(t("adminSchoolMembers"))}</span><span>${esc(t("adminPayments"))}</span><span>${esc(t("adminReviewCreate"))}</span>
+            <span>${esc(t("adminExpires"))}</span><span></span>
+          </div>
+          ${rows}
+          <div class="admin-no-match hide" id="adminSchoolNoMatch">${esc(t("adminNoMatch"))}</div>
+        </div>
+        <div style="margin-top:14px">${adminNote(t("adminSchoolBridgeNote"))}</div>
+      </div>
+    </div>`;
+  }
+
+  function renderAdminSchoolDetail() {
+    if (!cloudReady()) return adminNote(t("adminOfflineNote"), true);
+    const back = `<button class="back-link" data-admin-school-back>${ico("arrow-left", "ico")} ${esc(t("back"))}</button>`;
+    if (adminSchoolError) return `<div class="admin-stack">${back}${adminNote(t("adminDirectoryLocked"), true)}</div>`;
+    if (!adminSchool) return `<div class="admin-stack">${back}${adminLoadingCard()}</div>`;
+
+    const s = adminSchool.school || {};
+    const members = adminSchool.members || [];
+    const payments = adminSchool.payments || [];
+    const reviews = adminSchool.reviews || [];
+
+    const memberRows = members.length ? members.map((m) => `
+      <div class="admin-trow members" data-search="${esc([m.name, m.phone, m.role, m.status].join(" ").toLowerCase())}">
+        <div class="acell" data-l="${esc(t("adminName"))}"><b>${esc(m.name || "—")}</b><small>${esc(m.phone || "")}</small></div>
+        <div class="acell" data-l="${esc(t("adminMemberRole"))}">${esc(m.role === "owner" ? t("adminRoleOwner") : t("adminRoleInstructor"))}</div>
+        <div class="acell" data-l="${esc(t("adminStatus"))}">${memberStatusChip(m.status)}</div>
+        <div class="acell aacts">${m.status === "active" ? `<button class="btn btn-danger btn-sm" data-admin-member-revoke="${esc(m.id)}" ${adminSchoolBusy ? "disabled" : ""}>${esc(t("adminMemberRevoke"))}</button>` : ""}</div>
+      </div>`).join("") : adminEmptyState("user", t("adminSchoolNoData"));
+
+    const paymentRows = payments.length ? payments.map((p) => `
+      <div class="admin-trow payments" data-search="${esc([p.ref, p.txn, p.method, p.status].join(" ").toLowerCase())}">
+        <div class="acell" data-l="${esc(t("adminAmount"))}"><b>${money(p.amount)} Frw</b><small>${esc(t("adminPaySeats"))}: ${Number(p.seats) || 0}</small></div>
+        <div class="acell" data-l="${esc(t("adminPayMethod"))}">${esc(p.method || "")}<small>${esc(p.ref || "")}${p.txn ? " · " + esc(p.txn) : ""}</small></div>
+        <div class="acell" data-l="${esc(t("adminDate"))}">${esc(schoolDate(p.created_at))}${p.expires_at ? `<small>${esc(t("adminExpires"))}: ${esc(schoolDate(p.expires_at))}</small>` : ""}</div>
+        <div class="acell" data-l="${esc(t("adminStatus"))}">${statusChip(p.status)}</div>
+        <div class="acell aacts">${p.status === "pending" ? `
+          <button class="btn btn-primary btn-sm" data-admin-pay-approve="${esc(p.id)}" ${adminSchoolBusy ? "disabled" : ""}>${esc(t("adminApprove"))}</button>
+          <button class="btn btn-danger btn-sm" data-admin-pay-reject="${esc(p.id)}" ${adminSchoolBusy ? "disabled" : ""}>${esc(t("adminReject"))}</button>` : ""}</div>
+      </div>`).join("") : adminEmptyState("credit-card", t("adminEmpty"));
+
+    const reviewRows = reviews.length ? reviews.map((r) => `
+      <div class="admin-trow reviews" data-search="${esc([r.body, r.status, r.review_period].join(" ").toLowerCase())}">
+        <div class="acell" data-l="${esc(t("adminReviewRating"))}"><b>${Number(r.rating) || 0}/5</b><small>${esc(r.review_period || "")}</small></div>
+        <div class="acell" data-l="${esc(t("adminReviewBody"))}"><b>${esc((r.body || "").slice(0, 90))}</b><small>${r.publish_name ? esc(t("adminReviewPublishName")) : ""}</small></div>
+        <div class="acell" data-l="${esc(t("adminStatus"))}">${reviewStatusChip(r.status)}</div>
+        <div class="acell aacts">
+          ${r.status !== "published" ? `<button class="btn btn-primary btn-sm" data-admin-review-status="published" data-review-id="${esc(r.id)}" ${adminSchoolBusy ? "disabled" : ""}>${esc(t("adminReviewPublish"))}</button>` : ""}
+          ${r.status !== "hidden" ? `<button class="btn btn-danger btn-sm" data-admin-review-status="hidden" data-review-id="${esc(r.id)}" ${adminSchoolBusy ? "disabled" : ""}>${esc(t("adminReviewHide"))}</button>` : ""}
+        </div>
+      </div>`).join("") : adminEmptyState("trophy", t("adminEmpty"));
+
+    return `<div class="admin-stack">
+      ${back}
+      <div class="admin-head">
+        <div class="admin-head-main">
+          <div class="eyebrow admin-eyebrow">${ico("map", "ico")} ${esc(s.code || "")}</div>
+          <h1>${esc(s.name || "—")}</h1>
+          <p>${schoolStatusChip(s.status)} · ${esc(t("adminSchoolSeats"))}: ${Number(s.seats) || 0} · ${esc(t("adminExpires"))}: ${esc(schoolDate(s.expiresAt))}</p>
+        </div>
+      </div>
+
+      <div class="admin-block">
+        <div class="admin-block-head"><h2>${esc(t("adminSchoolProfile"))}</h2></div>
+        <div class="admin-toolbar">
+          <label class="field-col" style="flex:2;min-width:170px"><span>${esc(t("adminName"))}</span><input id="s_name" type="text" value="${esc(s.name || "")}"></label>
+          <label class="field-col" style="flex:1;min-width:140px"><span>${esc(t("adminSchoolContacts"))}</span><input id="s_contact_name" type="text" value="${esc(s.contact_name || "")}"></label>
+          <label class="field-col" style="flex:1;min-width:140px"><span>${esc(t("adminPhone"))}</span><input id="s_contact_phone" type="text" value="${esc(s.contact_phone || "")}"></label>
+          <label class="field-col" style="flex:1;min-width:120px"><span>${esc(t("adminStatus"))}</span><select id="s_status">${schoolStatusOptions(s.status)}</select></label>
+          <label class="field-col" style="flex:1;min-width:100px"><span>${esc(t("adminSchoolSeats"))}</span><input id="s_seats" type="number" min="0" value="${Number(s.seats) || 0}"></label>
+          <label class="field-col" style="flex:1;min-width:140px"><span>${esc(t("adminExpires"))}</span><input id="s_expires" type="date" value="${s.expires_at ? esc(String(s.expires_at).slice(0, 10)) : ""}"></label>
+        </div>
+        <label class="field-col"><span>${esc(t("adminSchoolNotes"))}</span><input id="s_notes" type="text" value="${esc(s.notes || "")}"></label>
+        <div class="admin-actions">
+          <button class="btn btn-primary btn-sm" data-admin-school-save="${esc(s.id)}" ${adminSchoolBusy ? "disabled" : ""}>${ico("check", "ico")} ${esc(t("adminSchoolSave"))}</button>
+          <button class="btn btn-ghost btn-sm" data-act="admin-export-school-members">${ico("arrow-right", "ico")} ${esc(t("adminSchoolMembers"))}</button>
+        </div>
+        <div style="margin-top:12px">${adminNote(t("adminSchoolBridgeNote"))}</div>
+      </div>
+
+      <div class="admin-block">
+        <div class="admin-block-head"><h2>${esc(t("adminSchoolMembers"))}</h2><span class="tiny muted">${esc(t("adminMemberOnlyStaff"))}</span></div>
+        <div class="admin-table">
+          <div class="admin-thead members">
+            <span>${esc(t("adminName"))}</span><span>${esc(t("adminMemberRole"))}</span><span>${esc(t("adminStatus"))}</span><span></span>
+          </div>
+          ${memberRows}
+        </div>
+        <div class="admin-toolbar" style="margin-top:12px">
+          <label class="field-col" style="flex:2;min-width:180px"><span>${esc(t("adminMemberChoose"))}</span><select id="m_user">${userOptions(null)}</select></label>
+          <label class="field-col" style="flex:1;min-width:120px"><span>${esc(t("adminMemberRole"))}</span><select id="m_role">${memberRoleOptions("instructor")}</select></label>
+          <label class="field-col" style="flex:1;min-width:110px"><span>${esc(t("adminStatus"))}</span><select id="m_status"><option value="active" selected>${esc(t("adminStatusActive"))}</option><option value="revoked">${esc(t("adminMemberRevoke"))}</option></select></label>
+          <label class="field-col" style="flex:1;min-width:90px"><span>${esc(t("adminMemberSeat"))}</span><input id="m_seat" type="number" min="0"></label>
+          <button class="btn btn-primary btn-sm" data-admin-member-save="${esc(s.id)}" ${adminSchoolBusy ? "disabled" : ""}>${ico("check", "ico")} ${esc(t("adminMemberAdd"))}</button>
+        </div>
+      </div>
+
+      <div class="admin-block">
+        <div class="admin-block-head"><h2>${esc(t("adminSchoolPayments"))}</h2><button class="btn btn-ghost btn-sm" data-act="admin-export-school-payments">${ico("arrow-right", "ico")} ${esc(t("adminExportSchoolPayments"))}</button></div>
+        <div class="admin-table">
+          <div class="admin-thead payments">
+            <span>${esc(t("adminAmount"))}</span><span>${esc(t("adminPayMethod"))}</span><span>${esc(t("adminDate"))}</span><span>${esc(t("adminStatus"))}</span><span></span>
+          </div>
+          ${paymentRows}
+        </div>
+        <div class="admin-toolbar" style="margin-top:12px">
+          <label class="field-col" style="flex:1;min-width:100px"><span>${esc(t("adminPaySeats"))}</span><input id="pay_seats" type="number" min="0" value="30"></label>
+          <label class="field-col" style="flex:1;min-width:110px"><span>${esc(t("adminAmount"))}</span><input id="pay_amount" type="number" min="1" value="0"></label>
+          <label class="field-col" style="flex:1;min-width:100px"><span>${esc(t("adminPayMethod"))}</span><select id="pay_method"><option value="momo">MoMo</option><option value="bank">Bank</option><option value="cash">Cash</option><option value="other">Other</option></select></label>
+          <label class="field-col" style="flex:1;min-width:120px"><span>${esc(t("adminPayRef"))}</span><input id="pay_ref" type="text"></label>
+          <label class="field-col" style="flex:1;min-width:120px"><span>FT Id</span><input id="pay_txn" type="text"></label>
+        </div>
+        <div class="admin-toolbar">
+          <label class="field-col" style="flex:1;min-width:140px"><span>${esc(t("adminSchoolStarts"))}</span><input id="pay_starts" type="date"></label>
+          <label class="field-col" style="flex:1;min-width:140px"><span>${esc(t("adminExpires"))}</span><input id="pay_expires" type="date"></label>
+          <label class="field-col" style="flex:2;min-width:180px"><span>${esc(t("adminSchoolNotes"))}</span><input id="pay_note" type="text"></label>
+          <button class="btn btn-primary btn-sm" data-admin-pay-create="${esc(s.id)}" ${adminSchoolBusy ? "disabled" : ""}>${ico("credit-card", "ico")} ${esc(t("adminPayCreate"))}</button>
+        </div>
+      </div>
+
+      <div class="admin-block">
+        <div class="admin-block-head"><h2>${esc(t("adminSchoolReviews"))}</h2><button class="btn btn-ghost btn-sm" data-act="admin-export-school-reviews">${ico("arrow-right", "ico")} ${esc(t("adminExportSchoolReviews"))}</button></div>
+        <div class="admin-table">
+          <div class="admin-thead reviews">
+            <span>${esc(t("adminReviewRating"))}</span><span>${esc(t("adminReviewBody"))}</span><span>${esc(t("adminStatus"))}</span><span></span>
+          </div>
+          ${reviewRows}
+        </div>
+        <div class="admin-toolbar" style="margin-top:12px">
+          <label class="field-col" style="flex:1;min-width:110px"><span>${esc(t("adminReviewRating"))}</span><input id="rev_rating" type="number" min="1" max="5" value="5"></label>
+          <label class="field-col" style="flex:3;min-width:200px"><span>${esc(t("adminReviewBody"))}</span><input id="rev_body" type="text"></label>
+          <label class="field-col" style="flex:1;min-width:120px"><span>${esc(t("adminReviewPeriod"))}</span><input id="rev_period" type="text" placeholder="2026-Q4"></label>
+          <label class="field-col" style="flex:1;min-width:120px"><span>${esc(t("adminStatus"))}</span><select id="rev_status">${reviewStatusOptions("pending")}</select></label>
+          <label class="field-col" style="flex:0 0 auto;min-width:auto"><span>${esc(t("adminReviewPublishName"))}</span><input id="rev_publish" type="checkbox"></label>
+          <button class="btn btn-primary btn-sm" data-admin-review-create="${esc(s.id)}" ${adminSchoolBusy ? "disabled" : ""}>${ico("trophy", "ico")} ${esc(t("adminReviewCreate"))}</button>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function val(id) {
+    const el = $("#" + id);
+    return el ? String(el.value || "").trim() : "";
+  }
+  function num(id) {
+    const n = Number(val(id));
+    return isNaN(n) ? 0 : n;
+  }
+  async function adminAfterSchoolChange(msg) {
+    adminSchoolBusy = false;
+    adminSchools = null;
+    await loadAdminSchools(true);
+    if (adminSchoolId) {
+      adminSchool = null;
+      await loadAdminSchool(adminSchoolId);
+    }
+    renderAdmin();
+    toast(msg);
+  }
+  async function adminSchoolCreate() {
+    if (adminSchoolBusy) return;
+    const row = {
+      p_code: val("ns_code").toUpperCase(),
+      p_name: val("ns_name"),
+      p_owner_user_id: val("ns_owner") || null,
+      p_contact_name: val("ns_contact_name") || null,
+      p_contact_phone: val("ns_contact_phone") || null,
+      p_status: val("ns_status") || "pilot",
+      p_seats: num("ns_seats"),
+      p_starts_at: dateToIso(val("ns_starts")),
+      p_expires_at: dateToIso(val("ns_expires")),
+      p_notes: val("ns_notes") || null
+    };
+    if (!row.p_code || !row.p_name) { toast(t("invalidCode")); return; }
+    adminSchoolBusy = true;
+    renderAdmin();
+    try {
+      await window.INZIRA_SYNC.adminCreateSchool(row);
+      adminSchoolNew = false;
+      await adminAfterSchoolChange(t("adminSchoolCreated"));
+    } catch (e) { toast(t("payErr")); }
+    adminSchoolBusy = false;
+  }
+  async function adminSchoolSave(id) {
+    if (adminSchoolBusy) return;
+    const row = {
+      p_school_id: id,
+      p_name: val("s_name"),
+      p_contact_name: val("s_contact_name") || null,
+      p_contact_phone: val("s_contact_phone") || null,
+      p_status: val("s_status"),
+      p_seats: num("s_seats"),
+      p_expires_at: dateToIso(val("s_expires")),
+      p_notes: val("s_notes") || null
+    };
+    adminSchoolBusy = true;
+    renderAdmin();
+    try {
+      await window.INZIRA_SYNC.adminUpdateSchool(row);
+      await adminAfterSchoolChange(t("adminSchoolUpdated"));
+    } catch (e) { toast(t("payErr")); }
+    adminSchoolBusy = false;
+  }
+  async function adminMemberSave(schoolId) {
+    if (adminSchoolBusy) return;
+    const userId = val("m_user");
+    if (!userId) { toast(t("adminMemberChoose")); return; }
+    const row = {
+      p_school_id: schoolId,
+      p_user_id: userId,
+      p_role: val("m_role") || "instructor",
+      p_status: val("m_status") || "active",
+      p_seat_no: val("m_seat") === "" ? null : num("m_seat")
+    };
+    adminSchoolBusy = true;
+    renderAdmin();
+    try {
+      await window.INZIRA_SYNC.adminUpsertSchoolMember(row);
+      await adminAfterSchoolChange(t("adminMemberSaved"));
+    } catch (e) { toast(t("payErr")); }
+    adminSchoolBusy = false;
+  }
+  async function adminMemberRevoke(id) {
+    if (adminSchoolBusy) return;
+    adminSchoolBusy = true;
+    renderAdmin();
+    try {
+      await window.INZIRA_SYNC.adminRevokeSchoolMember(id);
+      await adminAfterSchoolChange(t("adminMemberSaved"));
+    } catch (e) { toast(t("payErr")); }
+    adminSchoolBusy = false;
+  }
+  async function adminPayCreate(schoolId) {
+    if (adminSchoolBusy) return;
+    const amount = num("pay_amount");
+    if (amount <= 0) { toast(t("adminLess")); return; }
+    const row = {
+      p_school_id: schoolId,
+      p_seats: num("pay_seats"),
+      p_amount: amount,
+      p_method: val("pay_method") || "momo",
+      p_ref: val("pay_ref") || null,
+      p_txn: val("pay_txn") || null,
+      p_starts_at: dateToIso(val("pay_starts")),
+      p_expires_at: dateToIso(val("pay_expires")),
+      p_note: val("pay_note") || null
+    };
+    adminSchoolBusy = true;
+    renderAdmin();
+    try {
+      await window.INZIRA_SYNC.adminCreateSchoolPayment(row);
+      await adminAfterSchoolChange(t("adminPaySaved"));
+    } catch (e) { toast(t("payErr")); }
+    adminSchoolBusy = false;
+  }
+  async function adminPayDecide(id, approve) {
+    if (adminSchoolBusy) return;
+    adminSchoolBusy = true;
+    renderAdmin();
+    try {
+      await window.INZIRA_SYNC.adminDecideSchoolPayment(id, approve, null);
+      await adminAfterSchoolChange(approve ? t("adminPayApproved") : t("adminPayRejected"));
+    } catch (e) { toast(t("payErr")); }
+    adminSchoolBusy = false;
+  }
+  async function adminReviewCreate(schoolId) {
+    if (adminSchoolBusy) return;
+    const rating = num("rev_rating");
+    if (rating < 1 || rating > 5) { toast(t("adminReviewRating")); return; }
+    const row = {
+      p_school_id: schoolId,
+      p_user_id: null,
+      p_rating: rating,
+      p_body: val("rev_body") || null,
+      p_publish_name: !!($("#rev_publish") && $("#rev_publish").checked),
+      p_status: val("rev_status") || "pending",
+      p_review_period: val("rev_period") || null
+    };
+    adminSchoolBusy = true;
+    renderAdmin();
+    try {
+      await window.INZIRA_SYNC.adminCreateSchoolReview(row);
+      await adminAfterSchoolChange(t("adminReviewSaved"));
+    } catch (e) { toast(t("payErr")); }
+    adminSchoolBusy = false;
+  }
+  async function adminReviewStatus(id, status) {
+    if (adminSchoolBusy) return;
+    adminSchoolBusy = true;
+    renderAdmin();
+    try {
+      await window.INZIRA_SYNC.adminDecideSchoolReview(id, status);
+      await adminAfterSchoolChange(t("adminReviewSaved"));
+    } catch (e) { toast(t("payErr")); }
+    adminSchoolBusy = false;
+  }
+  function exportSchools() {
+    const rows = adminSchools || [];
+    if (!rows.length) { toast(t("adminSchoolNoData")); return; }
+    downloadCsv("inzira-schools.csv",
+      ["code", "name", "status", "seats", "staff", "active_learners", "pending_payments", "reviews", "expires"],
+      rows.map((s) => [s.code, s.name, s.status, s.seats, s.staff, s.activeLearners, s.pendingPayments, s.reviews, s.expiresAt ? String(s.expiresAt).slice(0, 10) : ""]));
+  }
+  function exportSchoolMembers() {
+    const members = (adminSchool && adminSchool.members) || [];
+    if (!members.length) { toast(t("adminEmpty")); return; }
+    downloadCsv("inzira-school-members.csv",
+      ["name", "phone", "role", "status", "seat_no", "joined"],
+      members.map((m) => [m.name || "", m.phone || "", m.role || "", m.status || "", m.seatNo || "", m.joinedAt ? String(m.joinedAt).slice(0, 10) : ""]));
+  }
+  function exportSchoolPayments() {
+    const rows = (adminSchool && adminSchool.payments) || [];
+    if (!rows.length) { toast(t("adminEmpty")); return; }
+    downloadCsv("inzira-school-payments.csv",
+      ["date", "amount", "seats", "method", "ref", "ft_id", "status", "starts", "expires", "note"],
+      rows.map((p) => [p.created_at ? String(p.created_at).slice(0, 10) : "", p.amount || "", p.seats || "", p.method || "", p.ref || "", p.txn || "", p.status || "", p.starts_at ? String(p.starts_at).slice(0, 10) : "", p.expires_at ? String(p.expires_at).slice(0, 10) : "", p.note || ""]));
+  }
+  function exportSchoolReviews() {
+    const rows = (adminSchool && adminSchool.reviews) || [];
+    if (!rows.length) { toast(t("adminEmpty")); return; }
+    downloadCsv("inzira-school-reviews.csv",
+      ["date", "rating", "body", "publish_name", "status", "period"],
+      rows.map((r) => [r.created_at ? String(r.created_at).slice(0, 10) : "", r.rating || "", r.body || "", r.publish_name ? "yes" : "no", r.status || "", r.review_period || ""]));
+  }
+
   function renderAdmin() {
     if (!isAdmin()) {
       view.innerHTML = `<div class="stack">
@@ -3550,14 +4117,21 @@
       </div>`;
       return;
     }
-    if (!["overview", "payments", "learners", "content", "system"].includes(adminTab)) adminTab = "overview";
+    if (!["overview", "payments", "learners", "schools", "content", "system"].includes(adminTab)) adminTab = "overview";
     const stats = adminStats();
     if (cloudReady() && (adminRows === null || adminProfiles === null)) {
       loadAdmin().then(() => { if (current === "admin") renderAdmin(); });
     }
+    if (cloudReady() && adminSchools === null) {
+      loadAdminSchools().then(() => { if (current === "admin") renderAdmin(); });
+    }
+    if (cloudReady() && adminTab === "schools" && adminSchoolId && adminSchool === null && !adminSchoolError) {
+      loadAdminSchool(adminSchoolId).then(() => { if (current === "admin") renderAdmin(); });
+    }
     let body;
     if (adminTab === "payments") body = renderAdminPayments();
     else if (adminTab === "learners") body = renderAdminLearners();
+    else if (adminTab === "schools") body = adminSchoolId ? renderAdminSchoolDetail() : renderAdminSchools();
     else if (adminTab === "content") body = renderAdminContent();
     else if (adminTab === "system") body = renderAdminSystem();
     else body = renderAdminOverview();
@@ -3746,6 +4320,33 @@
     const copy = e.target.closest("[data-copy]");
     if (copy) { copyText(copy.dataset.copy); return; }
 
+    const sOpen = e.target.closest("[data-admin-school-open]");
+    if (sOpen) { adminSchoolId = sOpen.dataset.adminSchoolOpen; adminSchool = null; adminSchoolError = false; renderAdmin(); return; }
+    const sBack = e.target.closest("[data-admin-school-back]");
+    if (sBack) { adminSchoolId = null; adminSchool = null; adminSchoolError = false; renderAdmin(); return; }
+    const sNew = e.target.closest("[data-admin-school-new]");
+    if (sNew) { adminSchoolNew = true; renderAdmin(); return; }
+    const sCancel = e.target.closest("[data-admin-school-cancel]");
+    if (sCancel) { adminSchoolNew = false; renderAdmin(); return; }
+    const sCreate = e.target.closest("[data-admin-school-create]");
+    if (sCreate) { adminSchoolCreate(); return; }
+    const sSave = e.target.closest("[data-admin-school-save]");
+    if (sSave) { adminSchoolSave(sSave.dataset.adminSchoolSave); return; }
+    const mSave = e.target.closest("[data-admin-member-save]");
+    if (mSave) { adminMemberSave(mSave.dataset.adminMemberSave); return; }
+    const mRevoke = e.target.closest("[data-admin-member-revoke]");
+    if (mRevoke) { adminMemberRevoke(mRevoke.dataset.adminMemberRevoke); return; }
+    const pCreate = e.target.closest("[data-admin-pay-create]");
+    if (pCreate) { adminPayCreate(pCreate.dataset.adminPayCreate); return; }
+    const pApprove = e.target.closest("[data-admin-pay-approve]");
+    if (pApprove) { adminPayDecide(pApprove.dataset.adminPayApprove, true); return; }
+    const pReject = e.target.closest("[data-admin-pay-reject]");
+    if (pReject) { adminPayDecide(pReject.dataset.adminPayReject, false); return; }
+    const rCreate = e.target.closest("[data-admin-review-create]");
+    if (rCreate) { adminReviewCreate(rCreate.dataset.adminReviewCreate); return; }
+    const rStatus = e.target.closest("[data-admin-review-status]");
+    if (rStatus) { adminReviewStatus(rStatus.dataset.reviewId, rStatus.dataset.adminReviewStatus); return; }
+
     const atab = e.target.closest("[data-admin-tab]");
     if (atab) { adminTab = atab.dataset.adminTab; renderAdmin(); return; }
 
@@ -3839,6 +4440,10 @@
         break;
       case "admin-export-learners": exportLearners(); break;
       case "admin-export-payments": exportPayments(); break;
+      case "admin-export-schools": exportSchools(); break;
+      case "admin-export-school-members": exportSchoolMembers(); break;
+      case "admin-export-school-payments": exportSchoolPayments(); break;
+      case "admin-export-school-reviews": exportSchoolReviews(); break;
       case "verify-sms": runVerify(); break;
       case "verify-clear": smsCheck = null; renderAdmin(); break;
       case "go-weak": {
@@ -3880,6 +4485,7 @@
   view.addEventListener("input", (e) => {
     if (e.target.id === "adminPaySearch") filterAdminRows(e.target, "adminPayNoMatch");
     else if (e.target.id === "adminLearnerSearch") filterAdminRows(e.target, "adminLearnerNoMatch");
+    else if (e.target.id === "adminSchoolSearch") filterAdminRows(e.target, "adminSchoolNoMatch");
   });
 
   window.addEventListener("scroll", () => {
