@@ -24,19 +24,22 @@ Living document. Ordered by value, not by enthusiasm.
 
 ## Open — content pass owed before launch
 
-- **Question → lesson link audit.** 136 of 394 questions have a hand-written
-  rule with an exact article; the other **258 fall back to the generated lesson
-  map**, and some of those point at the wrong lesson (for example a vehicle
-  indicator-light question landing on *Inzira n'abayigendamo*). Until the
-  instructor pass, those show “Isomo rikwiye” rather than claiming to be the
-  exact rule.
-- **Missing lessons.** There is no lesson yet for **vehicle lighting and
-  indicators** (headlights, indicator colours, brake lights) or for **duties
-  after an accident** (stop, secure, report, documents). A handful of questions
-  cannot link to the right article until those blocks exist.
-- Plan: work through the 258 in topic batches, add hand rules in
-  `data/rules.js`, add the missing lesson blocks, and have the instructor check
-  each batch against the Gazetten.
+- **Question → lesson link audit.** There is now a precise layer,
+  `data/links.js`, and a review tool, `tools/link-review.html` (plus
+  `docs/link-review.csv`). Precedence: `data/links.js` → `data/rules.js`
+  (keyword) → `data/rulemap.js` (generated lesson).
+- **Done:** 23 lights questions, after adding the **Amatara y'ikinyabiziga**
+  lesson (Ingingo 42, 76–79).
+- **Still to review: 371** — safety 146, signs 142, priority 43, speed 13,
+  lights 17, docs 10. Image sign questions already show their exact sign card
+  through the Ibyapa button, so the manual work is smaller than the raw count.
+- **Missing lessons.** Still no lesson for **duties after an accident** (stop,
+  secure, report, documents). Those questions are flagged with “hakenewe igice
+  gishya” in the review tool.
+- Method: open the review tool, pick the block for each question (the tool
+  suggests the top three), flag the ones that need a new block, export
+  `links.js`, commit. The instructor checks each exported batch against the
+  Gazetten. The tool shows the “x / 394” progress.
 
 ## Done in 0.19
 

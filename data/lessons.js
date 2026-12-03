@@ -672,5 +672,60 @@ window.INZIRA_LESSONS = [
       "Isuzuma: buri mezi 6 cyangwa buri mwaka.",
       "Inzira ntitanga uruhushya."
     ]
+  },
+  {
+    id: "amatara-yikinyabiziga",
+    n: 16,
+    topic: "lights",
+    articles: [42, 76, 77, 78, 79],
+    title: { rw: "Amatara y'ikinyabiziga", en: "Vehicle lights", fr: "Feux du véhicule" },
+    lede: {
+      rw: "Kumurika ngo ubone kandi uboneke: amatara maremare, amagufi, indangacyerekezo n'itara ryo guhagarara.",
+      en: "Lighting so you can see and be seen: main beams, dipped beams, indicators and the brake light.",
+      fr: "Éclairer pour voir et être vu : feux de route, feux de croisement, clignotants et feu stop."
+    },
+    blocks: [
+      {
+        id: "visibility",
+        t: "Kumurika ngo uboneke",
+        law: "Ingingo ya 42: kuva bwije kugeza bukeye, cyangwa iyo utabona muri m 200, imbere hakoreshwa urumuri rwera cyangwa rw'umuhondo, inyuma urutukura.",
+        do: "Cana amatara mbere y'uko bwije, no mu gihu cyangwa imvura nyinshi.",
+        ex: "Mu gihu, amatara atuma undi ukubona mbere y'uko ukubona."
+      },
+      {
+        id: "beams",
+        t: "Amatara maremare n'amagufi",
+        law: "Ingingo ya 78: amatara maremare yera cyangwa y'umuhondo amurika nibura muri m 100 imbere y'ikinyabiziga.",
+        do: "Koresha amaremare aho nta wundi uri imbere; uhuye n'undi cyangwa ukurikiye undi, hindukira ku magufi.",
+        ex: "Amaremare aho hari abandi arahumisha: koresha amagufi."
+      },
+      {
+        id: "signals",
+        t: "Indangacyerekezo n'amatara y'inyuma",
+        law: "Ingingo ya 76 na 77: ikinyabiziga kigomba kugira amatara ndangacyerekezo imbere n'inyuma, amatara ndanganyuma atukura n'utugarurarumuri.",
+        do: "Erekana mbere yo guhindura icyerekezo cyangwa gukata; reba ko amatara yose akora.",
+        ex: "Guhindura icyerekezo nta kimenyetso ni ryo ryica abantu ku muhanda."
+      },
+      {
+        id: "layout",
+        t: "Umubare, ibara n'aho bishyirwa",
+        law: "Ingingo ya 76 na 77: amatara abiri y'ubwoko bumwe agomba kugira ibara rimwe n'ingufu zingana, kandi ateganyijwe ku buryo buringaniye ku mpande z'ikinyabiziga; amatara ndangaburumbarare ashyirwa ku binyabiziga bigari.",
+        do: "Ntuhindure ibara cyangwa umubare w'amatara; uko byatanzwe ni ko bikwiye kuguma.",
+        ex: "Itara ryera n'irindi ry'umuhondo ku ruhande rumwe ntibyemewe."
+      },
+      {
+        id: "brake",
+        t: "Itara ryo guhagarara",
+        law: "Ingingo ya 79: itara ryo guhagarara ritukura rigomba kwaka iyo feri y'urugendo ikoreshejwe, kandi rigaragare nijoro muri m 150.",
+        do: "Reba ko itara ryo guhagarara rikora; rikoreshe buri gihe ugabanya umuvuduko.",
+        ex: "Itara ryo guhagarara rikora ni ukubwira ukurikira ko ugabanya umuvuduko."
+      }
+    ],
+    key: [
+      "Bwije cyangwa utabona m 200: imbere umweru cyangwa umuhondo, inyuma umutuku.",
+      "Amaremare m 100; uhuye n'undi cyangwa ukurikiye undi, koresha amagufi.",
+      "Indangacyerekezo mbere yo guhindura; itara ryo guhagarara rikora.",
+      "Amabara n'umubare w'amatara ntibihindurwa."
+    ]
   }
 ];

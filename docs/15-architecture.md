@@ -126,6 +126,13 @@ bank. `tools/build_mocks.py` balances each mock across the six topics and keeps
 the split deterministic; `tools/build_data.py` runs it automatically after the
 bank is rebuilt.
 
+`data/links.js` maps a single question id to a lesson block and article. It is
+the highest-priority explanation source, above `data/rules.js` (keyword rules)
+and `data/rulemap.js` (generated lesson map). `tools/build_link_worksheet.py`
+ranks candidate blocks and writes `docs/link-review.csv` and
+`tools/link-candidates.js`; `tools/link-review.html` is the local page the
+reviewer uses to fill it in and export the file.
+
 `tools/build_sign_catalogue.py` reads the bank and writes `data/signs.bank.js`:
 49 cards whose labels come from the exam's own answer key, with photos, road
 markings and mismatched pairs excluded.

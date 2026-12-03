@@ -8,6 +8,7 @@
   const SIGNS = window.SIGNS || {};
   const LESSONS = window.INZIRA_LESSONS || [];
   const RULES = window.INZIRA_RULES || [];
+  const LINKS = window.INZIRA_LINKS || {};
   const RULEMAP = window.INZIRA_RULEMAP || {};
   const SCHOOLS = window.INZIRA_SCHOOLS || {};
   const STORE = "inzira.v1";
@@ -541,9 +542,14 @@
   // generated map (tools/build_rulemap.py); then the topic's first lesson.
   function ruleFor(q) {
     const text = q.q || "";
+    // 1. A person has linked this exact question. Most precise.
+    const linked = LINKS[q.id];
+    if (linked) return { l: linked.l, b: linked.b, a: linked.a };
+    // 2. A hand-written keyword rule.
     for (let i = 0; i < RULES.length; i++) {
       if (RULES[i].m.test(text)) return RULES[i];
     }
+    // 3. The generated lesson map (lesson only, never the paragraph).
     const mapped = RULEMAP[q.id];
     if (mapped) {
       // The generated map is reliable at choosing the lesson but not the

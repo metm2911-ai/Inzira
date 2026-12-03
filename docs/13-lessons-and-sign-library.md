@@ -15,7 +15,7 @@ Everything in `data/lessons.js` is drawn from:
 > **LIVRE DU MAÎTRE — CODE DE LA ROUTE**, Igazeti ya Leta ya Repubulika
 > y'u Rwanda (Official Gazette), 106 pages.
 
-The file holds 15 lessons, each with a `articles` array. Those numbers are the
+The file holds 16 lessons, each with a `articles` array. Those numbers are the
 `Ingingo` (article) the text paraphrases. Nothing in a lesson is invented; where
 the gazette is silent the lesson stays silent rather than filling the gap.
 
@@ -36,6 +36,7 @@ the gazette is silent the lesson stays silent rather than filling the gap.
 | 13 | Guhagarara, kubika n'amatara | safety | 32, 34, 35, 42, 43, 76–79 |
 | 14 | Abanyamaguru n'ibinyabiziga by'ubutabazi | safety | 14, 27, 36–38 |
 | 15 | Inyandiko, uruhushya n'isuzuma | docs | 10, 11, 121, 122, 141, 142 |
+| 16 | Amatara y'ikinyabiziga | lights | 42, 76–79 |
 
 UI: the body is Kinyarwanda (pilot decision). Titles, one-line summaries and
 type labels carry `en` and `fr` so the language switch still reads naturally.
@@ -138,7 +139,7 @@ text above, cited to Ingingo 26, 28 and 31.
 
 ## 4. Still open
 
-- Instructor sign-off on the 15 lessons and on the 49 catalogue labels.
+- Instructor sign-off on the 16 lessons and on the 49 catalogue labels.
 - The 10 withheld records (`duplicate` / `bad_options` / `needs_key`) are still
   out of the bank; the 5 picture-answer questions and RW-0360 still need human
   patching.

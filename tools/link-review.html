@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="rw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inzira — link review</title>
+<style>
+  :root { --bg:#f4f6fa; --card:#fff; --ink:#0f2233; --muted:#5d7085; --line:#e2e8f0;
+          --brand:#0b4f8a; --ok:#17784a; --ok-soft:#e6f5ec; --warn:#fff7d6; --bad:#c8102e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui,Segoe UI,Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink); }
+  header { position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--line); padding:10px 16px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  header strong { font-size:16px; }
+  header .grow { flex:1; }
+  .pill { background:var(--brand); color:#fff; border-radius:99px; padding:4px 11px; font-size:12px; font-weight:700; }
+  main { max-width:900px; margin:0 auto; padding:18px 16px 80px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; margin-bottom:14px; }
+  .meta { font-size:12px; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.06em; }
+  .q { font-size:19px; font-weight:650; margin:6px 0 12px; }
+  .opt { padding:8px 12px; border:1px solid var(--line); border-radius:10px; margin-bottom:6px; }
+  .opt.correct { border-color:var(--ok); background:var(--ok-soft); font-weight:650; }
+  .cur { font-size:13px; color:var(--muted); }
+  .cur b { color:var(--ink); }
+  .sugg { display:flex; flex-direction:column; gap:8px; }
+  .sugg button { text-align:left; border:1px solid var(--line); background:#fff; border-radius:10px; padding:10px 12px; cursor:pointer; font:inherit; }
+  .sugg button:hover { border-color:var(--brand); }
+  .sugg button .k { font-size:11px; color:var(--muted); display:block; }
+  .sugg button.sel { border-color:var(--brand); box-shadow:0 0 0 2px rgba(11,79,138,.14); }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  label.f { font-size:13px; font-weight:700; color:var(--muted); display:block; margin:10px 0 4px; }
+  select, input[type=text], input[type=search] { font:inherit; padding:9px 11px; border:1px solid var(--line); border-radius:10px; background:#fff; width:100%; }
+  .btn { border:0; border-radius:10px; padding:11px 16px; font:inherit; font-weight:700; cursor:pointer; }
+  .btn-primary { background:var(--brand); color:#fff; }
+  .btn-ghost { background:#fff; border:1px solid var(--line); }
+  .btn-warn { background:var(--warn); }
+  .foot { position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--line); padding:10px 16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  .done { color:var(--ok); font-weight:700; }
+  .note { font-size:12px; color:var(--muted); margin-top:6px; }
+</style>
+</head>
+<body>
+<header>
+  <strong>Inzira · link review</strong>
+  <span class="pill" id="prog">0 / 0</span>
+  <span class="grow"></span>
+  <select id="topic" style="width:auto"></select>
+  <label style="font-size:13px"><input type="checkbox" id="todo" checked> gusa ibisigaye</label>
+  <input type="search" id="jump" placeholder="RW-0294" style="width:130px">
+</header>
+
+<main>
+  <div class="card">
+    <div class="meta" id="qmeta"></div>
+    <div class="q" id="qtext"></div>
+    <div id="opts"></div>
+    <div class="cur" id="current"></div>
+  </div>
+
+  <div class="card">
+    <div class="meta">Ibyifuzo (1 / 2 / 3)</div>
+    <div class="sugg" id="sugg"></div>
+    <label class="f" for="pick">Cyangwa hitamo isomo n'igice</label>
+    <select id="pick"></select>
+    <label class="f" for="art">Ingingo (article)</label>
+    <input type="text" id="art" placeholder="21(4)">
+    <label class="f"><input type="checkbox" id="newblock"> Hakenewe igice gishya</label>
+    <input type="text" id="note" placeholder="Icyo kibazo gikeneye igice gishya: ...">
+  </div>
+</main>
+
+<div class="foot">
+  <button class="btn btn-primary" id="save">Bika &amp; komeza (Enter)</button>
+  <button class="btn btn-ghost" id="skip">Simbuka (S)</button>
+  <button class="btn btn-ghost" id="clear">Kuraho</button>
+  <span class="grow"></span>
+  <span class="done" id="stat"></span>
+  <button class="btn btn-ghost" id="download">Download links.js</button>
+</div>
+
+<script src="../data/bank.js"></script>
+<script src="../data/lessons.js"></script>
+<script src="../data/rules.js"></script>
+<script src="../data/rulemap.js"></script>
+<script src="../data/links.js"></script>
+<script src="./link-candidates.js"></script>
+<script>
+(function () {
+  var BANK = (window.INZIRA_BANK && window.INZIRA_BANK.questions) || [];
+  var LESSONS = window.INZIRA_LESSONS || [];
+  var LINKS = window.INZIRA_LINKS || {};
+  var RULES = window.INZIRA_RULES || [];
+  var RULEMAP = window.INZIRA_RULEMAP || {};
+  var CAND = window.INZIRA_CANDIDATES || {};
+  var SKEY = "inzira.linkreview.v1";
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(SKEY) || "{}"); } catch (e) {}
+
+  var blockTitle = {}, lessonTitle = {};
+  LESSONS.forEach(function (l) {
+    lessonTitle[l.id] = l.n + ". " + l.title.rw;
+    l.blocks.forEach(function (b) { blockTitle[l.id + "/" + b.id] = b.t; });
+  });
+
+  function currentRule(q) {
+    if (LINKS[q.id]) { var x = LINKS[q.id]; return { l: x.l, b: x.b, a: x.a, src: "links" }; }
+    for (var i = 0; i < RULES.length; i++) {
+      if (RULES[i].m.test(q.q || "")) return { l: RULES[i].l, b: RULES[i].b, a: RULES[i].a, src: "rule" };
+    }
+    var m = RULEMAP[q.id];
+    if (m) return { l: m.split("/")[0], b: m.split("/")[1], src: "generated" };
+    return null;
+  }
+  function isDone(q) { return !!(saved[q.id] || LINKS[q.id]); }
+  function entry(q) {
+    if (saved[q.id]) return saved[q.id];
+    var r = currentRule(q);
+    if (!r) return null;
+    return { l: r.l, b: r.b, a: r.a || "" };
+  }
+
+  var idx = 0, filter = "all", todoOnly = true, sel = null;
+
+  var topicSel = document.getElementById("topic");
+  var topics = [];
+  BANK.forEach(function (q) { if (topics.indexOf(q.t) < 0) topics.push(q.t); });
+  ["all"].concat(topics).forEach(function (t) {
+    var o = document.createElement("option"); o.value = t; o.textContent = t === "all" ? "Ingingo zose" : t; topicSel.appendChild(o);
+  });
+
+  var pick = document.getElementById("pick");
+  LESSONS.forEach(function (l) {
+    var g = document.createElement("optgroup"); g.label = lessonTitle[l.id];
+    var ol = document.createElement("option"); ol.value = l.id; ol.textContent = "— isomo ryose —"; g.appendChild(ol);
+    l.blocks.forEach(function (b) {
+      var o = document.createElement("option"); o.value = l.id + "/" + b.id; o.textContent = b.t; g.appendChild(o);
+    });
+    pick.appendChild(g);
+  });
+
+  function visible() {
+    return BANK.filter(function (q) {
+      if (filter !== "all" && q.t !== filter) return false;
+      if (todoOnly && isDone(q)) return false;
+      return true;
+    });
+  }
+  var list = visible();
+
+  function render() {
+    list = visible();
+    if (idx >= list.length) idx = Math.max(0, list.length - 1);
+    var q = list[idx];
+    var prog = document.getElementById("prog");
+    var doneCount = BANK.filter(isDone).length;
+    prog.textContent = doneCount + " / " + BANK.length;
+    document.getElementById("stat").textContent = "Kubona: " + list.length + " · ubu " + (list.length ? idx + 1 : 0);
+    if (!q) { document.getElementById("qtext").textContent = "Nta kibazo gisigaye muri iyi ngingo."; document.getElementById("opts").innerHTML = ""; document.getElementById("sugg").innerHTML = ""; document.getElementById("current").textContent = ""; return; }
+
+    document.getElementById("qmeta").textContent = q.id + " · " + q.t + (q.img ? " · ifoto" : "");
+    document.getElementById("qtext").textContent = q.q;
+    document.getElementById("opts").innerHTML = (q.o || []).map(function (o, i) {
+      return '<div class="opt' + (i === q.a ? " correct" : "") + '">' + "abcd"[i] + ". " + esc(o) + (i === q.a ? "  ✓" : "") + "</div>";
+    }).join("");
+
+    var r = currentRule(q);
+    document.getElementById("current").innerHTML = r
+      ? "Ubu: <b>" + esc(blockTitle[r.l + "/" + r.b] || lessonTitle[r.l] || r.l) + "</b> <span class=\"note\">(" + r.src + ")</span>"
+      : "Ubu: <b>nta mwanya</b> <span class=\"note\">(generated)</span>";
+
+    var cands = CAND[q.id] || [];
+    var cur = entry(q);
+    sel = cur;
+    document.getElementById("sugg").innerHTML = cands.map(function (k, i) {
+      var t = blockTitle[k] || lessonTitle[k.split("/")[0]] || k;
+      var on = cur && cur.l + "/" + (cur.b || "") === (k.indexOf("/") >= 0 ? k : k + "/" + (cur.b || ""));
+      return '<button data-k="' + k + '" class="' + (on ? "sel" : "") + '"><span class="k">' + (i + 1) + " · " + k + '</span>' + esc(t) + "</button>";
+    }).join("");
+    document.getElementById("art").value = (cur && cur.a) || "";
+    document.getElementById("newblock").checked = !!(saved[q.id] && saved[q.id].new);
+    document.getElementById("note").value = (saved[q.id] && saved[q.id].note) || "";
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
+
+  function choose(k) {
+    var parts = k.split("/");
+    sel = { l: parts[0], b: parts[1] || "", a: document.getElementById("art").value.trim() };
+    renderSelection();
+  }
+  function renderSelection() {
+    var btns = document.querySelectorAll("#sugg button");
+    for (var i = 0; i < btns.length; i++) {
+      var k = btns[i].getAttribute("data-k");
+      btns[i].classList.toggle("sel", sel && (sel.l + "/" + (sel.b || "")) === k);
+    }
+    document.getElementById("pick").value = sel ? (sel.b ? sel.l + "/" + sel.b : sel.l) : "";
+  }
+
+  function saveAndNext() {
+    var q = list[idx];
+    if (!q) return;
+    var nb = document.getElementById("newblock").checked;
+    var note = document.getElementById("note").value.trim();
+    var art = document.getElementById("art").value.trim();
+    var v = sel ? { l: sel.l, b: sel.b || "", a: art } : null;
+    if (nb) { saved[q.id] = { new: true, note: note }; }
+    else if (v && v.l) { saved[q.id] = { l: v.l, b: v.b, a: art }; }
+    else { delete saved[q.id]; }
+    persist();
+    next();
+  }
+  function next() {
+    if (todoOnly) { list = visible(); }
+    else { list = visible(); idx++; }
+    if (todoOnly) { idx = 0; }
+    render();
+  }
+  function persist() {
+    try { localStorage.setItem(SKEY, JSON.stringify(saved)); } catch (e) {}
+  }
+
+  document.getElementById("sugg").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-k]");
+    if (b) choose(b.getAttribute("data-k"));
+  });
+  pick.addEventListener("change", function () { choose(pick.value); });
+  document.getElementById("save").addEventListener("click", saveAndNext);
+  document.getElementById("skip").addEventListener("click", function () { idx++; render(); });
+  document.getElementById("clear").addEventListener("click", function () {
+    var q = list[idx]; if (q) { delete saved[q.id]; persist(); render(); }
+  });
+  topicSel.addEventListener("change", function () { filter = topicSel.value; idx = 0; render(); });
+  document.getElementById("todo").addEventListener("change", function (e) { todoOnly = e.target.checked; idx = 0; render(); });
+  document.getElementById("jump").addEventListener("change", function (e) {
+    var id = e.target.value.trim().toUpperCase();
+    var all = visible(); var at = all.findIndex(function (q) { return q.id === id; });
+    if (at >= 0) { idx = at; render(); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+    if (e.key === "1" || e.key === "2" || e.key === "3") {
+      var b = document.querySelectorAll("#sugg button")[Number(e.key) - 1]; if (b) choose(b.getAttribute("data-k"));
+    } else if (e.key === "Enter") { saveAndNext(); }
+    else if (e.key === "s" || e.key === "S") { idx++; render(); }
+  });
+  document.getElementById("download").addEventListener("click", function () {
+    var merged = {};
+    Object.keys(LINKS).forEach(function (k) { merged[k] = LINKS[k]; });
+    Object.keys(saved).forEach(function (k) {
+      var v = saved[k];
+      if (v.new) { merged[k] = { l: "", b: "", a: "", new: v.note || true }; }
+      else if (v.l) { var o = { l: v.l }; if (v.b) o.b = v.b; if (v.a) o.a = v.a; merged[k] = o; }
+      else { delete merged[k]; }
+    });
+    var text = "/* Inzira — per-question link (reviewed). */\n" +
+      "window.INZIRA_LINKS = " + JSON.stringify(merged, null, 2).replace(/"([a-zA-Z_]+)":/g, "$1:") + ";\n";
+    var blob = new Blob([text], { type: "text/javascript" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "links.js"; a.click();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

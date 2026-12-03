@@ -1,5 +1,24 @@
 # Content changelog
 
+## 2026-12-03 — v0.23.0-pilot (exact links layer + first content batch)
+- **Per-question links.** New `data/links.js` is now the first source of truth:
+  a row there beats the keyword rules and the generated lesson map, so a single
+  question can be fixed without touching a whole family. The app quotes the
+  article and opens the exact block only from this layer (or a hand rule).
+- **New lesson: Amatara y'ikinyabiziga** (vehicle lights), with five blocks —
+  visibility, main/dipped beams, indicators, lamp layout and the brake light —
+  citing Ingingo 42 and 76–79.
+- **First batch done: lights.** All 23 lights questions that had no specific
+  rule are linked to one of those blocks (23/394).
+- **Review tool for the rest.** `tools/link-review.html` is a local, no-login
+  page that shows each question, the correct answer, the current link and the
+  top-3 candidate blocks, saves choices in the browser and exports a ready
+  `links.js`. `tools/build_link_worksheet.py` also writes
+  `docs/link-review.csv` for a paper/Excel review.
+- Coverage is reported by the tool: 23 linked, **371 still to review**
+  (safety 146, signs 142, priority 43, speed 13, lights 17, docs 10).
+- Service-worker cache `inzira-v38`.
+
 ## 2026-12-03 — v0.22.1-pilot (the explanation now matches the question)
 - **RW-0294** and the rest of the “someone wants to overtake you” class now
   open **Ingingo 21(4)**: move to the right and do not increase speed. They
