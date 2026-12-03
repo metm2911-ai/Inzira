@@ -30,6 +30,7 @@ def main() -> int:
     dsn = os.environ.get("INZIRA_PG")
     if not dsn:
         sys.exit("Set INZIRA_PG to the database connection string.")
+    applied = "--applied" in sys.argv
 
     conn = psycopg2.connect(dsn, sslmode="require")
     conn.autocommit = False
@@ -53,7 +54,8 @@ def main() -> int:
         cur.execute("set local role authenticated")
 
     try:
-        cur.execute(read(MIGRATION))
+        if not applied:
+            cur.execute(read(MIGRATION))
         cur.execute("select id from public.profiles where role='learner' order by created_at limit 1")
         learner = cur.fetchone()
         cur.execute("select id from public.profiles where role='admin' order by created_at limit 1")
@@ -194,29 +196,31 @@ def main() -> int:
         conn.rollback()
         conn.close()
 
-    # Confirm nothing persisted.
+    # Confirm nothing persisted by the test transaction.
     conn2 = psycopg2.connect(dsn, sslmode="require")
     cur2 = conn2.cursor()
     cur2.execute("select to_regclass('public.schools') is null and to_regclass('public.school_payments') is null")
-    persisted = cur2.fetchone()[0]
+    tables_absent = cur2.fetchone()[0]
     conn2.close()
 
-    # Rollback file applies cleanly in a fresh transaction.
-    conn3 = psycopg2.connect(dsn, sslmode="require")
-    conn3.autocommit = False
-    cur3 = conn3.cursor()
-    rollback_ok = True
-    try:
-        cur3.execute(read(MIGRATION))
-        cur3.execute(read(ROLLBACK))
-    except Exception as e:  # noqa: BLE001
-        rollback_ok = False
-        rollback_error = str(e)
-    conn3.rollback()
-    conn3.close()
-
-    results.append(("production unchanged after rollback", "PASS" if persisted else "FAIL", ""))
-    results.append(("rollback file applies", "PASS" if rollback_ok else "FAIL", "" if rollback_ok else rollback_error))
+    if applied:
+        results.append(("school tables present after apply", "PASS" if not tables_absent else "FAIL", ""))
+    else:
+        results.append(("production unchanged after rollback", "PASS" if tables_absent else "FAIL", ""))
+        # Rollback file applies cleanly in a fresh transaction.
+        conn3 = psycopg2.connect(dsn, sslmode="require")
+        conn3.autocommit = False
+        cur3 = conn3.cursor()
+        rollback_ok = True
+        try:
+            cur3.execute(read(MIGRATION))
+            cur3.execute(read(ROLLBACK))
+        except Exception as e:  # noqa: BLE001
+            rollback_ok = False
+            rollback_error = str(e)
+        conn3.rollback()
+        conn3.close()
+        results.append(("rollback file applies", "PASS" if rollback_ok else "FAIL", "" if rollback_ok else rollback_error))
 
     print("\n== Phase 1 school tests ==")
     failures = 0
