@@ -107,6 +107,13 @@ profiles (plan, plan_expires, role)
 
 Full detail: [14-payments.md](14-payments.md).
 
+The **admin console** (`renderAdmin` in `app.js`) is a five-tab surface over the
+same data: Overview, Payments, Learners, Library and System. Payments reuse the
+verifier; Learners reads the directory through `listProfiles`
+(`sync.js` → `profiles_select_admin`, admin-only) and exports CSV; Library and
+System read local bundles and cache. Console entry points are shown only when
+`isAdmin()` (server `role = 'admin'`), and the data itself is protected by RLS.
+
 ## 7. Content pipeline
 
 ```

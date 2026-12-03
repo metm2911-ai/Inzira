@@ -160,8 +160,16 @@
     });
   }
 
+  /* ------------------------------------------------------------ directory */
+  // Admin only (RLS profiles_select_admin). Returns [] if the caller is not an
+  // administrator or the policy has not been applied yet.
+  async function listProfiles(limit) {
+    if (!available()) return [];
+    return (await api(`/rest/v1/${PROFILES}?select=*&order=created_at.desc&limit=${limit || 200}`, { headers: headers(true) })) || [];
+  }
+
   window.INZIRA_SYNC = {
     available, pull, push, merge, loadProfile, pushProfile,
-    submitPayment, listPayments, approvePayment, rejectPayment
+    submitPayment, listPayments, approvePayment, rejectPayment, listProfiles
   };
 })();

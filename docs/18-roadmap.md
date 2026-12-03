@@ -2,6 +2,20 @@
 
 Living document. Ordered by value, not by enthusiasm.
 
+## Done in 0.25
+
+- **Professional admin console** (Overview, Payments, Learners, Library,
+  System). Payments keep the MoMo SMS verifier, now with status filters,
+  in-place search and CSV export; the Learners directory adds plan/school/role
+  columns, filters, search and CSV export; Library shows inventory and live
+  question→lesson coverage; System shows version, cache, storage and a
+  security note.
+- **Data and access.** The directory reads through `profiles_select_admin`
+  (migration `2026-12-03-admin-console.sql`); everything else is unchanged and
+  protected by RLS. Signing out clears the admin flag and cached console data.
+  Entry points (sidebar item and top-bar shield) are hidden for non-admins.
+- No public learning flow changed. Version 0.25.0-pilot, SW `v40`.
+
 ## Done in 0.22
 
 - **Imyitozo**: the practice tab is now labelled and shaped like a drill — one

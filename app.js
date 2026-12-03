@@ -147,7 +147,7 @@
       payGoAccount: "Jya kuri konti", payOffline: "Nta internet. Ukeneye urusaku kugira ngo wohereze ubwishyu.",
       payMine: "Ubwishyu bwanjye", payNone: "Nta bwishyu buhari.",
       payRenew: "Ongeraho igihe", payErr: "Ntibyakunze. Ongera ugerageze.",
-      adminTitle: "Kwemeza ubwishyu", adminSub: "Reba nomero ya transaction mu SMS ya MoMo mbere yo kwemeza.",
+      adminTitle: "Ubuyobozi", adminSub: "Genzura ubwishyu, abiga n'ububiko.",
       adminEmpty: "Nta bwishyu butegereje.", adminApprove: "Emeza", adminReject: "Injiza mu kosa",
       adminDone: "Byemejwe. Ubushoboza bwarongerewe.", adminRejected: "Byanzwe.",
       adminLess: "Amafaranga ari munsi y'igiciro",
@@ -159,7 +159,56 @@
       verifyAmount: "FT Id irahari, ariko amafaranga ntahura", verifyAmountSub: "Iyi SMS ntihura n'ayo yanditswe. Ntukemere.",
       verifyNone: "Nta bwishyu bufitanye iyi FT Id", verifyNoneSub: "Niba hari ubwishyu bufite amafaranga amwe, reba hepfo — wenda umunyeshuri yanditse FT Id nabi.",
       verifyParsed: "Byabonetse",
-      adminPending: "Bitegereje", adminHistory: "Amateka", adminNeedAdmin: "Iyi paje ni iy'abayobozi gusa."
+      adminPending: "Bitegereje", adminHistory: "Amateka", adminNeedAdmin: "Iyi paje ni iy'abayobozi gusa.",
+      adminConsole: "Ubuyobozi", adminOverview: "Incamake", adminPayments: "Ubwishyu",
+      adminLearners: "Abiga", adminContent: "Ibiri mu bubiko", adminSystem: "Sisitemu",
+      adminRefresh: "Ongera usuzume", adminWho: "Uyobora",
+      adminKpiPending: "Ubwishyu butegereje", adminKpiRevenue: "Amafaranga yemejwe",
+      adminKpiLearners: "Abiga", adminKpiCoverage: "Ibibazo bifite isomo",
+      adminThisMonth: "uku kwezi", adminNeedsAttention: "Ibyitaweho",
+      adminRecent: "Ubwishyu buheruka", adminNoPending: "Nta bwishyu butegereje.",
+      adminSearch: "Shakisha", adminAll: "Byose", adminExport: "Kurura CSV",
+      adminTotal: "Bose", adminFull: "Bafite uburenganzira", adminFree: "Ubuntu",
+      adminSchools: "Amashuri", adminName: "Amazina", adminPhone: "Telefone",
+      adminPlan: "Gahunda", adminExpires: "Irangira", adminSchool: "Ishuri",
+      adminRole: "Uruhare", adminJoined: "Yinjiye", adminNoLearners: "Nta mwiga wabonetse.",
+      adminDirectoryLocked: "Urutonde rw'abiga rurasaba konfigurasiyo ya admin (profiles_select_admin).",
+      adminSignInFirst: "Injira nka admin urebe amakuru aba.",
+      adminContentInventory: "Ibiri mu bubiko", adminQuestions: "Ibibazo", adminImages: "Amafoto",
+      adminLessons: "Amasomo", adminSigns: "Ibyapa", adminMocks: "Ibizamini",
+      adminLinkCoverage: "Aho ibibazo bihuriye n'isomo", adminLinked: "Byahujwe",
+      adminUnlinked: "Bisigaye", adminNeeds: "Ibikenewe", adminNeedBlocks: "Ibice bishya",
+      adminNeedCatalogue: "Ibyapa bidafite ifoto", adminNeedInstructor: "Bisaba umwarimu",
+      adminReviewerNote: "Igikoresho cyo gusuzuma giri mu bubiko gusa (tools/link-review.html).",
+      adminSystemTitle: "Amakuru ya sisitemu", adminVersion: "Verisiyo", adminCache: "Cache",
+      adminCloud: "Cloud", adminOnline: "Interineti", adminSignedIn: "Winjiye nka",
+      adminStorage: "Ububiko bukoreshwa", adminDataLive: "Amakuru ari ku murandasi",
+      adminDataLocal: "Nta murandasi cyangwa nta konti",
+      adminOverviewSub: "Ubwishyu, abiga n'ububiko ahantu hamwe.",
+      adminPaymentsSub: "Genzura SMS ya MoMo, emeza cyangwa injize mu kosa ubwishyu.",
+      adminLearnersSub: "Reba abiga, gahunda zabo n'amashuri.",
+      adminContentSub: "Ibiri mu bubiko n'aho ibibazo bihuriye n'isomo.",
+      adminSystemSub: "Verisiyo, cache, cloud n'umutekano.",
+      adminRefreshDone: "Byavuguruwe.",
+      adminOffline: "Nta murandasi",
+      adminOfflineNote: "Nta murandasi cyangwa nta konti: ubwishyu n'abiga ntibishobora kuboneka.",
+      adminNoMatch: "Nta kintu gihuye n'ishakisha.",
+      adminAllClear: "Nta kintu gitegereje.",
+      adminAmount: "Amafaranga", adminDate: "Itariki", adminStatus: "Imimerere",
+      adminActions: "Ibikorwa", adminLearner: "Umwiga", adminRejectShort: "Kosa",
+      adminSearchLearners: "Shakisha izina, telefone cyangwa ishuri...",
+      adminSearchPayments: "Shakisha FT Id, telefone cyangwa ref...",
+      adminExportLearners: "Kurura abiga (CSV)", adminExportPayments: "Kurura ubwishyu (CSV)",
+      adminExpired: "Yarangiye", adminOpen: "Fungura", adminLive: "Bihuye", adminLocal: "Iyi mudasobwa",
+      adminLinkBreakdown: "Ibibazo ku isomo",
+      adminLinkNote: "Aho guhura n'isomo ni ngombwa kugira ngo igisubizo kigere ku ngingo nyayo y'itegeko.",
+      adminNeedsNote: "Ibibazo bisigaye bisuzumwa n'umwarimu hakoreshejwe igikoresho kiri mu bubiko (tools/).",
+      adminSecurityNote: "Uruhare rwa admin rugenzurwa na Supabase RLS. Emeza ubwishyu gusa nyuma yo kugenzura SMS ya MoMo.",
+      adminLastRefresh: "Byavuguruwe", adminNotLoaded: "Ntibiraboneka", adminUpdated: "Itariki y'ububiko",
+      adminUnlinkedPictures: "Amafoto adafite isomo",
+      adminFreeLearners: "Abiga b'ubuntu", adminPaidLearners: "Abiga bafite uburenganzira",
+      adminPaidShort: "Yishyuwe",
+      adminPendingValue: "Agaciro k'ibitegereje"
     },
     en: {
       tagline: "Learn the rules. Pass the test.",
@@ -290,7 +339,7 @@
       payGoAccount: "Go to account", payOffline: "No internet. You need a connection to submit a payment.",
       payMine: "My payments", payNone: "No payments yet.",
       payRenew: "Add time", payErr: "That did not work. Please try again.",
-      adminTitle: "Approve payments", adminSub: "Match the transaction number against the MoMo SMS before approving.",
+      adminTitle: "Admin console", adminSub: "Manage payments, learners and the library.",
       adminEmpty: "No payments waiting.", adminApprove: "Approve", adminReject: "Reject",
       adminDone: "Approved. Access extended.", adminRejected: "Rejected.",
       adminLess: "Amount below the price",
@@ -302,7 +351,56 @@
       verifyAmount: "FT Id found, but the amount does not match", verifyAmountSub: "This SMS does not match what was claimed. Do not approve.",
       verifyNone: "No claim carries this FT Id", verifyNoneSub: "If a claim has the same amount, check it below — the learner may have mistyped the FT Id.",
       verifyParsed: "Found",
-      adminPending: "Waiting", adminHistory: "History", adminNeedAdmin: "This page is for administrators."
+      adminPending: "Waiting", adminHistory: "History", adminNeedAdmin: "This page is for administrators.",
+      adminConsole: "Admin console", adminOverview: "Overview", adminPayments: "Payments",
+      adminLearners: "Learners", adminContent: "Library", adminSystem: "System",
+      adminRefresh: "Refresh", adminWho: "Signed in",
+      adminKpiPending: "Pending payments", adminKpiRevenue: "Approved revenue",
+      adminKpiLearners: "Learners", adminKpiCoverage: "Questions with a lesson",
+      adminThisMonth: "this month", adminNeedsAttention: "Needs attention",
+      adminRecent: "Recent payments", adminNoPending: "No payments waiting.",
+      adminSearch: "Search", adminAll: "All", adminExport: "Export CSV",
+      adminTotal: "Total", adminFull: "Paid", adminFree: "Free",
+      adminSchools: "Schools", adminName: "Name", adminPhone: "Phone",
+      adminPlan: "Plan", adminExpires: "Expires", adminSchool: "School",
+      adminRole: "Role", adminJoined: "Joined", adminNoLearners: "No learner found.",
+      adminDirectoryLocked: "The learner directory needs the admin policy (profiles_select_admin).",
+      adminSignInFirst: "Sign in as an administrator to load live data.",
+      adminContentInventory: "Library", adminQuestions: "Questions", adminImages: "Images",
+      adminLessons: "Lessons", adminSigns: "Signs", adminMocks: "Mocks",
+      adminLinkCoverage: "Question to lesson links", adminLinked: "Linked",
+      adminUnlinked: "Remaining", adminNeeds: "Needs", adminNeedBlocks: "New blocks",
+      adminNeedCatalogue: "Signs without a photo", adminNeedInstructor: "Instructor",
+      adminReviewerNote: "The review tool is repo-only (tools/link-review.html).",
+      adminSystemTitle: "System", adminVersion: "Version", adminCache: "Cache",
+      adminCloud: "Cloud", adminOnline: "Online", adminSignedIn: "Signed in as",
+      adminStorage: "Storage used", adminDataLive: "Live data from the cloud",
+      adminDataLocal: "No cloud session or no account",
+      adminOverviewSub: "Payments, learners and the library in one place.",
+      adminPaymentsSub: "Match the MoMo SMS, approve or reject a claim.",
+      adminLearnersSub: "See learners, their plans and their schools.",
+      adminContentSub: "What ships in the library and how questions map to lessons.",
+      adminSystemSub: "Version, cache, cloud and security.",
+      adminRefreshDone: "Refreshed.",
+      adminOffline: "Offline",
+      adminOfflineNote: "Offline or signed out: payments and learners cannot load.",
+      adminNoMatch: "Nothing matches your search.",
+      adminAllClear: "Nothing needs attention.",
+      adminAmount: "Amount", adminDate: "Date", adminStatus: "Status",
+      adminActions: "Actions", adminLearner: "Learner", adminRejectShort: "Reject",
+      adminSearchLearners: "Search name, phone or school...",
+      adminSearchPayments: "Search FT Id, phone or ref...",
+      adminExportLearners: "Export learners (CSV)", adminExportPayments: "Export payments (CSV)",
+      adminExpired: "Expired", adminOpen: "Open", adminLive: "Live", adminLocal: "This device",
+      adminLinkBreakdown: "Questions per lesson",
+      adminLinkNote: "A link is what makes a wrong answer open the exact article.",
+      adminNeedsNote: "The remaining questions are triaged by the instructor with the repo tool (tools/).",
+      adminSecurityNote: "Admin access is enforced by Supabase RLS. Approve only after matching the MoMo SMS.",
+      adminLastRefresh: "Refreshed", adminNotLoaded: "Not loaded", adminUpdated: "Bundle date",
+      adminUnlinkedPictures: "Pictures without a lesson",
+      adminFreeLearners: "Free learners", adminPaidLearners: "Paid learners",
+      adminPaidShort: "Paid",
+      adminPendingValue: "Pending value"
     },
     fr: {
       tagline: "Apprenez le code. Réussissez l'examen.",
@@ -432,7 +530,7 @@
       payGoAccount: "Aller au compte", payOffline: "Pas d'internet. Une connexion est nécessaire pour envoyer un paiement.",
       payMine: "Mes paiements", payNone: "Aucun paiement.",
       payRenew: "Ajouter du temps", payErr: "Cela n'a pas fonctionné. Réessayez.",
-      adminTitle: "Valider les paiements", adminSub: "Vérifiez le numéro de transaction avec le SMS MoMo avant de valider.",
+      adminTitle: "Administration", adminSub: "Gérez les paiements, les apprenants et la bibliothèque.",
       adminEmpty: "Aucun paiement en attente.", adminApprove: "Valider", adminReject: "Refuser",
       adminDone: "Validé. Accès prolongé.", adminRejected: "Refusé.",
       adminLess: "Montant inférieur au prix",
@@ -444,7 +542,56 @@
       verifyAmount: "FT Id trouvé, mais le montant ne correspond pas", verifyAmountSub: "Ce SMS ne correspond pas à la demande. Ne validez pas.",
       verifyNone: "Aucune demande ne porte ce FT Id", verifyNoneSub: "Si une demande a le même montant, vérifiez-la ci-dessous — l'apprenant a peut-être mal saisi le FT Id.",
       verifyParsed: "Trouvé",
-      adminPending: "En attente", adminHistory: "Historique", adminNeedAdmin: "Cette page est réservée aux administrateurs."
+      adminPending: "En attente", adminHistory: "Historique", adminNeedAdmin: "Cette page est réservée aux administrateurs.",
+      adminConsole: "Console d'administration", adminOverview: "Vue d'ensemble", adminPayments: "Paiements",
+      adminLearners: "Apprenants", adminContent: "Bibliothèque", adminSystem: "Système",
+      adminRefresh: "Actualiser", adminWho: "Connecté",
+      adminKpiPending: "Paiements en attente", adminKpiRevenue: "Revenus validés",
+      adminKpiLearners: "Apprenants", adminKpiCoverage: "Questions avec leçon",
+      adminThisMonth: "ce mois", adminNeedsAttention: "À traiter",
+      adminRecent: "Paiements récents", adminNoPending: "Aucun paiement en attente.",
+      adminSearch: "Rechercher", adminAll: "Tous", adminExport: "Exporter CSV",
+      adminTotal: "Total", adminFull: "Payant", adminFree: "Gratuit",
+      adminSchools: "Écoles", adminName: "Nom", adminPhone: "Téléphone",
+      adminPlan: "Formule", adminExpires: "Expire", adminSchool: "École",
+      adminRole: "Rôle", adminJoined: "Inscrit", adminNoLearners: "Aucun apprenant trouvé.",
+      adminDirectoryLocked: "L'annuaire des apprenants nécessite la politique admin (profiles_select_admin).",
+      adminSignInFirst: "Connectez-vous en administrateur pour charger les données.",
+      adminContentInventory: "Bibliothèque", adminQuestions: "Questions", adminImages: "Images",
+      adminLessons: "Leçons", adminSigns: "Panneaux", adminMocks: "Examens",
+      adminLinkCoverage: "Liens question vers leçon", adminLinked: "Liés",
+      adminUnlinked: "Restants", adminNeeds: "Requis", adminNeedBlocks: "Nouveaux blocs",
+      adminNeedCatalogue: "Panneaux sans photo", adminNeedInstructor: "Instructeur",
+      adminReviewerNote: "L'outil de revue est dans le dépôt uniquement (tools/link-review.html).",
+      adminSystemTitle: "Système", adminVersion: "Version", adminCache: "Cache",
+      adminCloud: "Cloud", adminOnline: "En ligne", adminSignedIn: "Connecté comme",
+      adminStorage: "Stockage utilisé", adminDataLive: "Données en direct du cloud",
+      adminDataLocal: "Pas de session cloud ou pas de compte",
+      adminOverviewSub: "Paiements, apprenants et bibliothèque au même endroit.",
+      adminPaymentsSub: "Vérifiez le SMS MoMo, validez ou refusez une demande.",
+      adminLearnersSub: "Apprenants, formules et écoles.",
+      adminContentSub: "Contenu de la bibliothèque et liens question → leçon.",
+      adminSystemSub: "Version, cache, cloud et sécurité.",
+      adminRefreshDone: "Actualisé.",
+      adminOffline: "Hors ligne",
+      adminOfflineNote: "Hors ligne ou déconnecté : paiements et apprenants indisponibles.",
+      adminNoMatch: "Aucun résultat.",
+      adminAllClear: "Rien à traiter.",
+      adminAmount: "Montant", adminDate: "Date", adminStatus: "Statut",
+      adminActions: "Actions", adminLearner: "Apprenant", adminRejectShort: "Refuser",
+      adminSearchLearners: "Rechercher nom, téléphone ou école...",
+      adminSearchPayments: "Rechercher FT Id, téléphone ou réf...",
+      adminExportLearners: "Exporter apprenants (CSV)", adminExportPayments: "Exporter paiements (CSV)",
+      adminExpired: "Expiré", adminOpen: "Ouvrir", adminLive: "En direct", adminLocal: "Cet appareil",
+      adminLinkBreakdown: "Questions par leçon",
+      adminLinkNote: "Le lien permet à une mauvaise réponse d'ouvrir l'article exact.",
+      adminNeedsNote: "Les questions restantes sont triées par l'instructeur avec l'outil du dépôt (tools/).",
+      adminSecurityNote: "L'accès admin est appliqué par Supabase RLS. Validez seulement après vérification du SMS MoMo.",
+      adminLastRefresh: "Actualisé", adminNotLoaded: "Non chargé", adminUpdated: "Date du paquet",
+      adminUnlinkedPictures: "Images sans leçon",
+      adminFreeLearners: "Apprenants gratuits", adminPaidLearners: "Apprenants payants",
+      adminPaidShort: "Payant",
+      adminPendingValue: "Montant en attente"
     }
   };
 
@@ -660,6 +807,15 @@
       if (role === "admin") localStorage.setItem("inzira.admin.v1", "1");
       else localStorage.removeItem("inzira.admin.v1");
     } catch (e) { /* ignore */ }
+    updateAdminEntry();
+  }
+
+  function updateAdminEntry() {
+    const on = isAdmin();
+    const side = document.getElementById("adminNav");
+    const top = document.getElementById("adminTopBtn");
+    if (side) side.classList.toggle("hide", !on);
+    if (top) top.classList.toggle("hide", !on);
   }
 
   function today() {
@@ -904,7 +1060,16 @@
   let pay = { plan: "month", txn: "", phone: "", busy: false, error: null };
   let payRows = null;   // null = not loaded yet
   let adminRows = null;
+  let adminProfiles = null;
+  let adminProfilesError = false;
   let adminBusy = false;
+  let adminLoading = false;
+  let adminTab = "overview";
+  let adminPayFilter = "pending";
+  let adminLearnerFilter = "all";
+  let adminCacheKeys = null;
+  let adminStorage = null;
+  let adminLastLoaded = null;
 
   /* ------------------------------------------------------------- nav state */
   let current = "home";
@@ -918,6 +1083,9 @@
   let signFamily = "all";     // filter inside the exam tab
 
   function nav(screen) {
+    // Re-entering the console always refetches: a stale payment list is worse
+    // than one extra request.
+    if (screen === "admin" && current !== "admin") resetAdminCache();
     // Only a live sit can be lost; the result screen already saved its record.
     if (exam && current === "exam" && screen !== "exam") {
       if (!confirm(t("quitConfirm"))) return;
@@ -2176,6 +2344,9 @@
   function signOut() {
     if (window.INZIRA_AUTH) window.INZIRA_AUTH.signOut();
     applyPlan(null);
+    applyRole(null);
+    resetAdminCache();
+    adminTab = "overview";
     toast(t("signOut"));
     current = "home";
     render();
@@ -2356,11 +2527,56 @@
     try { payRows = await window.INZIRA_SYNC.listPayments(30) || []; }
     catch (e) { if (!payRows) payRows = []; }
   }
+  function resetAdminCache() {
+    adminRows = null;
+    adminProfiles = null;
+    adminProfilesError = false;
+    adminCacheKeys = null;
+    adminStorage = null;
+    adminLastLoaded = null;
+  }
+
   async function loadAdmin(force) {
-    if (!cloudReady()) { adminRows = []; return; }
-    if (adminRows && !force) return;
-    try { adminRows = await window.INZIRA_SYNC.listPayments(100) || []; }
-    catch (e) { if (!adminRows) adminRows = []; }
+    if (!cloudReady()) {
+      adminRows = [];
+      adminProfiles = [];
+      adminProfilesError = false;
+      return;
+    }
+    if (adminRows && adminProfiles && !force) return;
+    if (adminLoading) return;
+    adminLoading = true;
+    try {
+      const payments = window.INZIRA_SYNC.listPayments(200)
+        .then((r) => { adminRows = r || []; })
+        .catch(() => { if (!adminRows) adminRows = []; });
+      const profiles = (window.INZIRA_SYNC.listProfiles ? window.INZIRA_SYNC.listProfiles(300) : Promise.resolve([]))
+        .then((r) => { adminProfiles = r || []; adminProfilesError = false; })
+        .catch(() => { adminProfiles = []; adminProfilesError = true; });
+      await Promise.all([payments, profiles]);
+      adminLastLoaded = Date.now();
+    } finally {
+      adminLoading = false;
+    }
+  }
+
+  // Cache keys and storage are async; the System tab asks for them once.
+  async function loadAdminSystem() {
+    try { adminCacheKeys = await caches.keys(); } catch (e) { adminCacheKeys = []; }
+    try {
+      if (navigator.storage && navigator.storage.estimate) {
+        const est = await navigator.storage.estimate();
+        adminStorage = est && est.usage ? est.usage : 0;
+      }
+    } catch (e) { adminStorage = null; }
+  }
+
+  function fmtBytes(n) {
+    if (!n && n !== 0) return "—";
+    const u = ["B", "KB", "MB", "GB"];
+    let i = 0, v = Number(n) || 0;
+    while (v >= 1024 && i < u.length - 1) { v /= 1024; i++; }
+    return v.toFixed(v < 10 && i > 0 ? 1 : 0) + " " + u[i];
   }
 
   function statusChip(status) {
@@ -2620,65 +2836,485 @@
     </div>`;
   }
 
+  /* --------------------------------------------------------- admin console */
+  // One source of truth for the numbers the console shows. Everything here is
+  // derived from the rows already loaded, so a refresh never leaves a stale KPI.
+  function learnerIsPaid(p) {
+    if (!p || p.plan !== "full") return false;
+    if (!p.plan_expires) return true;
+    const ms = Date.parse(p.plan_expires);
+    return !ms || ms > Date.now();
+  }
+  function learnerPaidExpiry(p) {
+    if (!p || p.plan !== "full") return 0;
+    const ms = p.plan_expires ? Date.parse(p.plan_expires) : 0;
+    return ms || 0;
+  }
+  function adminStats() {
+    const rows = adminRows || [];
+    const pending = rows.filter((p) => p.status === "pending");
+    const approved = rows.filter((p) => p.status === "approved");
+    const rejected = rows.filter((p) => p.status === "rejected");
+    const now = new Date();
+    const monthSum = approved.reduce((sum, p) => {
+      const d = new Date(p.created_at || 0);
+      const same = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+      return same ? sum + (Number(p.amount) || 0) : sum;
+    }, 0);
+    const approvedSum = approved.reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
+    const profiles = adminProfiles || [];
+    const paid = profiles.filter(learnerIsPaid);
+    const free = profiles.filter((p) => !learnerIsPaid(p));
+    const schools = new Set(profiles.map((p) => p.school_code).filter(Boolean));
+    const pendingValue = pending.reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
+    return { rows, pending, approved, rejected, monthSum, approvedSum, profiles, paid, free, schools, pendingValue };
+  }
+  function learnerById() {
+    const map = {};
+    (adminProfiles || []).forEach((p) => { map[p.id] = p; });
+    return map;
+  }
+  function shortDate(value) {
+    if (!value) return "—";
+    const ms = typeof value === "number" ? value : Date.parse(value);
+    if (!ms) return String(value).slice(0, 10);
+    return fmtDate(ms);
+  }
+  function shortTime(ms) {
+    if (!ms) return "—";
+    const d = new Date(ms);
+    const p2 = (n) => String(n).padStart(2, "0");
+    return p2(d.getDate()) + "/" + p2(d.getMonth() + 1) + "/" + d.getFullYear() + " " +
+      p2(d.getHours()) + ":" + p2(d.getMinutes());
+  }
+  function linkCoverage() {
+    const byTopic = {};
+    let linked = 0;
+    let images = 0;
+    let linkedImages = 0;
+    Object.keys(TOPICS).forEach((k) => {
+      const list = BANK.filter((q) => q.t === k);
+      const ok = list.filter((q) => LINKS[q.id]).length;
+      byTopic[k] = { total: list.length, linked: ok };
+      linked += ok;
+      images += list.filter((q) => q.img).length;
+      linkedImages += list.filter((q) => q.img && LINKS[q.id]).length;
+    });
+    const total = BANK.length;
+    return {
+      total, linked, byTopic, images, linkedImages,
+      pct: total ? Math.round((linked / total) * 100) : 0,
+      unlinked: total - linked, unlinkedImages: images - linkedImages
+    };
+  }
+
+  function adminHeader() {
+    const live = cloudReady();
+    return `<div class="admin-head">
+      <div class="admin-head-main">
+        <div class="eyebrow admin-eyebrow">${ico("shield-check", "ico")} Inzira · Admin</div>
+        <h1>${esc(t("adminTitle"))}</h1>
+        <p>${esc(t("adminSub"))}</p>
+      </div>
+      <div class="admin-head-actions">
+        <span class="admin-live ${live ? "on" : ""}"><i></i>${esc(live ? t("adminLive") : t("adminOffline"))}</span>
+        <button class="btn btn-ghost btn-sm admin-refresh" data-act="admin-refresh">${ico("refresh-cw", "ico")} ${esc(t("adminRefresh"))}</button>
+      </div>
+    </div>`;
+  }
+
+  function adminTabs(stats) {
+    const tabs = [
+      ["overview", "adminOverview", "layers", 0],
+      ["payments", "adminPayments", "credit-card", stats.pending.length],
+      ["learners", "adminLearners", "user", 0],
+      ["content", "adminContent", "book-open", 0],
+      ["system", "adminSystem", "settings", 0]
+    ];
+    return `<nav class="admin-tabs" role="tablist" aria-label="${esc(t("adminConsole"))}">${tabs.map(([id, label, icon, badge]) => `
+      <button class="admin-tab ${adminTab === id ? "active" : ""}" role="tab" aria-selected="${adminTab === id}" data-admin-tab="${id}">
+        ${ico(icon, "ico")}<span>${esc(t(label))}</span>${badge ? `<b class="admin-badge">${badge}</b>` : ""}
+      </button>`).join("")}</nav>`;
+  }
+
+  function adminLoadingCard() {
+    return `<div class="card admin-loading"><span class="spinner"></span><span>${esc(t("adminRefresh"))}…</span></div>`;
+  }
+  function adminNote(text, warn) {
+    return `<div class="admin-note ${warn ? "warn" : ""}">${ico("info", "ico")}<div>${esc(text)}</div></div>`;
+  }
+  function adminEmptyState(icon, title, body) {
+    return `<div class="admin-empty">${ico(icon, "ico")}<b>${esc(title)}</b>${body ? `<span>${esc(body)}</span>` : ""}</div>`;
+  }
+  function kpiCard(icon, value, label, sub, tone) {
+    return `<div class="admin-kpi ${tone || ""}">
+      <span class="admin-kpi-ico">${ico(icon, "ico")}</span>
+      <div class="admin-kpi-main">
+        <strong>${value}</strong>
+        <span>${esc(label)}</span>
+        ${sub ? `<em>${esc(sub)}</em>` : ""}
+      </div>
+    </div>`;
+  }
+
+  function renderAdminOverview() {
+    const cov = linkCoverage();
+    if (!cloudReady()) {
+      return `<div class="admin-stack">
+        ${adminNote(t("adminOfflineNote"), true)}
+        <div class="admin-kpis">
+          ${kpiCard("book-open", BANK.length, t("adminQuestions"), null, "brand")}
+          ${kpiCard("layers", LESSONS.length, t("adminLessons"), null, "")}
+          ${kpiCard("map", Object.keys(SIGNS).length, t("adminSigns"), null, "")}
+          ${kpiCard("target", cov.pct + "%", t("adminLinkCoverage"), cov.linked + " / " + cov.total, "accent")}
+        </div>
+        ${adminNote(t("adminNeedsNote"))}
+      </div>`;
+    }
+    if (adminRows === null || adminProfiles === null) return adminLoadingCard();
+    const stats = adminStats();
+    const attention = [];
+    if (stats.pending.length) {
+      attention.push({ icon: "credit-card", tab: "payments", label: t("adminKpiPending"), sub: t("adminPaymentsSub"), count: stats.pending.length, tone: "warn" });
+    }
+    if (cov.unlinked) {
+      attention.push({ icon: "book-open", tab: "content", label: t("adminUnlinked"), sub: cov.unlinked + " / " + cov.total, count: cov.unlinked, tone: "accent" });
+    }
+    if (stats.free.length) {
+      attention.push({ icon: "user", tab: "learners", label: t("adminFreeLearners"), sub: stats.free.length + " / " + stats.profiles.length, count: stats.free.length, tone: "" });
+    }
+    if (adminProfilesError) {
+      attention.push({ icon: "lock", tab: "learners", label: t("adminDirectoryLocked"), count: "!", tone: "warn" });
+    }
+    const attentionHtml = attention.length ? attention.map((a) => `
+      <button class="admin-attention-item" data-admin-tab="${a.tab}">
+        <span class="aai-ico ${a.tone}">${ico(a.icon, "ico")}</span>
+        <span class="aai-text"><b>${esc(a.label)}</b>${a.sub ? `<small>${esc(a.sub)}</small>` : ""}</span>
+        <span class="aai-count">${esc(String(a.count))}</span>
+        ${ico("chevron-right", "ico")}
+      </button>`).join("") : `<div class="admin-clear">${ico("circle-check", "ico")}${esc(t("adminAllClear"))}</div>`;
+
+    const byId = learnerById();
+    const recent = stats.rows.slice(0, 6);
+    const recentHtml = recent.length ? recent.map((p) => {
+      const l = byId[p.user_id];
+      const name = l ? (l.name || l.phone || "—") : (p.phone || "—");
+      return `<div class="admin-recent-row">
+        <span class="aai-ico small">${ico(p.status === "approved" ? "check" : p.status === "rejected" ? "x" : "clock", "ico")}</span>
+        <div class="grow"><b>${esc(name)}</b><small>${esc(shortDate(p.created_at))} · ${esc(planById(p.plan).label[state.lang] || planById(p.plan).label.rw)}</small></div>
+        <b class="nowrap">${money(p.amount)} Frw</b>
+        ${statusChip(p.status)}
+      </div>`;
+    }).join("") : adminEmptyState("credit-card", t("adminNoPending"));
+
+    return `<div class="admin-stack">
+      <div class="admin-kpis">
+        ${kpiCard("credit-card", stats.pending.length, t("adminKpiPending"), money(stats.pendingValue) + " Frw", stats.pending.length ? "warn" : "")}
+        ${kpiCard("trophy", money(stats.approvedSum) + " Frw", t("adminKpiRevenue"), money(stats.monthSum) + " Frw " + t("adminThisMonth"), "ok")}
+        ${kpiCard("user", stats.profiles.length, t("adminKpiLearners"), stats.paid.length + " " + t("adminPaidShort"), "brand")}
+        ${kpiCard("target", cov.pct + "%", t("adminKpiCoverage"), cov.linked + " / " + cov.total, "accent")}
+      </div>
+      <div class="admin-split">
+        <div class="admin-block">
+          <div class="admin-block-head"><h2>${esc(t("adminNeedsAttention"))}</h2></div>
+          <div class="admin-attention-list">${attentionHtml}</div>
+        </div>
+        <div class="admin-block">
+          <div class="admin-block-head">
+            <h2>${esc(t("adminRecent"))}</h2>
+            <button class="link" data-admin-tab="payments">${esc(t("adminOpen"))}</button>
+          </div>
+          ${recentHtml}
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function renderAdminPayments() {
+    if (!cloudReady()) return adminNote(t("adminOfflineNote"), true);
+    if (adminRows === null) return adminLoadingCard();
+    const stats = adminStats();
+    const filter = adminPayFilter;
+    const list = filter === "all" ? stats.rows : stats.rows.filter((p) => p.status === filter);
+    const filters = [
+      ["pending", t("payPendingTag"), stats.pending.length],
+      ["approved", t("payApproved"), stats.approved.length],
+      ["rejected", t("payRejected"), stats.rejected.length],
+      ["all", t("adminAll"), stats.rows.length]
+    ];
+    const byId = learnerById();
+    const rowsHtml = list.length ? list.map((p) => {
+      const l = byId[p.user_id];
+      const name = l ? (l.name || "—") : "—";
+      const phone = (l && l.phone) || p.phone || "";
+      const search = [name, phone, p.txn || "", p.ref || "", planById(p.plan).label.rw, p.amount].join(" ").toLowerCase();
+      const actions = p.status === "pending"
+        ? `<button class="btn btn-primary btn-sm" data-approve="${esc(p.id)}" ${adminBusy ? "disabled" : ""}>${esc(t("adminApprove"))}</button>
+           <button class="btn btn-danger btn-sm" data-reject="${esc(p.id)}" ${adminBusy ? "disabled" : ""}>${esc(t("adminRejectShort"))}</button>`
+        : `<span class="tiny muted">${esc(p.note || shortDate(p.reviewed_at))}</span>`;
+      return `<div class="admin-trow pay ${smsCheck && smsCheck.hitId === p.id ? "hit" : ""}" data-search="${esc(search)}">
+        <div class="acell" data-l="${esc(t("adminDate"))}"><b>${esc(shortDate(p.created_at))}</b></div>
+        <div class="acell" data-l="${esc(t("adminLearner"))}"><b>${esc(name)}</b>${phone ? `<small>${esc(phone)}</small>` : ""}</div>
+        <div class="acell" data-l="${esc(t("adminAmount"))}"><b>${money(p.amount)} Frw</b><small>${esc(planById(p.plan).label[state.lang] || planById(p.plan).label.rw)}</small></div>
+        <div class="acell" data-l="FT Id"><b class="mono">${esc(p.txn || "—")}</b><small>${esc(p.ref || "")}</small></div>
+        <div class="acell" data-l="${esc(t("adminStatus"))}">${statusChip(p.status)}</div>
+        <div class="acell aacts">${actions}</div>
+      </div>`;
+    }).join("") : adminEmptyState("credit-card", t("adminEmpty"), t("adminNoMatch"));
+
+    return `<div class="admin-stack">
+      <div class="card admin-tool">
+        <div class="admin-tool-head">${ico("smartphone", "ico")}<div><b>${esc(t("verifyTitle"))}</b><small>${esc(t("verifySub"))}</small></div></div>
+        <textarea id="smsBox" class="smsbox" rows="3" placeholder="${esc(t("verifyPh"))}">${esc(smsCheck ? smsCheck.raw : "")}</textarea>
+        <div class="row" style="margin-top:10px;gap:8px">
+          <button class="btn btn-primary btn-sm" style="width:auto" data-act="verify-sms">${esc(t("verifyBtn"))}</button>
+          <button class="btn btn-ghost btn-sm" style="width:auto" data-act="verify-clear">${esc(t("verifyClear"))}</button>
+        </div>
+        ${verifyCard()}
+      </div>
+
+      <div class="admin-block">
+        <div class="admin-block-head">
+          <h2>${esc(t("adminPayments"))}</h2>
+          <button class="btn btn-ghost btn-sm" data-act="admin-export-payments">${ico("arrow-right", "ico")} ${esc(t("adminExportPayments"))}</button>
+        </div>
+        <div class="admin-toolbar">
+          <div class="admin-filters">${filters.map(([id, label, n]) => `
+            <button class="admin-filter ${filter === id ? "active" : ""}" data-pay-filter="${id}">${esc(label)} <b>${n}</b></button>`).join("")}</div>
+          <label class="admin-search">${ico("search", "ico")}<input id="adminPaySearch" type="search" aria-label="${esc(t("adminSearchPayments"))}" placeholder="${esc(t("adminSearchPayments"))}" autocomplete="off"></label>
+        </div>
+        <div class="admin-table">
+          <div class="admin-thead pay">
+            <span>${esc(t("adminDate"))}</span><span>${esc(t("adminLearner"))}</span><span>${esc(t("adminAmount"))}</span>
+            <span>FT Id</span><span>${esc(t("adminStatus"))}</span><span>${esc(t("adminActions"))}</span>
+          </div>
+          ${rowsHtml}
+          <div class="admin-no-match hide" id="adminPayNoMatch">${esc(t("adminNoMatch"))}</div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function renderAdminLearners() {
+    if (!cloudReady()) return adminNote(t("adminOfflineNote"), true);
+    if (adminProfiles === null) return adminLoadingCard();
+    if (adminProfilesError) return adminNote(t("adminDirectoryLocked"), true);
+    const stats = adminStats();
+    const filter = adminLearnerFilter;
+    const list = stats.profiles.filter((p) => filter === "all" || (filter === "full" ? learnerIsPaid(p) : !learnerIsPaid(p)));
+    const filters = [
+      ["all", t("adminAll"), stats.profiles.length],
+      ["full", t("adminPaidShort"), stats.paid.length],
+      ["free", t("adminFree"), stats.free.length]
+    ];
+    const rowsHtml = !stats.profiles.length
+      ? adminEmptyState("user", t("adminNoLearners"))
+      : (list.length ? list.map((p) => {
+        const paid = learnerIsPaid(p);
+        const exp = learnerPaidExpiry(p);
+        const search = [p.name, p.phone, p.school_code, p.role, p.plan].join(" ").toLowerCase();
+        const planChip = paid
+          ? `<span class="pchip ok">${esc(t("adminPaidShort"))}</span>`
+          : `<span class="pchip wait">${esc(t("adminFree"))}</span>`;
+        const expHtml = paid
+          ? (exp ? `<b>${esc(fmtDate(exp))}</b><small class="${exp < Date.now() ? "bad" : "muted"}">${esc(exp < Date.now() ? t("adminExpired") : daysLeft(exp) + " " + t("payDaysLeft"))}</small>` : "—")
+          : `<span class="muted">—</span>`;
+        const role = p.role === "admin"
+          ? `<span class="pchip info">admin</span>`
+          : `<span class="muted">${esc(p.role || "learner")}</span>`;
+        return `<div class="admin-trow learner" data-search="${esc(search)}">
+          <div class="acell" data-l="${esc(t("adminLearner"))}"><b>${esc(p.name || "—")}</b><small>${esc(p.phone || "")}</small></div>
+          <div class="acell" data-l="${esc(t("adminPlan"))}">${planChip}</div>
+          <div class="acell" data-l="${esc(t("adminExpires"))}">${expHtml}</div>
+          <div class="acell" data-l="${esc(t("adminSchool"))}">${esc(p.school_code || "—")}</div>
+          <div class="acell" data-l="${esc(t("adminRole"))}">${role}</div>
+          <div class="acell" data-l="${esc(t("adminJoined"))}">${esc(shortDate(p.created_at))}</div>
+        </div>`;
+      }).join("") : adminEmptyState("user", t("adminNoLearners"), t("adminNoMatch")));
+
+    return `<div class="admin-stack">
+      <div class="admin-block">
+        <div class="admin-block-head">
+          <h2>${esc(t("adminLearners"))}</h2>
+          <button class="btn btn-ghost btn-sm" data-act="admin-export-learners">${ico("arrow-right", "ico")} ${esc(t("adminExportLearners"))}</button>
+        </div>
+        <div class="admin-toolbar">
+          <div class="admin-filters">${filters.map(([id, label, n]) => `
+            <button class="admin-filter ${filter === id ? "active" : ""}" data-learner-filter="${id}">${esc(label)} <b>${n}</b></button>`).join("")}</div>
+          <label class="admin-search">${ico("search", "ico")}<input id="adminLearnerSearch" type="search" aria-label="${esc(t("adminSearchLearners"))}" placeholder="${esc(t("adminSearchLearners"))}" autocomplete="off"></label>
+        </div>
+        <div class="admin-table">
+          <div class="admin-thead learner">
+            <span>${esc(t("adminLearner"))}</span><span>${esc(t("adminPlan"))}</span><span>${esc(t("adminExpires"))}</span>
+            <span>${esc(t("adminSchool"))}</span><span>${esc(t("adminRole"))}</span><span>${esc(t("adminJoined"))}</span>
+          </div>
+          ${rowsHtml}
+          <div class="admin-no-match hide" id="adminLearnerNoMatch">${esc(t("adminNoMatch"))}</div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function renderAdminContent() {
+    const cov = linkCoverage();
+    const inv = [
+      ["book-open", BANK.length, t("adminQuestions")],
+      ["image", cov.images, t("adminImages")],
+      ["layers", LESSONS.length, t("adminLessons")],
+      ["map", Object.keys(SIGNS).length, t("adminSigns")],
+      ["clipboard-check", mockItems().length, t("adminMocks")]
+    ];
+    const topics = Object.keys(TOPICS).map((k) => {
+      const d = cov.byTopic[k] || { total: 0, linked: 0 };
+      const pct = d.total ? Math.round((d.linked / d.total) * 100) : 0;
+      return `<div class="admin-topic-row">
+        <span class="admin-topic-name">${ico(TOPIC_ICON[k] || "book-open", "ico")}${esc(topicName(k))}</span>
+        <div class="abar ${pct >= 90 ? "ok" : pct >= 50 ? "" : "warn"}"><i style="width:${pct}%"></i></div>
+        <b>${d.linked}/${d.total}</b>
+      </div>`;
+    }).join("");
+    return `<div class="admin-stack">
+      <div class="admin-block">
+        <div class="admin-block-head"><h2>${esc(t("adminContentInventory"))}</h2></div>
+        <div class="admin-inv">${inv.map(([icon, value, label]) => `
+          <div class="admin-inv-item">${ico(icon, "ico")}<strong>${value}</strong><span>${esc(label)}</span></div>`).join("")}</div>
+      </div>
+      <div class="admin-block">
+        <div class="admin-block-head"><h2>${esc(t("adminLinkCoverage"))}</h2><span class="tiny muted">${esc(t("adminLinkNote"))}</span></div>
+        <div class="admin-coverage">
+          <div class="admin-cov-top">
+            <div><strong>${cov.pct}%</strong><span>${cov.linked} / ${cov.total} ${esc(t("adminLinked"))}</span></div>
+            <span class="tiny muted">${cov.unlinked} ${esc(t("adminUnlinked"))} · ${cov.unlinkedImages} ${esc(t("adminUnlinkedPictures"))}</span>
+          </div>
+          <div class="abar ${cov.pct >= 90 ? "ok" : cov.pct >= 50 ? "" : "warn"}"><i style="width:${cov.pct}%"></i></div>
+        </div>
+        <div class="admin-topic-list">${topics}</div>
+        <div style="margin-top:14px">${adminNote(t("adminNeedsNote"))}</div>
+      </div>
+    </div>`;
+  }
+
+  function renderAdminSystem() {
+    if (adminCacheKeys === null) {
+      loadAdminSystem().then(() => { if (current === "admin" && adminTab === "system") renderAdmin(); });
+    }
+    const u = authUser();
+    const cache = adminCacheKeys === null ? "…" : (adminCacheKeys.length ? adminCacheKeys.join(", ") : t("adminNotLoaded"));
+    const rows = [
+      [t("adminVersion"), (window.INZIRA_BANK && window.INZIRA_BANK.version) || "—"],
+      [t("adminUpdated"), (window.INZIRA_BANK && window.INZIRA_BANK.updated) || "—"],
+      [t("adminCache"), cache],
+      [t("adminStorage"), adminStorage === null ? "…" : fmtBytes(adminStorage)],
+      [t("adminCloud"), cloudReady() ? t("adminDataLive") : t("adminDataLocal")],
+      [t("adminOnline"), navigator.onLine ? t("adminLive") : t("adminOffline")],
+      [t("adminSignedIn"), u ? (u.name || u.email || u.phone || "—") : t("notSignedIn")],
+      [t("adminRole"), isAdmin() ? "admin" : "—"],
+      [t("adminLastRefresh"), adminLastLoaded ? shortTime(adminLastLoaded) : t("adminNotLoaded")]
+    ];
+    return `<div class="admin-stack">
+      <div class="admin-block">
+        <div class="admin-block-head">
+          <h2>${esc(t("adminSystemTitle"))}</h2>
+          <div class="admin-actions">
+            <button class="btn btn-ghost btn-sm" data-act="admin-refresh">${ico("refresh-cw", "ico")} ${esc(t("adminRefresh"))}</button>
+            <button class="btn btn-ghost btn-sm" data-act="check-updates">${ico("rotate-ccw", "ico")} ${esc(t("checkUpdates"))}</button>
+          </div>
+        </div>
+        <div class="admin-kv">${rows.map(([k, v]) => `<div class="admin-kv-row"><span>${esc(k)}</span><b>${esc(String(v))}</b></div>`).join("")}</div>
+      </div>
+      ${adminNote(t("adminSecurityNote"))}
+      ${adminNote(t("adminNeedsNote"))}
+    </div>`;
+  }
+
   function renderAdmin() {
     if (!isAdmin()) {
       view.innerHTML = `<div class="stack">
         <button class="back-link" data-act="go-settings">${ico("arrow-left", "ico")} ${esc(t("back"))}</button>
-        <div class="card muted">${esc(t("adminNeedAdmin"))}</div>
+        <div class="card admin-denied">${ico("lock", "ico")}<div><b>${esc(t("adminNeedAdmin"))}</b><p class="small muted">${esc(t("adminSignInFirst"))}</p></div></div>
       </div>`;
       return;
     }
-    if (cloudReady() && adminRows === null) {
-      loadAdmin(true).then(() => { if (current === "admin") renderAdmin(); });
+    if (!["overview", "payments", "learners", "content", "system"].includes(adminTab)) adminTab = "overview";
+    const stats = adminStats();
+    if (cloudReady() && (adminRows === null || adminProfiles === null)) {
+      loadAdmin().then(() => { if (current === "admin") renderAdmin(); });
     }
+    let body;
+    if (adminTab === "payments") body = renderAdminPayments();
+    else if (adminTab === "learners") body = renderAdminLearners();
+    else if (adminTab === "content") body = renderAdminContent();
+    else if (adminTab === "system") body = renderAdminSystem();
+    else body = renderAdminOverview();
+    view.innerHTML = `<div class="admin">
+      ${adminHeader()}
+      ${adminTabs(stats)}
+      <div class="admin-body">${body}</div>
+    </div>`;
+  }
+
+  function csvCell(value) {
+    let s = value === null || value === undefined ? "" : String(value);
+    // Spreadsheet formula injection guard.
+    if (/^[=+\-@]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  function downloadCsv(name, header, rows) {
+    const csv = "\uFEFF" + [header].concat(rows).map((r) => r.map(csvCell).join(",")).join("\r\n") + "\r\n";
+    try {
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast(t("ok"));
+    } catch (e) { toast(t("payErr")); }
+  }
+  function exportLearners() {
+    const profiles = adminProfiles || [];
+    if (!profiles.length) { toast(t("adminNoLearners")); return; }
+    downloadCsv("inzira-learners.csv",
+      ["name", "phone", "plan", "expires", "school", "role", "joined"],
+      profiles.map((p) => [
+        p.name || "", p.phone || "", p.plan || "",
+        p.plan_expires ? String(p.plan_expires).slice(0, 10) : "",
+        p.school_code || "", p.role || "",
+        p.created_at ? String(p.created_at).slice(0, 10) : ""
+      ]));
+  }
+  function exportPayments() {
     const rows = adminRows || [];
-    const pending = rows.filter((p) => p.status === "pending");
-    const history = rows.filter((p) => p.status !== "pending").slice(0, 20);
+    if (!rows.length) { toast(t("adminEmpty")); return; }
+    const byId = learnerById();
+    downloadCsv("inzira-payments.csv",
+      ["date", "learner", "phone", "plan", "amount_rwf", "ft_id", "ref", "status", "note"],
+      rows.map((p) => {
+        const l = byId[p.user_id] || {};
+        return [
+          p.created_at ? String(p.created_at).slice(0, 10) : "",
+          l.name || "", (l.phone || p.phone || ""), p.plan || "",
+          p.amount || "", p.txn || "", p.ref || "", p.status || "", p.note || ""
+        ];
+      }));
+  }
 
-    view.innerHTML = `
-      <div class="stack">
-        <button class="back-link" data-act="go-settings">${ico("arrow-left", "ico")} ${esc(t("back"))}</button>
-        <div class="screen-head">
-          <h1>${esc(t("adminTitle"))}</h1>
-          <p>${esc(t("adminSub"))}</p>
-        </div>
-
-        <div class="card">
-          <div class="bold" style="margin-bottom:6px">${esc(t("verifyTitle"))}</div>
-          <div class="small muted" style="margin-bottom:10px">${esc(t("verifySub"))}</div>
-          <textarea id="smsBox" class="smsbox" rows="3" placeholder="${esc(t("verifyPh"))}">${esc(smsCheck ? smsCheck.raw : "")}</textarea>
-          <div class="row" style="margin-top:10px;gap:8px">
-            <button class="btn btn-primary btn-sm" style="width:auto" data-act="verify-sms">${esc(t("verifyBtn"))}</button>
-            <button class="btn btn-ghost btn-sm" style="width:auto" data-act="verify-clear">${esc(t("verifyClear"))}</button>
-          </div>
-          ${verifyCard()}
-        </div>
-
-        <div class="card">
-          <div class="row-between" style="margin-bottom:10px">
-            <span class="bold">${esc(t("adminPending"))} · ${pending.length}</span>
-            <button class="btn btn-ghost btn-sm" style="width:auto" data-act="admin-refresh">↻</button>
-          </div>
-          ${pending.length ? pending.map((p) => `
-            <div class="pay-row ${smsCheck && smsCheck.hitId === p.id ? "hit" : ""}">
-              <div class="grow">
-                <div class="bold">${money(p.amount)} Frw · ${esc(planById(p.plan).label.rw)}</div>
-                <div class="small">FT Id: <b>${esc(p.txn || "—")}</b>${p.phone ? " · " + esc(p.phone) : ""}</div>
-                <div class="tiny muted">${esc(p.ref || "")} · ${esc(String(p.created_at || "").slice(0, 16).replace("T", " "))}</div>
-                ${p.amount < planById(p.plan).amount ? `<div class="tiny bold" style="color:var(--bad)">${esc(t("adminLess"))} (${money(planById(p.plan).amount)} Frw)</div>` : ""}
-              </div>
-              <div class="pay-acts">
-                <button class="btn btn-primary btn-sm" style="width:auto" data-approve="${esc(p.id)}" ${adminBusy ? "disabled" : ""}>${esc(t("adminApprove"))}</button>
-                <button class="btn btn-danger btn-sm" style="width:auto" data-reject="${esc(p.id)}" ${adminBusy ? "disabled" : ""}>${esc(t("adminReject"))}</button>
-              </div>
-            </div>`).join("") : `<div class="small muted">${esc(t("adminEmpty"))}</div>`}
-        </div>
-
-        ${history.length ? `<div class="card">
-          <div class="bold" style="margin-bottom:10px">${esc(t("adminHistory"))}</div>
-          ${history.map(paymentRow).join("")}
-        </div>` : ""}
-      </div>`;
+  // Filtering in place keeps the caret in the search box: no re-render per key.
+  function filterAdminRows(input, emptyId) {
+    const q = (input.value || "").trim().toLowerCase();
+    const panel = input.closest(".admin-body") || document;
+    const rows = panel.querySelectorAll(".admin-trow");
+    let shown = 0;
+    rows.forEach((row) => {
+      const hit = !q || (row.dataset.search || "").indexOf(q) >= 0;
+      row.classList.toggle("hide", !hit);
+      if (hit) shown++;
+    });
+    const empty = emptyId ? document.getElementById(emptyId) : null;
+    if (empty) empty.classList.toggle("hide", shown > 0 || !rows.length);
   }
 
   async function adminDecide(id, ok) {
@@ -2798,6 +3434,15 @@
     const copy = e.target.closest("[data-copy]");
     if (copy) { copyText(copy.dataset.copy); return; }
 
+    const atab = e.target.closest("[data-admin-tab]");
+    if (atab) { adminTab = atab.dataset.adminTab; renderAdmin(); return; }
+
+    const pfilter = e.target.closest("[data-pay-filter]");
+    if (pfilter) { adminPayFilter = pfilter.dataset.payFilter; renderAdmin(); return; }
+
+    const lfilter = e.target.closest("[data-learner-filter]");
+    if (lfilter) { adminLearnerFilter = lfilter.dataset.learnerFilter; renderAdmin(); return; }
+
     const approve = e.target.closest("[data-approve]");
     if (approve) { adminDecide(approve.dataset.approve, true); return; }
 
@@ -2867,7 +3512,15 @@
       case "pay-submit": submitPay(); break;
       case "toggle-renew": state.renew = true; renderPay(); break;
       case "go-admin": nav("admin"); break;
-      case "admin-refresh": adminRows = null; renderAdmin(); break;
+      case "admin-refresh":
+        resetAdminCache();
+        if (current === "admin") renderAdmin();
+        loadAdmin(true).then(() => {
+          if (current === "admin") { toast(t("adminRefreshDone")); renderAdmin(); }
+        });
+        break;
+      case "admin-export-learners": exportLearners(); break;
+      case "admin-export-payments": exportPayments(); break;
       case "verify-sms": runVerify(); break;
       case "verify-clear": smsCheck = null; renderAdmin(); break;
       case "go-weak": {
@@ -2900,6 +3553,11 @@
         }
         break;
     }
+  });
+
+  view.addEventListener("input", (e) => {
+    if (e.target.id === "adminPaySearch") filterAdminRows(e.target, "adminPayNoMatch");
+    else if (e.target.id === "adminLearnerSearch") filterAdminRows(e.target, "adminLearnerNoMatch");
   });
 
   window.addEventListener("scroll", () => {
@@ -2952,11 +3610,15 @@
 
   const acctBtn = document.getElementById("accountBtn");
   if (acctBtn) acctBtn.addEventListener("click", () => nav("account"));
+  const adminTop = document.getElementById("adminTopBtn");
+  if (adminTop) adminTop.addEventListener("click", () => nav("admin"));
+  updateAdminEntry();
   if (window.INZIRA_AUTH) {
     window.INZIRA_AUTH.onChange(() => {
+      resetAdminCache();
       updateAccountBtn();
       if (authUser() && cloudReady()) pullSync();
-      else if (current === "account") render();
+      else if (current === "account" || current === "admin") render();
     });
   }
 

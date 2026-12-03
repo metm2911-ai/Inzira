@@ -1,5 +1,22 @@
 # Content changelog
 
+## 2026-12-03 — v0.25.0-pilot (professional admin console)
+- **Admin console** with five tabs: Overview (KPIs, needs-attention, recent
+  payments), Payments (MoMo SMS verifier + filter/search/export), Learners
+  (directory, filter/search/export), Library (inventory and live link
+  coverage), System (version, cache, storage, cloud, security note).
+- **Live data only** where the console needs it: payments and the learner
+  directory load through the existing Supabase client; the library and system
+  tabs work offline. No public learning flow changed.
+- **Admin access** is derived from the server `role` and enforced by RLS.
+  `profiles_select_admin` (migration `2026-12-03-admin-console.sql`) lets an
+  administrator read the directory; learners keep `profiles_select_own`.
+  Signing out clears the admin flag and cached console data.
+- **Exports** write CSV with a BOM and a formula-injection guard.
+- Console entry points: a sidebar item and a top-bar shield, both hidden for
+  non-administrators; the Settings card still links to it.
+- Version 0.25.0-pilot, SW `v40`.
+
 ## 2026-12-03 — v0.24.0-pilot (step 1: sign-picture, speed, docs, priority links)
 - **94 more questions linked** (85 exact, 9 auto-reviewed) in
   `data/links.js`: 49 sign pictures from the sign catalogue, 34 priority, 9
