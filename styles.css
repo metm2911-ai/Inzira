@@ -337,12 +337,14 @@ button { cursor: pointer; border: 0; background: none; }
 /* ---------- practice ---------- */
 .topic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .topic {
+  position: relative; overflow: hidden;
   display: flex; flex-direction: column; gap: 6px; align-items: flex-start;
-  padding: 14px; border-radius: var(--radius); background: var(--card);
+  padding: 18px 14px 14px; border-radius: var(--radius); background: var(--card);
   border: 1px solid var(--line); box-shadow: var(--shadow-sm); text-align: left; min-width: 0; min-height: 122px;
 }
-.topic:hover { border-color: color-mix(in srgb, var(--brand) 35%, var(--line)); }
-.topic .tile-ico { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--brand) 10%, var(--card)); color: var(--brand); margin-bottom: 2px; }
+.topic::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--tc, var(--brand)); }
+.topic:hover { border-color: color-mix(in srgb, var(--tc, var(--brand)) 40%, var(--line)); }
+.topic .tile-ico { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--tc, var(--brand)) 14%, var(--card)); color: var(--tc, var(--brand)); margin-bottom: 2px; }
 .topic .tile-ico svg { width: 18px; height: 18px; }
 .topic strong { font-size: 15px; line-height: 1.25; font-weight: 650; }
 .topic span { font-size: 12px; color: var(--muted); }
@@ -385,7 +387,7 @@ button { cursor: pointer; border: 0; background: none; }
 .lesson-item {
   display: flex; gap: 12px; align-items: center; text-align: left;
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
+  box-shadow: inset 4px 0 0 var(--tc, var(--line)), var(--shadow-sm);
   padding: 14px; min-width: 0;
 }
 .lesson-item:hover { border-color: color-mix(in srgb, var(--brand) 35%, var(--line)); }
@@ -702,3 +704,31 @@ button { cursor: pointer; border: 0; background: none; }
 /* ---------- type helpers ---------- */
 .lead { font-size: 17px; font-weight: 700; letter-spacing: -.2px; margin-top: 2px; }
 .prose { font-size: 15px; line-height: 1.65; }
+
+/* ---------- lesson meta ---------- */
+.lesson-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 3px; }
+.lmeta { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--muted); }
+.lmeta .ico { width: 13px; height: 13px; }
+
+/* ---------- mock exams ---------- */
+.mock-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 760px) { .mock-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .mock-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.mock-card {
+  position: relative; display: flex; flex-direction: column; gap: 5px;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm); padding: 14px; text-align: left;
+  min-width: 0; min-height: 118px;
+}
+.mock-card:hover { border-color: color-mix(in srgb, var(--brand) 35%, var(--line)); }
+.mock-card.locked { opacity: .82; }
+.mock-card.done { border-color: color-mix(in srgb, var(--ok) 35%, var(--line)); }
+.mock-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.mock-n { font-size: 22px; font-weight: 800; letter-spacing: -.5px; font-variant-numeric: tabular-nums; color: var(--brand); line-height: 1.1; }
+.mock-card.locked .mock-n { color: var(--muted); }
+.mock-count { font-size: 12px; color: var(--muted); }
+.mock-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+.mock-foot b { font-size: 15px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.mock-go { width: 16px; height: 16px; flex: 0 0 auto; }
+.pchip { display: inline-flex; align-items: center; gap: 3px; }
+.pchip .ico { width: 11px; height: 11px; }

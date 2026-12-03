@@ -126,8 +126,8 @@ The shell is responsive, not a phone layout stretched onto every screen.
 
 | Width | Shell |
 |---|---|
-| **< 1024 px** (phone, small tablet) | Top bar with brand and actions, single column, fixed bottom bar: **Ahabanza · Kwiga · Ibyapa · Amanota** |
-| **≥ 1024 px** (desktop) | Fixed left **sidebar** (272 px) with the same four destinations plus Konti and Igenamiterere; top bar keeps only account and language; bottom bar is removed |
+| **< 1024 px** (phone, small tablet) | Top bar with brand and actions, single column, fixed bottom bar: **Ahabanza · Kwiga · Ibizamini · Ibyapa · Amanota** |
+| **≥ 1024 px** (desktop) | Fixed left **sidebar** (272 px) with the same five destinations plus Konti and Igenamiterere; top bar keeps only account and language; bottom bar is removed |
 
 Content rules:
 
@@ -155,6 +155,9 @@ Content rules:
 | `option` | Full-width; letter badge; correct/wrong states after answering |
 | `explain` | Correct answer first, then the rule, then the article, then links |
 | `pay-cta` | Brand background, price on the right, one line of promise |
+| `mock-card` | Number, free/locked chip, question count, best score; 2 cols mobile, 3 at 760 px, 4 at 1200 px |
+| `topic` | Topic colour strip and tinted icon; progress bar in brand blue |
+| `lesson-item` | Topic colour band on the left; title, lede, then minutes · blocks · articles |
 | `vcard` | Admin only; green/red/amber with a word, not just a colour |
 
 ## 8. Onboarding

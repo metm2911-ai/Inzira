@@ -19,11 +19,20 @@
   const I18N = {
     rw: {
       tagline: "Menya amategeko. Tsinda ikizamini.",
-      navHome: "Ahabanza", navPractice: "Kwiga", navSigns: "Ibyapa", navStats: "Amanota",
+      navHome: "Ahabanza", navPractice: "Kwiga", navMocks: "Ibizamini", navSigns: "Ibyapa", navStats: "Amanota",
       greeting: "Muraho", heroTitle: "Witegure ikizamini cyo gutwara",
       readiness: "Uko witeguye", ready: "Witeguye",
       almost: "Uragera", notReady: "Ugikeneye kwiga",
       startExam: "Tangira ikizamini", startExamSub: "Ibibazo 20 · iminota 20 · 12/20 ni byo bisabwa",
+      mocksTitle: "Ibizamini by'imyitozo",
+      mocksSub: "Hitamo ikizamini. Ikizamini cya mbere ni ubuntu; ibindi bisaba ifatabuguzi.",
+      mockFree: "Ubuntu", mockLocked: "Bifunze",
+      mockStart: "Tangira", mockBest: "Amanota menshi", mockAttempts: "Byakozwe",
+      mockQuestions: "ibibazo", mockUnlockAll: "Fungura ibizamini byose",
+      mockNote: "Ikizamini cya 01 ni ubuntu. Ibindi bisaba ifatabuguzi.",
+      mockLabel: "Ikizamini cya", mockOf: "kuri",
+      minutesLabel: "iminota", blocksLabel: "ibice",
+      topicSummary: "Ingingo",
       practice: "Kwiga", practiceSub: "Kora ibibazo, ubone igisubizo n'itegeko.",
       signsTitle: "Ibyapa", signsSub: "Reba ibyapa byose n'ibisobanuro byabyo.",
       weak: "Ibyo ugomba gusubiramo", weakSub: "Subiramo ibibazo bikugora",
@@ -140,11 +149,20 @@
     },
     en: {
       tagline: "Learn the rules. Pass the test.",
-      navHome: "Home", navPractice: "Learn", navSigns: "Signs", navStats: "Stats",
+      navHome: "Home", navPractice: "Learn", navMocks: "Mocks", navSigns: "Signs", navStats: "Stats",
       greeting: "Hello", heroTitle: "Get ready for your driving theory test",
       readiness: "Test readiness", ready: "Ready",
       almost: "Almost ready", notReady: "Keep studying",
       startExam: "Start a mock exam", startExamSub: "20 questions · 20 minutes · 12/20 to pass",
+      mocksTitle: "Practice mock exams",
+      mocksSub: "Choose an exam. The first one is free; the rest need a subscription.",
+      mockFree: "Free", mockLocked: "Locked",
+      mockStart: "Start", mockBest: "Best score", mockAttempts: "Taken",
+      mockQuestions: "questions", mockUnlockAll: "Unlock all mocks",
+      mockNote: "Mock 01 is free. The rest need a subscription.",
+      mockLabel: "Mock", mockOf: "of",
+      minutesLabel: "min", blocksLabel: "blocks",
+      topicSummary: "Topics",
       practice: "Practice", practiceSub: "Questions with explanations",
       signsTitle: "Road signs", signsSub: "Learn every sign",
       weak: "Weak spots", weakSub: "Repeat what trips you up",
@@ -261,11 +279,20 @@
     },
     fr: {
       tagline: "Apprenez le code. Réussissez l'examen.",
-      navHome: "Accueil", navPractice: "Apprendre", navSigns: "Panneaux", navStats: "Stats",
+      navHome: "Accueil", navPractice: "Apprendre", navMocks: "Examens", navSigns: "Panneaux", navStats: "Stats",
       greeting: "Bonjour", heroTitle: "Préparez votre examen du code",
       readiness: "Préparation à l'examen", ready: "Prêt",
       almost: "Presque prêt", notReady: "Continuez à étudier",
       startExam: "Lancer un examen blanc", startExamSub: "20 questions · 20 minutes · 12/20 pour réussir",
+      mocksTitle: "Examens blancs d'entraînement",
+      mocksSub: "Choisissez un examen. Le premier est gratuit ; les autres nécessitent un abonnement.",
+      mockFree: "Gratuit", mockLocked: "Verrouillé",
+      mockStart: "Commencer", mockBest: "Meilleur score", mockAttempts: "Effectués",
+      mockQuestions: "questions", mockUnlockAll: "Débloquer tous les examens",
+      mockNote: "L'examen 01 est gratuit. Les autres nécessitent un abonnement.",
+      mockLabel: "Examen", mockOf: "sur",
+      minutesLabel: "min", blocksLabel: "blocs",
+      topicSummary: "Thèmes",
       practice: "S'entraîner", practiceSub: "Questions avec explications",
       signsTitle: "Panneaux", signsSub: "Apprenez tous les panneaux",
       weak: "Points faibles", weakSub: "Révisez ce qui vous bloque",
@@ -397,6 +424,13 @@
     lights: "lightbulb", safety: "shield-check", docs: "book-marked"
   };
 
+  // One accent per topic. Used as a thin strip and a soft tint, never as text
+  // colour, so contrast holds in both themes. Red is reserved for wrong answers.
+  const TOPIC_ACCENT = {
+    signs: "#0b6bcb", priority: "#7a3ea8", speed: "#d97706",
+    lights: "#b7791f", safety: "#15803d", docs: "#475569"
+  };
+
   /* Topic rules quoted from the Official Gazette (Livre du Maître — Code de la
    * Route). `art` is the article the rule comes from, so the answer panel can
    * show the source instead of an invented explanation. The bank has no
@@ -448,6 +482,15 @@
     return null;
   }
 
+  // Reading estimate from the real text, not a made-up number.
+  function lessonMinutes(l) {
+    const words = (l.blocks || []).reduce((n, b) => {
+      const s = [b.t, b.law, b.do, b.ex].filter(Boolean).join(" ");
+      return n + s.split(/\s+/).filter(Boolean).length;
+    }, 0);
+    return Math.max(2, Math.round(words / 180));
+  }
+
   function signForQuestion(id) {
     const keys = Object.keys(SIGNS);
     for (let i = 0; i < keys.length; i++) {
@@ -495,6 +538,7 @@
       lastActive: null,
       topics: {},
       exams: [],
+      mocks: {},
       seen: {},
       lessons: {}
     };
@@ -828,7 +872,8 @@
   let signFamily = "all";     // filter inside the exam tab
 
   function nav(screen) {
-    if (exam && screen !== "exam") {
+    // Only a live sit can be lost; the result screen already saved its record.
+    if (exam && current === "exam" && screen !== "exam") {
       if (!confirm(t("quitConfirm"))) return;
       stopTimer();
       exam = null;
@@ -852,6 +897,7 @@
     if (current === "welcome") return renderWelcome();
     if (current === "practice") return practice ? renderPractice() : renderPracticePicker();
     if (current === "signs") return renderSigns();
+    if (current === "mocks") return renderMocks();
     if (current === "stats") return renderStats();
     if (current === "settings") return renderSettings();
     if (current === "exam-intro") return renderExamIntro();
@@ -911,11 +957,11 @@
 
     // One action, chosen from what the learner actually needs next.
     const nextLesson = LESSONS.filter((l, i) => !lessonLocked(i) && !lessonRead(l.id))[0] || null;
-    let next = { key: "nextFirst", act: "start-exam", icon: "play" };
+    let next = { key: "nextFirst", act: "go-mocks", icon: "clipboard-check" };
     if (state.exams.length) {
-      if (r >= 70) next = { key: "nextReady", act: "start-exam", icon: "trophy" };
+      if (r >= 70) next = { key: "nextReady", act: "go-mocks", icon: "trophy" };
       else if (weak.length && weak[0].pct < 0.7) next = { key: "nextWeak", act: "go-weak", icon: "target", sub: topicName(weak[0].key) };
-      else next = { key: "nextMock", act: "start-exam", icon: "play" };
+      else next = { key: "nextMock", act: "go-mocks", icon: "clipboard-check" };
     } else if (nextLesson) {
       next = { key: "nextFirst", act: "lesson-next", icon: "graduation-cap" };
     }
@@ -947,7 +993,7 @@
             </button>
 
             <div class="home-actions">
-              <button class="btn btn-primary" data-act="start-exam">${esc(t("startExam"))}</button>
+              <button class="btn btn-primary" data-act="go-mocks">${esc(t("startExam"))}</button>
               <button class="btn btn-ghost" data-act="go-lessons">${esc(t("lessons"))}</button>
             </div>
 
@@ -1027,6 +1073,96 @@
 
   /* ------------------------------------------------------------------ exam */
   let timerId = null;
+  let pendingMock = 1;       // mock chosen on the Ibizamini screen
+
+  /* ------------------------------------------------------------ mock exams */
+  function mockItems() {
+    return (window.INZIRA_MOCKS && window.INZIRA_MOCKS.items) || [];
+  }
+  function bankById() {
+    if (!window.__inziraById) {
+      window.__inziraById = {};
+      BANK.forEach((q) => { window.__inziraById[q.id] = q; });
+    }
+    return window.__inziraById;
+  }
+  function mockQuestions(n) {
+    const item = mockItems().filter((m) => m.n === n)[0];
+    if (!item) return [];
+    const byId = bankById();
+    return item.ids.map((id) => byId[id]).filter(Boolean);
+  }
+  // The first mock is the free sample; the rest need an active plan.
+  function mockUnlocked(n) { return isFull() || n <= FREE_MOCKS; }
+  function mockRecord(n) { return (state.mocks || {})[n] || null; }
+
+  function openMock(n) {
+    if (!mockQuestions(n).length) { toast(t("noQuestions")); return; }
+    if (!mockUnlocked(n)) { paywall("paywallMock"); return; }
+    if (exam) { stopTimer(); exam = null; }
+    pendingMock = n;
+    openExamIntro();
+  }
+
+  function renderMocks() {
+    const items = mockItems();
+    const done = items.filter((m) => mockRecord(m.n)).length;
+    const next = items.filter((m) => mockUnlocked(m.n) && !mockRecord(m.n))[0]
+      || items.filter((m) => mockUnlocked(m.n))[0]
+      || items[0];
+    const pad = (n) => String(n).padStart(2, "0");
+
+    view.innerHTML = `
+      <div class="stack">
+        <div class="screen-head">
+          <h1>${esc(t("mocksTitle"))}</h1>
+          <p>${esc(t("mocksSub"))}</p>
+        </div>
+
+        ${next ? `
+          <button class="next-card" data-mock="${next.n}">
+            <span class="nxt-ico">${ico("clipboard-check", "ico")}</span>
+            <span class="grow">
+              <span class="nxt-label">${esc(t("nextStep"))}</span>
+              <strong>${esc(t("mockLabel"))} ${pad(next.n)} · ${next.ids.length} ${esc(t("mockQuestions"))}</strong>
+            </span>
+            <span class="nxt-go">${ico("arrow-right", "ico")}</span>
+          </button>` : ""}
+
+        <div>
+          <div class="row-between" style="margin:0 2px 10px">
+            <span class="eyebrow">${esc(t("mockLabel"))}</span>
+            <span class="tiny muted">${esc(t("mockAttempts"))}: ${done}/${items.length}</span>
+          </div>
+          <div class="mock-grid">
+            ${items.map((m) => {
+              const rec = mockRecord(m.n);
+              const locked = !mockUnlocked(m.n);
+              return `
+              <button class="mock-card${locked ? " locked" : ""}${rec ? " done" : ""}" data-mock="${m.n}">
+                <span class="mock-head">
+                  <span class="mock-n">${pad(m.n)}</span>
+                  <span class="pchip ${locked ? "no" : "ok"}">${locked ? ico("lock", "ico") : esc(t("mockFree"))}</span>
+                </span>
+                <span class="mock-count">${m.ids.length} ${esc(t("mockQuestions"))}</span>
+                <span class="mock-foot">
+                  ${rec
+                    ? `<b>${rec.best}/${m.ids.length}</b><span>${esc(t("mockBest"))}</span>`
+                    : `<span>${esc(locked ? t("mockLocked") : t("mockStart"))}</span>`}
+                  ${ico(locked ? "lock" : "arrow-right", "mock-go")}
+                </span>
+              </button>`;
+            }).join("")}
+          </div>
+        </div>
+
+        ${isFull() ? "" : `<div class="locked-note">
+          ${ico("lock", "ico")}
+          <span class="grow">${esc(t("mockNote"))}</span>
+          <button class="btn btn-sm btn-primary" style="width:auto" data-act="go-pay">${esc(t("mockUnlockAll"))}</button>
+        </div>`}
+      </div>`;
+  }
 
   function openExamIntro() {
     current = "exam-intro";
@@ -1036,18 +1172,20 @@
   }
 
   function renderExamIntro() {
+    const n = pendingMock || 1;
+    const total = mockQuestions(n).length || EXAM_SIZE;
     view.innerHTML = `
       <div class="stack">
-        <button class="back-link" data-act="go-home">${ico("arrow-left", "ico")} ${esc(t("backHome"))}</button>
+        <button class="back-link" data-act="go-mocks">${ico("arrow-left", "ico")} ${esc(t("navMocks"))}</button>
         <div class="screen-head">
-          <h1>${esc(t("examTitle"))}</h1>
+          <h1>${esc(t("mockLabel"))} ${String(n).padStart(2, "0")}</h1>
           <p>${esc(t("examIntro"))}</p>
         </div>
         <div class="card">
           <div class="stat-list">
-            <div class="stat-line"><span class="stat-l"><span class="sico">${ico("list-checks", "ico")}</span>${esc(t("questionCount"))}</span><b>20</b></div>
-            <div class="stat-line"><span class="stat-l"><span class="sico">${ico("clock", "ico")}</span>${esc(t("timeLeft"))}</span><b>20:00</b></div>
-            <div class="stat-line"><span class="stat-l"><span class="sico">${ico("target", "ico")}</span>${esc(t("passMark"))}</span><b>12/20</b></div>
+            <div class="stat-line"><span class="stat-l"><span class="sico">${ico("list-checks", "ico")}</span>${esc(t("questionCount"))}</span><b>${total}</b></div>
+            <div class="stat-line"><span class="stat-l"><span class="sico">${ico("clock", "ico")}</span>${esc(t("timeLeft"))}</span><b>${EXAM_MINUTES}:00</b></div>
+            <div class="stat-line"><span class="stat-l"><span class="sico">${ico("target", "ico")}</span>${esc(t("passMark"))}</span><b>${PASS_MARK}/${total}</b></div>
           </div>
         </div>
         <div class="banner">
@@ -1059,24 +1197,22 @@
       </div>`;
   }
 
-  function startExam(topicFilter) {
-    if (!isFull() && state.exams.length >= FREE_MOCKS) {
-      paywall("paywallMock");
-      return;
-    }
-    let pool = BANK.slice();
-    if (topicFilter) pool = pool.filter((q) => q.t === topicFilter);
-    if (pool.length < EXAM_SIZE) pool = BANK.slice();
-    if (!pool.length) { toast(t("noQuestions")); return; }
+  function startExam() {
+    const n = pendingMock || 1;
+    if (!mockUnlocked(n)) { paywall("paywallMock"); return; }
 
-    const picked = shuffle(pool).slice(0, EXAM_SIZE).map(prep);
+    const fixed = mockQuestions(n);
+    if (!fixed.length) { toast(t("noQuestions")); return; }
+
+    const picked = fixed.slice(0, EXAM_SIZE).map(prep);
     exam = {
       questions: picked,
       idx: 0,
       answers: new Array(picked.length).fill(null),
       startedAt: Date.now(),
       endsAt: Date.now() + EXAM_MINUTES * 60 * 1000,
-      filter: topicFilter || null
+      mock: n,
+      filter: null
     };
     current = "exam";
     document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
@@ -1196,10 +1332,21 @@
       score,
       total: exam.questions.length,
       pass: score >= PASS_MARK,
+      mock: exam.mock || null,
       byTopic
     };
     state.exams.push(record);
     if (state.exams.length > 50) state.exams = state.exams.slice(-50);
+
+    if (exam.mock) {
+      const prev = state.mocks[exam.mock] || { best: 0, attempts: 0 };
+      state.mocks[exam.mock] = {
+        best: Math.max(prev.best || 0, score),
+        last: score,
+        attempts: (prev.attempts || 0) + 1,
+        at: record.date
+      };
+    }
 
     Object.keys(byTopic).forEach((k) => {
       const s = topicStat(k);
@@ -1236,6 +1383,7 @@
     view.innerHTML = `
       <div class="stack">
         <div class="card score-hero">
+          ${r.mock ? `<div class="eyebrow" style="margin-bottom:8px">${esc(t("mockLabel"))} ${String(r.mock).padStart(2, "0")}</div>` : ""}
           <div class="grade ${r.pass ? "pass" : "fail"}">
             <strong>${r.score}<span style="font-size:18px;color:var(--muted)">/${r.total}</span></strong>
             <span>${pct}%</span>
@@ -1274,8 +1422,8 @@
         })()}
 
         <div class="row" style="gap:10px">
-          <button class="btn btn-primary" data-act="start-exam">${esc(t("retry"))}</button>
-          <button class="btn btn-ghost" data-act="go-home">${esc(t("backHome"))}</button>
+          <button class="btn btn-primary" data-act="${r.mock ? "retry-mock" : "go-mocks"}">${esc(t("retry"))}</button>
+          <button class="btn btn-ghost" data-act="go-mocks">${esc(t("navMocks"))}</button>
         </div>
 
         <div>
@@ -1346,19 +1494,19 @@
           const s = state.topics[k] || { seen: 0, correct: 0 };
           const pct = s.seen ? Math.round((s.correct / s.seen) * 100) : 0;
           return `
-            <button class="topic" data-topic="${k}">
+            <button class="topic" data-topic="${k}" style="--tc:${TOPIC_ACCENT[k] || "var(--brand)"}">
               <span class="tile-ico">${ico(TOPIC_ICON[k] || "book-open", "ico")}</span>
               <strong>${esc(topicName(k))}</strong>
               <span>${poolCount(k)} ${state.lang === "rw" ? "ibibazo" : "questions"}${s.seen ? " · " + pct + "%" : ""}</span>
               <span class="tbar"><i style="width:${pct}%"></i></span>
             </button>`;
         }).join("")}
-        <button class="topic" data-topic="__img">
+        <button class="topic" data-topic="__img" style="--tc:#7a3ea8">
           <span class="tile-ico">${ico("image", "ico")}</span>
           <strong>${esc(t("imageDrill"))}</strong>
           <span>${picCount} ${state.lang === "rw" ? "ibibazo" : "questions"}</span>
         </button>
-        <button class="topic" data-topic="all">
+        <button class="topic" data-topic="all" style="--tc:var(--brand)">
           <span class="tile-ico">${ico("list-checks", "ico")}</span>
           <strong>${esc(t("allTopics"))}</strong>
           <span>${pool.length} ${state.lang === "rw" ? "ibibazo" : "questions"}</span>
@@ -1399,12 +1547,16 @@
         ${LESSONS.map((l, i) => {
           const locked = lessonLocked(i);
           return `
-          <button class="lesson-item${lessonRead(l.id) ? " read" : ""}${locked ? " locked" : ""}" data-lesson="${esc(l.id)}">
+          <button class="lesson-item${lessonRead(l.id) ? " read" : ""}${locked ? " locked" : ""}" data-lesson="${esc(l.id)}" style="--tc:${TOPIC_ACCENT[l.topic] || "var(--brand)"}">
             <span class="lnum">${locked ? ico("lock", "ico") : lessonRead(l.id) ? "✓" : l.n}</span>
             <span class="lbody">
               <strong>${esc(l.title[state.lang] || l.title.rw)}</strong>
               <span class="small muted">${esc(l.lede[state.lang] || l.lede.rw)}</span>
-              <span class="tiny muted">${esc(t("articles"))}: ${l.articles.join(", ")}</span>
+              <span class="lesson-meta">
+                <span class="lmeta">${ico("clock", "ico")} ~${lessonMinutes(l)} ${esc(t("minutesLabel"))}</span>
+                <span class="lmeta">${ico("layers", "ico")} ${l.blocks.length} ${esc(t("blocksLabel"))}</span>
+                <span class="lmeta">${ico("book-open", "ico")} ${l.articles.join(", ")}</span>
+              </span>
             </span>
             <span class="lgo">${ico("chevron-right", "ico")}</span>
           </button>`;
@@ -1713,7 +1865,7 @@
 
       ${exams.length ? "" : `<div class="card center" style="padding:30px 18px">
         <div class="muted" style="margin-bottom:14px">${esc(t("noData"))}</div>
-        <button class="btn btn-primary" data-act="start-exam">${esc(t("startExam"))}</button>
+        <button class="btn btn-primary" data-act="go-mocks">${esc(t("startExam"))}</button>
       </div>`}
 
       ${exams.length ? `
@@ -2500,6 +2652,9 @@
     const topic = e.target.closest("[data-topic]");
     if (topic) { startPractice(topic.dataset.topic); return; }
 
+    const mockBtn = e.target.closest("[data-mock]");
+    if (mockBtn) { openMock(Number(mockBtn.dataset.mock)); return; }
+
     const lang = e.target.closest("[data-lang]");
     if (lang) { setLang(lang.dataset.lang); return; }
 
@@ -2516,7 +2671,9 @@
     if (!act) return;
 
     switch (act.dataset.act) {
-      case "start-exam": openExamIntro(); break;
+      case "start-exam": nav("mocks"); break;
+      case "go-mocks": nav("mocks"); break;
+      case "retry-mock": openMock((exam && exam.result && exam.result.mock) || pendingMock || 1); break;
       case "begin-exam": startExam(); break;
       case "welcome-next":
         if (welcomeStep < 2) { welcomeStep++; renderWelcome(); }

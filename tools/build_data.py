@@ -257,7 +257,7 @@ def main():
         used_ids.add(q["id"])
 
     payload = {
-        "version": "0.20.0-pilot",
+        "version": "0.21.0-pilot",
         "updated": date.today().isoformat(),
         "language": "rw",
         "count": len(questions),
@@ -276,6 +276,13 @@ def main():
         print(f"overrides applied: {len(patch)} patched, {len(hidden)} hidden, {len(added)} added")
     native_by_id = {r["id"]: r.get("image_native") for r in records}
     write_precache(audit_images(questions, native_by_id))
+
+    # Mocks are derived from the bank, so rebuild them in the same step.
+    try:
+        import build_mocks
+        build_mocks.main()
+    except Exception as exc:  # a mock problem must not block the bank itself
+        print("mocks not rebuilt:", exc)
 
 
 if __name__ == "__main__":

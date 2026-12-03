@@ -115,10 +115,16 @@ questions-1.pdf
         └─ data/questions.rw.json   404 records with a review status
              ├─ data/overrides.json  human patches, applied last
              └─ tools/build_data.py  -> data/bank.js + data/precache.js
+                  └─ tools/build_mocks.py  -> data/mocks.js
 ```
 
 `data/bank.js` is a single JSON payload assigned to `window.INZIRA_BANK`. It is
 generated; never edited by hand.
+
+`data/mocks.js` lists 19 mocks as question ids only, so the text stays in the
+bank. `tools/build_mocks.py` balances each mock across the six topics and keeps
+the split deterministic; `tools/build_data.py` runs it automatically after the
+bank is rebuilt.
 
 `tools/build_sign_catalogue.py` reads the bank and writes `data/signs.bank.js`:
 49 cards whose labels come from the exam's own answer key, with photos, road

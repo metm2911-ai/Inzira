@@ -2,6 +2,17 @@
 
 Living document. Ordered by value, not by enthusiasm.
 
+## Done in 0.21
+
+- **Ibizamini**: 19 practice mocks of 20 questions, built from the verified bank
+  by `tools/build_mocks.py` (balanced topics, 3–10 pictures each, deterministic).
+  The first is free; the rest need a plan. Best score and attempts are kept per
+  mock.
+- **One obvious flow**: Home and Stats send the learner to the Ibizamini list;
+  the result screen retries the same mock.
+- **Richer content cards**: topic colour strip + soft tint on topic tiles and
+  lesson cards, plus reading estimate, block count and articles on each lesson.
+
 ## Done in 0.19
 
 - **New responsive shell**: a 272 px sidebar with the four destinations plus

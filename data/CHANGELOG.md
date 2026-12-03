@@ -1,5 +1,24 @@
 # Content changelog
 
+## 2026-12-03 — v0.21.0-pilot (Ibizamini: 19 practice mocks)
+- **New Ibizamini screen and nav item** (sidebar and bottom bar), mirroring the
+  obvious flow a learner expects: pick one of **19 mock exams**, the first free,
+  the rest behind the plan.
+- The 394 verified questions are split into **19 mocks × 20 questions** by
+  `tools/build_mocks.py`. Every mock is balanced across the six topics and
+  includes picture questions (3–10 each). 380 questions are used; 14 are held as
+  a documented reserve. The result is deterministic: rebuilding gives the same
+  mocks.
+- Each mock is a real 20-question, 20-minute, 12/20 sit, using the existing exam
+  engine. Best score and attempts are stored per mock and shown on the tile.
+- Home and Stats now send "Tangira ikizamini" to the Ibizamini list, and the
+  result screen offers Retry on the same mock.
+- **Richer cards**: topic tiles and lesson cards carry a topic colour
+  (`TOPIC_ACCENT`) as a strip and a soft tint, and lesson cards show a real
+  reading estimate, block count and article numbers.
+- `tools/build_data.py` rebuilds the mocks in the same step as the bank;
+  service-worker cache `inzira-v35`.
+
 ## 2026-12-02 — v0.20.0-pilot (one card system)
 - **Consistency pass.** Every content surface now uses the same recipe: same
   18 px radius, same 1 px border, same subtle resting shadow, same 14–16 px
