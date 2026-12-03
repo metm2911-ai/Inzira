@@ -158,6 +158,8 @@ Content rules:
 | `mock-card` | Number, free/locked chip, question count, best score; 2 cols mobile, 3 at 760 px, 4 at 1200 px |
 | `topic` | Topic colour strip and tinted icon; progress bar in brand blue |
 | `lesson-item` | Topic colour band on the left; title, lede, then minutes · blocks · articles |
+| `practice` | One question at a time, 10 per session; bookmark in the bar; answer panel below |
+| `saved-item` | Question text + topic, trash button; the whole list can be practised |
 | `vcard` | Admin only; green/red/amber with a word, not just a colour |
 
 ## 8. Onboarding

@@ -33,6 +33,17 @@
       mockLabel: "Ikizamini cya", mockOf: "kuri",
       minutesLabel: "iminota", blocksLabel: "ibice",
       topicSummary: "Ingingo",
+      drillTitle: "Imyitozo y'ibibazo",
+      drillTab: "Imyitozo",
+      drillSub: "Subiza ikibazo, hanyuma urebe igisubizo n'itegeko.",
+      startDrill: "Tangira imyitozo",
+      savedQuestions: "Ibibazo wabitse", saveQuestion: "Bika ikibazo", savedMark: "Byabitswe",
+      savedSub: "Ibibazo wabitse mu myitozo, uzabisubiramo igihe ushaka.",
+      noSaved: "Nta kibazo wabitse. Mu myitozo, kanda ku kimenyetso cyo kubika.",
+      savedToast: "Ikibazo cyabitswe.", unsavedToast: "Ikibazo cyakuweho.",
+      removeSaved: "Kuraho", practiceSaved: "Kora ibyo wabitse",
+      drillDone: "Imyitozo yarangiye", drillResult: "Amanota yawe", seeScore: "Reba amanota",
+      restart: "Subiramo", chooseOther: "Hitamo ikindi",
       practice: "Kwiga", practiceSub: "Kora ibibazo, ubone igisubizo n'itegeko.",
       signsTitle: "Ibyapa", signsSub: "Reba ibyapa byose n'ibisobanuro byabyo.",
       weak: "Ibyo ugomba gusubiramo", weakSub: "Subiramo ibibazo bikugora",
@@ -163,6 +174,17 @@
       mockLabel: "Mock", mockOf: "of",
       minutesLabel: "min", blocksLabel: "blocks",
       topicSummary: "Topics",
+      drillTitle: "Question practice",
+      drillTab: "Practice",
+      drillSub: "Answer a question, then see the right answer and the rule.",
+      startDrill: "Start practice",
+      savedQuestions: "Saved questions", saveQuestion: "Save question", savedMark: "Saved",
+      savedSub: "Questions you saved during practice, ready to review.",
+      noSaved: "No saved questions yet. In practice, tap the bookmark icon.",
+      savedToast: "Question saved.", unsavedToast: "Question removed.",
+      removeSaved: "Remove", practiceSaved: "Practise saved",
+      drillDone: "Practice complete", drillResult: "Your score", seeScore: "See score",
+      restart: "Try again", chooseOther: "Choose another",
       practice: "Practice", practiceSub: "Questions with explanations",
       signsTitle: "Road signs", signsSub: "Learn every sign",
       weak: "Weak spots", weakSub: "Repeat what trips you up",
@@ -293,6 +315,17 @@
       mockLabel: "Examen", mockOf: "sur",
       minutesLabel: "min", blocksLabel: "blocs",
       topicSummary: "Thèmes",
+      drillTitle: "Entraînement",
+      drillTab: "Entraînement",
+      drillSub: "Répondez, puis voyez la bonne réponse et la règle.",
+      startDrill: "Commencer l'entraînement",
+      savedQuestions: "Questions enregistrées", saveQuestion: "Enregistrer", savedMark: "Enregistré",
+      savedSub: "Les questions enregistrées pendant l'entraînement, prêtes à réviser.",
+      noSaved: "Aucune question enregistrée. En entraînement, touchez l'icône.",
+      savedToast: "Question enregistrée.", unsavedToast: "Question retirée.",
+      removeSaved: "Retirer", practiceSaved: "Réviser les enregistrées",
+      drillDone: "Entraînement terminé", drillResult: "Votre score", seeScore: "Voir le score",
+      restart: "Recommencer", chooseOther: "Choisir un autre",
       practice: "S'entraîner", practiceSub: "Questions avec explications",
       signsTitle: "Panneaux", signsSub: "Apprenez tous les panneaux",
       weak: "Points faibles", weakSub: "Révisez ce qui vous bloque",
@@ -539,6 +572,7 @@
       topics: {},
       exams: [],
       mocks: {},
+      saved: [],
       seen: {},
       lessons: {}
     };
@@ -880,6 +914,8 @@
     }
     // The renew toggle is a one-screen choice; leaving the pay screen resets it.
     if (screen !== "pay") state.renew = false;
+    // A finished drill should not trap the learner on its summary.
+    if (screen === "practice" && practice && practice.idx >= practice.pool.length) practice = null;
     document.querySelector(".tabbar")?.classList.remove("hide");
     document.querySelector(".sidebar")?.classList.remove("hide");
     current = screen;
@@ -896,6 +932,7 @@
     if (current === "home") return renderHome();
     if (current === "welcome") return renderWelcome();
     if (current === "practice") return practice ? renderPractice() : renderPracticePicker();
+    if (current === "saved") return renderSaved();
     if (current === "signs") return renderSigns();
     if (current === "mocks") return renderMocks();
     if (current === "stats") return renderStats();
@@ -1456,8 +1493,8 @@
 
   /* -------------------------------------------------------------- practice */
   function learnTabs() {
-    return `<div class="seg seg-tabs" role="tablist" aria-label="${esc(t("practice"))}">
-      <button class="seg-btn ${learnTab === "questions" ? "active" : ""}" data-learn="questions" role="tab" aria-selected="${learnTab === "questions"}">${esc(t("practice"))}</button>
+    return `<div class="seg seg-tabs" role="tablist" aria-label="${esc(t("drillTab"))}">
+      <button class="seg-btn ${learnTab === "questions" ? "active" : ""}" data-learn="questions" role="tab" aria-selected="${learnTab === "questions"}">${esc(t("drillTab"))}</button>
       <button class="seg-btn ${learnTab === "lessons" ? "active" : ""}" data-learn="lessons" role="tab" aria-selected="${learnTab === "lessons"}">${esc(t("lessons"))} · ${LESSONS.length}</button>
     </div>`;
   }
@@ -1474,9 +1511,11 @@
     view.innerHTML = `
       ${learnTabs()}
       <div class="screen-head">
-        <h1>${esc(t("chooseTopic"))}</h1>
-        <p>${esc(t("practiceSub"))}</p>
+        <h1>${esc(t("drillTitle"))}</h1>
+        <p>${esc(t("drillSub"))}</p>
       </div>
+
+      <button class="btn btn-primary" style="margin-bottom:16px" data-topic="all">${ico("play", "ico")} ${esc(t("startDrill"))} · ${DRILL_SIZE}</button>
 
       ${recommended ? `
         <div class="card next-hint" style="margin-bottom:16px">
@@ -1512,6 +1551,10 @@
           <span>${pool.length} ${state.lang === "rw" ? "ibibazo" : "questions"}</span>
         </button>
       </div>
+
+      <button class="btn btn-ghost" style="margin-top:12px" data-act="go-saved">
+        ${ico("bookmark-check", "ico")} ${esc(t("savedQuestions"))}${savedIds().length ? " (" + savedIds().length + ")" : ""}
+      </button>
 
       ${isFull() ? "" : `<div class="locked-note">
         ${ico("lock", "ico")}
@@ -1657,36 +1700,72 @@
     }
   }
 
+  function savedIds() {
+    return Array.isArray(state.saved) ? state.saved : [];
+  }
+  function isSaved(id) { return savedIds().indexOf(id) >= 0; }
+  function toggleSaved(id) {
+    const s = savedIds().slice();
+    const at = s.indexOf(id);
+    if (at >= 0) s.splice(at, 1); else s.unshift(id);
+    state.saved = s;
+    save();
+    toast(at >= 0 ? t("unsavedToast") : t("savedToast"));
+  }
+
+  const DRILL_SIZE = 10;   // questions per practice session
+
   function startPractice(topic) {
     if (topic === "__img" && !isFull()) { paywall("paywallBank"); return; }
     const base = practicePool();
     const ids = new Set(base.map((q) => q.id));
     let pool;
-    if (topic === "all") pool = base.slice();
+    if (topic === "saved") {
+      const byId = bankById();
+      pool = savedIds().map((id) => byId[id]).filter(Boolean);
+    } else if (topic === "all") pool = base.slice();
     else if (topic === "__img") pool = BANK.filter((q) => q.img && ids.has(q.id));
     else pool = BANK.filter((q) => q.t === topic && ids.has(q.id));
     if (!pool.length) { toast(t("noQuestions")); return; }
-    practice = { topic, pool: shuffle(pool), idx: 0, answered: false, correctCount: 0 };
+    const target = Math.min(DRILL_SIZE, pool.length);
+    practice = {
+      topic,
+      pool: shuffle(pool).slice(0, target),
+      idx: 0,
+      answered: false,
+      correctCount: 0
+    };
     current = "practice";
     render();
+    window.scrollTo({ top: 0 });
   }
 
   function renderPractice() {
     if (!practice) return renderPracticePicker();
-    const q = practice.pool[practice.idx % practice.pool.length];
+    if (practice.idx >= practice.pool.length) return renderPracticeSummary();
+
+    const q = practice.pool[practice.idx];
     const prepared = practice.current && practice.current.id === q.id ? practice.current : (practice.current = prep(q));
     const picked = practice.picked;
+    const total = practice.pool.length;
+    const pct = ((practice.idx + (practice.answered ? 1 : 0)) / total) * 100;
+    const last = practice.idx === total - 1;
 
     view.innerHTML = `
       <div class="exam-bar" style="top:62px">
         <div>
-          <div class="qcount">${esc(t("question"))} ${practice.idx + 1}</div>
+          <div class="qcount">${esc(t("question"))} ${practice.idx + 1} ${esc(t("of"))} ${total}</div>
           <div class="tiny muted">${esc(topicName(q.t))}</div>
         </div>
-        <button class="btn btn-sm btn-ghost" data-act="exit-practice">${esc(t("back"))}</button>
+        <div class="row" style="gap:8px">
+          <button class="icon-btn save-btn${isSaved(q.id) ? " on" : ""}" data-save="${esc(q.id)}" aria-label="${esc(isSaved(q.id) ? t("savedMark") : t("saveQuestion"))}" title="${esc(isSaved(q.id) ? t("savedMark") : t("saveQuestion"))}">
+            ${ico(isSaved(q.id) ? "bookmark-check" : "bookmark", "ico")}
+          </button>
+          <button class="btn btn-sm btn-ghost" data-act="exit-practice">${esc(t("back"))}</button>
+        </div>
       </div>
 
-      <div class="progress" style="margin-bottom:18px"><i style="width:${((practice.idx) % practice.pool.length) / practice.pool.length * 100}%"></i></div>
+      <div class="progress" style="margin-bottom:18px"><i style="width:${pct}%"></i></div>
 
       <div class="qtext">${esc(prepared.q)}</div>
       ${prepared.img ? `<div class="qimg"><img src="${esc(prepared.img)}" alt="" loading="lazy"></div>` : ""}
@@ -1731,8 +1810,59 @@
             ${signKey ? `<button class="btn btn-sm btn-ghost" data-sign="${esc(signKey)}">${esc(t("signsTitle"))}</button>` : ""}
           </div>` : ""}
         </div>
-        <button class="btn btn-primary" style="margin-top:14px" data-act="next-practice">${esc(t("nextQ"))}</button>`;
+        <button class="btn btn-primary" style="margin-top:14px" data-act="next-practice">${esc(last ? t("seeScore") : t("nextQ"))}</button>`;
       })() : ""}`;
+  }
+
+  function renderPracticeSummary() {
+    const total = practice ? practice.pool.length : 0;
+    const score = practice ? practice.correctCount : 0;
+    const pct = total ? Math.round((score / total) * 100) : 0;
+    view.innerHTML = `
+      <div class="stack">
+        <div class="card score-hero">
+          <div class="grade ${pct >= 60 ? "pass" : "fail"}">
+            <strong>${score}<span style="font-size:18px;color:var(--muted)">/${total}</span></strong>
+            <span>${pct}%</span>
+          </div>
+          <h2>${esc(t("drillDone"))}</h2>
+          <p>${esc(t("drillResult"))}: ${score}/${total}</p>
+        </div>
+        <div class="row" style="gap:10px;flex-wrap:wrap">
+          <button class="btn btn-primary grow" data-act="restart-practice">${ico("rotate-ccw", "ico")} ${esc(t("restart"))}</button>
+          <button class="btn btn-ghost grow" data-act="go-practice">${esc(t("chooseOther"))}</button>
+        </div>
+        ${savedIds().length
+          ? `<button class="btn btn-soft" data-act="go-saved">${ico("bookmark-check", "ico")} ${esc(t("practiceSaved"))} (${savedIds().length})</button>`
+          : ""}
+      </div>`;
+  }
+
+  function renderSaved() {
+    const byId = bankById();
+    const qs = savedIds().map((id) => byId[id]).filter(Boolean);
+    view.innerHTML = `
+      <div class="stack">
+        <button class="back-link" data-act="go-practice">${ico("arrow-left", "ico")} ${esc(t("drillTab"))}</button>
+        <div class="screen-head">
+          <h1>${esc(t("savedQuestions"))}</h1>
+          <p>${esc(t("savedSub"))}</p>
+        </div>
+        ${qs.length ? `<button class="btn btn-primary" data-act="practice-saved">${ico("play", "ico")} ${esc(t("practiceSaved"))} (${qs.length})</button>` : ""}
+        ${qs.length ? `<div class="saved-list">
+          ${qs.map((q) => `
+            <div class="saved-item">
+              <div class="grow">
+                <div class="tiny muted bold">${esc(topicName(q.t))}</div>
+                <div class="saved-q">${esc(q.q)}</div>
+              </div>
+              <button class="icon-btn" data-unsave="${esc(q.id)}" aria-label="${esc(t("removeSaved"))}" title="${esc(t("removeSaved"))}">${ico("trash-2", "ico")}</button>
+            </div>`).join("")}
+        </div>` : `<div class="card center locked-panel">
+          ${ico("bookmark", "ico")}
+          <p class="muted small" style="margin:10px 0 0">${esc(t("noSaved"))}</p>
+        </div>`}
+      </div>`;
   }
 
   function answerPractice(i) {
@@ -1760,6 +1890,7 @@
     practice.picked = null;
     practice.current = null;
     render();
+    window.scrollTo({ top: 0 });
   }
 
   /* ----------------------------------------------------------------- signs */
@@ -2655,6 +2786,20 @@
     const mockBtn = e.target.closest("[data-mock]");
     if (mockBtn) { openMock(Number(mockBtn.dataset.mock)); return; }
 
+    const saveBtn = e.target.closest("[data-save]");
+    if (saveBtn) {
+      toggleSaved(saveBtn.dataset.save);
+      if (current === "practice") renderPractice();
+      return;
+    }
+
+    const unsaveBtn = e.target.closest("[data-unsave]");
+    if (unsaveBtn) {
+      toggleSaved(unsaveBtn.dataset.unsave);
+      if (current === "saved") renderSaved();
+      return;
+    }
+
     const lang = e.target.closest("[data-lang]");
     if (lang) { setLang(lang.dataset.lang); return; }
 
@@ -2673,6 +2818,9 @@
     switch (act.dataset.act) {
       case "start-exam": nav("mocks"); break;
       case "go-mocks": nav("mocks"); break;
+      case "go-saved": nav("saved"); break;
+      case "practice-saved": startPractice("saved"); break;
+      case "restart-practice": startPractice(practice ? practice.topic : "all"); break;
       case "retry-mock": openMock((exam && exam.result && exam.result.mock) || pendingMock || 1); break;
       case "begin-exam": startExam(); break;
       case "welcome-next":

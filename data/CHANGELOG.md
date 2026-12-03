@@ -1,5 +1,20 @@
 # Content changelog
 
+## 2026-12-03 — v0.22.0-pilot (Imyitozo: bounded drill + saved questions)
+- **Imyitozo is now its own label and screen** (the first tab under Kwiga),
+  matching the flow learners expect: a clear **"Tangira imyitozo · 10"** action,
+  topic tiles, and a **10-question session** instead of an endless loop.
+- Each question has a **bookmark button**. Saved questions live in
+  **Ibibazo wabitse**, reachable from the drill and from the session summary;
+  they can be practised as a set or removed one by one.
+- A session ends with **Imyitozo yarangiye** and the score, then **Subiramo**
+  (same topic), **Hitamo ikindi**, or practise the saved set.
+- Every answered question still leads to the correct answer, the rule, the
+  article and the explaining lesson block; the wrong-answer path is unchanged.
+- Fixed: opening the practice tab after finishing a drill no longer traps the
+  learner on the old summary.
+- Service-worker cache `inzira-v36`.
+
 ## 2026-12-03 — v0.21.0-pilot (Ibizamini: 19 practice mocks)
 - **New Ibizamini screen and nav item** (sidebar and bottom bar), mirroring the
   obvious flow a learner expects: pick one of **19 mock exams**, the first free,

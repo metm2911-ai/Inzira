@@ -732,3 +732,14 @@ button { cursor: pointer; border: 0; background: none; }
 .mock-go { width: 16px; height: 16px; flex: 0 0 auto; }
 .pchip { display: inline-flex; align-items: center; gap: 3px; }
 .pchip .ico { width: 11px; height: 11px; }
+
+/* ---------- saved questions ---------- */
+.saved-list { display: grid; gap: 10px; }
+.saved-item {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm); padding: 14px;
+}
+.saved-q { font-size: 14px; line-height: 1.45; margin-top: 2px; }
+.saved-item .icon-btn { color: var(--muted); }
+.saved-item .icon-btn:hover { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 35%, var(--line)); }

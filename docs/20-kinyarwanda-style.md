@@ -37,6 +37,9 @@ short imperative sentences, everyday nouns, no abstractions. Their copy reads
 | Explanation | Ibisobanuro | **Icyo wakwiye kumenya** | Tells the learner what it is for. |
 | Mistake cause | Icyo wakoze nabi | **Icyatumye ukora ikosa** | Same meaning, no blame. |
 | Question bank | Banki y'ibibazo | **Ibibazo 394** | Say the number. |
+| Practice | Imyitozo y'ibibazo | **Imyitozo** | The activity, not the theory. |
+| Save a question | Kubika ikibazo | **Bika ikibazo** | *Bika* is the everyday verb for save/keep. |
+| Saved questions | Ibibazo byabitswe | **Ibibazo wabitse** | Second person: "the questions *you* saved". |
 
 ## Sentence patterns to reuse
 

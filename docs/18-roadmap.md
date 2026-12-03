@@ -2,6 +2,15 @@
 
 Living document. Ordered by value, not by enthusiasm.
 
+## Done in 0.22
+
+- **Imyitozo**: the practice tab is now labelled and shaped like a drill — one
+  obvious start, 10 questions, a score at the end, and a retry on the same topic.
+- **Saved questions**: bookmark any question during practice; **Ibibazo wabitse**
+  lists them and can run them as a set.
+- The wrong-answer path is unchanged: correct option → rule → article → the
+  lesson block that explains it.
+
 ## Done in 0.21
 
 - **Ibizamini**: 19 practice mocks of 20 questions, built from the verified bank
