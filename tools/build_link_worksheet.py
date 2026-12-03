@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BANK = ROOT / "data" / "bank.js"
 LESSONS = ROOT / "data" / "lessons.js"
 LINKS = ROOT / "data" / "links.js"
-OUT = ROOT / "docs" / "link-review.csv"
+OUT = ROOT / "tools" / "link-review.csv"
 CANDIDATES = ROOT / "tools" / "link-candidates.js"
 
 STOP = set("""

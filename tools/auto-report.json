@@ -1,0 +1,415 @@
+{
+  "scope": 150,
+  "processed": 150,
+  "linked": 94,
+  "exact": 85,
+  "medium": 9,
+  "uncertain": 56,
+  "needs": {
+    "catalogue": 35,
+    "new_block": 16,
+    "instructor": 5
+  },
+  "total_linked_after": 117,
+  "coverage": 29.7,
+  "by_topic": {
+    "priority": 34,
+    "speed": 9,
+    "docs": 2,
+    "signs": 49
+  },
+  "uncertain_rows": [
+    {
+      "id": "RW-0023",
+      "topic": "speed",
+      "reason": "horn range; no horn block in the speed lesson",
+      "need": "new_block",
+      "question": "Iyo umuvuduko w'ibinyabiziga bidapakiye ushobora kurenga km50 mu isaha ahategamye, bigomba kuba bifite ibikoresho by'ihoni byumvikanira mu ntera:"
+    },
+    {
+      "id": "RW-0032",
+      "topic": "priority",
+      "reason": "edge reflectors; no matching block",
+      "need": "new_block",
+      "question": "Inkombe z'inzira nyabagendwa cyangwa z'umuhanda zishobora kugaragazwa n'ibikoresho ngarurarumuri. Ibyo bikoresho bigomba gushyirwaho ku buryo abagenzi babibona:"
+    },
+    {
+      "id": "RW-0038",
+      "topic": "docs",
+      "reason": "weight limit; no weight block",
+      "need": "new_block",
+      "question": "Uretse mu mujyi, ku yindi mihanda yajyenwe na minisitiri ushinzwe gutwara abantu n'ibintu, uburemere ntarengwa ku binyabiziga bifite imitambiko itatu cyangwa irenga hatarimo makuzungu ni:"
+    },
+    {
+      "id": "RW-0042",
+      "topic": "docs",
+      "reason": "taxi limit keyed 75 vs gazette 70; needs instructor",
+      "need": "instructor",
+      "question": "Iyo nta mategeko awugabanya by'umwihariko, umuvuduko ntarengwa ku modoka zikoreshwa nk'amavatiri y'ifasi cyangwa amatagisi zifite uburemere bwemewe butarenga kilogarama 3500 ni:"
+    },
+    {
+      "id": "RW-0047",
+      "topic": "docs",
+      "reason": "trailer weight; no matching block",
+      "need": "new_block",
+      "question": "Uburemere ntarengwa bwemewe ntibushobora kurenga ½ cy'uburemere bw'ikinyabiziga gikurura nubw'umuyobozi kuri romoruki zikurikira:"
+    },
+    {
+      "id": "RW-0055",
+      "topic": "speed",
+      "reason": "speedometer requirement; no matching block",
+      "need": "new_block",
+      "question": "Ibinyabiziga bikurikira bigomba kugira icyerekana umuvuduko kiri aho umuyobozi areba neza kandi kigahora kitabwaho kugirango kigume gukora neza:"
+    },
+    {
+      "id": "RW-0063",
+      "topic": "docs",
+      "reason": "weight limit; no weight block",
+      "need": "new_block",
+      "question": "Uretse mu mijyi kuyindi mihanda yagenywe na minisiteri ushinzwe gutwara ibintu n'abantu, uburemere ntarengwa bwemewe ku binyabiziga bifatanye bifite imitambiko itatu ni:"
+    },
+    {
+      "id": "RW-0078",
+      "topic": "speed",
+      "reason": "horn range; no matching block",
+      "need": "new_block",
+      "question": "Ibinyabiziga bigendeshwa na moteri, hatarimo velomoteri n'ibinyabiziga bidapakiye umuvuduko wabyo udashobora kurenga km 50 mu isaha ahateganye bigomba kuba bifite ibikoresho by'ihoni byumvikanira mu ntera ikurikira:"
+    },
+    {
+      "id": "RW-0080",
+      "topic": "priority",
+      "reason": "edge reflectors; no matching block",
+      "need": "new_block",
+      "question": "Inkombe z'inzira nyabagendwa cyangwa z'umuhanda zishobora kugaragazwa n'ibikoresho ngarurarumuri. Ibyo bikoresho bigomba gushyirwaho ku buryo abagenzi babibona ku buryo bukurikira:"
+    },
+    {
+      "id": "RW-0098",
+      "topic": "docs",
+      "reason": "special permit for armoured vehicles; no block",
+      "need": "new_block",
+      "question": "Usibye ibinyabiziga by'ingabo z'Igihugu, Ikinyabiziga kigendeshwa na moteri kiriho ibyuma ntamenwa cyangwa ikindi cyose gituma gikoreshwa mu gutera cyangwa mu kwitabara ntigishobora kugenda mu nzira nyabagendwa kidafite uruhushya rwihariye. Urwo ruhushya rutangwa naba bakurikira:"
+    },
+    {
+      "id": "RW-0100",
+      "topic": "priority",
+      "reason": "convoy columns; no matching block",
+      "need": "new_block",
+      "question": "Ibinyabiziga biherekeranyije mu butumwa ntibishobora gutonda uburebure burenga umurongo wa m 500. Iyi bibaye bityo ibinyabiziga biherekeranye mu butumwa bishobora kugabanwamo amatsinda atonze umurongo atarengeje m 50 z'uburebure kdi hagati yayo hakaba byibura m 50 ariko ibyo ntibikurikizwa kubinyabiziga bikurikira:"
+    },
+    {
+      "id": "RW-0117",
+      "topic": "priority",
+      "reason": "convoy columns; no matching block",
+      "need": "new_block",
+      "question": "Ibinyabiziga biherekeranyije mu butumwa ntibishobora gutonda uburebure burenga umurongo wa m 500, iyo bibaye bityo ibinyabiziga biherekeranyije mu butumwa bishobora kugabanywamo amatsinda atonze umurongo utarengeje ibipimo bikurikira:"
+    },
+    {
+      "id": "RW-0133",
+      "topic": "docs",
+      "reason": "overload; no matching block",
+      "need": "new_block",
+      "question": "Uretse bibonewe uruhushya, ubundi birabujijwe gushyira no gukomeza kugendesha imodoka cyangwa romoruki mu nzira nyabagendwa iyo uburemere bw'ibyikorewe burenze uburemere ntarengwa bwemewe n'ikarita iranga ikinyabiziga ariko ibyo ntibikurikizwa ku binyabiziga bikurikira:"
+    },
+    {
+      "id": "RW-0147",
+      "topic": "priority",
+      "reason": "narrow road / courtesy; no matching block",
+      "need": "new_block",
+      "question": "Iyo ubugari bw'inzira nyabagendwa igenderwamo n'ibinyabiziga budahagije kugirango bibisikane nta nkomyi abagenzi bategetswe:"
+    },
+    {
+      "id": "RW-0165",
+      "topic": "priority",
+      "reason": "edge reflectors; no matching block",
+      "need": "new_block",
+      "question": "Inkombe z'inzira nyabagendwa cyangwa z'umuhanda zishobora kugaragazwa n'ibikoresho ngarurarumuri ibyo bikoresho bigomba gushyirwaho ku buryo abagenzi babibona ku buryo bukurikira:"
+    },
+    {
+      "id": "RW-0169",
+      "topic": "docs",
+      "reason": "weight limit; no weight block",
+      "need": "new_block",
+      "question": "Uretse mu mijyi, kuyindi mihanda yagenywe na minisiteri ushinzwe gutwara ibintu n'abantu, uburemere ntarengwa bwemewe ku binyabiziga bifatanye bifite imitambiko itatu ni:"
+    },
+    {
+      "id": "RW-0170",
+      "topic": "docs",
+      "reason": "weight limit; no weight block",
+      "need": "new_block",
+      "question": "Uretse mu mujyi kuyindi mihanda yajyenwe na minisitiri ushinzwe gutwara abantu n'ibintu, uburemere ntarengwa ku binyabiziga bifite imitambiko itatu cyangwa irenga hatarimo mukuzungu ni:"
+    },
+    {
+      "id": "RW-0185",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Niki wakora mugihe usanze mu bimenyetso bimurika harimo ibara ry'umuhondo."
+    },
+    {
+      "id": "RW-0193",
+      "topic": "priority",
+      "reason": "why keep space before turning; unclear block",
+      "need": "instructor",
+      "question": "Wifuza kugana ibumoso imbere yawe. kubera iki ushaka umwanya mwiza kandi uhagije?"
+    },
+    {
+      "id": "RW-0223",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Iki cyapa gisobanura iki?"
+    },
+    {
+      "id": "RW-0232",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Muri iri sangano ry'umuhanda hari icyapa gisobanura \"guhagarara\" n'umurongo wera urombereje munzira. Niyihe mpamvu hari iki cyapa cyo \"guhagarara\" hano?"
+    },
+    {
+      "id": "RW-0239",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Uhuye n'ingorane utwaye ikinyabiziga, mu muhanda ufite ibyerekezo bibiri, ufite ikimenyetso kiburira cya mpandeshatu. wagishyira mu ntera ingana iki uvuye aho ikinyabiziga cyahagaze"
+    },
+    {
+      "id": "RW-0241",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Icyapa gikoze mw'ishusho ya mpandeshatu kimenyesha:"
+    },
+    {
+      "id": "RW-0244",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Urenze munsisiro,ukahasanga ibyapa bibiri iburyo bwawe bimenyesha ko irangira ry'imirimo bitewe nicyo ibyo byapa bemenyesha wagendera kuwuhe muvuduko?"
+    },
+    {
+      "id": "RW-0248",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Iki cyapa kibuza kunyuranaho ibumoso ku binyabiziga bikurikira:"
+    },
+    {
+      "id": "RW-0249",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "iki kimenyetso cyaka kinyemerera gukomeza:"
+    },
+    {
+      "id": "RW-0251",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Ni ikihe cyapa muri ibi kintegeka gutanga inzira:"
+    },
+    {
+      "id": "RW-0254",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Ni ikihe cyapa cy'inyemerera gutambuka mbere mu masangano y'umuhanda?"
+    },
+    {
+      "id": "RW-0275",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Umuyobozi w'ikinyabiziga yegereye aho umwana w'umuhungu utwaye akagare k'abana asezera ku nshuti ye. N'iyihe myifatire myiza wagira imbere yabo?"
+    },
+    {
+      "id": "RW-0284",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Niki ugomba gukora igihe wegereye ikimenyetso kimurika kiva mucyatsi kijya mumuhondo?"
+    },
+    {
+      "id": "RW-0331",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Ugeze mu masangano y'umuhanda aho usanga ibimenyetso bimurika bidakora, wakora iki igihe umukozi ubifiye ububasha aguhaye iki kimenyesto?"
+    },
+    {
+      "id": "RW-0337",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Iki cyapa kivuga:"
+    },
+    {
+      "id": "RW-0338",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Iki cyapa gisobanura ibi bikurikira:"
+    },
+    {
+      "id": "RW-0341",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Iki cyapa kigizwe:"
+    },
+    {
+      "id": "RW-0344",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Iki cyapa cyerekana:"
+    },
+    {
+      "id": "RW-0346",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Icyi cyapa cyerekana:"
+    },
+    {
+      "id": "RW-0347",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Iki cyapa kivuga:"
+    },
+    {
+      "id": "RW-0358",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Iki kimenyetso gitanzwe n'umukozi ubifitiye ububasha cyo guhagarara:"
+    },
+    {
+      "id": "RW-0361",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "K'umuyobozi w'ivatiri, iki cyapa kivuze iki?"
+    },
+    {
+      "id": "RW-0362",
+      "topic": "priority",
+      "reason": "right turn allowed? depends on the sign",
+      "need": "instructor",
+      "question": "Ndashaka gukata iburyo. Biremewe?"
+    },
+    {
+      "id": "RW-0364",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Kuri iki cyapa cyo mu muhanda cyambere kintegeka?"
+    },
+    {
+      "id": "RW-0368",
+      "topic": "priority",
+      "reason": "right of way at a junction; depends on the sign",
+      "need": "instructor",
+      "question": "Mfite uburenganzira bwo gutambuka muri iri sangano?"
+    },
+    {
+      "id": "RW-0369",
+      "topic": "speed",
+      "reason": "speed at a junction; depends on the sign in the picture",
+      "need": "instructor",
+      "question": "Ndi kumuvuduko wa 20km/h. nshobora gukomeza muri iri sangano ry'umuhanda?"
+    },
+    {
+      "id": "RW-0373",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Iki cyapa gisobanura iki?"
+    },
+    {
+      "id": "RW-0387",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Iki cyapa gisobanura iki?"
+    },
+    {
+      "id": "RW-0389",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Iki cyapa gisobanura iki?"
+    },
+    {
+      "id": "RW-0390",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Iki cyapa gisobanura iki?"
+    },
+    {
+      "id": "RW-0394",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Iki cyapa gisobanura iki?"
+    },
+    {
+      "id": "RW-0396",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Iki cyapa:"
+    },
+    {
+      "id": "RW-0398",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Ni ikihe icyapa gisobanura umuhanda w'icyerekezo kimwe:"
+    },
+    {
+      "id": "RW-0399",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Iki cyapa gisobanura iki?"
+    },
+    {
+      "id": "RW-0400",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Iki cyapa gisobanura iki?"
+    },
+    {
+      "id": "RW-0401",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Iki kimenyetso kiri mu muhanda kivuze iki?"
+    },
+    {
+      "id": "RW-0402",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Iki kimenyetso kiri mu muhanda kivuze iki?"
+    },
+    {
+      "id": "RW-0403",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Mu gihe utwaye ikinyabiziga uva kuri A ugana kuri B, Iki kimenyetso kiri mu muhanda kivuze iki?"
+    },
+    {
+      "id": "RW-0404",
+      "topic": "signs",
+      "reason": "image not in the sign catalogue",
+      "need": "catalogue",
+      "question": "Mu gihe utwaye ikinyabiziga uva kuri A ugana kuri B, Iki kimenyetso kiri mu muhanda kivuze iki?"
+    }
+  ]
+}

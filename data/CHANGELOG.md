@@ -1,5 +1,26 @@
 # Content changelog
 
+## 2026-12-03 — v0.24.0-pilot (step 1: sign-picture, speed, docs, priority links)
+- **94 more questions linked** (85 exact, 9 auto-reviewed) in
+  `data/links.js`: 49 sign pictures from the sign catalogue, 34 priority, 9
+  speed, 2 documents. Coverage **117 / 394 = 29.7%**.
+- **Nothing forced.** 56 questions were left for the instructor and listed in
+  `tools/auto-report.md`: 35 sign pictures with no catalogue entry, 16 needing a
+  new block (weight limits, horn range, convoy columns, edge reflectors,
+  overload, special permits, trailer, speedometer, narrow-road courtesy), 5
+  picture-dependent or key-conflict cases (RW-0042 taxi 75 vs gazette 70).
+- **Validation**: `tools/validate_links.py` rejects duplicate ids, unknown
+  questions/lessons/blocks and links without a lesson; `--strict` fails while
+  any question is unmapped.
+- **Reviewer is repo-only**: `.vercelignore` excludes `tools/`; the tool stays
+  in the repository. The exported `links.js` refuses invalid rows and keeps
+  “needs new block” flags out of the link file.
+- Reconciliation: the earlier “371” was every question not yet in `links.js`;
+  150 of them are step 1 (sign-picture 84 + speed 13 + docs 10 + priority 43),
+  the rest are safety (146), lights (17), sign text (58) and the step-1
+  uncertain set.
+- Version 0.24.0-pilot, SW `v39`.
+
 ## 2026-12-03 — v0.23.0-pilot (exact links layer + first content batch)
 - **Per-question links.** New `data/links.js` is now the first source of truth:
   a row there beats the keyword rules and the generated lesson map, so a single

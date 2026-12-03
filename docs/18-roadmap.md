@@ -24,22 +24,22 @@ Living document. Ordered by value, not by enthusiasm.
 
 ## Open — content pass owed before launch
 
-- **Question → lesson link audit.** There is now a precise layer,
-  `data/links.js`, and a review tool, `tools/link-review.html` (plus
-  `docs/link-review.csv`). Precedence: `data/links.js` → `data/rules.js`
-  (keyword) → `data/rulemap.js` (generated lesson).
-- **Done:** 23 lights questions, after adding the **Amatara y'ikinyabiziga**
-  lesson (Ingingo 42, 76–79).
-- **Still to review: 371** — safety 146, signs 142, priority 43, speed 13,
-  lights 17, docs 10. Image sign questions already show their exact sign card
-  through the Ibyapa button, so the manual work is smaller than the raw count.
+- **Question → lesson link audit.** Precise layer `data/links.js`, reviewer
+  `tools/link-review.html` (repo-only; excluded from the deployment), worksheet
+  `tools/link-review.csv`, validator `tools/validate_links.py`. Precedence:
+  `links.js` → `rules.js` (keyword) → `rulemap.js` (generated lesson).
+- **Step 1 done (auto batches).** Scope 150 sign-picture + speed + documents +
+  priority questions. **94 linked (85 exact, 9 auto-reviewed), 56 flagged.**
+  Coverage after step 1: **117 / 394 = 29.7%**.
+- Flagged for the instructor: **35** sign pictures with no sign catalogue entry,
+  **16** needing a new lesson block (weight limits, horn range, convoy columns,
+  edge reflectors, overload, special permits, trailer weight, speedometer,
+  narrow-road courtesy), **5** that depend on the picture or a key conflict.
 - **Missing lessons.** Still no lesson for **duties after an accident** (stop,
-  secure, report, documents). Those questions are flagged with “hakenewe igice
-  gishya” in the review tool.
-- Method: open the review tool, pick the block for each question (the tool
-  suggests the top three), flag the ones that need a new block, export
-  `links.js`, commit. The instructor checks each exported batch against the
-  Gazetten. The tool shows the “x / 394” progress.
+  secure, report, documents) and no block for **weight/load limits**.
+- **Step 2 (instructor):** safety (146) and the flagged sign pictures, then
+  write the new blocks. Coverage is not to be called launch-ready until
+  `tools/validate_links.py` reports a validated, instructor-checked 100%.
 
 ## Done in 0.19
 

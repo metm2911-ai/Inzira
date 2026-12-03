@@ -74,6 +74,7 @@
   <button class="btn btn-ghost" id="clear">Kuraho</button>
   <span class="grow"></span>
   <span class="done" id="stat"></span>
+  <button class="btn btn-warn" id="downloadTodo">Todo gishya</button>
   <button class="btn btn-ghost" id="download">Download links.js</button>
 </div>
 
@@ -243,20 +244,50 @@
     else if (e.key === "s" || e.key === "S") { idx++; render(); }
   });
   document.getElementById("download").addEventListener("click", function () {
+    var lessonIds = {}; LESSONS.forEach(function (l) { lessonIds[l.id] = 1; });
+    var blockKeys = {};
+    LESSONS.forEach(function (l) { l.blocks.forEach(function (b) { blockKeys[l.id + "/" + b.id] = 1; }); });
+
     var merged = {};
-    Object.keys(LINKS).forEach(function (k) { merged[k] = LINKS[k]; });
+    Object.keys(LINKS).forEach(function (k) { merged[k] = { l: LINKS[k].l, b: LINKS[k].b || "", a: LINKS[k].a || "" }; });
     Object.keys(saved).forEach(function (k) {
       var v = saved[k];
-      if (v.new) { merged[k] = { l: "", b: "", a: "", new: v.note || true }; }
-      else if (v.l) { var o = { l: v.l }; if (v.b) o.b = v.b; if (v.a) o.a = v.a; merged[k] = o; }
-      else { delete merged[k]; }
+      if (v.new) return; // a "needs new block" flag is not a link
+      if (v.l) merged[k] = { l: v.l, b: v.b || "", a: v.a || "" };
+      else delete merged[k];
+    });
+
+    var bad = [];
+    Object.keys(merged).forEach(function (k) {
+      var v = merged[k];
+      if (!v.l || !lessonIds[v.l]) bad.push(k + " (lesson)");
+      else if (v.b && !blockKeys[v.l + "/" + v.b]) bad.push(k + " (" + v.l + "/" + v.b + ")");
+    });
+    if (bad.length) { alert("Ntibyemewe (" + bad.length + "):\n" + bad.slice(0, 12).join("\n")); return; }
+
+    var out = {};
+    Object.keys(merged).sort().forEach(function (k) {
+      var v = merged[k]; var o = { l: v.l };
+      if (v.b) o.b = v.b;
+      if (v.a) o.a = v.a;
+      out[k] = o;
     });
     var text = "/* Inzira — per-question link (reviewed). */\n" +
-      "window.INZIRA_LINKS = " + JSON.stringify(merged, null, 2).replace(/"([a-zA-Z_]+)":/g, "$1:") + ";\n";
+      "window.INZIRA_LINKS = " + JSON.stringify(out, null, 2).replace(/"([a-zA-Z_]+)":/g, "$1:") + ";\n";
+    download("links.js", text);
+  });
+  document.getElementById("downloadTodo").addEventListener("click", function () {
+    var todo = {};
+    Object.keys(saved).forEach(function (k) { if (saved[k] && saved[k].new) todo[k] = saved[k].note || true; });
+    var text = "/* Questions that need a new lesson block. */\n" +
+      "window.INZIRA_LINKS_TODO = " + JSON.stringify(todo, null, 2) + ";\n";
+    download("links-todo.js", text);
+  });
+  function download(name, text) {
     var blob = new Blob([text], { type: "text/javascript" });
     var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob); a.download = "links.js"; a.click();
-  });
+    a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  }
 
   render();
 })();

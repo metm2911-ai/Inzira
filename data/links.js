@@ -1,18 +1,11 @@
 /* Inzira — per-question link to the lesson block that explains it.
  *
- * This is the precise layer. A row here means a person has read the question
- * and chosen the block and article. It beats data/rules.js (keyword rules) and
- * data/rulemap.js (generated lesson map), so it is the place to fix a single
- * question without disturbing a whole keyword family.
- *
- *   l : lesson id in data/lessons.js
- *   b : block id inside that lesson (optional; omit to open the lesson)
- *   a : article label shown next to the answer (optional)
- *
- * Edit freely: this file is content, not code.
+ * Precedence: links.js > data/rules.js > data/rulemap.js.
+ * Generated in part by tools/auto_link_batch.py; existing rows are kept.
+ * l = lesson id, b = block id, a = article label.
  */
 window.INZIRA_LINKS = {
-  /* ---- lights (batch 1) ------------------------------------------------ */
+  /* ---- lights (batch 1, hand-checked) ---- */
   "RW-0017": { l: "amatara-yikinyabiziga", b: "beams", a: "78" },
   "RW-0018": { l: "amatara-yikinyabiziga", b: "layout", a: "76–77" },
   "RW-0048": { l: "amatara-yikinyabiziga", b: "layout", a: "76–77" },
@@ -35,5 +28,103 @@ window.INZIRA_LINKS = {
   "RW-0269": { l: "amatara-yikinyabiziga", b: "beams", a: "78" },
   "RW-0283": { l: "amatara-yikinyabiziga", b: "visibility", a: "42" },
   "RW-0302": { l: "amatara-yikinyabiziga", b: "signals", a: "76–77" },
-  "RW-0339": { l: "amatara-yikinyabiziga", b: "signals", a: "76–77" }
+  "RW-0339": { l: "amatara-yikinyabiziga", b: "signals", a: "76–77" },
+  /* ---- sign pictures (auto, sign catalogue) ---- */
+  "RW-0200": { l: "ibyapa-iyobora", b: "info", a: "103" },
+  "RW-0201": { l: "ibyapa-bibuza", b: "parking", a: "97–101" },
+  "RW-0205": { l: "ibyapa-iyobora", b: "info", a: "103" },
+  "RW-0208": { l: "kunyura", b: "never", a: "22" },
+  "RW-0209": { l: "ibyapa-bibuza", b: "parking", a: "97–101" },
+  "RW-0210": { l: "inkomane", b: "special", a: "15–16" },
+  "RW-0211": { l: "ibyapa-iburira", b: "shape", a: "93" },
+  "RW-0212": { l: "ibyapa-iburira", b: "shape", a: "93" },
+  "RW-0213": { l: "ibyapa-iyobora", b: "info", a: "103" },
+  "RW-0214": { l: "ibyapa-iburira", b: "shape", a: "93" },
+  "RW-0215": { l: "ibyapa-iyobora", b: "info", a: "103" },
+  "RW-0216": { l: "abanyamaguru", b: "crossing", a: "27" },
+  "RW-0217": { l: "ibyapa-iyobora", b: "stop", a: "111" },
+  "RW-0218": { l: "ibyapa-iburira", b: "shape", a: "93" },
+  "RW-0219": { l: "kunyura", b: "never", a: "22" },
+  "RW-0221": { l: "ibyapa-iburira", b: "shape", a: "93" },
+  "RW-0222": { l: "ibyapa-iburira", b: "shape", a: "93" },
+  "RW-0224": { l: "amatara", b: "colors", a: "104" },
+  "RW-0225": { l: "amatara", b: "colors", a: "104" },
+  "RW-0226": { l: "amatara", b: "colors", a: "104" },
+  "RW-0228": { l: "ibyapa-iburira", b: "shape", a: "93" },
+  "RW-0229": { l: "ibyapa-bibuza", b: "shape", a: "97" },
+  "RW-0230": { l: "ibyapa-iburira", b: "shape", a: "93" },
+  "RW-0231": { l: "ibyapa-iburira", b: "shape", a: "93" },
+  "RW-0242": { l: "inkomane", b: "right", a: "16" },
+  "RW-0243": { l: "kunyura", b: "never", a: "22" },
+  "RW-0245": { l: "ibyapa-iyobora", b: "info", a: "103" },
+  "RW-0247": { l: "kunyura", b: "never", a: "22" },
+  "RW-0252": { l: "ibyapa-iburira", b: "shape", a: "93" },
+  "RW-0340": { l: "inkomane", b: "right", a: "16" },
+  "RW-0342": { l: "ibyapa-iburira", b: "shape", a: "93" },
+  "RW-0345": { l: "kunyura", b: "never", a: "22" },
+  "RW-0374": { l: "inkomane", b: "right", a: "16" },
+  "RW-0375": { l: "inkomane", b: "special", a: "15–16" },
+  "RW-0376": { l: "ibyapa-bibuza", b: "shape", a: "97" },
+  "RW-0377": { l: "ibyapa-bibuza", b: "shape", a: "97" },
+  "RW-0378": { l: "ibyapa-bibuza", b: "shape", a: "97" },
+  "RW-0379": { l: "ibyapa-bibuza", b: "shape", a: "97" },
+  "RW-0380": { l: "ibyapa-bibuza", b: "shape", a: "97" },
+  "RW-0381": { l: "ibyapa-bibuza", b: "shape", a: "97" },
+  "RW-0382": { l: "ibyapa-bibuza", b: "shape", a: "97" },
+  "RW-0383": { l: "ibyapa-bibuza", b: "parking", a: "97–101" },
+  "RW-0384": { l: "abanyamaguru", b: "crossing", a: "27" },
+  "RW-0385": { l: "kunyura", b: "never", a: "22" },
+  "RW-0386": { l: "inkomane", b: "special", a: "15–16" },
+  "RW-0388": { l: "ibyapa-iburira", b: "shape", a: "93" },
+  "RW-0391": { l: "ibyapa-iburira", b: "shape", a: "93" },
+  "RW-0392": { l: "ibyapa-iburira", b: "shape", a: "93" },
+  "RW-0397": { l: "ibyapa-bibuza", b: "shape", a: "97" },
+  /* ---- speed (auto) ---- */
+  "RW-0011": { l: "umuvuduko", b: "outside", a: "28" },
+  "RW-0014": { l: "umuvuduko", b: "outside", a: "28" },
+  "RW-0041": { l: "umuvuduko", b: "outside", a: "28" },
+  "RW-0070": { l: "abanyamaguru", b: "meter", a: "14" },
+  "RW-0150": { l: "umuvuduko", b: "outside", a: "28" },
+  "RW-0151": { l: "umuvuduko", b: "outside", a: "28" },
+  "RW-0171": { l: "umuvuduko", b: "outside", a: "28" },
+  "RW-0172": { l: "umuvuduko", b: "outside", a: "28" },
+  "RW-0198": { l: "umuvuduko", b: "conditions", a: "26" },
+  /* ---- documents (auto) ---- */
+  "RW-0081": { l: "umuvuduko", b: "gap", a: "31" },
+  "RW-0273": { l: "inyandiko", b: "inspection", a: "141–142" },
+  /* ---- priority (auto) ---- */
+  "RW-0002": { l: "inzira", b: "parts", a: "2" },
+  "RW-0009": { l: "kunyura", b: "left", a: "21" },
+  "RW-0025": { l: "ibyapa-iyobora", b: "lines", a: "109–110" },
+  "RW-0029": { l: "inkomane", b: "right", a: "16" },
+  "RW-0053": { l: "ibyapa-iyobora", b: "lines", a: "109–110" },
+  "RW-0091": { l: "ibyapa-iyobora", b: "lines", a: "109–110" },
+  "RW-0130": { l: "ibyapa-iyobora", b: "lines", a: "109–110" },
+  "RW-0162": { l: "ibyapa-iyobora", b: "lines", a: "109–110" },
+  "RW-0184": { l: "kunyura", b: "never", a: "22" },
+  "RW-0187": { l: "icyerekezo", b: "yield", a: "19" },
+  "RW-0202": { l: "kunyura", b: "left", a: "21" },
+  "RW-0203": { l: "kunyura", b: "left", a: "21" },
+  "RW-0227": { l: "ibyapa-iyobora", b: "lines", a: "109–110" },
+  "RW-0246": { l: "ibyapa-iyobora", b: "lines", a: "109–110" },
+  "RW-0255": { l: "icyerekezo", b: "signal", a: "25" },
+  "RW-0268": { l: "ibyapa-iyobora", b: "lines", a: "109–110" },
+  "RW-0271": { l: "ibyapa-iyobora", b: "lines", a: "109–110" },
+  "RW-0274": { l: "umuyobozi", b: "care", a: "26" },
+  "RW-0279": { l: "icyerekezo", b: "yield", a: "19" },
+  "RW-0286": { l: "abanyamaguru", b: "crossing", a: "27" },
+  "RW-0289": { l: "icyerekezo", b: "position", a: "17" },
+  "RW-0295": { l: "ibyapa-iyobora", b: "lines", a: "109–110" },
+  "RW-0306": { l: "icyerekezo", b: "position", a: "17" },
+  "RW-0311": { l: "icyerekezo", b: "position", a: "17" },
+  "RW-0317": { l: "kunyura", b: "left", a: "21" },
+  "RW-0323": { l: "kunyura", b: "left", a: "21" },
+  "RW-0324": { l: "ibyapa-iyobora", b: "lines", a: "109–110" },
+  "RW-0327": { l: "kunyura", b: "never", a: "22" },
+  "RW-0333": { l: "ibyapa-iyobora", b: "lines", a: "109–110" },
+  "RW-0334": { l: "ibyapa-iyobora", b: "lines", a: "109–110" },
+  "RW-0359": { l: "kunyura", b: "never", a: "22" },
+  "RW-0370": { l: "kunyura", b: "left", a: "21" },
+  "RW-0372": { l: "guhagarara", b: "parking", a: "34" },
+  "RW-0395": { l: "inkomane", b: "right", a: "16" },
 };

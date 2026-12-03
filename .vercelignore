@@ -5,6 +5,12 @@
 # Build tooling - not part of the site
 tools/*.py
 tools/__pycache__/
+tools/link-review.html
+tools/link-candidates.js
+tools/link-review.csv
+tools/auto-report.json
+tools/auto-report.md
+tools/README.md
 supabase/
 
 # Source content and documents - not needed at runtime (data/bank.js is the bundle)

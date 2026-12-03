@@ -1,0 +1,41 @@
+# Link review workflow (maintainer + instructor)
+
+Goal: every question opens the exact lesson block and article that explain it.
+
+Precedence in the app:
+
+1. `data/links.js` — one row per question. Highest priority.
+2. `data/rules.js` — hand-written keyword rules.
+3. `data/rulemap.js` — generated lesson map (lesson only).
+
+## Tools
+
+| File | Purpose |
+|---|---|
+| `tools/link-review.html` | Point-and-click reviewer. No login, runs from the repo. |
+| `tools/build_link_worksheet.py` | Ranks the top-3 blocks per question; writes `tools/link-review.csv` and `tools/link-candidates.js`. |
+| `tools/auto_link_batch.py` | Conservative auto-links for sign pictures, speed, documents, priority. Writes `data/links.js` and `tools/auto-report.*`. |
+| `tools/validate_links.py` | Fails on duplicate ids, unknown question/lesson/block, or a link with no lesson. `--strict` also fails on any unmapped question. |
+
+## How to run a review pass
+
+1. `python tools/build_link_worksheet.py` to refresh candidates.
+2. Open `tools/link-review.html` in a browser (from the repo).
+3. For each question: accept a suggestion (keys `1`/`2`/`3`), pick another block,
+   or tick **Hakenewe igice gishya** and write a note.
+4. **Download links.js** — it merges the existing rows with your choices and
+   refuses to export an invalid row. Use **Todo gishya** for the "needs a new
+   block" list.
+5. Replace `data/links.js`, run `python tools/validate_links.py`, commit.
+
+The tool is excluded from the public deployment by `.vercelignore`; it stays in
+the repository only.
+
+## Auto-linked batches (step 1)
+
+- Sign pictures are linked from the sign catalogue (`data/signs.bank.js`) by
+  sign name/family.
+- Speed, documents and priority use the explicit table in
+  `tools/auto_link_batch.py`.
+- Anything without a confident block is **not** forced; it is listed in
+  `tools/auto-report.md` for the instructor.
