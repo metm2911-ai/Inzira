@@ -17,6 +17,12 @@ supabase/
 docs/
 data/questions.rw.json
 data/schools.js
+data/bank.js
+data/lessons.js
+data/signs.js
+data/signs.bank.js
+data/precache.full.js
+assets/q/
 data/questions_raw.txt
 data/parse_report.txt
 data/drafts/

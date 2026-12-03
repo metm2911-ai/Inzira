@@ -4,14 +4,18 @@
 (function () {
   "use strict";
 
-  const BANK = (window.INZIRA_BANK && window.INZIRA_BANK.questions) || [];
-  const SIGNS = window.SIGNS || {};
-  const LESSONS = window.INZIRA_LESSONS || [];
+  let BANK = (window.INZIRA_BANK && window.INZIRA_BANK.questions) || [];
+  let SIGNS = window.SIGNS || {};
+  let LESSONS = window.INZIRA_LESSONS || [];
   const RULES = window.INZIRA_RULES || [];
   const LINKS = window.INZIRA_LINKS || {};
   const RULEMAP = window.INZIRA_RULEMAP || {};
   const STORE = "inzira.v1";
   const ENTITLEMENT_KEY = "inzira.entitlement.v1";
+  const FREE_BANK_META = window.INZIRA_BANK;
+  const FREE_BUNDLE_BANK = BANK;
+  const FREE_BUNDLE_LESSONS = LESSONS;
+  const FREE_BUNDLE_SIGNS = SIGNS;
   const EXAM_SIZE = 20;
   const EXAM_MINUTES = 20;
   const PASS_MARK = 12;
@@ -150,7 +154,7 @@
       paySignIn: "Injira mbere yo kwishyura", paySignInSub: "Ubwishyu bufitanye isano na konti yawe, kugira ngo ubushoboza bukurikire ku bindi bikoresho.",
       payGoAccount: "Jya kuri konti", payOffline: "Nta internet. Ukeneye urusaku kugira ngo wohereze ubwishyu.",
       payMine: "Ubwishyu bwanjye", payNone: "Nta bwishyu buhari.",
-      payRenew: "Ongeraho igihe", payErr: "Ntibyakunze. Ongera ugerageze.", refreshAccess: "Ongera ugenzure uburenganzira",
+      payRenew: "Ongeraho igihe", payErr: "Ntibyakunze. Ongera ugerageze.", refreshAccess: "Ongera ugenzure uburenganzira", premiumNeedOnline: "Koresha interineti rimwe kugira ngo upakurure ibiri muri gahunda yawe.",
       adminTitle: "Ubuyobozi", adminSub: "Genzura ubwishyu, abiga n'ububiko.",
       adminEmpty: "Nta bwishyu butegereje.", adminApprove: "Emeza", adminReject: "Injiza mu kosa",
       adminDone: "Byemejwe. Ubushoboza bwarongerewe.", adminRejected: "Byanzwe.",
@@ -346,7 +350,7 @@
       paySignIn: "Sign in before paying", paySignInSub: "Payments belong to your account, so access follows you to other devices.",
       payGoAccount: "Go to account", payOffline: "No internet. You need a connection to submit a payment.",
       payMine: "My payments", payNone: "No payments yet.",
-      payRenew: "Add time", payErr: "That did not work. Please try again.", refreshAccess: "Refresh access",
+      payRenew: "Add time", payErr: "That did not work. Please try again.", refreshAccess: "Refresh access", premiumNeedOnline: "Connect once to download your premium content.",
       adminTitle: "Admin console", adminSub: "Manage payments, learners and the library.",
       adminEmpty: "No payments waiting.", adminApprove: "Approve", adminReject: "Reject",
       adminDone: "Approved. Access extended.", adminRejected: "Rejected.",
@@ -541,7 +545,7 @@
       paySignIn: "Connectez-vous avant de payer", paySignInSub: "Le paiement est lié à votre compte, l'accès vous suit sur vos appareils.",
       payGoAccount: "Aller au compte", payOffline: "Pas d'internet. Une connexion est nécessaire pour envoyer un paiement.",
       payMine: "Mes paiements", payNone: "Aucun paiement.",
-      payRenew: "Ajouter du temps", payErr: "Cela n'a pas fonctionné. Réessayez.", refreshAccess: "Actualiser l'accès",
+      payRenew: "Ajouter du temps", payErr: "Cela n'a pas fonctionné. Réessayez.", refreshAccess: "Actualiser l'accès", premiumNeedOnline: "Connectez-vous une fois pour télécharger votre contenu premium.",
       adminTitle: "Administration", adminSub: "Gérez les paiements, les apprenants et la bibliothèque.",
       adminEmpty: "Aucun paiement en attente.", adminApprove: "Valider", adminReject: "Refuser",
       adminDone: "Validé. Accès prolongé.", adminRejected: "Refusé.",
@@ -809,49 +813,108 @@
   }
 
   /* ---------------------------------------------------------- entitlement */
-  // Server-issued entitlement, cached for a short offline window. There is no
-  // localStorage plan/expiry/premium flag in this model.
+  // Server-issued, signed lease plus an AES content key. The lease is cached;
+  // the content key is kept in memory only.
   function blankEntitlement() {
     return {
-      full: false, source: "free", plan: "free", planExpires: 0,
+      full: false, verified: false, source: "free", plan: "free", planExpires: 0,
       school: null, schoolName: null, schoolExpires: 0,
-      offlineUntil: 0, serverTime: 0
+      offlineUntil: 0, serverTime: 0, bundle: null, contentKeyId: null, contentKey: null
     };
   }
   let entitlement = blankEntitlement();
   let pendingSchoolCode = null;
+  let premiumReady = false;
+  let premiumData = null;
+  let premiumLoading = null;
+  let IMG_BLOBS = {};
 
   function msOf(value) {
     if (!value) return 0;
     const n = typeof value === "number" ? value : Date.parse(value);
     return isNaN(n) ? 0 : n;
   }
-  function normalizeEntitlement(raw) {
-    const e = Array.isArray(raw) ? raw[0] : raw;
-    if (!e || typeof e !== "object") return blankEntitlement();
+  function b64Bytes(value) {
+    const bin = atob(String(value || ""));
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function b64ToBlob(value, path) {
+    const bytes = b64Bytes(value);
+    const mime = /\.svg$/i.test(path) ? "image/svg+xml"
+      : /\.png$/i.test(path) ? "image/png"
+      : /\.jpe?g$/i.test(path) ? "image/jpeg"
+      : /\.webp$/i.test(path) ? "image/webp"
+      : "application/octet-stream";
+    return URL.createObjectURL(new Blob([bytes], { type: mime }));
+  }
+  function imgSrc(path) {
+    return (path && IMG_BLOBS[path]) || path;
+  }
+
+  async function verifyLease(lease, online) {
+    const pub = window.INZIRA_LEASE || {};
+    if (!lease || !lease.payload || !lease.signature || !pub.publicKey || !pub.keyId) return null;
+    if (lease.keyId !== pub.keyId) return null;
+    try {
+      const bytes = b64Bytes(lease.payload);
+      const key = await crypto.subtle.importKey(
+        "raw", b64Bytes(pub.publicKey), { name: "Ed25519" }, false, ["verify"]
+      );
+      const ok = await crypto.subtle.verify("Ed25519", key, b64Bytes(lease.signature), bytes);
+      if (!ok) return null;
+      const claims = JSON.parse(new TextDecoder().decode(bytes));
+      const u = authUser();
+      if (!u || String(claims.uid) !== String(u.id)) return null;
+      const now = Date.now();
+      const server = msOf(claims.serverTime);
+      const issued = msOf(claims.iat);
+      // A clock set behind the server-issued time is not accepted offline.
+      if (server && now + 5 * 60 * 1000 < server) return null;
+      if (issued && now + 5 * 60 * 1000 < issued) return null;
+      if (!online) {
+        let last = 0;
+        try { last = Number(localStorage.getItem("inzira.leaseSeen.v1")) || 0; } catch (e) { last = 0; }
+        if (last && now + 5 * 60 * 1000 < last) return null;
+      }
+      try { localStorage.setItem("inzira.leaseSeen.v1", String(now)); } catch (e) { /* ignore */ }
+      return claims;
+    } catch (e) { return null; }
+  }
+
+  function claimsToEntitlement(claims, content) {
     return {
-      full: !!e.full,
-      source: e.source || "free",
-      plan: e.plan || "free",
-      planExpires: msOf(e.planExpires),
-      school: e.school || null,
-      schoolName: e.schoolName || null,
-      schoolExpires: msOf(e.schoolExpires),
-      offlineUntil: msOf(e.offlineUntil),
-      serverTime: msOf(e.serverTime)
+      full: !!claims.full,
+      verified: true,
+      source: claims.source || "free",
+      plan: claims.plan || "free",
+      planExpires: msOf(claims.planExpires),
+      school: claims.school || null,
+      schoolName: claims.schoolName || null,
+      schoolExpires: msOf(claims.schoolExpires),
+      offlineUntil: msOf(claims.offlineUntil),
+      serverTime: msOf(claims.serverTime),
+      bundle: claims.bundle || null,
+      contentKeyId: claims.contentKeyId || null,
+      contentKey: content && content.key ? content.key : null
     };
   }
-  function loadEntitlementCache() {
+
+  async function loadEntitlementCache() {
     try {
-      const raw = localStorage.getItem(ENTITLEMENT_KEY);
-      if (raw) entitlement = normalizeEntitlement(JSON.parse(raw));
-      // Phase 0 retires the old editable plan flags.
+      const raw = JSON.parse(localStorage.getItem(ENTITLEMENT_KEY) || "null");
+      if (raw && raw.lease) {
+        const claims = await verifyLease(raw.lease, false);
+        if (claims) entitlement = claimsToEntitlement(claims, null);
+        else clearEntitlement();
+      }
       localStorage.removeItem("inzira.plan.v1");
       localStorage.removeItem("inzira.plan.expires.v1");
     } catch (e) { entitlement = blankEntitlement(); }
   }
-  function saveEntitlementCache() {
-    try { localStorage.setItem(ENTITLEMENT_KEY, JSON.stringify(entitlement)); } catch (e) { /* private mode */ }
+  function saveEntitlementCache(lease) {
+    try { localStorage.setItem(ENTITLEMENT_KEY, JSON.stringify({ lease })); } catch (e) { /* private mode */ }
   }
   function clearEntitlement() {
     entitlement = blankEntitlement();
@@ -862,9 +925,11 @@
     } catch (e) { /* ignore */ }
   }
   function entitlementActive() {
-    if (!entitlement.full) return false;
+    if (!entitlement.full || !entitlement.verified) return false;
     if (!entitlement.offlineUntil) return false;
-    return Date.now() <= entitlement.offlineUntil;
+    if (Date.now() > entitlement.offlineUntil) return false;
+    if (entitlement.serverTime && Date.now() + 5 * 60 * 1000 < entitlement.serverTime) return false;
+    return true;
   }
   function deviceId() {
     try {
@@ -887,12 +952,138 @@
   function loadPendingSchool() {
     try { pendingSchoolCode = localStorage.getItem("inzira.pendingSchool.v1") || null; } catch (e) { pendingSchoolCode = null; }
   }
+
+  /* ------------------------------------------------- premium content cache */
+  function idbOpen() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) { reject(new Error("no indexedDB")); return; }
+      const req = indexedDB.open("inzira-content", 1);
+      req.onupgradeneeded = () => {
+        if (!req.result.objectStoreNames.contains("premium")) req.result.createObjectStore("premium");
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error || new Error("indexedDB error"));
+    });
+  }
+  async function idbGet(key) {
+    try {
+      const db = await idbOpen();
+      return await new Promise((resolve, reject) => {
+        const tx = db.transaction("premium", "readonly");
+        const req = tx.objectStore("premium").get(key);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    } catch (e) { return null; }
+  }
+  async function idbSet(key, value) {
+    try {
+      const db = await idbOpen();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction("premium", "readwrite");
+        tx.objectStore("premium").put(value, key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+      return true;
+    } catch (e) { return false; }
+  }
+  async function idbClear() {
+    try {
+      const db = await idbOpen();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction("premium", "readwrite");
+        tx.objectStore("premium").clear();
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch (e) { /* ignore */ }
+  }
+  function revokeBlobs() {
+    Object.keys(IMG_BLOBS).forEach((k) => { try { URL.revokeObjectURL(IMG_BLOBS[k]); } catch (e) {} });
+    IMG_BLOBS = {};
+  }
+  function applyPremium(data) {
+    if (!data || !data.bank || !data.bank.questions || !data.lessons || !data.signs) return false;
+    revokeBlobs();
+    Object.keys(data.images || {}).forEach((path) => {
+      try { IMG_BLOBS[path] = b64ToBlob(data.images[path], path); } catch (e) { /* skip */ }
+    });
+    BANK = data.bank.questions;
+    LESSONS = data.lessons;
+    SIGNS = data.signs;
+    window.INZIRA_BANK = data.bank;
+    window.INZIRA_LESSONS = LESSONS;
+    window.SIGNS = SIGNS;
+    Object.keys(SIGNS).forEach((k) => {
+      const s = SIGNS[k];
+      if (s && typeof s.svg === "string" && s.svg.indexOf("assets/") >= 0) {
+        s.svg = s.svg.replace(/src="([^"]+)"/g, (m, p) => 'src="' + imgSrc(p) + '"');
+      }
+    });
+    window.__inziraById = null;
+    premiumData = data;
+    premiumReady = true;
+    return true;
+  }
+  function restoreFree() {
+    revokeBlobs();
+    BANK = FREE_BUNDLE_BANK;
+    LESSONS = FREE_BUNDLE_LESSONS;
+    SIGNS = FREE_BUNDLE_SIGNS;
+    window.INZIRA_BANK = FREE_BANK_META;
+    window.INZIRA_LESSONS = FREE_BUNDLE_LESSONS;
+    window.SIGNS = FREE_BUNDLE_SIGNS;
+    window.__inziraById = null;
+    premiumData = null;
+    premiumReady = false;
+  }
+  async function clearPremiumCache() {
+    restoreFree();
+    await idbClear();
+  }
+  async function ensurePremium() {
+    if (!entitlementActive()) { premiumReady = false; return false; }
+    if (premiumReady && premiumData && premiumData.bundle === entitlement.bundle) return true;
+    if (premiumLoading) return premiumLoading;
+    const manifest = window.INZIRA_PREMIUM;
+    if (!manifest) return false;
+    premiumLoading = (async () => {
+      try {
+        if (manifest.bundle !== entitlement.bundle || manifest.keyId !== entitlement.contentKeyId) return false;
+        const cached = await idbGet(manifest.bundle);
+        if (cached) return applyPremium(cached);
+        if (!entitlement.contentKey) return false;
+        const res = await fetch(manifest.url + "?v=" + encodeURIComponent(manifest.bundle), { cache: "no-store" });
+        if (!res.ok) return false;
+        const buf = await res.arrayBuffer();
+        const key = await crypto.subtle.importKey(
+          "raw", b64Bytes(entitlement.contentKey), { name: "AES-GCM" }, false, ["decrypt"]
+        );
+        const plain = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: b64Bytes(manifest.iv) }, key, buf
+        );
+        const data = JSON.parse(new TextDecoder().decode(plain));
+        if (!data || data.bundle !== manifest.bundle) return false;
+        applyPremium(data);
+        await idbSet(manifest.bundle, data);
+        return true;
+      } catch (e) { return false; }
+      finally { premiumLoading = null; }
+    })();
+    return premiumLoading;
+  }
+
   async function refreshEntitlement() {
     if (!cloudReady()) return false;
     try {
       const raw = await window.INZIRA_SYNC.entitlement(deviceId());
-      entitlement = normalizeEntitlement(raw);
-      saveEntitlementCache();
+      const claims = await verifyLease(raw && raw.lease, true);
+      if (!claims) { clearEntitlement(); return false; }
+      entitlement = claimsToEntitlement(claims, raw.content);
+      saveEntitlementCache(raw.lease);
+      if (entitlementActive()) await ensurePremium();
+      else { premiumReady = false; }
       return true;
     } catch (e) { return false; }
   }
@@ -1075,7 +1266,7 @@
     return window.INZIRA_AUTH && window.INZIRA_AUTH.current();
   }
   function isFull() {
-    return entitlementActive();
+    return entitlementActive() && premiumReady;
   }
   function lessonLocked(i) {
     return !isFull() && i >= FREE_LESSONS;
@@ -1108,6 +1299,18 @@
       used.add(q.id);
     }
     return out.slice(0, FREE_SAMPLE);
+  }
+  function totalQuestions() {
+    return (FREE_BANK_META && FREE_BANK_META.totals && FREE_BANK_META.totals.questions) || BANK.length;
+  }
+  function totalImages() {
+    return (FREE_BANK_META && FREE_BANK_META.totals && FREE_BANK_META.totals.images) || BANK.filter((q) => q.img).length;
+  }
+  function totalLessons() {
+    return (FREE_BANK_META && FREE_BANK_META.totals && FREE_BANK_META.totals.lessons) || LESSONS.length;
+  }
+  function totalSigns() {
+    return (FREE_BANK_META && FREE_BANK_META.totals && FREE_BANK_META.totals.signs) || Object.keys(SIGNS).length;
   }
   function authMode() {
     return window.INZIRA_AUTH ? window.INZIRA_AUTH.mode() : "local";
@@ -1427,8 +1630,8 @@
   function mockRecord(n) { return (state.mocks || {})[n] || null; }
 
   function openMock(n) {
-    if (!mockQuestions(n).length) { toast(t("noQuestions")); return; }
     if (!mockUnlocked(n)) { paywall("paywallMock"); return; }
+    if (!mockQuestions(n).length) { toast(t("noQuestions")); return; }
     if (exam) { stopTimer(); exam = null; }
     pendingMock = n;
     openExamIntro();
@@ -1600,7 +1803,7 @@
       <div class="progress" style="margin-bottom:18px"><i style="width:${pct}%"></i></div>
 
       <div class="qtext">${esc(q.q)}</div>
-      ${q.img ? `<div class="qimg"><img src="${esc(q.img)}" alt="" loading="lazy"></div>` : ""}
+      ${q.img ? `<div class="qimg"><img src="${esc(imgSrc(q.img))}" alt="" loading="lazy"></div>` : ""}
 
       <div class="options" id="options">
         ${q.options.map((o, i) => `
@@ -1772,7 +1975,7 @@
                   <span class="tiny bold" style="color:${ok ? "var(--ok)" : "var(--bad)"}">${ok ? "✓" : "✗"}</span>
                 </div>
                 <div class="rq">${esc(item.q)}</div>
-                ${item.img ? `<div class="qimg small"><img src="${esc(item.img)}" alt="" loading="lazy"></div>` : ""}
+                ${item.img ? `<div class="qimg small"><img src="${esc(imgSrc(item.img))}" alt="" loading="lazy"></div>` : ""}
                 <div class="ra">
                   <div><b>✓ ${esc(item.options[item.correctIndex].text)}</b></div>
                   ${ok ? "" : `<div class="yours" style="margin-top:4px">✗ ${chosen === null ? "—" : esc(item.options[chosen].text)}</div>`}
@@ -2061,7 +2264,7 @@
       <div class="progress" style="margin-bottom:18px"><i style="width:${pct}%"></i></div>
 
       <div class="qtext">${esc(prepared.q)}</div>
-      ${prepared.img ? `<div class="qimg"><img src="${esc(prepared.img)}" alt="" loading="lazy"></div>` : ""}
+      ${prepared.img ? `<div class="qimg"><img src="${esc(imgSrc(prepared.img))}" alt="" loading="lazy"></div>` : ""}
 
       <div class="options" id="options">
         ${prepared.options.map((o, i) => {
@@ -2392,7 +2595,7 @@
     view.innerHTML = `
       <div class="screen-head">
         <h1>${esc(t("account"))}</h1>
-        <p>${esc(full ? t("planFull") : t("planFree"))} · ${BANK.length} ${esc(state.lang === "rw" ? "ibibazo" : "questions")}</p>
+        <p>${esc(full ? t("planFull") : t("planFree"))} · ${totalQuestions()} ${esc(state.lang === "rw" ? "ibibazo" : "questions")}</p>
       </div>
 
       <div class="card">
@@ -2462,6 +2665,7 @@
     if (window.INZIRA_AUTH) window.INZIRA_AUTH.signOut();
     applyRole(null);
     clearEntitlement();
+    clearPremiumCache();
     setPendingSchool(null);
     resetAdminCache();
     adminTab = "overview";
@@ -2554,6 +2758,7 @@
             : `<div class="small muted">${esc(t("paySub"))}</div>
                <button class="btn btn-primary" style="margin-top:12px" data-act="go-pay">${esc(t("payUnlock"))}</button>
                <button class="btn btn-ghost" style="margin-top:8px" data-act="refresh-access">${esc(t("refreshAccess"))}</button>`}
+          ${entitlementActive() && !premiumReady ? `<div class="tiny muted" style="margin-top:8px">${esc(t("premiumNeedOnline"))}</div>` : ""}
         </div>
 
         ${isAdmin() ? `<div class="card">
@@ -2604,8 +2809,8 @@
           <div class="disclaimer">${esc(t("disclaimer"))}</div>
           <div class="divider"></div>
           <div class="tiny muted">
-            <b>${esc(window.INZIRA_BANK ? window.INZIRA_BANK.version : "")}</b> · ${BANK.length} ${esc(state.lang === "rw" ? "ibibazo" : "questions")} ·
-            <b>${BANK.filter((q) => q.img).length}</b> ${esc(t("withImages"))} · ${Object.keys(SIGNS).length} ${esc(state.lang === "rw" ? "bimenyetso" : "signs")}<br>
+            <b>${esc(window.INZIRA_BANK ? window.INZIRA_BANK.version : "")}</b> · ${totalQuestions()} ${esc(state.lang === "rw" ? "ibibazo" : "questions")} ·
+            <b>${totalImages()}</b> ${esc(t("withImages"))} · ${totalSigns()} ${esc(state.lang === "rw" ? "bimenyetso" : "signs")}<br>
             ${esc(window.INZIRA_BANK ? window.INZIRA_BANK.updated : "")}
           </div>
           <button class="btn btn-ghost btn-sm" style="margin-top:12px" data-act="check-updates">${esc(t("checkUpdates"))}</button>
@@ -2985,19 +3190,32 @@
       p2(d.getHours()) + ":" + p2(d.getMinutes());
   }
   function linkCoverage() {
+    const totals = FREE_BANK_META && FREE_BANK_META.totals;
+    const total = (totals && totals.questions) || BANK.length;
+    const fullLoaded = BANK.length >= total;
     const byTopic = {};
     let linked = 0;
     let images = 0;
     let linkedImages = 0;
-    Object.keys(TOPICS).forEach((k) => {
-      const list = BANK.filter((q) => q.t === k);
-      const ok = list.filter((q) => LINKS[q.id]).length;
-      byTopic[k] = { total: list.length, linked: ok };
-      linked += ok;
-      images += list.filter((q) => q.img).length;
-      linkedImages += list.filter((q) => q.img && LINKS[q.id]).length;
-    });
-    const total = BANK.length;
+    if (fullLoaded) {
+      Object.keys(TOPICS).forEach((k) => {
+        const list = BANK.filter((q) => q.t === k);
+        const ok = list.filter((q) => LINKS[q.id]).length;
+        byTopic[k] = { total: list.length, linked: ok };
+        linked += ok;
+        images += list.filter((q) => q.img).length;
+        linkedImages += list.filter((q) => q.img && LINKS[q.id]).length;
+      });
+    } else if (totals) {
+      Object.keys(TOPICS).forEach((k) => {
+        const t = (totals.byTopic && totals.byTopic[k]) || 0;
+        const l = (totals.linkedByTopic && totals.linkedByTopic[k]) || 0;
+        byTopic[k] = { total: t, linked: l };
+        linked += l;
+      });
+      images = totals.images || 0;
+      linkedImages = totals.linkedImages || 0;
+    }
     return {
       total, linked, byTopic, images, linkedImages,
       pct: total ? Math.round((linked / total) * 100) : 0,
@@ -3060,9 +3278,9 @@
       return `<div class="admin-stack">
         ${adminNote(t("adminOfflineNote"), true)}
         <div class="admin-kpis">
-          ${kpiCard("book-open", BANK.length, t("adminQuestions"), null, "brand")}
-          ${kpiCard("layers", LESSONS.length, t("adminLessons"), null, "")}
-          ${kpiCard("map", Object.keys(SIGNS).length, t("adminSigns"), null, "")}
+          ${kpiCard("book-open", totalQuestions(), t("adminQuestions"), null, "brand")}
+          ${kpiCard("layers", totalLessons(), t("adminLessons"), null, "")}
+          ${kpiCard("map", totalSigns(), t("adminSigns"), null, "")}
           ${kpiCard("target", cov.pct + "%", t("adminLinkCoverage"), cov.linked + " / " + cov.total, "accent")}
         </div>
         ${adminNote(t("adminNeedsNote"))}
@@ -3255,10 +3473,10 @@
   function renderAdminContent() {
     const cov = linkCoverage();
     const inv = [
-      ["book-open", BANK.length, t("adminQuestions")],
-      ["image", cov.images, t("adminImages")],
-      ["layers", LESSONS.length, t("adminLessons")],
-      ["map", Object.keys(SIGNS).length, t("adminSigns")],
+      ["book-open", totalQuestions(), t("adminQuestions")],
+      ["image", totalImages(), t("adminImages")],
+      ["layers", totalLessons(), t("adminLessons")],
+      ["map", totalSigns(), t("adminSigns")],
       ["clipboard-check", mockItems().length, t("adminMocks")]
     ];
     const topics = Object.keys(TOPICS).map((k) => {
@@ -3649,6 +3867,7 @@
           state = defaults();
           save();
           clearEntitlement();
+          clearPremiumCache();
           setPendingSchool(null);
           applyRole(null);
           toast(t("ok"));
@@ -3670,21 +3889,11 @@
 
   /* --------------------------------------------------------------- startup */
   load();
-  loadEntitlementCache();
   loadPendingSchool();
+  if (!state.onboarded) current = "welcome";
+  render();
+  updateAccountBtn();
 
-  // School join link: store the code and redeem it on the server after sign-in.
-  // A code no longer unlocks a device by itself.
-  (function captureSchoolFromUrl() {
-    try {
-      const params = new URLSearchParams(location.search);
-      const code = params.get("school") || params.get("s");
-      if (!code) return;
-      setPendingSchool(String(code).trim().toUpperCase());
-      if (!authUser()) toast(t("schoolSignIn"));
-      else if (!cloudReady()) toast(t("schoolOffline"));
-    } catch (err) { /* malformed URL: ignore */ }
-  })();
   $("#langBtn").textContent = state.lang.toUpperCase();
   $("#brandSub").textContent = t("tagline");
   if (state.lang !== "rw") document.documentElement.lang = state.lang;
@@ -3706,21 +3915,44 @@
     window.INZIRA_AUTH.onChange(() => {
       resetAdminCache();
       updateAccountBtn();
-      if (authUser() && cloudReady()) pullSync();
-      else {
-        if (!authUser()) clearEntitlement();
+      if (authUser() && cloudReady()) {
+        pullSync();
+      } else {
+        if (!authUser()) {
+          clearEntitlement();
+          clearPremiumCache();
+        }
         if (current === "account" || current === "admin") render();
       }
     });
   }
 
-  if (!state.onboarded) current = "welcome";
-  render();
-  updateAccountBtn();
+  (async function bootEntitlement() {
+    await loadEntitlementCache();
+    // School join link: store the code and redeem it on the server after sign-in.
+    // A code no longer unlocks a device by itself.
+    try {
+      const params = new URLSearchParams(location.search);
+      const code = params.get("school") || params.get("s");
+      if (code) {
+        setPendingSchool(String(code).trim().toUpperCase());
+        if (!authUser()) toast(t("schoolSignIn"));
+        else if (!cloudReady()) toast(t("schoolOffline"));
+      }
+    } catch (err) { /* malformed URL: ignore */ }
 
-  // If a cloud account is already signed in on this device, pull progress and
-  // refresh the server-issued entitlement.
-  if (cloudReady()) pullSync();
+    render();
+    if (cloudReady()) {
+      const synced = await pullSync();
+      if (!synced && entitlementActive()) {
+        const loaded = await ensurePremium();
+        if (loaded) render();
+      }
+    } else if (entitlementActive()) {
+      const ok = await ensurePremium();
+      if (ok) render();
+    }
+  })();
 
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
     window.addEventListener("load", () => {

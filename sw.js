@@ -1,7 +1,7 @@
 /* Inzira service worker - offline first.
  * Bump CACHE when you change any file in CORE or the question bank/images.
  */
-const CACHE = "inzira-v41";
+const CACHE = "inzira-v42";
 const CORE = [
   "./",
   "index.html",
@@ -12,14 +12,13 @@ const CORE = [
   "manifest.webmanifest",
   "data/cloud.config.js",
   "data/icons.js",
-  "data/bank.js",
+  "data/free.js",
+  "data/premium.manifest.js",
+  "data/lease.pub.js",
   "data/mocks.js",
   "data/rules.js",
   "data/links.js",
   "data/rulemap.js",
-  "data/signs.js",
-  "data/signs.bank.js",
-  "data/lessons.js",
   "data/precache.js",
   "assets/icon.svg",
   "assets/icon-192.png",
@@ -64,6 +63,14 @@ self.addEventListener("fetch", (event) => {
         caches.match("index.html").then((hit) => hit || fetch(req))
       );
     }
+    return;
+  }
+
+  // Premium ciphertext is fetched only after a server-issued entitlement. Do
+  // not let the service worker keep a second copy; the app stores decrypted
+  // content in IndexedDB after authorization.
+  if (new URL(req.url).pathname.endsWith("/data/premium.enc")) {
+    event.respondWith(fetch(req));
     return;
   }
 

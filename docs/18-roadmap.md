@@ -2,6 +2,19 @@
 
 Living document. Ordered by value, not by enthusiasm.
 
+## Done in 0.27 (Phase 0.5 — content separation + signed lease)
+
+- Anonymous visitors download only **20 questions, 2 lessons, 10 signs** and
+  their images. The full library is AES-256-GCM ciphertext.
+- The content key is released only by `get_entitlement()` for an active paid or
+  school entitlement. The key never ships in public JS.
+- Offline entitlement is an **Ed25519-signed lease** (pgsodium). Editing the
+  cached lease fails verification; paid window 14 days, school 7 days.
+- Premium content is cached in IndexedDB; the service worker never precaches
+  `premium.enc`.
+- Phase 1 school schema is design-only in `docs/23-phase1-school-design.md`.
+- See `docs/22-phase05-content-lease.md` for the evidence and limits.
+
 ## Done in 0.26 (Phase 0 — security foundation)
 
 - Profile privilege escalation closed: learners can no longer write `plan`,

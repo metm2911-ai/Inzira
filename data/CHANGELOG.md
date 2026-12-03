@@ -1,5 +1,25 @@
 # Content changelog
 
+## 2026-12-03 — v0.27.0-pilot (Phase 0.5: free/premium bundles + signed leases)
+- **Free bundle** (`data/free.js`): 20 questions, 2 lessons, 10 signs and 8
+  images. This is the only content an anonymous visitor downloads.
+- **Premium bundle** (`data/premium.enc`): full 394 questions, 16 lessons, 69
+  signs and 148 images, encrypted with AES-256-GCM. The ciphertext is public;
+  the key is returned only by `get_entitlement()` for an active entitlement.
+- **Signed offline lease** (Ed25519, pgsodium): claims include user, plan,
+  school, bundle/key id, issued/server time and offline expiry. Paid = 14 days,
+  school = 7 days. The app verifies with a public key; editing the lease fails.
+- **Client:** premium content is cached in IndexedDB, not the service worker;
+  `premium.enc` is network-only. Clearing storage requires an online refresh.
+- **Keys:** `private.lease_keys` and `private.content_keys`; setup script
+  `tools/setup_content_keys.py`; build script
+  `tools/build_phase05_bundles.py`. No secret is written to the frontend.
+- **Not deployed:** `data/bank.js`, `data/lessons.js`, `data/signs*.js`,
+  `assets/q/` are excluded from Vercel.
+- Phase 1 school schema is design-only in
+  `docs/23-phase1-school-design.md`.
+- Version 0.27.0-pilot, SW `v42`.
+
 ## 2026-12-03 — v0.26.0-pilot (Phase 0: security foundation)
 - **Profile privilege escalation fixed.** `authenticated` can no longer insert
   profiles or update `plan`, `plan_expires`, `role`, `school_code`, `id` or

@@ -169,6 +169,10 @@ grant select, insert, update on public.profiles to authenticated;
 -- supabase/migrations/2026-12-03-phase0-security.sql. It revokes insert/update
 -- on profiles and leaves only name/phone writable, adds the profiles_guard
 -- trigger, and adds get_entitlement()/redeem_school_code().
+--
+-- Phase 0.5: then apply supabase/migrations/2026-12-03-phase05-content-lease.sql
+-- (pgsodium, private.lease_keys/private.content_keys, private.sign_lease and the
+-- signed get_entitlement) and run tools/setup_content_keys.py.
 grant select, insert, update, delete on public.progress to authenticated;
 grant select, insert, update on public.payments to authenticated;
 

@@ -31,6 +31,28 @@ Precedence in the app:
 The tool is excluded from the public deployment by `.vercelignore`; it stays in
 the repository only.
 
+## Content bundles (Phase 0.5)
+
+The shipped content is now split into a free bundle and an encrypted premium
+bundle. Run these in order after changing questions, lessons or signs:
+
+```powershell
+$env:INZIRA_PG = "postgresql://..."
+python tools/setup_content_keys.py        # once; rotate only deliberately
+python tools/build_data.py               # full bank, mocks, precache.full.js
+python tools/build_phase05_bundles.py    # free.js + premium.enc + manifest
+python tools/build_link_worksheet.py     # only when links changed
+python tools/validate_links.py
+```
+
+- `data/bank.js`, `data/lessons.js`, `data/signs*.js`, `assets/q/` are build
+  sources and are excluded from Vercel.
+- Never run `build_data.py` alone before deploying: it does not regenerate
+  `data/free.js` or `data/premium.enc`.
+- The content key is in `private.content_keys`; the signing key is in
+  `private.lease_keys`. Do not commit either.
+- `data/lease.pub.js` is the public verification key and is safe to commit.
+
 ## Auto-linked batches (step 1)
 
 - Sign pictures are linked from the sign catalogue (`data/signs.bank.js`) by

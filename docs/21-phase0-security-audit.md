@@ -169,6 +169,9 @@ These are known and accepted for Phase 0.
 
 ## 5. Phase 0.5 — content separation plan (not implemented yet)
 
+> Implemented in `0.27.0-pilot`; see `docs/22-phase05-content-lease.md` for the
+> implementation and evidence. The plan below is kept as the design record.
+
 Goal: anonymous visitors should not download all 394 questions and answers.
 
 Proposed shape:

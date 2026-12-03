@@ -5,7 +5,7 @@ Reads
     data/overrides.json      optional human edits (see below)
 Writes
     data/bank.js             window.INZIRA_BANK
-    data/precache.js         self.INZIRA_PRECACHE (image list for the service worker)
+    data/precache.full.js    self.INZIRA_PRECACHE (full image list; build_phase05_bundles.py writes the shipped data/precache.js)
 
 Only records with status == "verified" are shipped, unless an override makes a
 record usable. Overrides are applied *after* parsing, so re-running
@@ -52,7 +52,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "data" / "questions.rw.json"
 OVERRIDES = ROOT / "data" / "overrides.json"
 OUT = ROOT / "data" / "bank.js"
-PRECACHE = ROOT / "data" / "precache.js"
+PRECACHE = ROOT / "data" / "precache.full.js"
 IMG_DIR = ROOT / "assets" / "q"
 
 # An image narrower than this cannot be sharp on a modern phone screen and
@@ -257,7 +257,7 @@ def main():
         used_ids.add(q["id"])
 
     payload = {
-        "version": "0.26.0-pilot",
+        "version": "0.27.0-pilot",
         "updated": date.today().isoformat(),
         "language": "rw",
         "count": len(questions),

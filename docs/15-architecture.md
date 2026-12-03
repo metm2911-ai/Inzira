@@ -123,6 +123,15 @@ writes to `authenticated`, with a `profiles_guard` trigger for defense in depth.
 School codes go through `redeem_school_code()`; the old `data/schools.js` client
 registry is no longer shipped. See `docs/21-phase0-security-audit.md`.
 
+## 6c. Content bundles and signed leases (Phase 0.5)
+
+The browser loads only `data/free.js` (20 questions, 2 lessons, 10 signs). The
+full library is `data/premium.enc`, AES-256-GCM ciphertext. `get_entitlement()`
+returns a signed Ed25519 lease and, for an active entitlement, the content key.
+The app verifies the lease with the public key in `data/lease.pub.js`, decrypts
+the bundle once and caches it in IndexedDB. The service worker never precaches
+`premium.enc`. See `docs/22-phase05-content-lease.md`.
+
 ## 7. Content pipeline
 
 ```
