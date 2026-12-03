@@ -164,6 +164,11 @@ revoke all on function public.reject_payment(uuid, text) from public;
 grant usage on schema public to anon, authenticated;
 
 grant select, insert, update on public.profiles to authenticated;
+
+-- Phase 0 security: after this file, apply
+-- supabase/migrations/2026-12-03-phase0-security.sql. It revokes insert/update
+-- on profiles and leaves only name/phone writable, adds the profiles_guard
+-- trigger, and adds get_entitlement()/redeem_school_code().
 grant select, insert, update, delete on public.progress to authenticated;
 grant select, insert, update on public.payments to authenticated;
 

@@ -16,6 +16,7 @@ supabase/
 # Source content and documents - not needed at runtime (data/bank.js is the bundle)
 docs/
 data/questions.rw.json
+data/schools.js
 data/questions_raw.txt
 data/parse_report.txt
 data/drafts/

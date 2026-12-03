@@ -2,6 +2,19 @@
 
 Living document. Ordered by value, not by enthusiasm.
 
+## Done in 0.26 (Phase 0 — security foundation)
+
+- Profile privilege escalation closed: learners can no longer write `plan`,
+  `plan_expires`, `role`, `school_code`, `id` or `created_at`; only `name` and
+  `phone` are writable. See `docs/21-phase0-security-audit.md`.
+- Server entitlement (`get_entitlement`) with a short offline lease; the client
+  no longer trusts `localStorage` plan flags, `state.premium` or user metadata.
+- School codes are server-validated through a temporary bridge; the browser no
+  longer loads `data/schools.js`.
+- Payment approval, progress sync and normal profile updates verified.
+- Residual: the full question bank is still downloaded; content separation is
+  Phase 0.5 (plan in the audit doc).
+
 ## Done in 0.25
 
 - **Professional admin console** (Overview, Payments, Learners, Library,

@@ -53,17 +53,43 @@
     return null;
   }
 
-  // Merge fields onto the signed-in learner's own profile row (RLS: own row only).
-  // Used to record which school the learner belongs to, for the cohort report.
-  async function pushProfile(fields) {
+  // Update the signed-in learner's own profile. Phase 0 only permits name and
+  // phone; entitlement fields are server-owned. The old upsert is deliberately
+  // gone so an old cached client cannot insert plan/role/school_code.
+  async function updateProfile(fields) {
     if (!available()) return false;
     const id = userId();
-    await api(`/rest/v1/${PROFILES}?on_conflict=id`, {
-      method: "POST",
-      headers: Object.assign(headers(true), { "Prefer": "resolution=merge-duplicates,return=minimal" }),
-      body: JSON.stringify(Object.assign({ id }, fields))
+    const allowed = {};
+    if (fields && typeof fields.name === "string") allowed.name = fields.name;
+    if (fields && typeof fields.phone === "string") allowed.phone = fields.phone;
+    if (!Object.keys(allowed).length) return false;
+    await api(`/rest/v1/${PROFILES}?id=eq.${id}`, {
+      method: "PATCH",
+      headers: Object.assign(headers(true), { "Prefer": "return=minimal" }),
+      body: JSON.stringify(allowed)
     });
     return true;
+  }
+
+  /* --------------------------------------------------------- entitlement */
+  // The server is the only authority for plan, expiry, school and role. The
+  // response is cached by the app with a short offline window.
+  async function entitlement(deviceId) {
+    if (!available()) return null;
+    return api(`/rest/v1/rpc/get_entitlement`, {
+      method: "POST",
+      headers: headers(true),
+      body: JSON.stringify({ p_device_id: deviceId || null })
+    });
+  }
+
+  async function redeemSchoolCode(code) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/redeem_school_code`, {
+      method: "POST",
+      headers: headers(true),
+      body: JSON.stringify({ p_code: String(code || "").trim().toUpperCase() })
+    });
   }
 
   /* ----------------------------------------------------------- progress */
@@ -92,7 +118,7 @@
     [...(remote.exams || []), ...(local.exams || [])].forEach((e) => { if (e && e.date) byDate[e.date] = e; });
     out.exams = Object.values(byDate).sort((a, b) => String(a.date).localeCompare(String(b.date))).slice(-50);
 
-    // device settings stay local: lang, premium, school, reviewer
+    // device settings stay local: lang, reviewer, and UI preferences.
     return out;
   }
 
@@ -169,7 +195,8 @@
   }
 
   window.INZIRA_SYNC = {
-    available, pull, push, merge, loadProfile, pushProfile,
+    available, pull, push, merge, loadProfile, updateProfile,
+    entitlement, redeemSchoolCode,
     submitPayment, listPayments, approvePayment, rejectPayment, listProfiles
   };
 })();

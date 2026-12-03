@@ -1,10 +1,9 @@
-/* Inzira — school registry (edit THIS file to add or remove a school).
+/* Inzira — school registry (reference only from Phase 0).
  *
- * Two ways a school uses it:
- *   1. AUTO-UNLOCK LINK:  https://menyamategeko.vercel.app/?school=KIGALI01
- *      Put that link (or its QR code) on the enrolment form. Tapping it unlocks
- *      the full app for that student — no typing.
- *   2. MANUAL CODE: the same code can be typed in Settings → "Kode y'ishuri".
+ * Phase 0 moved school access to the server. These codes are mirrored in
+ * supabase/migrations/2026-12-03-phase0-security.sql (school_code_info) and the
+ * browser no longer loads or trusts this file. Phase 1 replaces both with the
+ * schools/school_members tables.
  *
  * Fields:
  *   name    - shown in the app and used in the cohort report (supabase/reports.sql)

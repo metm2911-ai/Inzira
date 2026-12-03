@@ -1,5 +1,25 @@
 # Content changelog
 
+## 2026-12-03 — v0.26.0-pilot (Phase 0: security foundation)
+- **Profile privilege escalation fixed.** `authenticated` can no longer insert
+  profiles or update `plan`, `plan_expires`, `role`, `school_code`, `id` or
+  `created_at`. Only `name` and `phone` are writable; a `profiles_guard` trigger
+  blocks the rest even if a grant is too broad.
+- **Server entitlement.** New `get_entitlement()` returns plan, expiry, school,
+  status and a 14-day offline window. The client no longer trusts
+  `localStorage` plan flags, `state.premium` or `user_metadata.plan`.
+- **School code is server-validated.** `redeem_school_code()` checks a
+  temporary server-side allowlist; the browser no longer loads
+  `data/schools.js`. Phase 1 replaces this bridge with the schools tables.
+- **Old flags retired.** `inzira.plan.v1`, `inzira.plan.expires.v1`,
+  `state.premium` and `state.school` are deleted on load and no longer unlock.
+- **Payment approval and normal profile updates preserved.** `approve_payment`
+  still extends the paid plan; name/phone now sync through a PATCH.
+- Residual: the full question bank is still downloaded with the app. The
+  content-separation/encryption plan is documented in
+  `docs/21-phase0-security-audit.md` and is the next hardening step.
+- Version 0.26.0-pilot, SW `v41`.
+
 ## 2026-12-03 — v0.25.0-pilot (professional admin console)
 - **Admin console** with five tabs: Overview (KPIs, needs-attention, recent
   payments), Payments (MoMo SMS verifier + filter/search/export), Learners

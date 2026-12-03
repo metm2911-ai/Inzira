@@ -10,8 +10,8 @@
   const RULES = window.INZIRA_RULES || [];
   const LINKS = window.INZIRA_LINKS || {};
   const RULEMAP = window.INZIRA_RULEMAP || {};
-  const SCHOOLS = window.INZIRA_SCHOOLS || {};
   const STORE = "inzira.v1";
+  const ENTITLEMENT_KEY = "inzira.entitlement.v1";
   const EXAM_SIZE = 20;
   const EXAM_MINUTES = 20;
   const PASS_MARK = 12;
@@ -50,7 +50,7 @@
       weak: "Ibyo ugomba gusubiramo", weakSub: "Subiramo ibibazo bikugora",
       streak: "Iminsi ikurikiranye", answered: "Ibibazo byasubijwe", best: "Amanota menshi",
       pilot: "Verisiyo y'igerageza",
-      pilotNote: "Iri gerageza ni ubuntu. Kode y'ishuri irafungura ibintu byose.",
+      pilotNote: "Iri gerageza ni ubuntu. Kode y'ishuri ifungura ibintu byose ku konti yawe.",
       continue: "Komeza",
       examTitle: "Ikizamini", question: "Ikibazo", of: "kuri", timeLeft: "Igihe gisigaye",
       questionCount: "Umubare w'ibibazo", passMark: "Amanota yo gutsinda",
@@ -74,6 +74,10 @@
       accuracy: "Umusaruro w'ibibazo", weakTopics: "Ingingo zigikeneye imbaraga",
       noData: "Nta makuru arahari. Tangira ikizamini.",
       settings: "Igenamiterere", language: "Ururimi", schoolCode: "Kode y'ishuri",
+      schoolCodeSub: "Injira mu ishuri ryawe ukoresheje kode wahawe.",
+      schoolSignIn: "Injira cyangwa fungura konti mbere yo kwinjira mu ishuri.",
+      schoolOffline: "Ukeneye kuba kuri interineti kugira ngo winjire mu ishuri.",
+      schoolAlready: "Usanzwe ufitanye ishuri. Vugana n'ubuyobozi niba ushaka guhindura.",
       reviewer: "Umwarimu (reviewer)", reviewerCode: "Kode y'umwarimu",
       reviewerNote: "Aha ni ho umwarimu yagenzura ibibazo: agakosora igisubizo, amagambo, cyangwa ifoto, akanongeraho ibibazo bishya.",
       openReviewer: "Fungura ikibaho cy'umwarimu", reviewerUnlocked: "Umwarimu yafunguwe", invalidCode: "Kode ntibyemewe",
@@ -146,7 +150,7 @@
       paySignIn: "Injira mbere yo kwishyura", paySignInSub: "Ubwishyu bufitanye isano na konti yawe, kugira ngo ubushoboza bukurikire ku bindi bikoresho.",
       payGoAccount: "Jya kuri konti", payOffline: "Nta internet. Ukeneye urusaku kugira ngo wohereze ubwishyu.",
       payMine: "Ubwishyu bwanjye", payNone: "Nta bwishyu buhari.",
-      payRenew: "Ongeraho igihe", payErr: "Ntibyakunze. Ongera ugerageze.",
+      payRenew: "Ongeraho igihe", payErr: "Ntibyakunze. Ongera ugerageze.", refreshAccess: "Ongera ugenzure uburenganzira",
       adminTitle: "Ubuyobozi", adminSub: "Genzura ubwishyu, abiga n'ububiko.",
       adminEmpty: "Nta bwishyu butegereje.", adminApprove: "Emeza", adminReject: "Injiza mu kosa",
       adminDone: "Byemejwe. Ubushoboza bwarongerewe.", adminRejected: "Byanzwe.",
@@ -266,6 +270,10 @@
       accuracy: "Question accuracy", weakTopics: "Topics that need work",
       noData: "No data yet. Take a mock exam.",
       settings: "Settings", language: "Language", schoolCode: "School code",
+      schoolCodeSub: "Join your school with the code they gave you.",
+      schoolSignIn: "Sign in or create an account before joining your school.",
+      schoolOffline: "You need to be online to join your school.",
+      schoolAlready: "You are already linked to a school. Contact support to change it.",
       reviewer: "Instructor (reviewer)", reviewerCode: "Reviewer code",
       reviewerNote: "Where an instructor fixes a question's answer, wording or picture, and adds new questions.",
       openReviewer: "Open the review page", reviewerUnlocked: "Reviewer unlocked", invalidCode: "Invalid code",
@@ -338,7 +346,7 @@
       paySignIn: "Sign in before paying", paySignInSub: "Payments belong to your account, so access follows you to other devices.",
       payGoAccount: "Go to account", payOffline: "No internet. You need a connection to submit a payment.",
       payMine: "My payments", payNone: "No payments yet.",
-      payRenew: "Add time", payErr: "That did not work. Please try again.",
+      payRenew: "Add time", payErr: "That did not work. Please try again.", refreshAccess: "Refresh access",
       adminTitle: "Admin console", adminSub: "Manage payments, learners and the library.",
       adminEmpty: "No payments waiting.", adminApprove: "Approve", adminReject: "Reject",
       adminDone: "Approved. Access extended.", adminRejected: "Rejected.",
@@ -458,6 +466,10 @@
       accuracy: "Précision", weakTopics: "Thèmes à travailler",
       noData: "Pas encore de données. Faites un examen blanc.",
       settings: "Réglages", language: "Langue", schoolCode: "Code école",
+      schoolCodeSub: "Rejoignez votre école avec le code fourni.",
+      schoolSignIn: "Connectez-vous ou créez un compte avant de rejoindre votre école.",
+      schoolOffline: "Vous devez être en ligne pour rejoindre votre école.",
+      schoolAlready: "Vous êtes déjà lié à une école. Contactez le support pour changer.",
       reviewer: "Moniteur (révision)", reviewerCode: "Code moniteur",
       reviewerNote: "Où un moniteur corrige la réponse, le texte ou l'image d'une question, et en ajoute de nouvelles.",
       openReviewer: "Ouvrir la page de révision", reviewerUnlocked: "Moniteur déverrouillé", invalidCode: "Code invalide",
@@ -529,7 +541,7 @@
       paySignIn: "Connectez-vous avant de payer", paySignInSub: "Le paiement est lié à votre compte, l'accès vous suit sur vos appareils.",
       payGoAccount: "Aller au compte", payOffline: "Pas d'internet. Une connexion est nécessaire pour envoyer un paiement.",
       payMine: "Mes paiements", payNone: "Aucun paiement.",
-      payRenew: "Ajouter du temps", payErr: "Cela n'a pas fonctionné. Réessayez.",
+      payRenew: "Ajouter du temps", payErr: "Cela n'a pas fonctionné. Réessayez.", refreshAccess: "Actualiser l'accès",
       adminTitle: "Administration", adminSub: "Gérez les paiements, les apprenants et la bibliothèque.",
       adminEmpty: "Aucun paiement en attente.", adminApprove: "Valider", adminReject: "Refuser",
       adminDone: "Validé. Accès prolongé.", adminRejected: "Refusé.",
@@ -721,8 +733,6 @@
       lang: "rw",
       theme: "auto",
       onboarded: false,
-      premium: false,
-      school: null,
       reviewer: false,
       answered: 0,
       correct: 0,
@@ -744,6 +754,10 @@
       const raw = localStorage.getItem(STORE);
       if (raw) state = Object.assign(defaults(), JSON.parse(raw));
     } catch (e) { /* ignore corrupt state */ }
+    // Phase 0: these were never authority, but remove stale values so nothing
+    // reads them by accident.
+    delete state.premium;
+    delete state.school;
     if (!I18N[state.lang]) state.lang = "rw";
   }
 
@@ -779,12 +793,12 @@
       if (!I18N[state.lang]) state.lang = "rw";
       save();
       const p = await window.INZIRA_SYNC.loadProfile();
-      if (p) {
-        if (p.plan) applyPlan(p.plan, p.plan_expires);
-        applyRole(p.role);
-        // A school's unlock follows the account across devices.
-        if (p.school_code && !state.premium) applySchool(p.school_code);
-        else if (state.school && !p.school_code) pushSchoolToProfile();
+      if (p) applyRole(p.role);
+      await refreshEntitlement();
+      if (pendingSchoolCode && authUser()) {
+        const code = pendingSchoolCode;
+        setPendingSchool(null);
+        await redeemSchool(code, true);
       }
       const btn = document.getElementById("langBtn");
       if (btn) btn.textContent = state.lang.toUpperCase();
@@ -793,14 +807,127 @@
       return true;
     } catch (e) { return false; }
   }
-  // The plan lives in the server profile; cache it so the gate is right on reload.
-  function applyPlan(plan, expires) {
+
+  /* ---------------------------------------------------------- entitlement */
+  // Server-issued entitlement, cached for a short offline window. There is no
+  // localStorage plan/expiry/premium flag in this model.
+  function blankEntitlement() {
+    return {
+      full: false, source: "free", plan: "free", planExpires: 0,
+      school: null, schoolName: null, schoolExpires: 0,
+      offlineUntil: 0, serverTime: 0
+    };
+  }
+  let entitlement = blankEntitlement();
+  let pendingSchoolCode = null;
+
+  function msOf(value) {
+    if (!value) return 0;
+    const n = typeof value === "number" ? value : Date.parse(value);
+    return isNaN(n) ? 0 : n;
+  }
+  function normalizeEntitlement(raw) {
+    const e = Array.isArray(raw) ? raw[0] : raw;
+    if (!e || typeof e !== "object") return blankEntitlement();
+    return {
+      full: !!e.full,
+      source: e.source || "free",
+      plan: e.plan || "free",
+      planExpires: msOf(e.planExpires),
+      school: e.school || null,
+      schoolName: e.schoolName || null,
+      schoolExpires: msOf(e.schoolExpires),
+      offlineUntil: msOf(e.offlineUntil),
+      serverTime: msOf(e.serverTime)
+    };
+  }
+  function loadEntitlementCache() {
     try {
-      if (plan) localStorage.setItem("inzira.plan.v1", plan);
-      else localStorage.removeItem("inzira.plan.v1");
-      if (expires) localStorage.setItem("inzira.plan.expires.v1", String(expires));
-      else localStorage.removeItem("inzira.plan.expires.v1");
-    } catch (e) { /* private mode: the gate falls back to the free tier */ }
+      const raw = localStorage.getItem(ENTITLEMENT_KEY);
+      if (raw) entitlement = normalizeEntitlement(JSON.parse(raw));
+      // Phase 0 retires the old editable plan flags.
+      localStorage.removeItem("inzira.plan.v1");
+      localStorage.removeItem("inzira.plan.expires.v1");
+    } catch (e) { entitlement = blankEntitlement(); }
+  }
+  function saveEntitlementCache() {
+    try { localStorage.setItem(ENTITLEMENT_KEY, JSON.stringify(entitlement)); } catch (e) { /* private mode */ }
+  }
+  function clearEntitlement() {
+    entitlement = blankEntitlement();
+    try {
+      localStorage.removeItem(ENTITLEMENT_KEY);
+      localStorage.removeItem("inzira.plan.v1");
+      localStorage.removeItem("inzira.plan.expires.v1");
+    } catch (e) { /* ignore */ }
+  }
+  function entitlementActive() {
+    if (!entitlement.full) return false;
+    if (!entitlement.offlineUntil) return false;
+    return Date.now() <= entitlement.offlineUntil;
+  }
+  function deviceId() {
+    try {
+      let id = localStorage.getItem("inzira.device.v1");
+      if (!id) {
+        id = (crypto.randomUUID && crypto.randomUUID()) ||
+          ("d_" + Math.random().toString(36).slice(2) + Date.now().toString(36));
+        localStorage.setItem("inzira.device.v1", id);
+      }
+      return id;
+    } catch (e) { return null; }
+  }
+  function setPendingSchool(code) {
+    pendingSchoolCode = code || null;
+    try {
+      if (code) localStorage.setItem("inzira.pendingSchool.v1", code);
+      else localStorage.removeItem("inzira.pendingSchool.v1");
+    } catch (e) { /* ignore */ }
+  }
+  function loadPendingSchool() {
+    try { pendingSchoolCode = localStorage.getItem("inzira.pendingSchool.v1") || null; } catch (e) { pendingSchoolCode = null; }
+  }
+  async function refreshEntitlement() {
+    if (!cloudReady()) return false;
+    try {
+      const raw = await window.INZIRA_SYNC.entitlement(deviceId());
+      entitlement = normalizeEntitlement(raw);
+      saveEntitlementCache();
+      return true;
+    } catch (e) { return false; }
+  }
+  async function redeemSchool(code, quiet) {
+    const c = String(code || "").trim().toUpperCase();
+    if (!c) { if (!quiet) toast(t("invalidCode")); return false; }
+    if (!authUser()) {
+      setPendingSchool(c);
+      if (!quiet) toast(t("schoolSignIn"));
+      return false;
+    }
+    if (!cloudReady()) {
+      setPendingSchool(c);
+      if (!quiet) toast(t("schoolOffline"));
+      return false;
+    }
+    if (entitlement.school && entitlement.school !== c) {
+      setPendingSchool(null);
+      if (!quiet) toast(t("schoolAlready"));
+      return false;
+    }
+    try {
+      await window.INZIRA_SYNC.redeemSchoolCode(c);
+      setPendingSchool(null);
+      await refreshEntitlement();
+      if (!quiet) {
+        render();
+        toast(t("schoolWelcome") + (entitlement.schoolName ? ": " + entitlement.schoolName : ""));
+      }
+      return true;
+    } catch (e) {
+      setPendingSchool(null);
+      if (!quiet) toast(t("invalidCode"));
+      return false;
+    }
   }
   function applyRole(role) {
     try {
@@ -948,8 +1075,7 @@
     return window.INZIRA_AUTH && window.INZIRA_AUTH.current();
   }
   function isFull() {
-    const u = authUser();
-    return (u && u.plan === "full") || state.premium || cloudPlan() === "full";
+    return entitlementActive();
   }
   function lessonLocked(i) {
     return !isFull() && i >= FREE_LESSONS;
@@ -986,31 +1112,19 @@
   function authMode() {
     return window.INZIRA_AUTH ? window.INZIRA_AUTH.mode() : "local";
   }
-  function cloudPlan() {
-    try {
-      const p = localStorage.getItem("inzira.plan.v1");
-      const exp = planExpiry();
-      // A time-limited unlock stops working the moment it expires, even offline.
-      if (p === "full" && exp && exp < Date.now()) return "free";
-      return p;
-    } catch (e) { return null; }
-  }
-  function planExpiry() {
-    try { const v = localStorage.getItem("inzira.plan.expires.v1"); return v ? Date.parse(v) : 0; } catch (e) { return 0; }
-  }
   function isAdmin() {
     try { return localStorage.getItem("inzira.admin.v1") === "1"; } catch (e) { return false; }
   }
 
   function paidExpiry() {
-    // Only meaningful while the paid plan is actually active; a stale cached
-    // date must not leak onto a school seat.
-    return cloudPlan() === "full" ? planExpiry() : 0;
+    // Only meaningful while the paid source is active. A school seat is shown
+    // by accessLabel(), not as a paid expiry.
+    return entitlement.source === "paid" ? entitlement.planExpires : 0;
   }
   function accessLabel() {
+    if (entitlement.source === "school" && entitlement.schoolName) return entitlement.schoolName;
     const exp = paidExpiry();
     if (exp) return t("payUntil") + " " + fmtDate(exp);
-    if (state.school && schoolName(state.school)) return schoolName(state.school);
     return t("planFull");
   }
 
@@ -1075,7 +1189,6 @@
   let current = "home";
   let exam = null;      // live exam
   let practice = null;  // live practice session
-  let autoSchoolName = null; // set when ?school= unlock succeeds, for the welcome toast
   let learnTab = "questions"; // "questions" | "lessons"
   let activeLesson = null;
   let lessonAnchor = null;    // block to scroll to after opening a lesson
@@ -2333,18 +2446,23 @@
   async function saveProfile() {
     const A = window.INZIRA_AUTH;
     if (!A) return;
-    const res = await A.update({
-      name: $("#p_name").value.trim(),
-      email: $("#p_email").value.trim(),
-      phone: $("#p_phone").value.trim()
-    });
-    if (res.ok) toast(t("profileSaved"));
+    const name = ($("#p_name") && $("#p_name").value || "").trim();
+    const phone = ($("#p_phone") && $("#p_phone").value || "").trim();
+    const email = ($("#p_email") && $("#p_email").value || "").trim();
+    const res = await A.update({ name, email, phone });
+    if (res.ok) {
+      if (cloudReady()) {
+        try { await window.INZIRA_SYNC.updateProfile({ name, phone }); } catch (e) { /* offline */ }
+      }
+      toast(t("profileSaved"));
+    }
   }
 
   function signOut() {
     if (window.INZIRA_AUTH) window.INZIRA_AUTH.signOut();
-    applyPlan(null);
     applyRole(null);
+    clearEntitlement();
+    setPendingSchool(null);
     resetAdminCache();
     adminTab = "overview";
     toast(t("signOut"));
@@ -2378,43 +2496,18 @@
   }
 
   /* --------------------------------------------------------------- schools */
-  // Look up a code in data/schools.js. Returns null when it is unknown, switched
-  // off, or past its expiry date — so a leaked/old code simply stops working.
-  function schoolEntry(code) {
-    const key = String(code || "").trim().toUpperCase();
-    const s = SCHOOLS[key];
-    if (!s || s.active === false) return null;
-    if (s.expires) {
-      const end = new Date(s.expires + "T23:59:59");
-      if (!isNaN(end.getTime()) && end < new Date()) return null;
-    }
-    return { code: key, name: s.name || key, seats: s.seats, expires: s.expires };
-  }
-  function schoolName(code) {
-    const e = schoolEntry(code);
-    return e ? e.name : null;
-  }
-  // Give this device the full plan for a school code.
-  function applySchool(code) {
-    const e = schoolEntry(code);
-    if (!e) return null;
-    state.premium = true;
-    state.school = e.code;
-    save();
-    pushSchoolToProfile();
-    return e;
-  }
-  // Record the learner's school on their account (best effort; needs sign-in).
-  function pushSchoolToProfile() {
-    if (!state.school || !cloudReady()) return;
-    try { window.INZIRA_SYNC.pushProfile({ school_code: state.school }); } catch (e) { /* offline */ }
-  }
+  // Phase 0: school access is server-validated by redeem_school_code() and
+  // delivered through get_entitlement(). The old static code registry and
+  // client-side premium flag are gone.
 
   /* -------------------------------------------------------------- settings */
   const REVIEWER_CODES = { "UMWARIMU": true, "REVIEW2026": true };
 
   function renderSettings() {
     const installed = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+    const schoolAccess = entitlementActive() && entitlement.source === "school";
+    const schoolLabel = entitlement.schoolName || entitlement.school || "";
+    const schoolExpiry = entitlement.schoolExpires ? " · " + esc(t("payUntil")) + " " + esc(fmtDate(entitlement.schoolExpires)) : "";
     view.innerHTML = `
       <div class="screen-head">
         <h1>${esc(t("settings"))}</h1>
@@ -2456,9 +2549,11 @@
           </div>
           ${isFull()
             ? `<div class="small muted">${esc(accessLabel())}${paidExpiry() ? " · " + daysLeft(paidExpiry()) + " " + esc(t("payDaysLeft")) : ""}</div>
-               <button class="btn btn-soft" style="margin-top:12px" data-act="go-pay">${esc(t("payRenew"))}</button>`
+               <button class="btn btn-soft" style="margin-top:12px" data-act="go-pay">${esc(t("payRenew"))}</button>
+               <button class="btn btn-ghost" style="margin-top:8px" data-act="refresh-access">${esc(t("refreshAccess"))}</button>`
             : `<div class="small muted">${esc(t("paySub"))}</div>
-               <button class="btn btn-primary" style="margin-top:12px" data-act="go-pay">${esc(t("payUnlock"))}</button>`}
+               <button class="btn btn-primary" style="margin-top:12px" data-act="go-pay">${esc(t("payUnlock"))}</button>
+               <button class="btn btn-ghost" style="margin-top:8px" data-act="refresh-access">${esc(t("refreshAccess"))}</button>`}
         </div>
 
         ${isAdmin() ? `<div class="card">
@@ -2469,15 +2564,17 @@
         <div class="card">
           <div class="row-between" style="margin-bottom:10px">
             <div class="bold">${esc(t("schoolCode"))}</div>
-            <span class="tiny ${state.premium ? "bold" : "muted"}" style="color:${state.premium ? "var(--ok)" : ""}">
-              ${state.premium ? "✓ " + esc(t("unlocked")) : ""}
+            <span class="tiny ${schoolAccess ? "bold" : "muted"}" style="color:${schoolAccess ? "var(--ok)" : ""}">
+              ${schoolAccess ? "✓ " + esc(t("unlocked")) : ""}
             </span>
           </div>
-          ${state.school && schoolName(state.school) ? `<div class="small muted" style="margin-bottom:10px">${esc(schoolName(state.school))}</div>` : ""}
-          <div class="field">
-            <input id="codeInput" type="text" inputmode="text" autocapitalize="characters" placeholder="INZIRA2026" value="${state.school ? esc(state.school) : ""}" ${state.premium ? "disabled" : ""}>
-            <button class="btn btn-primary" style="width:auto;min-width:110px" data-act="unlock" ${state.premium ? "disabled" : ""}>${esc(t("unlock"))}</button>
-          </div>
+          ${schoolAccess
+            ? `<div class="small muted">${esc(schoolLabel)}${schoolExpiry}</div>`
+            : `<div class="small muted" style="margin-bottom:10px">${esc(t("schoolCodeSub"))}</div>
+               <div class="field">
+                 <input id="codeInput" type="text" inputmode="text" autocapitalize="characters" placeholder="INZIRA2026" value="">
+                 <button class="btn btn-primary" style="width:auto;min-width:110px" data-act="unlock">${esc(t("unlock"))}</button>
+               </div>`}
           <div class="tiny muted" style="margin-top:8px">${esc(t("pilotNote"))}</div>
         </div>
 
@@ -3359,15 +3456,12 @@
     } catch (e) { /* nothing more we can do */ }
   }
 
-  function unlock() {
+  async function unlock() {
     const input = $("#codeInput");
-    const code = (input.value || "").trim().toUpperCase();
-    if (applySchool(code)) {
-      toast(t("unlocked"));
-      renderSettings();
-    } else {
-      toast(t("invalidCode"));
-    }
+    const code = (input && input.value || "").trim().toUpperCase();
+    if (!code) { toast(t("invalidCode")); return; }
+    const ok = await redeemSchool(code);
+    if (ok) renderSettings();
   }
 
   function unlockReviewer() {
@@ -3509,6 +3603,12 @@
       case "go-signs": if (act.dataset.tab) signTab = act.dataset.tab; nav("signs"); break;
       case "back-lessons": nav("practice"); break;
       case "go-pay": nav("pay"); break;
+      case "refresh-access":
+        refreshEntitlement().then((ok) => {
+          if (ok) { render(); toast(t("adminRefreshDone")); }
+          else toast(t("payErr"));
+        });
+        break;
       case "pay-submit": submitPay(); break;
       case "toggle-renew": state.renew = true; renderPay(); break;
       case "go-admin": nav("admin"); break;
@@ -3548,6 +3648,9 @@
         if (confirm(t("resetConfirm"))) {
           state = defaults();
           save();
+          clearEntitlement();
+          setPendingSchool(null);
+          applyRole(null);
           toast(t("ok"));
           nav("home");
         }
@@ -3567,33 +3670,19 @@
 
   /* --------------------------------------------------------------- startup */
   load();
+  loadEntitlementCache();
+  loadPendingSchool();
 
-  // A stored school unlock is re-checked on every launch: if the code expired or
-  // was switched off in data/schools.js, access falls back to free. Paid accounts
-  // (plan 'full') are never touched.
-  (function revalidateSchool() {
-    if (!state.school) return;
-    const paid = (authUser() && authUser().plan === "full") || cloudPlan() === "full";
-    if (paid) return;
-    if (!schoolEntry(state.school)) {
-      state.premium = false;
-      state.school = null;
-      save();
-    }
-  })();
-
-  // School auto-unlock: a link like .../?school=KIGALI01 (from a school's QR or
-  // enrolment form) unlocks the full app on this device. Works fully offline,
-  // because the registry ships in data/schools.js.
-  (function unlockFromUrl() {
+  // School join link: store the code and redeem it on the server after sign-in.
+  // A code no longer unlocks a device by itself.
+  (function captureSchoolFromUrl() {
     try {
       const params = new URLSearchParams(location.search);
       const code = params.get("school") || params.get("s");
       if (!code) return;
-      if (state.premium && state.school) return; // already unlocked here
-      const e = applySchool(code);
-      if (e) autoSchoolName = e.name;
-      else toast(t("invalidCode"));
+      setPendingSchool(String(code).trim().toUpperCase());
+      if (!authUser()) toast(t("schoolSignIn"));
+      else if (!cloudReady()) toast(t("schoolOffline"));
     } catch (err) { /* malformed URL: ignore */ }
   })();
   $("#langBtn").textContent = state.lang.toUpperCase();
@@ -3618,16 +3707,19 @@
       resetAdminCache();
       updateAccountBtn();
       if (authUser() && cloudReady()) pullSync();
-      else if (current === "account" || current === "admin") render();
+      else {
+        if (!authUser()) clearEntitlement();
+        if (current === "account" || current === "admin") render();
+      }
     });
   }
 
   if (!state.onboarded) current = "welcome";
   render();
   updateAccountBtn();
-  if (autoSchoolName) toast(t("schoolWelcome") + ": " + autoSchoolName);
 
-  // If a cloud account is already signed in on this device, pull progress.
+  // If a cloud account is already signed in on this device, pull progress and
+  // refresh the server-issued entitlement.
   if (cloudReady()) pullSync();
 
   if ("serviceWorker" in navigator && location.protocol !== "file:") {

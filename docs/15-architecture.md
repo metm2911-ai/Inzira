@@ -114,6 +114,15 @@ verifier; Learners reads the directory through `listProfiles`
 System read local bundles and cache. Console entry points are shown only when
 `isAdmin()` (server `role = 'admin'`), and the data itself is protected by RLS.
 
+## 6b. Entitlement (Phase 0)
+
+Entitlement is server-owned. `public.get_entitlement()` returns plan, expiry,
+school, source and a short offline window; the client caches that answer and
+refreshes it on sign-in and launch. `public.profiles` only grants `name`/`phone`
+writes to `authenticated`, with a `profiles_guard` trigger for defense in depth.
+School codes go through `redeem_school_code()`; the old `data/schools.js` client
+registry is no longer shipped. See `docs/21-phase0-security-audit.md`.
+
 ## 7. Content pipeline
 
 ```
