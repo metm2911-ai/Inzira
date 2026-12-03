@@ -118,7 +118,9 @@
       welcomeStart: "Tangira", welcomeSkip: "Simbuka", welcomeNext: "Komeza",
       pathTitle: "Aho uri mu masomo", pathSub: "Soma isomo, hanyuma ukore ibibazo byaryo.",
       lawSays: "Icyo itegeko rivuga", whatYouDo: "Icyo ukora", example: "Urugero",
+      lessonCovers: "Isomo rikwiye", topicCovers: "Icyo wakwiye kumenya",
       trap: "Icyitonderwa", whyWrong: "Icyatumye ukora ikosa", readThis: "Soma aha",
+      lessonCovers: "Isomo rikwiye", topicCovers: "Icyo wakwiye kumenya",
       practiseRule: "Kora ibindi bibazo kuri iyi ntegeko",
       lockedLesson: "Isomo rizafunguka nyuma y'iribanza", lockedSign: "Reba ibyapa byose",
       unlockMore: "Bona ibindi", freeNote: "Ubu uri ku buntu buke.",
@@ -259,7 +261,9 @@
       welcomeStart: "Start", welcomeSkip: "Skip", welcomeNext: "Continue",
       pathTitle: "Learning path", pathSub: "Read a lesson, then practise its questions.",
       lawSays: "What the law says", whatYouDo: "What you do", example: "Example",
+      lessonCovers: "Lesson to read", topicCovers: "What to know",
       trap: "Watch out", whyWrong: "What went wrong", readThis: "Read this",
+      lessonCovers: "Lesson to read", topicCovers: "What to know",
       practiseRule: "Practise this rule",
       lockedLesson: "Unlocks after the previous lesson", lockedSign: "Unlock all signs",
       unlockMore: "Unlock more", freeNote: "You are on the limited free plan.",
@@ -400,6 +404,7 @@
       welcomeStart: "Commencer", welcomeSkip: "Passer", welcomeNext: "Continuer",
       pathTitle: "Parcours d'apprentissage", pathSub: "Lisez une leçon, puis entraînez-vous sur ses questions.",
       lawSays: "Ce que dit la loi", whatYouDo: "Ce que vous faites", example: "Exemple",
+      lessonCovers: "Leçon à lire", topicCovers: "À savoir",
       trap: "Attention", whyWrong: "Ce qui n'a pas marché", readThis: "Lisez ceci",
       practiseRule: "S'entraîner sur cette règle",
       lockedLesson: "Se débloque après la leçon précédente", lockedSign: "Débloquer tous les panneaux",
@@ -541,9 +546,10 @@
     }
     const mapped = RULEMAP[q.id];
     if (mapped) {
-      // The generated map is good at picking the lesson, not the paragraph, so
-      // it deliberately drops the block: a confidently wrong block is worse
-      // than a short trip to the top of the right lesson.
+      // The generated map is reliable at choosing the lesson but not the
+      // paragraph, so it deliberately drops the block. Hand-written rules in
+      // data/rules.js still carry an exact block and win above. The answer
+      // panel therefore quotes the article only when a person mapped it.
       return { l: mapped.split("/")[0] };
     }
     return null;
@@ -1787,13 +1793,24 @@
 
       ${practice.answered ? (() => {
         const ok = picked !== null && prepared.options[picked].correct;
-        const guide = GUIDE[q.t];
         const right = prepared.options.filter((o) => o.correct)[0];
-        const hit = ruleBlock(ruleFor(q));
+        const rule = ruleFor(q);
+        const hit = ruleBlock(rule);
         const lesson = hit ? hit.lesson : lessonForTopic(q.t);
-        const article = guide ? guide.art : "";
-        const ruleText = prepared.e || (guide ? guide[state.lang] || guide.rw : "");
-        const blockTitle = hit && hit.block ? hit.block.t : "";
+        // Broad keyword rules are good for choosing the lesson, not for quoting a
+        // paragraph: "bujijwe" or "iburyo" appear in many unrelated questions.
+        // Only quote the article when the rule is specific enough to stand behind.
+        const block = hit && !(rule && rule.broad) ? hit.block : null;
+        const article = block ? (rule.a || hit.article) : (hit ? hit.article : "");
+        // Quote the actual article when we know the block; otherwise introduce
+        // the lesson, never a generic topic blurb pretending to explain this
+        // exact question.
+        const guide = GUIDE[q.t];
+        const explainText = block
+          ? block.law
+          : (lesson ? (lesson.lede[state.lang] || lesson.lede.rw) : (guide ? guide[state.lang] || guide.rw : ""));
+        const label = block ? t("lawSays") : (lesson ? t("lessonCovers") : t("topicCovers"));
+        const blockTitle = block ? block.t : "";
         const signKey = q.img ? signForQuestion(q.id) : null;
         return `
         <div class="explain">
@@ -1802,11 +1819,12 @@
             <span class="tiny muted bold">${esc(t("correctAnswer"))}</span>
             <div class="bold">${esc(right ? right.text : "—")}</div>
           </div>`}
-          ${!ok ? `<div class="whytitle">${esc(t("whyWrong"))}</div>` : ""}
-          <p>${esc(ruleText)}</p>
+          <div class="whytitle">${esc(label)}</div>
+          <p>${esc(explainText)}</p>
+          ${block ? `<div class="whydo">${esc(t("whatYouDo"))}: ${esc(block.do)}</div>` : ""}
           ${article ? `<div class="src">${esc(t("articles"))}: ${esc(article)}</div>` : ""}
           ${lesson || signKey ? `<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">
-            ${lesson ? `<button class="btn btn-sm btn-soft" data-lesson="${esc(lesson.id)}"${hit && hit.block ? ` data-anchor="${esc(hit.block.id)}"` : ""}>${esc(hit && hit.block ? t("readThis") : t("readLesson"))}${blockTitle ? ": " + esc(blockTitle) : ""}</button>` : ""}
+            ${lesson ? `<button class="btn btn-sm btn-soft" data-lesson="${esc(lesson.id)}"${block ? ` data-anchor="${esc(block.id)}"` : ""}>${esc(block ? t("readThis") : t("readLesson"))}${blockTitle ? ": " + esc(blockTitle) : ""}</button>` : ""}
             ${signKey ? `<button class="btn btn-sm btn-ghost" data-sign="${esc(signKey)}">${esc(t("signsTitle"))}</button>` : ""}
           </div>` : ""}
         </div>

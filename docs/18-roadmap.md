@@ -22,6 +22,22 @@ Living document. Ordered by value, not by enthusiasm.
 - **Richer content cards**: topic colour strip + soft tint on topic tiles and
   lesson cards, plus reading estimate, block count and articles on each lesson.
 
+## Open — content pass owed before launch
+
+- **Question → lesson link audit.** 136 of 394 questions have a hand-written
+  rule with an exact article; the other **258 fall back to the generated lesson
+  map**, and some of those point at the wrong lesson (for example a vehicle
+  indicator-light question landing on *Inzira n'abayigendamo*). Until the
+  instructor pass, those show “Isomo rikwiye” rather than claiming to be the
+  exact rule.
+- **Missing lessons.** There is no lesson yet for **vehicle lighting and
+  indicators** (headlights, indicator colours, brake lights) or for **duties
+  after an accident** (stop, secure, report, documents). A handful of questions
+  cannot link to the right article until those blocks exist.
+- Plan: work through the 258 in topic batches, add hand rules in
+  `data/rules.js`, add the missing lesson blocks, and have the instructor check
+  each batch against the Gazetten.
+
 ## Done in 0.19
 
 - **New responsive shell**: a 272 px sidebar with the four destinations plus

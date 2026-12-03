@@ -385,12 +385,20 @@ window.INZIRA_LESSONS = [
         law: "Ingingo ya 22: nta kunyura ku nkomane, ku iteme, ku mupando, aho abanyamaguru bambukira, mu gihu, cyangwa ku muhanda mubi cyane.",
         do: "Tegereza aho ubona neza imbere; ntunyure ku mpuhwe.",
         ex: "Iyo utabona imbere, ntunyura n'iyo umuhanda ubishaka."
+      },
+      {
+        id: "overtaken",
+        t: "Iyo undi ashaka kukunyura",
+        law: "Ingingo ya 21(4): umuyobozi ubonye ko hari undi umukurikiye ushaka kumunyuraho agomba kwegera iruhande rw'iburyo rw'umuhanda atongeye umuvuduko.",
+        do: "Komeza umuvuduko wawe, jya iburyo, kandi ntukongere umuvuduko kugeza uwo anyuze.",
+        ex: "Ntukongere umuvuduko iyo ugiyweho: bituma kunyura bidashoboka kandi bitera akaga."
       }
     ],
     key: [
       "Kunyura ibumoso; iburyo gusa iyo uwo unyuraho agiye gukata ibumoso.",
       "Usiga cm 50 (m 1 ku banyamaguru n'inyamaswa).",
-      "Ntukanyure ku nkomane, mu gihu cyangwa ku mupando."
+      "Ntukanyure ku nkomane, mu gihu cyangwa ku mupando.",
+      "Iyo undi ashaka kukunyura: jya iburyo, ntukongere umuvuduko."
     ]
   },
   {

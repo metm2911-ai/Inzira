@@ -1,5 +1,24 @@
 # Content changelog
 
+## 2026-12-03 — v0.22.1-pilot (the explanation now matches the question)
+- **RW-0294** and the rest of the “someone wants to overtake you” class now
+  open **Ingingo 21(4)**: move to the right and do not increase speed. They
+  previously showed the generic *Umutekano* paragraph about pedestrians and
+  ambulances, which had nothing to do with the question.
+- Added the block **“Iyo undi ashaka kukunyura”** to the *Kunyuranaho* lesson,
+  with the gazette sentence, what to do, an example and a key point.
+- The answer panel no longer prints a topic paragraph under **“Icyatumye ukora
+  ikosa”**. When a person has mapped the question it says **“Icyo itegeko
+  rivuga”** and quotes the article; otherwise it says **“Isomo rikwiye”** and
+  introduces the lesson (or **“Icyo wakwiye kumenya”** for the topic fallback).
+- Added the hand rule for the being-overtaken class, so RW-0294, RW-0322 and
+  RW-0343 all reach the same block.
+- Known gap: 258 of 394 questions still rely on the generated lesson map, some
+  of which point at the wrong lesson. Those need the content pass described in
+  `docs/18-roadmap.md`; this release fixes the reported class and stops the
+  false “this is why you erred” label.
+- Service-worker cache `inzira-v37`.
+
 ## 2026-12-03 — v0.22.0-pilot (Imyitozo: bounded drill + saved questions)
 - **Imyitozo is now its own label and screen** (the first tab under Kwiga),
   matching the flow learners expect: a clear **"Tangira imyitozo · 10"** action,
