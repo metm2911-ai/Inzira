@@ -1542,6 +1542,7 @@
   let adminSchoolId = null;
   let adminSchool = null;
   let adminSchoolError = false;
+  let adminSchoolLoading = false;
   let adminSchoolBusy = false;
   let adminSchoolNew = false;
   let schoolContext = null;
@@ -3017,6 +3018,7 @@
     adminSchoolId = null;
     adminSchool = null;
     adminSchoolError = false;
+    adminSchoolLoading = false;
     adminSchoolBusy = false;
     adminSchoolNew = false;
   }
@@ -3074,12 +3076,17 @@
 
   async function loadAdminSchool(id) {
     if (!cloudReady()) { adminSchool = null; adminSchoolError = true; return; }
+    if (adminSchoolLoading) return;
+    adminSchoolLoading = true;
     adminSchoolError = false;
     try {
       adminSchool = await window.INZIRA_SYNC.adminSchoolDetail(id);
+      if (!adminSchool) adminSchoolError = true;
     } catch (e) {
       adminSchool = null;
       adminSchoolError = true;
+    } finally {
+      adminSchoolLoading = false;
     }
   }
 
@@ -4362,13 +4369,16 @@
     }
     if (!["overview", "payments", "learners", "schools", "content", "system"].includes(adminTab)) adminTab = "overview";
     const stats = adminStats();
-    if (cloudReady() && (adminRows === null || adminProfiles === null)) {
+    // Never re-render from a load already in flight: the original load's
+    // .then will re-render. Without these guards a slow admin request can
+    // create a render/microtask loop and freeze the page.
+    if (cloudReady() && (adminRows === null || adminProfiles === null) && !adminLoading) {
       loadAdmin().then(() => { if (current === "admin") renderAdmin(); });
     }
-    if (cloudReady() && adminSchools === null) {
+    if (cloudReady() && adminSchools === null && !adminSchoolsLoading) {
       loadAdminSchools().then(() => { if (current === "admin") renderAdmin(); });
     }
-    if (cloudReady() && adminTab === "schools" && adminSchoolId && adminSchool === null && !adminSchoolError) {
+    if (cloudReady() && adminTab === "schools" && adminSchoolId && adminSchool === null && !adminSchoolError && !adminSchoolLoading) {
       loadAdminSchool(adminSchoolId).then(() => { if (current === "admin") renderAdmin(); });
     }
     let body;
