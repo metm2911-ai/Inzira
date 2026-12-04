@@ -256,6 +256,27 @@
     });
   }
 
+  /* ---------------------------------------------------------- school staff */
+  // Phase 2 read-only school RPCs for owners/instructors.
+  async function schoolMe() {
+    if (!available()) return null;
+    return api(`/rest/v1/rpc/school_me`, { method: "POST", headers: headers(true), body: "{}" });
+  }
+  async function schoolOverview() {
+    if (!available()) return null;
+    return api(`/rest/v1/rpc/school_overview`, { method: "POST", headers: headers(true), body: "{}" });
+  }
+  async function schoolPaymentsMine() {
+    if (!available()) return [];
+    return (await api(`/rest/v1/rpc/school_payments_mine`, { method: "POST", headers: headers(true), body: "{}" })) || [];
+  }
+  async function schoolSubmitReview(row) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/school_submit_review`, {
+      method: "POST", headers: headers(true), body: JSON.stringify(row)
+    });
+  }
+
   window.INZIRA_SYNC = {
     available, pull, push, merge, loadProfile, updateProfile,
     entitlement, redeemSchoolCode,
@@ -263,6 +284,7 @@
     adminSchools, adminSchoolDetail, adminCreateSchool, adminUpdateSchool,
     adminUpsertSchoolMember, adminRevokeSchoolMember,
     adminCreateSchoolPayment, adminDecideSchoolPayment,
-    adminCreateSchoolReview, adminDecideSchoolReview
+    adminCreateSchoolReview, adminDecideSchoolReview,
+    schoolMe, schoolOverview, schoolPaymentsMine, schoolSubmitReview
   };
 })();

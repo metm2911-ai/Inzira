@@ -177,6 +177,10 @@ grant select, insert, update on public.profiles to authenticated;
 -- Phase 1: then apply supabase/migrations/2026-12-03-phase1-school-foundation.sql
 -- (schools, school_members owner/instructor only, school_payments,
 -- school_reviews and the admin school RPCs).
+--
+-- Phase 2: then apply supabase/migrations/2026-12-04-phase2-school-experience.sql
+-- (owner/instructor school_me/overview/payments/review RPCs, monthly period
+-- constraint and small-count suppression).
 grant select, insert, update, delete on public.progress to authenticated;
 grant select, insert, update on public.payments to authenticated;
 

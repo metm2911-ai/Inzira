@@ -2,6 +2,17 @@
 
 Living document. Ordered by value, not by enthusiasm.
 
+## Phase 2 implemented locally (school staff, school-level only)
+
+- Owner/instructor **Ishuri** entry (sidebar desktop, Home card mobile).
+- School profile/licence, seats, unverified attributed/active counts with
+  fewer-than-5 suppression.
+- Owner-only read-only school payments and monthly `YYYY-MM` review submission.
+- No learner names/progress/roster; Phase 3 gate is verified membership +
+  consent.
+- Migration/rollback, `tools/phase2_school_tests.py` (17/17), docs/25.
+- Not applied to production and not deployed.
+
 ## Done in Phase 1 (school data foundation)
 
 - **School records, owner/instructor memberships, school payments and reviews**

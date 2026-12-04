@@ -1,5 +1,21 @@
 # Content changelog
 
+## 2026-12-04 — Phase 2 school staff experience (content stays 0.27.0-pilot)
+- Added owner/instructor **Ishuri** entry: sidebar on desktop, Home card on
+  mobile, visible only to active school staff.
+- School-level overview only: profile, licence dates, seats, attributed/active
+  counts with **fewer-than-5 suppression**, and an unverified-data notice.
+- Owner-only read-only school payment history and monthly (`YYYY-MM`) review
+  submission; instructor sees the overview/licence only.
+- No learner names, progress, roster, student detail, reports or learner CSV;
+  those move to Phase 3 behind verified membership + consent.
+- Migration and rollback:
+  `supabase/migrations/2026-12-04-phase2-school-experience.sql` +
+  `.rollback.sql`. Tests: `tools/phase2_school_tests.py` (17/17 in a rolled-back
+  transaction). Docs: `docs/25-phase2-school-experience.md`.
+- Content bundles unchanged; SW `v44`. Not applied to production and not
+  deployed.
+
 ## 2026-12-03 — Phase 1 school data foundation (content stays 0.27.0-pilot)
 - Added `schools`, `school_members` (owner/instructor only), `school_payments`
   and `school_reviews`, with admin-only security-definer RPCs and read-only RLS.

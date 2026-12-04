@@ -242,7 +242,17 @@
       adminKpiSeats: "Imyanya y'ishuri", adminSearchSchools: "Shakisha ishuri...",
       adminStatusPilot: "Pilot", adminStatusActive: "Bikora", adminStatusSuspended: "Byahagaritswe", adminStatusExpired: "Byarangiye",
       adminExportSchools: "Kurura amashuri (CSV)", adminExportSchoolPayments: "Kurura ubwishyu bw'ishuri (CSV)",
-      adminExportSchoolReviews: "Kurura ibitekerezo (CSV)"
+      adminExportSchoolReviews: "Kurura ibitekerezo (CSV)",
+      schoolTitle: "Ishuri ryanjye", schoolAttributed: "Abiga bahujwe n'ishuri",
+      schoolActive7: "Bakora mu minsi 7", schoolUnverifiedShort: "Ntibigenzuwe",
+      schoolUnverifiedNotice: "Iyi mibare ishingiye kuri kode y'ishuri n'amakuru yanditswe n'umwiga; ntabwo ari abanyamuryango bagenzuwe kandi ntigaragaza umwiga ku giti cye.",
+      schoolPhase3Note: "Urutonde rw'abiga n'amarangamutima bizaza nyuma y'igenzura ry'abanyamuryango n'uburenganzira bw'umwiga (Phase 3).",
+      schoolPaymentsReadOnly: "Ubwishyu bugaragara gusa; kwemeza bikorwa mu buyobozi.",
+      schoolReviewSubmit: "Ohereza igitekerezo",
+      schoolReviewMonthly: "Igitekerezo kimwe ku kwezi; kigomba kwemezwa n'ubuyobozi.",
+      schoolReviewDone: "Igitekerezo cyoherejwe.", schoolFewerThan5: "Munsi ya 5",
+      schoolNotStaff: "Ntabwo uri umukozi w'ishuri",
+      schoolNotStaffSub: "Iyi paje ni iy'abayobozi n'abarimu b'ishuri gusa."
     },
     en: {
       tagline: "Learn the rules. Pass the test.",
@@ -464,7 +474,17 @@
       adminKpiSeats: "School seats", adminSearchSchools: "Search school...",
       adminStatusPilot: "Pilot", adminStatusActive: "Active", adminStatusSuspended: "Suspended", adminStatusExpired: "Expired",
       adminExportSchools: "Export schools (CSV)", adminExportSchoolPayments: "Export school payments (CSV)",
-      adminExportSchoolReviews: "Export reviews (CSV)"
+      adminExportSchoolReviews: "Export reviews (CSV)",
+      schoolTitle: "My school", schoolAttributed: "Learners attributed to the school",
+      schoolActive7: "Active in the last 7 days", schoolUnverifiedShort: "Unverified",
+      schoolUnverifiedNotice: "These counts come from the school code and learner-synced data. They are unverified, not verified memberships, and never identify an individual learner.",
+      schoolPhase3Note: "The learner roster and progress indicators arrive after verified membership and learner consent (Phase 3).",
+      schoolPaymentsReadOnly: "Read-only. Approval happens in the Inzira admin console.",
+      schoolReviewSubmit: "Submit review",
+      schoolReviewMonthly: "One review per month; it must be approved by Inzira.",
+      schoolReviewDone: "Review submitted.", schoolFewerThan5: "Fewer than 5",
+      schoolNotStaff: "You are not school staff",
+      schoolNotStaffSub: "This page is only for a school owner or instructor."
     },
     fr: {
       tagline: "Apprenez le code. Réussissez l'examen.",
@@ -685,7 +705,17 @@
       adminKpiSeats: "Places d'école", adminSearchSchools: "Rechercher une école...",
       adminStatusPilot: "Pilote", adminStatusActive: "Actif", adminStatusSuspended: "Suspendu", adminStatusExpired: "Expiré",
       adminExportSchools: "Exporter les écoles (CSV)", adminExportSchoolPayments: "Exporter les paiements d'école (CSV)",
-      adminExportSchoolReviews: "Exporter les avis (CSV)"
+      adminExportSchoolReviews: "Exporter les avis (CSV)",
+      schoolTitle: "Mon école", schoolAttributed: "Apprenants rattachés à l'école",
+      schoolActive7: "Actifs ces 7 derniers jours", schoolUnverifiedShort: "Non vérifié",
+      schoolUnverifiedNotice: "Ces chiffres viennent du code école et des données synchronisées par l'apprenant. Ils ne sont pas des adhésions vérifiées et n'identifient jamais un apprenant.",
+      schoolPhase3Note: "La liste des apprenants et les indicateurs de progression arriveront après vérification des adhésions et consentement (Phase 3).",
+      schoolPaymentsReadOnly: "Lecture seule. La validation se fait dans la console d'administration Inzira.",
+      schoolReviewSubmit: "Envoyer l'avis",
+      schoolReviewMonthly: "Un avis par mois ; il doit être approuvé par Inzira.",
+      schoolReviewDone: "Avis envoyé.", schoolFewerThan5: "Moins de 5",
+      schoolNotStaff: "Vous n'êtes pas membre du personnel",
+      schoolNotStaffSub: "Cette page est réservée au propriétaire ou à un moniteur de l'école."
     }
   };
 
@@ -877,6 +907,7 @@
       const p = await window.INZIRA_SYNC.loadProfile();
       if (p) applyRole(p.role);
       await refreshEntitlement();
+      await refreshSchoolContext();
       if (pendingSchoolCode && authUser()) {
         const code = pendingSchoolCode;
         setPendingSchool(null);
@@ -1198,6 +1229,46 @@
       return false;
     }
   }
+  async function refreshSchoolContext() {
+    if (!cloudReady()) {
+      schoolContext = null;
+      schoolOverviewData = null;
+      schoolPaymentsData = null;
+      updateSchoolEntry();
+      return;
+    }
+    try { schoolContext = await window.INZIRA_SYNC.schoolMe(); }
+    catch (e) { schoolContext = null; }
+    schoolOverviewData = null;
+    schoolPaymentsData = null;
+    schoolTab = "overview";
+    updateSchoolEntry();
+  }
+  function updateSchoolEntry() {
+    const on = !!(schoolContext && schoolContext.schoolId);
+    const side = document.getElementById("schoolNav");
+    if (side) side.classList.toggle("hide", !on);
+  }
+  async function loadSchoolOverview() {
+    if (!cloudReady()) return;
+    schoolLoading = true;
+    try { schoolOverviewData = await window.INZIRA_SYNC.schoolOverview(); }
+    catch (e) { schoolOverviewData = null; }
+    schoolLoading = false;
+  }
+  async function loadSchoolPayments() {
+    if (!cloudReady()) return;
+    schoolLoading = true;
+    try { schoolPaymentsData = await window.INZIRA_SYNC.schoolPaymentsMine() || []; }
+    catch (e) { schoolPaymentsData = []; }
+    schoolLoading = false;
+  }
+  function schoolCountText(count) {
+    if (!count) return "—";
+    if (count.suppressed) return t("schoolFewerThan5");
+    return count.value === null || count.value === undefined ? "—" : String(count.value);
+  }
+
   function applyRole(role) {
     try {
       if (role === "admin") localStorage.setItem("inzira.admin.v1", "1");
@@ -1473,6 +1544,11 @@
   let adminSchoolError = false;
   let adminSchoolBusy = false;
   let adminSchoolNew = false;
+  let schoolContext = null;
+  let schoolOverviewData = null;
+  let schoolPaymentsData = null;
+  let schoolLoading = false;
+  let schoolTab = "overview";
 
   /* ------------------------------------------------------------- nav state */
   let current = "home";
@@ -1526,6 +1602,7 @@
     if (current === "lesson") return renderLesson();
     if (current === "pay") return renderPay();
     if (current === "admin") return renderAdmin();
+    if (current === "school") return renderSchool();
     if (current === "account") return renderAuth();
     renderHome();
   }
@@ -1610,6 +1687,16 @@
               </span>
               <span class="nxt-go">${ico("arrow-right", "ico")}</span>
             </button>
+
+            ${schoolContext ? `<button class="card school-home-card" data-act="go-school">
+              <span class="nxt-ico">${ico("graduation-cap", "ico")}</span>
+              <span class="grow">
+                <span class="nxt-label">${esc(t("schoolTitle"))}</span>
+                <strong>${esc(schoolContext.name || "")}</strong>
+                <span class="tiny muted">${esc(schoolContext.role === "owner" ? t("adminRoleOwner") : t("adminRoleInstructor"))}</span>
+              </span>
+              <span class="nxt-go">${ico("arrow-right", "ico")}</span>
+            </button>` : ""}
 
             <div class="home-actions">
               <button class="btn btn-primary" data-act="go-mocks">${esc(t("startExam"))}</button>
@@ -2752,6 +2839,8 @@
     applyRole(null);
     clearEntitlement();
     clearPremiumCache();
+    schoolContext = null;
+    updateSchoolEntry();
     setPendingSchool(null);
     resetAdminCache();
     adminTab = "overview";
@@ -3915,7 +4004,7 @@
         <div class="admin-toolbar" style="margin-top:12px">
           <label class="field-col" style="flex:1;min-width:110px"><span>${esc(t("adminReviewRating"))}</span><input id="rev_rating" type="number" min="1" max="5" value="5"></label>
           <label class="field-col" style="flex:3;min-width:200px"><span>${esc(t("adminReviewBody"))}</span><input id="rev_body" type="text"></label>
-          <label class="field-col" style="flex:1;min-width:120px"><span>${esc(t("adminReviewPeriod"))}</span><input id="rev_period" type="text" placeholder="2026-Q4"></label>
+          <label class="field-col" style="flex:1;min-width:120px"><span>${esc(t("adminReviewPeriod"))}</span><input id="rev_period" type="text" placeholder="2026-12"></label>
           <label class="field-col" style="flex:1;min-width:120px"><span>${esc(t("adminStatus"))}</span><select id="rev_status">${reviewStatusOptions("pending")}</select></label>
           <label class="field-col" style="flex:0 0 auto;min-width:auto"><span>${esc(t("adminReviewPublishName"))}</span><input id="rev_publish" type="checkbox"></label>
           <button class="btn btn-primary btn-sm" data-admin-review-create="${esc(s.id)}" ${adminSchoolBusy ? "disabled" : ""}>${ico("trophy", "ico")} ${esc(t("adminReviewCreate"))}</button>
@@ -4107,6 +4196,160 @@
     downloadCsv("inzira-school-reviews.csv",
       ["date", "rating", "body", "publish_name", "status", "period"],
       rows.map((r) => [r.created_at ? String(r.created_at).slice(0, 10) : "", r.rating || "", r.body || "", r.publish_name ? "yes" : "no", r.status || "", r.review_period || ""]));
+  }
+
+  function schoolTabs() {
+    const tabs = [["overview", "adminOverview", "layers"]];
+    if (schoolContext && schoolContext.role === "owner") {
+      tabs.push(["payments", "adminSchoolPayments", "credit-card"]);
+      tabs.push(["review", "adminSchoolReviews", "trophy"]);
+    }
+    return `<nav class="seg" role="tablist">${tabs.map(([id, label, icon]) => `
+      <button class="${schoolTab === id ? "active" : ""}" data-school-tab="${id}" role="tab" aria-selected="${schoolTab === id}">
+        ${ico(icon, "ico")} ${esc(t(label))}
+      </button>`).join("")}</nav>`;
+  }
+  function schoolRoleChip(role) {
+    return `<span class="pchip ${role === "owner" ? "ok" : "wait"}">${esc(role === "owner" ? t("adminRoleOwner") : t("adminRoleInstructor"))}</span>`;
+  }
+  function renderSchoolOverview() {
+    const o = schoolOverviewData;
+    const s = o.school || {};
+    const review = o.review;
+    const reviewLine = review
+      ? `<div class="small muted">${esc(t("adminReviewPeriod"))}: ${esc(review.period || o.period)} · ${esc(t(review.status === "published" ? "adminReviewPublished" : review.status === "hidden" ? "adminReviewHidden" : "adminReviewPending"))}</div>`
+      : "";
+    return `<div class="admin-stack">
+      <div class="admin-kpis">
+        ${kpiCard("target", Number(s.seats) || 0, t("adminSchoolSeats"), null, "brand")}
+        ${kpiCard("user", schoolCountText(o.attributed), t("schoolAttributed"), esc(t("schoolUnverifiedShort")), "accent")}
+        ${kpiCard("bar-chart-3", schoolCountText(o.active7), t("schoolActive7"), esc(t("schoolUnverifiedShort")), "")}
+      </div>
+      <div class="admin-block">
+        <div class="admin-block-head"><h2>${esc(t("adminSchoolProfile"))}</h2></div>
+        <div class="admin-kv">
+          <div class="admin-kv-row"><span>${esc(t("adminStatus"))}</span><b>${schoolStatusChip(s.status)}</b></div>
+          <div class="admin-kv-row"><span>${esc(t("adminSchoolStarts"))}</span><b>${esc(schoolDate(s.startsAt))}</b></div>
+          <div class="admin-kv-row"><span>${esc(t("adminExpires"))}</span><b>${esc(schoolDate(s.expiresAt))}</b></div>
+          ${s.contactName ? `<div class="admin-kv-row"><span>${esc(t("adminSchoolContacts"))}</span><b>${esc(s.contactName)}${s.contactPhone ? " · " + esc(s.contactPhone) : ""}</b></div>` : ""}
+          ${o.role === "owner" && o.pendingPayments !== null && o.pendingPayments !== undefined ? `<div class="admin-kv-row"><span>${esc(t("adminKpiSchoolPending"))}</span><b>${schoolCountText({ suppressed: o.pendingPayments > 0 && o.pendingPayments < 5, value: o.pendingPayments })}</b></div>` : ""}
+        </div>
+        ${reviewLine}
+        <div style="margin-top:12px">${adminNote(t("schoolUnverifiedNotice"), true)}</div>
+        <div style="margin-top:12px">${adminNote(t("schoolPhase3Note"))}</div>
+      </div>
+    </div>`;
+  }
+  function renderSchoolPayments() {
+    if (schoolPaymentsData === null) {
+      if (!schoolLoading) loadSchoolPayments().then(() => { if (current === "school") render(); });
+      return adminLoadingCard();
+    }
+    const rows = schoolPaymentsData || [];
+    const body = rows.length ? rows.map((p) => `
+      <div class="admin-trow payments">
+        <div class="acell" data-l="${esc(t("adminAmount"))}"><b>${money(p.amount)} Frw</b><small>${esc(t("adminPaySeats"))}: ${Number(p.seats) || 0}</small></div>
+        <div class="acell" data-l="${esc(t("adminPayMethod"))}">${esc(p.method || "")}<small>${esc(p.ref || "")}${p.txn ? " · " + esc(p.txn) : ""}</small></div>
+        <div class="acell" data-l="${esc(t("adminDate"))}">${esc(schoolDate(p.created_at))}</div>
+        <div class="acell" data-l="${esc(t("adminStatus"))}">${statusChip(p.status)}</div>
+      </div>`).join("") : adminEmptyState("credit-card", t("adminEmpty"));
+    return `<div class="admin-block">
+      <div class="admin-block-head">
+        <h2>${esc(t("adminSchoolPayments"))}</h2>
+        <button class="btn btn-ghost btn-sm" data-act="school-export-payments">${ico("arrow-right", "ico")} ${esc(t("adminExportSchoolPayments"))}</button>
+      </div>
+      <div class="admin-table">
+        <div class="admin-thead payments"><span>${esc(t("adminAmount"))}</span><span>${esc(t("adminPayMethod"))}</span><span>${esc(t("adminDate"))}</span><span>${esc(t("adminStatus"))}</span></div>
+        ${body}
+      </div>
+      <div style="margin-top:12px">${adminNote(t("schoolPaymentsReadOnly"))}</div>
+    </div>`;
+  }
+  function renderSchoolReview() {
+    const o = schoolOverviewData || {};
+    const review = o.review;
+    if (review) {
+      return `<div class="admin-block">
+        <div class="admin-block-head"><h2>${esc(t("adminSchoolReviews"))}</h2></div>
+        <div class="admin-kv">
+          <div class="admin-kv-row"><span>${esc(t("adminReviewPeriod"))}</span><b>${esc(review.period || o.period)}</b></div>
+          <div class="admin-kv-row"><span>${esc(t("adminReviewRating"))}</span><b>${Number(review.rating) || 0}/5</b></div>
+          <div class="admin-kv-row"><span>${esc(t("adminStatus"))}</span><b>${reviewStatusChip(review.status)}</b></div>
+        </div>
+      </div>`;
+    }
+    return `<div class="admin-block">
+      <div class="admin-block-head"><h2>${esc(t("adminSchoolReviews"))}</h2><span class="tiny muted">${esc(t("adminReviewPeriod"))}: ${esc(o.period || "")}</span></div>
+      <div class="admin-toolbar">
+        <label class="field-col" style="flex:1;min-width:110px"><span>${esc(t("adminReviewRating"))}</span><input id="sch_rev_rating" type="number" min="1" max="5" value="5"></label>
+        <label class="field-col" style="flex:3;min-width:200px"><span>${esc(t("adminReviewBody"))}</span><input id="sch_rev_body" type="text"></label>
+        <label class="field-col" style="flex:0 0 auto;min-width:auto"><span>${esc(t("adminReviewPublishName"))}</span><input id="sch_rev_publish" type="checkbox"></label>
+        <button class="btn btn-primary btn-sm" data-act="school-review-submit" ${schoolLoading ? "disabled" : ""}>${ico("trophy", "ico")} ${esc(t("schoolReviewSubmit"))}</button>
+      </div>
+      <div style="margin-top:12px">${adminNote(t("schoolReviewMonthly"))}</div>
+    </div>`;
+  }
+  function renderSchool() {
+    if (!schoolContext) {
+      view.innerHTML = `<div class="stack">
+        <button class="back-link" data-act="go-home">${ico("arrow-left", "ico")} ${esc(t("back"))}</button>
+        <div class="card admin-denied">${ico("lock", "ico")}<div><b>${esc(t("schoolNotStaff"))}</b><p class="small muted">${esc(t("schoolNotStaffSub"))}</p></div></div>
+      </div>`;
+      return;
+    }
+    if (!schoolOverviewData) {
+      if (!schoolLoading) loadSchoolOverview().then(() => { if (current === "school") render(); });
+      view.innerHTML = `<div class="stack">${adminLoadingCard()}</div>`;
+      return;
+    }
+    const o = schoolOverviewData;
+    const s = o.school || {};
+    let body;
+    if (schoolTab === "payments" && o.role === "owner") body = renderSchoolPayments();
+    else if (schoolTab === "review" && o.role === "owner") body = renderSchoolReview();
+    else body = renderSchoolOverview();
+    view.innerHTML = `<div class="stack">
+      <div class="screen-head">
+        <div class="row-between">
+          <div>
+            <div class="eyebrow">${ico("graduation-cap", "ico")} ${esc(t("schoolTitle"))}</div>
+            <h1>${esc(s.name || "")}</h1>
+            <p>${esc(s.code || "")} · ${schoolRoleChip(o.role)}</p>
+          </div>
+        </div>
+      </div>
+      ${schoolTabs()}
+      ${body}
+    </div>`;
+  }
+  async function schoolSubmitReview() {
+    if (schoolLoading) return;
+    const rating = Number(val("sch_rev_rating"));
+    if (rating < 1 || rating > 5) { toast(t("adminReviewRating")); return; }
+    const body = val("sch_rev_body") || null;
+    const publish = !!(document.getElementById("sch_rev_publish") || {}).checked;
+    schoolLoading = true;
+    render();
+    try {
+      await window.INZIRA_SYNC.schoolSubmitReview({
+        p_rating: rating,
+        p_body: body,
+        p_publish_name: publish,
+        p_review_period: null
+      });
+      schoolOverviewData = null;
+      await loadSchoolOverview();
+      toast(t("schoolReviewDone"));
+    } catch (e) { toast(t("payErr")); }
+    schoolLoading = false;
+    if (current === "school") render();
+  }
+  function exportMySchoolPayments() {
+    const rows = schoolPaymentsData || [];
+    if (!rows.length) { toast(t("adminEmpty")); return; }
+    downloadCsv("inzira-school-payments.csv",
+      ["date", "amount", "seats", "method", "ref", "status"],
+      rows.map((p) => [p.created_at ? String(p.created_at).slice(0, 10) : "", p.amount || "", p.seats || "", p.method || "", p.ref || "", p.status || ""]));
   }
 
   function renderAdmin() {
@@ -4350,6 +4593,9 @@
     const atab = e.target.closest("[data-admin-tab]");
     if (atab) { adminTab = atab.dataset.adminTab; renderAdmin(); return; }
 
+    const stab = e.target.closest("[data-school-tab]");
+    if (stab) { schoolTab = stab.dataset.schoolTab; render(); return; }
+
     const pfilter = e.target.closest("[data-pay-filter]");
     if (pfilter) { adminPayFilter = pfilter.dataset.payFilter; renderAdmin(); return; }
 
@@ -4453,6 +4699,9 @@
       }
       case "go-settings": nav("settings"); break;
       case "go-home": nav("home"); break;
+      case "go-school": nav("school"); break;
+      case "school-export-payments": exportMySchoolPayments(); break;
+      case "school-review-submit": schoolSubmitReview(); break;
       case "next-q": nextQuestion(); break;
       case "prev-q": if (exam && exam.idx > 0) { exam.idx--; render(); } break;
       case "quit-exam":
@@ -4473,6 +4722,8 @@
           save();
           clearEntitlement();
           clearPremiumCache();
+          schoolContext = null;
+          updateSchoolEntry();
           setPendingSchool(null);
           applyRole(null);
           toast(t("ok"));
@@ -4527,6 +4778,8 @@
         if (!authUser()) {
           clearEntitlement();
           clearPremiumCache();
+          schoolContext = null;
+          updateSchoolEntry();
         }
         if (current === "account" || current === "admin") render();
       }

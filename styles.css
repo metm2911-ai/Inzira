@@ -745,6 +745,25 @@ button { cursor: pointer; border: 0; background: none; }
 .saved-item .icon-btn:hover { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 35%, var(--line)); }
 .whydo { margin-top: 6px; font-size: 14px; line-height: 1.5; }
 
+/* ---------- school staff entry ---------- */
+.school-home-card {
+  display: flex; align-items: center; gap: 12px; text-align: left;
+  width: 100%; padding: 14px;
+}
+.school-home-card .nxt-ico {
+  display: grid; place-items: center; flex: 0 0 auto;
+  width: 40px; height: 40px; border-radius: 12px;
+  background: color-mix(in srgb, var(--brand) 10%, var(--card)); color: var(--brand);
+}
+.school-home-card .nxt-label {
+  display: block; color: var(--muted); font-size: 11px;
+  font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+}
+.school-home-card strong { display: block; font-size: 15px; margin-top: 1px; }
+.school-home-card .nxt-go { margin-left: auto; color: var(--muted); }
+.school-home-card .nxt-go .ico { width: 18px; height: 18px; }
+@media (min-width: 1024px) { .school-home-card { display: none; } }
+
 /* ---------- admin console ---------- */
 #view[data-screen="admin"] { max-width: 1120px; }
 
