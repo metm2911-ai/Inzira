@@ -70,6 +70,7 @@ python tools/validate_links.py
 $env:INZIRA_PG = "postgresql://..."
 python tools/phase1_school_tests.py
 python tools/phase2_school_tests.py
+python tools/phase3_school_tests.py      # learner membership + consent
 python tools/phase0_security_tests.py
 python tools/phase05_security_tests.py
 ```

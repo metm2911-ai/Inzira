@@ -1,8 +1,10 @@
-# Phase 3 — verified learner membership, consent and school reports (design)
+# Phase 3 — verified learner membership, consent and school reports
 
-Status: **design only. Nothing here is implemented, applied or deployed.**
-Phase 1 (school records, staff memberships) and Phase 2 (school staff, school-level
-only) are live. This is the plan for the learner layer.
+Status: **implemented locally and verified (24/24 DB tests; UI fixtures for
+owner, instructor and learner flows). Not applied to production and not
+deployed.** Phase 1 (school records, staff memberships) and Phase 2 (school
+staff, school-level only) are live. This is the plan and the local build for
+the learner layer.
 
 Dependencies: Phase 0/0.5 (security + signed lease), Phase 1, Phase 2.
 
@@ -213,19 +215,19 @@ exhaustive.
   helper). The roster is exempt because the school explicitly added the
   learner, but a learner who has not consented never appears.
 
-## 9. Open decisions (need owner sign-off)
+## 9. Decisions (owner, 2026-12-04)
 
-1. Does consent gate **content access** or only **reporting**? Default in this
-   design: reporting only (privacy-preserving).
-2. Is a seat consumed at **staff approval** or at **learner consent**? Default:
-   staff approval (verified → seat), consent → reporting.
-3. Roster identity: display name chosen by the learner, or legal name? Default:
-   display name, learner-set, optional.
-4. Can instructors see the roster, or only aggregates? (Phase 1/2 restricted
-   payments/review to owner; roster scope undecided.)
-5. Data retention after revoke: keep history for audit, or delete the learner's
-   `mock_results`? Default: keep row, exclude from all reads.
-6. Device limit per learner (1 or 2).
+1. **Consent gates reporting, not access.** A verified learner keeps content
+   access after withdrawing consent; only the school's view of them stops.
+2. **Seat consumed at staff approval** (verified), not at consent.
+3. **Roster identity is a display name**, learner-set and optional; it falls
+   back to `Umunyeshuri` + seat number. Phone/email/auth data is never shown.
+4. **Instructors can see the roster** (read-only). Only the owner approves,
+   revokes or verifies learners, and only the owner sees payments/reviews.
+5. **Retention**: the membership row and `mock_results` are kept for audit but
+   excluded from every read on revoke/consent withdrawal. Admin can delete.
+6. **Device limit: 2 devices** per learner (the `deviceId` claim is retained;
+   enforcement is soft until needed).
 
 ## 10. Migration plan (when approved)
 
@@ -250,3 +252,28 @@ exhaustive.
   `school_members` columns/constraints.
 - Phase 1/2 tables and data are untouched. `school_members` learner rows are
   removed with the columns.
+
+## 12. Local implementation (2026-12-04)
+
+Built locally, **not applied and not deployed**.
+
+- Migration `supabase/migrations/2026-12-04-phase3-learner-membership.sql`
+  (+ `.rollback.sql`) adds the columns, `mock_results`, the consent-aware
+  `can_school_view_user` policy helper, `readiness_band`, `learner_stats`, the
+  learner RPCs (`request_school_seat`, `cancel_school_request`, `set_consent`,
+  `my_school_data`, `record_mock_result`), the staff RPCs
+  (`school_approve_learner`, `school_revoke_learner`, `school_roster`,
+  `school_requests`) and the membership-first `get_entitlement()` with the
+  bridge fallback.
+- `tools/phase3_school_tests.py`: **24 passed, 0 failed** in a rolled-back
+  transaction (bands, join/verify/consent, roster exclusion on withdrawal,
+  entitlement source + `schoolId`/`seatNo`, access retained after withdrawal,
+  seat guard, RLS isolation).
+- Client: `sync.js` wrappers; `app.js` learner join/consent/"what your school
+  sees" screen, staff **Roster** tab and owner **Requests** tab with approve,
+  and `record_mock_result` on mock completion. SW `v45`.
+- UI fixtures (local origin): owner tabs overview/roster/requests/payments/
+  review; instructor overview/roster; learner none/pending/active/no-consent;
+  join, consent and approve actions round-trip; no console errors; no overflow.
+- Not applied to production: production has no Phase 3 functions and no
+  `mock_results` table.

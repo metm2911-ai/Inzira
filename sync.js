@@ -277,6 +277,54 @@
     });
   }
 
+  /* ------------------------------------------------------ Phase 3 learner */
+  async function schoolMyData() {
+    if (!available()) return null;
+    return api(`/rest/v1/rpc/my_school_data`, { method: "POST", headers: headers(true), body: "{}" });
+  }
+  async function schoolJoin(code) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/request_school_seat`, {
+      method: "POST", headers: headers(true), body: JSON.stringify({ p_code: code })
+    });
+  }
+  async function schoolCancelRequest() {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/cancel_school_request`, { method: "POST", headers: headers(true), body: "{}" });
+  }
+  async function schoolSetConsent(grant) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/set_consent`, {
+      method: "POST", headers: headers(true), body: JSON.stringify({ p_grant: grant, p_version: "v1" })
+    });
+  }
+  async function schoolRoster() {
+    if (!available()) return [];
+    return (await api(`/rest/v1/rpc/school_roster`, { method: "POST", headers: headers(true), body: "{}" })) || [];
+  }
+  async function schoolRequests() {
+    if (!available()) return [];
+    return (await api(`/rest/v1/rpc/school_requests`, { method: "POST", headers: headers(true), body: "{}" })) || [];
+  }
+  async function schoolApproveLearner(memberId) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/school_approve_learner`, {
+      method: "POST", headers: headers(true), body: JSON.stringify({ p_member_id: memberId })
+    });
+  }
+  async function schoolRevokeLearner(memberId) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/school_revoke_learner`, {
+      method: "POST", headers: headers(true), body: JSON.stringify({ p_member_id: memberId })
+    });
+  }
+  async function recordMockResult(row) {
+    if (!available()) return null;
+    return api(`/rest/v1/rpc/record_mock_result`, {
+      method: "POST", headers: headers(true), body: JSON.stringify(row)
+    });
+  }
+
   window.INZIRA_SYNC = {
     available, pull, push, merge, loadProfile, updateProfile,
     entitlement, redeemSchoolCode,
@@ -285,6 +333,9 @@
     adminUpsertSchoolMember, adminRevokeSchoolMember,
     adminCreateSchoolPayment, adminDecideSchoolPayment,
     adminCreateSchoolReview, adminDecideSchoolReview,
-    schoolMe, schoolOverview, schoolPaymentsMine, schoolSubmitReview
+    schoolMe, schoolOverview, schoolPaymentsMine, schoolSubmitReview,
+    schoolMyData, schoolJoin, schoolCancelRequest, schoolSetConsent,
+    schoolRoster, schoolRequests, schoolApproveLearner, schoolRevokeLearner,
+    recordMockResult
   };
 })();

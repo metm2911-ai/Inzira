@@ -1,6 +1,6 @@
 # Content changelog
 
-## 2026-12-04 — Phase 2 applied and deployed; Phase 3 designed (content stays 0.27.0-pilot)
+## 2026-12-04 — Phase 2 live; Phase 3 built locally; content review tooling (content stays 0.27.0-pilot)
 - Phase 2 school staff experience **applied to production and deployed**:
   commit `7db764d`, SW `inzira-v44`. DB has `school_me`, `school_overview`,
   `school_payments_mine`, `school_submit_review`, `is_school_owner`,
@@ -8,8 +8,10 @@
 - Admin console render-loop fix (`48e3a31`) shipped with it: a slow admin
   request no longer freezes the page.
 - Phase 3 (verified learner membership, consent, seat enforcement, roster +
-  k-anonymous reports) written up as a design only:
-  `docs/26-phase3-learner-membership-design.md`. Nothing implemented.
+  k-anonymous reports) implemented **locally and verified** (24/24 DB tests +
+  UI fixtures); **not applied and not deployed**: migration/rollback
+  `2026-12-04-phase3-learner-membership.sql`, `tools/phase3_school_tests.py`,
+  SW `v45`. Design/record: `docs/26-phase3-learner-membership-design.md`.
 - Content review tooling and worklists prepared (no content shipped):
   `tools/review.html` now autosaves, supports two review passes and keyboard
   shortcuts, and never writes an empty patch; new `tools/sign-check.html` for

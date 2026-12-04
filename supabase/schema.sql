@@ -181,6 +181,10 @@ grant select, insert, update on public.profiles to authenticated;
 -- Phase 2: then apply supabase/migrations/2026-12-04-phase2-school-experience.sql
 -- (owner/instructor school_me/overview/payments/review RPCs, monthly period
 -- constraint and small-count suppression).
+--
+-- Phase 3: then apply supabase/migrations/2026-12-04-phase3-learner-membership.sql
+-- (learner memberships, consent, mock_results, roster/requests RPCs and the
+-- membership-first get_entitlement()).
 grant select, insert, update, delete on public.progress to authenticated;
 grant select, insert, update on public.payments to authenticated;
 

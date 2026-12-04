@@ -2,15 +2,18 @@
 
 Living document. Ordered by value, not by enthusiasm.
 
-## Phase 3 designed (learner membership — design only)
+## Phase 3 implemented locally (learner membership — not applied)
 
 - Verified learner membership, versioned + revocable consent, seat enforcement
   at activation, transparency view ("what the school sees"), immediate removal
   from the school view on consent withdrawal.
 - Server-recorded `mock_results` for verified indicators; roster + k-anonymous
-  aggregates (≥5).
-- Replaces the `school_code_info()` entitlement bridge with memberships.
-- Design: `docs/26-phase3-learner-membership-design.md`. Not implemented.
+  aggregates (≥5). Staff **Roster** tab, owner **Requests** tab.
+- Entitlement reads memberships first, with the `school_code_info()` bridge as a
+  fallback.
+- Migration + rollback + `tools/phase3_school_tests.py` (24/24), UI fixtures.
+  Design/implementation: `docs/26-phase3-learner-membership-design.md`.
+  **Not applied to production and not deployed.**
 
 ## Done in Phase 2 (school staff, school-level only) — live
 
