@@ -139,7 +139,7 @@ def main() -> int:
         (ok if decided["status"] == "approved" and school_row["status"] == "active" and school_row["seats"] >= 30 else fail)("payment approval metadata", dict(school_row))
 
         cur.execute("""
-          select public.admin_create_school_review(%s, %s, 5, 'Great pilot', true, 'published', '2026-Q4') as r
+          select public.admin_create_school_review(%s, %s, 5, 'Great pilot', true, 'published', '2026-12') as r
         """, (school_a_id, admin))
         review = cur.fetchone()["r"]
         ok("admin create review", review["status"])
