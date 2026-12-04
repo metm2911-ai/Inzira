@@ -166,7 +166,8 @@ def main() -> int:
         cur.execute("select public.school_overview() o")
         ov = cur.fetchone()["o"]
         check("verified count suppressed under 5",
-              ov["verified"]["suppressed"] is True and ov["verified"]["text"] == "fewer_than_5", ov["verified"])
+              ov["verifiedLearners"]["suppressed"] is True and ov["verifiedLearners"]["text"] == "fewer_than_5",
+              ov["verifiedLearners"])
 
         # ------------------------------------------------------- entitlement
         cur.execute("reset role")

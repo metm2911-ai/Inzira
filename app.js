@@ -253,7 +253,7 @@
       schoolReviewDone: "Igitekerezo cyoherejwe.", schoolFewerThan5: "Munsi ya 5",
       schoolNotStaff: "Ntabwo uri umukozi w'ishuri",
       schoolNotStaffSub: "Iyi paje ni iy'abayobozi n'abarimu b'ishuri gusa.",
-      schoolVerified: "Yemewe", schoolRoster: "Urutonde rw'abiga", schoolRequests: "Abasaba kwinjira",
+      schoolVerified: "Yemewe", schoolVerifiedLearners: "Abiga bemewe", schoolRoster: "Urutonde rw'abiga", schoolRequests: "Abasaba kwinjira",
       schoolNoLearners: "Nta mwiga wemewe agaragara.", schoolNoRequests: "Nta gusaba kuri ubu.",
       schoolApprove: "Emeza", schoolApproved: "Yemejwe.", schoolRevoke: "Kuraho", schoolRevoked: "Yakuweho.",
       schoolSeat: "Umwanya", schoolLastActive: "Iheruka gukora",
@@ -508,7 +508,7 @@
       schoolReviewDone: "Review submitted.", schoolFewerThan5: "Fewer than 5",
       schoolNotStaff: "You are not school staff",
       schoolNotStaffSub: "This page is only for a school owner or instructor.",
-      schoolVerified: "Verified", schoolRoster: "Learner roster", schoolRequests: "Join requests",
+      schoolVerified: "Verified", schoolVerifiedLearners: "Verified learners", schoolRoster: "Learner roster", schoolRequests: "Join requests",
       schoolNoLearners: "No verified learners yet.", schoolNoRequests: "No pending requests.",
       schoolApprove: "Approve", schoolApproved: "Approved.", schoolRevoke: "Remove", schoolRevoked: "Removed.",
       schoolSeat: "Seat", schoolLastActive: "Last active",
@@ -762,7 +762,7 @@
       schoolReviewDone: "Avis envoyé.", schoolFewerThan5: "Moins de 5",
       schoolNotStaff: "Vous n'êtes pas membre du personnel",
       schoolNotStaffSub: "Cette page est réservée au propriétaire ou à un moniteur de l'école.",
-      schoolVerified: "Vérifié", schoolRoster: "Liste des apprenants", schoolRequests: "Demandes d'adhésion",
+      schoolVerified: "Vérifié", schoolVerifiedLearners: "Apprenants vérifiés", schoolRoster: "Liste des apprenants", schoolRequests: "Demandes d'adhésion",
       schoolNoLearners: "Aucun apprenant vérifié pour l'instant.", schoolNoRequests: "Aucune demande en attente.",
       schoolApprove: "Approuver", schoolApproved: "Approuvé.", schoolRevoke: "Retirer", schoolRevoked: "Retiré.",
       schoolSeat: "Place", schoolLastActive: "Dernière activité",
@@ -4337,6 +4337,7 @@
     return `<div class="admin-stack">
       <div class="admin-kpis">
         ${kpiCard("target", Number(s.seats) || 0, t("adminSchoolSeats"), null, "brand")}
+        ${kpiCard("users", schoolCountText(o.verifiedLearners), t("schoolVerifiedLearners"), null, "brand")}
         ${kpiCard("user", schoolCountText(o.attributed), t("schoolAttributed"), esc(t("schoolUnverifiedShort")), "accent")}
         ${kpiCard("bar-chart-3", schoolCountText(o.active7), t("schoolActive7"), esc(t("schoolUnverifiedShort")), "")}
       </div>

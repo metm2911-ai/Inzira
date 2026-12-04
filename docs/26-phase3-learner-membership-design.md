@@ -1,10 +1,8 @@
 # Phase 3 — verified learner membership, consent and school reports
 
-Status: **implemented locally and verified (24/24 DB tests; UI fixtures for
-owner, instructor and learner flows). Not applied to production and not
-deployed.** Phase 1 (school records, staff memberships) and Phase 2 (school
-staff, school-level only) are live. This is the plan and the local build for
-the learner layer.
+Status: **applied to production and deployed** (24/24 DB tests; UI fixtures for
+owner, instructor and learner flows). Phase 0–2 and this are live. This is the
+plan and the build for the learner layer.
 
 Dependencies: Phase 0/0.5 (security + signed lease), Phase 1, Phase 2.
 
@@ -253,9 +251,9 @@ exhaustive.
 - Phase 1/2 tables and data are untouched. `school_members` learner rows are
   removed with the columns.
 
-## 12. Local implementation (2026-12-04)
+## 12. Implementation (2026-12-04)
 
-Built locally, **not applied and not deployed**.
+Applied to production and deployed.
 
 - Migration `supabase/migrations/2026-12-04-phase3-learner-membership.sql`
   (+ `.rollback.sql`) adds the columns, `mock_results`, the consent-aware
@@ -275,5 +273,5 @@ Built locally, **not applied and not deployed**.
 - UI fixtures (local origin): owner tabs overview/roster/requests/payments/
   review; instructor overview/roster; learner none/pending/active/no-consent;
   join, consent and approve actions round-trip; no console errors; no overflow.
-- Not applied to production: production has no Phase 3 functions and no
-  `mock_results` table.
+- Production: 13 Phase 3 functions and the `mock_results` table are present;
+  public data unchanged (2 profiles, 1 payment, 2 schools, 0 members).

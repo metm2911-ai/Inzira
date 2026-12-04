@@ -2,7 +2,7 @@
 
 Living document. Ordered by value, not by enthusiasm.
 
-## Phase 3 implemented locally (learner membership — not applied)
+## Done in Phase 3 (learner membership) — live
 
 - Verified learner membership, versioned + revocable consent, seat enforcement
   at activation, transparency view ("what the school sees"), immediate removal
@@ -13,7 +13,7 @@ Living document. Ordered by value, not by enthusiasm.
   fallback.
 - Migration + rollback + `tools/phase3_school_tests.py` (24/24), UI fixtures.
   Design/implementation: `docs/26-phase3-learner-membership-design.md`.
-  **Not applied to production and not deployed.**
+- Applied to production and deployed (SW `inzira-v45`).
 
 ## Done in Phase 2 (school staff, school-level only) — live
 

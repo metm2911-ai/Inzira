@@ -433,11 +433,11 @@ begin
     ),
     'attributed', public.small_count(attributed),
     'active7', public.small_count(active7),
-    'verified', public.small_count(verified),
+    'verified', false,
+    'verifiedLearners', public.small_count(verified),
     'pendingPayments', pending,
     'review', review,
-    'period', period,
-    'verifiedData', false
+    'period', period
   );
 end $$;
 revoke all on function public.school_overview() from public;
