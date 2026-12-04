@@ -1,3 +1,14 @@
+# Content review runbook
+
+The full pass order (answer keys → Kinyarwanda wording → lesson links → signs)
+is in `docs/27-content-review-runbook.md`. The review tools:
+
+| File | Purpose |
+|---|---|
+| `tools/review.html` | Answer-key + wording editor for the 394 shipped questions. Autosaves to the browser; two review passes; keyboard-driven; exports `overrides.json` (with an ignored `review` block). Published on purpose for the in-app reviewer link. |
+| `tools/sign-check.html` | Side-by-side check of the 18 redrawn SVG signs. Repo-only. |
+| `tools/build_heldback_worklist.py` | Writes `tools/heldback-worklist.csv` (the 10 non-verified records). |
+
 # Link review workflow (maintainer + instructor)
 
 Goal: every question opens the exact lesson block and article that explain it.

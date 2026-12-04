@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inzira · Kugenzura ibyapa byashushanyijwe (sign check)</title>
+<style>
+  :root { --bg:#0f1420; --card:#171d2b; --line:#28303f; --text:#e8edf6; --muted:#93a0b5; --brand:#3b82f6; --ok:#34d399; --bad:#f87171; --warn:#fbbf24; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, Segoe UI, sans-serif; background:var(--bg); color:var(--text); }
+  header { position:sticky; top:0; z-index:5; background:#121826ee; backdrop-filter:blur(8px); border-bottom:1px solid var(--line); padding:12px 18px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0 12px 0 0; }
+  header input, header select { width:auto; background:#0c111b; color:var(--text); border:1px solid var(--line); border-radius:10px; padding:7px 10px; font:inherit; }
+  button { background:var(--brand); color:#fff; border:0; border-radius:10px; padding:8px 14px; font:inherit; cursor:pointer; }
+  button.ghost { background:#1c2333; color:var(--text); border:1px solid var(--line); }
+  button.ok { background:#1c5b45; border-color:#1c5b45; color:#d1fae5; }
+  button.bad { background:#7f1d1d; border-color:#7f1d1d; }
+  main { padding:18px; display:grid; grid-template-columns:repeat(auto-fill, minmax(420px, 1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:10px; }
+  .card.done-ok { border-color:#1c5b45; }
+  .card.done-bad { border-color:#7f1d1d; }
+  .ttl { display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+  .pill { font-size:11px; padding:1px 7px; border-radius:999px; border:1px solid var(--line); }
+  .imgs { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .imgs figure { margin:0; }
+  .imgs figcaption { font-size:11px; color:var(--muted); margin-bottom:4px; text-transform:uppercase; letter-spacing:.04em; }
+  .imgs .box { height:150px; border:1px solid var(--line); border-radius:10px; background:#0c111b; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .imgs img { max-width:100%; max-height:100%; }
+  .q { font-size:14px; }
+  .answers { font-size:13px; color:var(--muted); }
+  .answers b { color:var(--ok); }
+  textarea { width:100%; background:#0c111b; color:var(--text); border:1px solid var(--line); border-radius:10px; padding:8px 10px; font:inherit; min-height:48px; resize:vertical; }
+  .acts { display:flex; gap:8px; flex-wrap:wrap; }
+  .note { font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Kugenzura ibyapa byashushanyijwe</h1>
+  <input id="reviewer" placeholder="Izina ry'ugenzuzi">
+  <select id="filter">
+    <option value="all">Byose (18)</option>
+    <option value="pending">Bitaragenzurwa</option>
+    <option value="ok">Byemejwe</option>
+    <option value="fix">Bikeneye gukosorwa</option>
+  </select>
+  <span id="count" class="note"></span>
+  <span style="flex:1"></span>
+  <button class="ghost" id="csv">Rapor (CSV)</button>
+</header>
+<main id="grid"></main>
+
+<script>
+const LS_KEY = "inzira.signcheck.v1";
+let items = [];
+let checks = {};   // file -> {state:"ok"|"fix", note, by, at}
+let reviewer = "";
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+const base = (p) => (p || "").split("/").pop();
+
+function save() { try { localStorage.setItem(LS_KEY, JSON.stringify({ checks, reviewer })); } catch (e) {} }
+function loadLocal() { try { return JSON.parse(localStorage.getItem(LS_KEY) || "null"); } catch (e) { return null; } }
+
+function render() {
+  const f = $("#filter").value;
+  const view = items.filter(it => {
+    const st = (checks[it.svg] || {}).state;
+    if (f === "pending") return !st;
+    if (f === "ok") return st === "ok";
+    if (f === "fix") return st === "fix";
+    return true;
+  });
+  $("#count").textContent = view.length + " / " + items.length;
+  $("#grid").innerHTML = view.map(it => {
+    const c = checks[it.svg] || {};
+    const cls = c.state === "ok" ? "done-ok" : c.state === "fix" ? "done-bad" : "";
+    return `<div class="card ${cls}" data-svg="${esc(it.svg)}">
+      <div class="ttl">
+        <span class="pill">${esc(it.svg)}</span>
+        <span>${esc(it.id)}</span>
+        <span>#${esc(it.source_number)}</span>
+        <span>p.${esc(it.page)}</span>
+        ${it.name ? `<span class="pill">${esc(it.name)}</span>` : ""}
+      </div>
+      <div class="imgs">
+        <figure><figcaption>Original (PDF)</figcaption><div class="box"><img src="${esc(it.original)}" alt=""></div></figure>
+        <figure><figcaption>Redraw (SVG)</figcaption><div class="box"><img src="${esc(it.svg)}" alt=""></div></figure>
+      </div>
+      <div class="q">${esc(it.question)}</div>
+      <div class="answers">Igisubizo cy'ukuri: <b>${esc(it.answer)}</b> · ${esc(it.answerText || "")}</div>
+      <textarea data-note placeholder="Icyitonderwa (ntibishobora kuba: ibara, imiterere, inyuguti...)">${esc(c.note || "")}</textarea>
+      <div class="acts">
+        <button class="ghost ${c.state === "ok" ? "ok" : ""}" data-ok>Ni byo (accurate)</button>
+        <button class="ghost ${c.state === "fix" ? "bad" : ""}" data-fix>Bikeneye gukosorwa</button>
+      </div>
+      ${c.by ? `<div class="note">${esc(c.by)} · ${esc(String(c.at || "").slice(0,10))}</div>` : ""}
+    </div>`;
+  }).join("") || "nta kintu";
+
+  $("#grid").querySelectorAll(".card").forEach(card => {
+    const svg = card.dataset.svg;
+    const set = (state) => {
+      const c = checks[svg] || {};
+      c.state = state; c.by = reviewer || "anon"; c.at = new Date().toISOString();
+      checks[svg] = c; save(); render();
+    };
+    card.querySelector("[data-ok]").onclick = () => set("ok");
+    card.querySelector("[data-fix]").onclick = () => set("fix");
+    card.querySelector("[data-note]").onchange = (e) => {
+      const c = checks[svg] || {}; c.note = e.target.value.trim(); c.by = reviewer || "anon"; c.at = new Date().toISOString();
+      checks[svg] = c; save();
+    };
+  });
+}
+
+async function load() {
+  const [records, ov, bank] = await Promise.all([
+    (await fetch("../data/questions.rw.json")).json(),
+    (await fetch("../data/overrides.json", { cache: "no-store" })).json().catch(() => ({ patch: {} })),
+    (await fetch("../data/signs.bank.js")).text().catch(() => "")
+  ]);
+
+  // name by ref (RW-####) from the generated sign catalogue
+  const names = {};
+  const re = /"ref":"(RW-\d+)"/g; const re2 = /"name":\{"rw":"([^"]+)"/g;
+  // crude but adequate: pair ref/name in order
+  const refs = [...bank.matchAll(re)].map(m => m[1]);
+  const nms = [...bank.matchAll(re2)].map(m => m[1]);
+  refs.forEach((ref, i) => { if (nms[i]) names[ref] = nms[i]; });
+
+  const byId = Object.fromEntries(records.map(r => [r.id, r]));
+  for (const [id, p] of Object.entries((ov && ov.patch) || {})) {
+    const svg = p.image || "";
+    if (!/^assets\/q\/clean\/\d+\.svg$/.test(svg)) continue;
+    const r = byId[id]; if (!r) continue;
+    const ansIdx = "abcdef".indexOf(r.answer);
+    items.push({
+      id, svg, source_number: r.source_number, page: r.page,
+      original: r.image || "", question: r.question,
+      answer: r.answer, answerText: (r.options[ansIdx] || {}).text || "",
+      name: names[id] || ""
+    });
+  }
+  items.sort((a, b) => Number(base(a.svg).replace(/\D/g, "")) - Number(base(b.svg).replace(/\D/g, "")));
+
+  const local = loadLocal();
+  if (local) { checks = local.checks || {}; reviewer = local.reviewer || ""; }
+  $("#reviewer").value = reviewer;
+  render();
+}
+
+$("#reviewer").oninput = () => { reviewer = $("#reviewer").value.trim(); save(); };
+$("#filter").onchange = render;
+$("#csv").onclick = () => {
+  const head = ["svg", "question_id", "state", "reviewer", "date", "note"];
+  const rows = items.map(it => {
+    const c = checks[it.svg] || {};
+    return [base(it.svg), it.id, c.state || "", c.by || "", c.at ? String(c.at).slice(0, 10) : "", (c.note || "").replace(/[\r\n]+/g, " ")]
+      .map(v => `"${String(v)}"`).join(",");
+  });
+  const blob = new Blob([head.join(",") + "\n" + rows.join("\n")], { type: "text/csv" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "sign-check.csv"; a.click();
+};
+
+load();
+</script>
+</body>
+</html>

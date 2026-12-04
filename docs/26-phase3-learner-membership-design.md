@@ -1,0 +1,252 @@
+# Phase 3 — verified learner membership, consent and school reports (design)
+
+Status: **design only. Nothing here is implemented, applied or deployed.**
+Phase 1 (school records, staff memberships) and Phase 2 (school staff, school-level
+only) are live. This is the plan for the learner layer.
+
+Dependencies: Phase 0/0.5 (security + signed lease), Phase 1, Phase 2.
+
+## 1. What Phase 3 adds
+
+- **Verified learner membership.** A learner is attached to a school by an
+  explicit, staff-approved membership row — not by the self-reported
+  `profiles.school_code` hint.
+- **Learner consent.** The learner decides whether the school can see
+  learner-level data. Consent is versioned and revocable.
+- **School-level and learner-level reporting.** Aggregates with k-anonymity
+  (≥5) and a roster of verified, consented learners, computed from
+  **server-recorded** mock results.
+- **Transparency.** The learner can see exactly what the school sees about
+  them, and revoking consent removes them from the school's view immediately.
+- **Seat enforcement at activation.** A seat is consumed by an active, verified
+  learner membership and freed when revoked.
+
+Everything stays behind RLS + security-definer RPCs. School users never read
+`public.profiles` or `public.progress` directly.
+
+## 2. Confirmed decisions (owner, 2026-12-04)
+
+1. Phase 2 stays school-level only; roster/student detail/learner reports are
+   Phase 3.
+2. The verification + consent flow is the Phase 3 gate, plus:
+   - learners can see exactly what the school sees about them;
+   - revoking consent removes them from the school's view immediately.
+3. Unverified attributed/active counts stay visible, clearly labelled. Counts
+   below 5 render as **“fewer than 5”**, never the number.
+4. Review period is `YYYY-MM`, one review per school per month (already
+   enforced in Phase 2).
+
+## 3. Schema changes
+
+### 3.1 `public.school_members`
+
+Today: `role in ('owner','instructor')`, `status in ('active','revoked')`.
+Phase 3:
+
+```sql
+-- add learner role and a pending state
+alter table public.school_members drop constraint school_members_role_check;
+alter table public.school_members add constraint school_members_role_check
+  check (role in ('owner','instructor','learner'));
+alter table public.school_members drop constraint school_members_status_check;
+alter table public.school_members add constraint school_members_status_check
+  check (status in ('pending','active','revoked'));
+
+-- verification + consent columns (null for staff)
+alter table public.school_members add column verified_at    timestamptz;
+alter table public.school_members add column verified_by    uuid references auth.users(id);
+alter table public.school_members add column consent_at     timestamptz;
+alter table public.school_members add column consent_version text;
+alter table public.school_members add column consent_revoked_at timestamptz;
+alter table public.school_members add column revoked_at     timestamptz;
+
+create index school_members_active_learners_idx
+  on public.school_members (school_id) where role = 'learner' and status = 'active';
+```
+
+Membership lifecycle for a learner:
+
+| State | Row | Sees school data? | School sees learner? |
+|---|---|---|---|
+| Requested | `status=pending`, `verified_at=null` | no | no |
+| Verified, no consent | `status=active`, `verified_at=now`, `consent_at=null` | learns, but not reported | no |
+| Verified + consented | `status=active`, `consent_at=now`, `consent_version='v1'` | yes | yes |
+| Revoked / consent removed | `status=revoked` or `consent_at=null` | no (seat freed) / learns | no (immediate) |
+
+Seat rule: a seat is consumed by `role='learner' and status='active' and
+verified_at is not null`. Revoked rows free the seat; `pending` and
+unverified rows do not consume a seat.
+
+### 3.2 `public.mock_results` (server-recorded progress)
+
+School reports must not read client-editable `progress.data`. Add a
+server-stamped results table:
+
+```sql
+create table public.mock_results (
+  id          uuid primary key default gen_random_uuid(),
+  user_id     uuid not null references auth.users(id) on delete cascade,
+  mock_id     text not null,
+  total       int  not null check (total > 0),
+  score       int  not null check (score between 0 and total),
+  answers     jsonb,
+  taken_at    timestamptz not null default now()
+);
+```
+
+Written through `record_mock_result(...)` (security definer, `auth.uid()`
+stamped). Limitation, stated honestly: the score payload originates on the
+device, so this records *when the server was told*, not a tamper-proof score.
+It is still materially stronger than `progress.data`, which the client can
+rewrite arbitrarily. If stronger integrity is needed later, results can be
+computed server-side from a signed question set.
+
+### 3.3 Optional audit trail `public.school_member_events`
+
+Append-only: `(id, member_id, school_id, user_id, event, actor_id, at)` with
+`event in ('requested','verified','consent_granted','consent_revoked','revoked')`.
+Useful for dispute resolution; not strictly required for v1.
+
+## 4. Consent model
+
+- Consent text is versioned (`consent_version`, e.g. `v1`). The learner sees
+  the exact categories before granting.
+- **What the school sees after consent** (the transparency list, shown
+  verbatim in the app):
+  1. display name (learner-chosen; real name not required),
+  2. last active date,
+  3. number of mocks taken and best/average score,
+  4. readiness band,
+  5. weak topics (aggregated from that learner's answers).
+- **What the school never sees** even with consent: phone number, email,
+  password/auth data, other schools, individual answer text beyond the weak
+  topics that feed the report, or anything before consent.
+- **Revocation is immediate.** `set_consent(false)` sets `consent_at=null` and
+  `consent_revoked_at=now()`. Every staff RPC filters `consent_at is not null`,
+  so the learner disappears from the roster and aggregates on the next call.
+- Consent and seat are independent: a learner keeps content access while
+  verified and active even if they withdraw consent; withdrawing consent only
+  stops reporting. (Flagged as an open decision in §9.)
+
+## 5. Entitlement integration
+
+`get_entitlement()` today takes the school branch from
+`school_code_info(profiles.school_code)` (a hardcoded bridge). Phase 3 replaces
+it:
+
+```sql
+select m.id, m.school_id, m.seat_no, s.name, s.expires_at
+  into m, s
+  from public.school_members m
+  join public.schools s on s.id = m.school_id
+ where m.user_id = uid and m.role = 'learner' and m.status = 'active'
+   and m.verified_at is not null
+   and s.status in ('active','pilot')
+   and (s.expires_at is null or s.expires_at > now());
+```
+
+- Source becomes `'school'`; claims add `schoolId` and `seatNo`.
+- Offline window stays **7 days**, capped by `schools.expires_at`.
+- The content-key release path is unchanged (only `is_full=true` returns it).
+- `school_code_info()` and `redeem_school_code()` are retained for one release
+  as a fallback, then retired. Existing `profiles.school_code` is **not**
+  auto-promoted to a verified membership.
+
+## 6. RPCs
+
+All `security definer`, `set search_path = public`, least-privilege grants.
+
+Learner:
+- `request_school_seat(p_code)` — locks the school, rejects inactive/expired/
+  full, inserts or reuses a `status='pending'` learner row; idempotent.
+- `cancel_school_request()` — sets the caller's pending row to `revoked`.
+- `set_consent(p_grant boolean, p_version text)` — stamps `consent_at` /
+  `consent_revoked_at`; validates the version.
+- `my_school_data()` — the transparency view: the caller's membership state,
+  consent state, and the exact fields the school would see.
+
+School staff:
+- `school_overview()` — extended with verified counts and k-anonymous
+  aggregates (replaces the Phase 2 version).
+- `school_roster()` — verified + consented learners: display name, last
+  active, mocks, best/average, readiness band. Staff only.
+- `school_learner_detail(p_user_id)` — one consented learner's summary.
+- `school_approve_learner(p_member_id)` / `school_revoke_learner(p_member_id)` —
+  owner only; verification and seat release.
+- `school_aggregates()` — mocks, average, band distribution, weak topics,
+  each suppressed below 5.
+
+Server results:
+- `record_mock_result(p_mock_id, p_total, p_score, p_answers)`.
+
+Admin: extend `admin_upsert_school_member` to accept `learner`, and add a
+verification/consent view. Admin-only, unchanged pattern.
+
+## 7. Readiness bands
+
+Exhaustive and non-overlapping, highest band first. Applied to a learner's
+**server-recorded** mocks; every progress indicator is labelled
+**unverified (self-reported)** where it comes from anything other than
+`mock_results`.
+
+| Band | Condition |
+|---|---|
+| Ready | `mocks ≥ 3`, `avg ≥ 70%`, no weak topic |
+| Borderline | `mocks ≥ 3` and (`60% ≤ avg < 70%`, or `avg ≥ 70%` with a weak topic) |
+| Insufficient evidence | `1 ≤ mocks ≤ 2` and `avg ≥ 60%` |
+| At risk | `mocks ≥ 1` and `avg < 60%` |
+| No data | `mocks = 0` |
+
+Weak topic = a topic with ≥5 answered and <50% accuracy. Ordering: evaluating
+Ready → Borderline → Insufficient → At risk → No data makes the bands
+exhaustive.
+
+## 8. RLS and privacy
+
+- `school_members`: keep `select` for own row/own school staff. Learners never
+  see other learners. Writes only via RPC.
+- `mock_results`: `select` own, or school staff where the subject is a
+  consented member of that school, or admin. Insert only via RPC.
+- Aggregates and roster are only ever produced by RPCs; no direct table reads.
+- k-anonymity: every aggregate count/slice `< 5` is returned as
+  `{suppressed:true,text:"fewer_than_5"}` (reuse the Phase 2 `small_count`
+  helper). The roster is exempt because the school explicitly added the
+  learner, but a learner who has not consented never appears.
+
+## 9. Open decisions (need owner sign-off)
+
+1. Does consent gate **content access** or only **reporting**? Default in this
+   design: reporting only (privacy-preserving).
+2. Is a seat consumed at **staff approval** or at **learner consent**? Default:
+   staff approval (verified → seat), consent → reporting.
+3. Roster identity: display name chosen by the learner, or legal name? Default:
+   display name, learner-set, optional.
+4. Can instructors see the roster, or only aggregates? (Phase 1/2 restricted
+   payments/review to owner; roster scope undecided.)
+5. Data retention after revoke: keep history for audit, or delete the learner's
+   `mock_results`? Default: keep row, exclude from all reads.
+6. Device limit per learner (1 or 2).
+
+## 10. Migration plan (when approved)
+
+1. Add columns + constraints to `school_members`; add `mock_results` (+ optional
+   events table).
+2. Add `record_mock_result`, learner join/consent and staff roster/aggregate
+   RPCs.
+3. Rewrite `get_entitlement()` school branch to use verified memberships; keep
+   `school_code_info()` as a temporary fallback.
+4. Update Phase 2 `school_overview()` to add verified counts + aggregates.
+5. RLS/grants for the new tables; explicit revoke of default writes.
+6. **No** automatic backfill of `profiles.school_code` into memberships.
+   Migration is opt-in per learner via `request_school_seat` + consent.
+7. Tests: isolation (learner vs learner, school vs school), seat full, expiry,
+   verification, consent grant/revoke immediacy, k-anonymity boundaries,
+   entitlement source/cap, cross-school denial, admin learner membership.
+
+## 11. Rollback
+
+- Restore `get_entitlement()` to the `school_code_info()` bridge.
+- Drop the Phase 3 RPCs, `mock_results`, the optional events table and the new
+  `school_members` columns/constraints.
+- Phase 1/2 tables and data are untouched. `school_members` learner rows are
+  removed with the columns.

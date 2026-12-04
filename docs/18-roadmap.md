@@ -2,7 +2,17 @@
 
 Living document. Ordered by value, not by enthusiasm.
 
-## Phase 2 implemented locally (school staff, school-level only)
+## Phase 3 designed (learner membership — design only)
+
+- Verified learner membership, versioned + revocable consent, seat enforcement
+  at activation, transparency view ("what the school sees"), immediate removal
+  from the school view on consent withdrawal.
+- Server-recorded `mock_results` for verified indicators; roster + k-anonymous
+  aggregates (≥5).
+- Replaces the `school_code_info()` entitlement bridge with memberships.
+- Design: `docs/26-phase3-learner-membership-design.md`. Not implemented.
+
+## Done in Phase 2 (school staff, school-level only) — live
 
 - Owner/instructor **Ishuri** entry (sidebar desktop, Home card mobile).
 - School profile/licence, seats, unverified attributed/active counts with
@@ -11,7 +21,7 @@ Living document. Ordered by value, not by enthusiasm.
 - No learner names/progress/roster; Phase 3 gate is verified membership +
   consent.
 - Migration/rollback, `tools/phase2_school_tests.py` (17/17), docs/25.
-- Not applied to production and not deployed.
+- Applied to production and deployed (commit `7db764d`, SW `inzira-v44`).
 
 ## Done in Phase 1 (school data foundation)
 
@@ -89,6 +99,11 @@ Living document. Ordered by value, not by enthusiasm.
   lesson cards, plus reading estimate, block count and articles on each lesson.
 
 ## Open — content pass owed before launch
+
+Runbook: `docs/27-content-review-runbook.md`. Tools: `tools/review.html`
+(answer keys + wording, now with autosave/keyboard/two passes),
+`tools/sign-check.html` (the 18 redrawn signs), `tools/heldback-worklist.csv`
+(the 10 held-back records).
 
 - **Question → lesson link audit.** Precise layer `data/links.js`, reviewer
   `tools/link-review.html` (repo-only; excluded from the deployment), worksheet

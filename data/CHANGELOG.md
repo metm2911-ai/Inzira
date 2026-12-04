@@ -1,5 +1,22 @@
 # Content changelog
 
+## 2026-12-04 — Phase 2 applied and deployed; Phase 3 designed (content stays 0.27.0-pilot)
+- Phase 2 school staff experience **applied to production and deployed**:
+  commit `7db764d`, SW `inzira-v44`. DB has `school_me`, `school_overview`,
+  `school_payments_mine`, `school_submit_review`, `is_school_owner`,
+  `small_count` and the monthly `YYYY-MM` constraint.
+- Admin console render-loop fix (`48e3a31`) shipped with it: a slow admin
+  request no longer freezes the page.
+- Phase 3 (verified learner membership, consent, seat enforcement, roster +
+  k-anonymous reports) written up as a design only:
+  `docs/26-phase3-learner-membership-design.md`. Nothing implemented.
+- Content review tooling and worklists prepared (no content shipped):
+  `tools/review.html` now autosaves, supports two review passes and keyboard
+  shortcuts, and never writes an empty patch; new `tools/sign-check.html` for
+  the 18 redrawn SVGs; `tools/build_heldback_worklist.py` +
+  `tools/heldback-worklist.csv` for the 10 held-back records; runbook
+  `docs/27-content-review-runbook.md`.
+
 ## 2026-12-04 — Phase 2 school staff experience (content stays 0.27.0-pilot)
 - Added owner/instructor **Ishuri** entry: sidebar on desktop, Home card on
   mobile, visible only to active school staff.

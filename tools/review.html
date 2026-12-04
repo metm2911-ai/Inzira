@@ -8,20 +8,23 @@
   :root { --bg:#0f1420; --card:#171d2b; --line:#28303f; --text:#e8edf6; --muted:#93a0b5; --brand:#3b82f6; --ok:#34d399; --bad:#f87171; --warn:#fbbf24; }
   * { box-sizing: border-box; }
   body { margin:0; font:15px/1.5 system-ui, Segoe UI, sans-serif; background:var(--bg); color:var(--text); }
-  header { position:sticky; top:0; z-index:5; background:#121826ee; backdrop-filter:blur(8px); border-bottom:1px solid var(--line); padding:12px 18px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  header { position:sticky; top:0; z-index:5; background:#121826ee; backdrop-filter:blur(8px); border-bottom:1px solid var(--line); padding:10px 18px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
   header h1 { font-size:16px; margin:0 12px 0 0; }
-  .wrap { display:grid; grid-template-columns: 380px 1fr; gap:0; height:calc(100vh - 57px); }
+  header input, header select { width:auto; }
+  .wrap { display:grid; grid-template-columns: 380px 1fr; gap:0; height:calc(100vh - 92px); }
   .list { overflow:auto; border-right:1px solid var(--line); }
   .row { padding:10px 14px; border-bottom:1px solid var(--line); cursor:pointer; }
   .row:hover { background:#1b2233; }
   .row.active { background:#1f2a44; }
-  .row .t { font-size:13px; color:var(--muted); display:flex; gap:8px; align-items:center; }
+  .row .t { font-size:13px; color:var(--muted); display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
   .row .q { font-size:14px; margin-top:2px; }
   .pill { font-size:11px; padding:1px 7px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
   .pill.verified { color:var(--ok); border-color:#1c5b45; }
   .pill.edited { color:var(--brand); border-color:#1e3a6b; }
   .pill.bad_options, .pill.needs_key { color:var(--warn); border-color:#5b4a1c; }
   .pill.hidden { color:var(--bad); border-color:#5b2020; }
+  .pill.kdone { color:var(--ok); border-color:#1c5b45; }
+  .pill.kpend { color:var(--muted); border-color:var(--line); }
   .editor { overflow:auto; padding:20px 24px; }
   label { display:block; font-size:12px; color:var(--muted); margin:14px 0 4px; text-transform:uppercase; letter-spacing:.04em; }
   textarea, input, select { width:100%; background:#0c111b; color:var(--text); border:1px solid var(--line); border-radius:10px; padding:9px 11px; font:inherit; }
@@ -33,6 +36,7 @@
   button { background:var(--brand); color:#fff; border:0; border-radius:10px; padding:9px 15px; font:inherit; cursor:pointer; }
   button.ghost { background:#1c2333; color:var(--text); border:1px solid var(--line); }
   button.danger { background:#7f1d1d; }
+  button.on { background:#1c5b45; border-color:#1c5b45; color:#d1fae5; }
   .orig { font-size:12px; color:var(--muted); background:#0c111b; border:1px dashed var(--line); border-radius:10px; padding:10px; white-space:pre-wrap; }
   .note { font-size:13px; color:var(--muted); }
   .imgrow { display:flex; gap:14px; align-items:flex-start; }
@@ -42,27 +46,54 @@
   .imgrow .imgctl { flex:1; display:flex; flex-direction:column; gap:7px; }
   input[type=file] { padding:7px; background:#0c111b; }
   .banner { background:#3b2f12; border:1px solid #6b561c; color:#fde68a; padding:10px 14px; border-radius:10px; margin-bottom:8px; font-size:13px; }
+  .banner button { padding:5px 10px; font-size:13px; margin-left:8px; }
   .empty { padding:40px; color:var(--muted); }
   .goto { position:sticky; bottom:0; background:var(--bg); padding-top:10px; }
+  .prog { display:flex; gap:14px; align-items:center; font-size:12px; color:var(--muted); }
+  .bar { width:120px; height:8px; border-radius:999px; background:#1c2333; overflow:hidden; border:1px solid var(--line); }
+  .bar > i { display:block; height:100%; background:var(--ok); width:0; }
+  .help { display:none; width:100%; background:#0c111b; border:1px solid var(--line); border-radius:10px; padding:10px 14px; font-size:13px; color:var(--muted); }
+  .help.show { display:block; }
+  .help kbd { background:#1c2333; border:1px solid var(--line); border-radius:6px; padding:0 6px; font:inherit; }
 </style>
 </head>
 <body>
 <header>
   <h1>Inzira · Kugenzura ibibazo</h1>
-  <input id="search" placeholder="Shakisha ijambo mu kibazo…" style="max-width:280px">
-  <select id="filter" style="max-width:190px">
+  <input id="reviewer" placeholder="Izina ry'ugenzuzi (reviewer)" style="max-width:210px">
+  <input id="search" placeholder="Shakisha ijambo mu kibazo…" style="max-width:240px">
+  <select id="filter" style="max-width:220px">
     <option value="all">Byose (all)</option>
+    <option value="keypend">Urufunguzo rutaragenzurwa (key pending)</option>
+    <option value="wordpend">Amagambo ataragenzurwa (wording pending)</option>
     <option value="verified">Verified</option>
     <option value="edited">Byahinduwe (edited)</option>
     <option value="attention">Bikeneye kwitabwaho (attention)</option>
     <option value="hidden">Byahishwe (hidden)</option>
-    <option value="new">Nshya (new)</option>
   </select>
+  <button class="ghost" id="nextPend" title="Next pending (n)">Ibikurikira bitaragenzurwa</button>
   <span id="count" class="note"></span>
   <span style="flex:1"></span>
-  <button class="ghost" id="addNew">+ Kongeramo ikibazo</button>
+  <div class="prog">
+    <span>Urufunguzo</span><div class="bar"><i id="bKey"></i></div><span id="pKey">0%</span>
+    <span>Amagambo</span><div class="bar"><i id="bWord"></i></div><span id="pWord">0%</span>
+  </div>
+  <button class="ghost" id="addNew">+ Kongeramo</button>
+  <button class="ghost" id="help">? (help)</button>
+  <button class="ghost" id="csv">Rapor (CSV)</button>
   <button id="export">Pakurura overrides.json</button>
+  <button class="ghost danger" id="discard" title="Sukuma akazi ka hafi">Sukuma local</button>
 </header>
+
+<div class="help" id="helpBar">
+  <b>Shortcuts</b> · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> bika &amp; komeza ·
+  <kbd>j</kbd>/<kbd>k</kbd> cyangwa <kbd>↓</kbd>/<kbd>↑</kbd> gukurikira/gu subira ·
+  <kbd>n</kbd> ibitaragenzurwa ·
+  <kbd>1</kbd>–<kbd>6</kbd> hitamo igisubizo ·
+  <kbd>h</kbd> kuraho · <kbd>u</kbd> garura ·
+  <kbd>/</kbd> shakisha · <kbd>Esc</kbd> siba focus.
+  <span class="note">Akazi kawe kabitswa mu mushinjagira (browser) ako kanya.</span>
+</div>
 
 <div class="wrap">
   <div class="list" id="list"></div>
@@ -71,14 +102,20 @@
 
 <script>
 const LETTERS = ["a","b","c","d","e","f"];
+const LS_KEY = "inzira.review.v1";
 let records = [];          // parsed bank
 let overrides = { patch:{}, hide:[], add:[] };
+let review = {};           // id -> { key:bool, wording:bool, note:string, by, at }
+let reviewer = "";
 let selectedId = null;
 let adding = false;
 let pendingImage = undefined;   // undefined = untouched, "" = removed, dataURL = new upload
 let newImage = undefined;       // upload for a brand-new question
 
 const $ = (s) => document.querySelector(s);
+
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c])); }
+function normalOverrides(o) { o = o || {}; return { patch:o.patch||{}, hide:o.hide||[], add:o.add||[] }; }
 
 function statusOf(r) {
   if (overrides.hide.includes(r.id)) return "hidden";
@@ -99,6 +136,10 @@ function currentOf(r) {
   };
 }
 
+function keyDone(id) { return !!(review[id] && review[id].key); }
+function wordDone(id) { return !!(review[id] && review[id].wording); }
+function fullyDone(id) { return keyDone(id) && wordDone(id); }
+
 function attention(r) {
   const s = statusOf(r);
   return s === "attention" || s === "hidden" || s === "needs_key" || s === "bad_options" || s === "duplicate" || s === "needs_image";
@@ -111,6 +152,8 @@ function visibleRecords() {
     if (q && !(r.question + " " + (overrides.patch[r.id]?.question || "")).toLowerCase().includes(q)) return false;
     const s = statusOf(r);
     if (f === "all") return true;
+    if (f === "keypend") return !keyDone(r.id);
+    if (f === "wordpend") return !wordDone(r.id);
     if (f === "verified") return s === "verified" || s === "edited";
     if (f === "edited") return s === "edited";
     if (f === "attention") return attention(r);
@@ -126,12 +169,66 @@ function renderList() {
   list.innerHTML = items.map(r => {
     const s = statusOf(r);
     const cur = currentOf(r);
+    const kp = r.status === "verified" || overrides.patch[r.id];
+    const kPill = keyDone(r.id)
+      ? `<span class="pill kdone" title="urufunguzo rwemejwe">K✓</span>`
+      : (kp ? `<span class="pill kpend" title="urufunguzo rutaragenzurwa">K—</span>` : "");
+    const wPill = wordDone(r.id) ? `<span class="pill kdone" title="amagambo yemejwe">W✓</span>` : "";
     return `<div class="row ${r.id === selectedId ? "active" : ""}" data-id="${r.id}">
-      <div class="t"><span class="pill ${s}">${s}</span><span>#${r.source_number}</span><span>${r.id}</span></div>
+      <div class="t"><span class="pill ${s}">${s}</span><span>#${r.source_number}</span><span>${r.id}</span>${kPill}${wPill}</div>
       <div class="q">${esc(cur.question.slice(0, 90))}</div>
     </div>`;
   }).join("") || `<div class="empty">Nta kibazo kibonetse.</div>`;
   list.querySelectorAll(".row").forEach(el => el.onclick = () => { adding = false; selectedId = el.dataset.id; pendingImage = undefined; renderList(); renderEditor(); });
+}
+
+function renderProgress() {
+  const total = records.length || 1;
+  let k = 0, w = 0;
+  records.forEach(r => { if (keyDone(r.id)) k++; if (wordDone(r.id)) w++; });
+  const kp = Math.round(k / total * 100), wp = Math.round(w / total * 100);
+  $("#bKey").style.width = kp + "%";
+  $("#bWord").style.width = wp + "%";
+  $("#pKey").textContent = kp + "% (" + k + ")";
+  $("#pWord").textContent = wp + "% (" + w + ")";
+}
+
+function reviewRow(r) {
+  const rv = review[r.id] || {};
+  return `
+    <label>Kwemezwa (review pass)</label>
+    <div class="btns" style="margin-top:6px">
+      <button class="ghost ${rv.key ? "on" : ""}" id="mk_key" type="button">Urufunguzo rwemejwe</button>
+      <button class="ghost ${rv.wording ? "on" : ""}" id="mk_word" type="button">Amagambo yemejwe</button>
+    </div>
+    <label>Icyitonderwa cy'ugenzuzi (review note)</label>
+    <input id="rv_note" value="${esc(rv.note || "")}" placeholder="urugero: guhindura amagambo, cyangwa ikibazo gikwiye kubanza kwemezwa">
+    ${rv.by ? `<div class="note" style="margin-top:6px">Byagenzuwe na ${esc(rv.by)} ${rv.at ? "· " + esc(String(rv.at).slice(0,10)) : ""}</div>` : ""}`;
+}
+
+function wireReview(r) {
+  $("#mk_key").onclick = () => toggleReview(r.id, "key");
+  $("#mk_word").onclick = () => toggleReview(r.id, "wording");
+  $("#rv_note").onchange = () => { setReviewField(r.id, "note", $("#rv_note").value.trim()); };
+}
+
+function toggleReview(id, field) {
+  const rv = review[id] || {};
+  rv[field] = !rv[field];
+  rv.by = reviewer || "anon";
+  rv.at = new Date().toISOString();
+  review[id] = rv;
+  autosave();
+  renderList(); renderProgress(); renderEditor();
+}
+
+function setReviewField(id, field, value) {
+  const rv = review[id] || {};
+  rv[field] = value;
+  rv.by = reviewer || "anon";
+  rv.at = new Date().toISOString();
+  review[id] = rv;
+  autosave();
 }
 
 function renderEditor() {
@@ -146,7 +243,8 @@ function renderEditor() {
   $("#editor").innerHTML = `
     ${s === "needs_key" ? `<div class="banner">Iki kibazo nta gisubizo cyanditse mu nkomoko. Hitamo igisubizo cy'ukuri ukande "Bika".</div>` : ""}
     ${s === "bad_options" ? `<div class="banner">Amahitamo y'iki kibazo ntabwo yumvikana (ashobora kuba ari amashusho). Andika amahitamo uko bikwiye.</div>` : ""}
-    <div class="t" style="color:var(--muted);font-size:12px">#${r.source_number} · ${r.id} · ${r.page ? "p." + r.page : ""}</div>
+    ${s === "duplicate" ? `<div class="banner">Iki kibazo cyongeye (duplicate of #${r.duplicate_of ?? "?"}). Kuraho cyangwa uhindure.</div>` : ""}
+    <div class="t" style="color:var(--muted);font-size:12px">#${r.source_number} · ${r.id} · ${r.page ? "p." + r.page : ""} · ${r.topic || "auto"}</div>
 
     <label>Ikibazo (question)</label>
     <textarea id="f_q" rows="3">${esc(cur.question)}</textarea>
@@ -179,11 +277,14 @@ function renderEditor() {
     <label>Ibisobanuro (explanation, optional)</label>
     <textarea id="f_exp" rows="2">${esc(cur.explanation)}</textarea>
 
+    ${reviewRow(r)}
+
     <label>Nkomoko / original</label>
     <div class="orig">${esc(orig)}</div>
 
     <div class="btns goto">
       <button id="save">Bika (save)</button>
+      <button class="ghost" id="nextPend2">Bika &amp; komeza ibitaragenzurwa</button>
       <button class="ghost" id="reset">Subiza ku nkomoko (reset)</button>
       ${s === "hidden"
         ? `<button class="ghost" id="unhide">Garuka (unhide)</button>`
@@ -191,9 +292,10 @@ function renderEditor() {
     </div>`;
 
   $("#save").onclick = () => saveCurrent(r);
-  $("#reset").onclick = () => { delete overrides.patch[r.id]; pendingImage = undefined; renderList(); renderEditor(); };
-  if ($("#hide")) $("#hide").onclick = () => { if (!overrides.hide.includes(r.id)) overrides.hide.push(r.id); delete overrides.patch[r.id]; renderList(); renderEditor(); };
-  if ($("#unhide")) $("#unhide").onclick = () => { overrides.hide = overrides.hide.filter(x => x !== r.id); renderList(); renderEditor(); };
+  $("#nextPend2").onclick = () => { saveCurrent(r); gotoNextPending(); };
+  $("#reset").onclick = () => { delete overrides.patch[r.id]; pendingImage = undefined; autosave(); renderList(); renderEditor(); };
+  if ($("#hide")) $("#hide").onclick = () => { if (!overrides.hide.includes(r.id)) overrides.hide.push(r.id); delete overrides.patch[r.id]; autosave(); renderList(); renderEditor(); };
+  if ($("#unhide")) $("#unhide").onclick = () => { overrides.hide = overrides.hide.filter(x => x !== r.id); autosave(); renderList(); renderEditor(); };
   $("#f_file").onchange = (e) => readImage(e.target.files[0], (dataUrl) => {
     pendingImage = dataUrl;
     $("#f_img").value = "";
@@ -204,6 +306,7 @@ function renderEditor() {
     $("#f_img").value = "";
     $("#f_thumb").innerHTML = `<span>nta foto</span>`;
   };
+  wireReview(r);
 }
 
 function saveCurrent(r) {
@@ -236,8 +339,14 @@ function saveCurrent(r) {
     patch.image = effPath;
   }
 
-  overrides.patch[r.id] = patch;
+  if (existing._note) patch._note = existing._note;
+
+  // Never store an empty patch: it would promote an unusable record with its
+  // original (broken) options. A no-change review is recorded in `review`.
+  if (Object.keys(patch).length) overrides.patch[r.id] = patch;
+  else delete overrides.patch[r.id];
   overrides.hide = overrides.hide.filter(x => x !== r.id);
+  autosave();
   renderList();
   flash("Byabitswe. / Saved.");
 }
@@ -285,7 +394,7 @@ function renderEditorNew() {
     if ($("#n_exp").value.trim()) entry.explanation = $("#n_exp").value.trim();
     overrides.add.push(entry);
     newImage = undefined;
-    adding = false; renderEditor(); flash("Byongewe. / Added.");
+    adding = false; autosave(); renderEditor(); renderProgress(); flash("Byongewe. / Added.");
   };
 }
 
@@ -299,29 +408,156 @@ function flash(msg, bad) {
   $("#editor").prepend(el);
 }
 
-function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c])); }
+/* ------------------------------------------------------------ navigation */
+function move(delta) {
+  const items = visibleRecords();
+  if (!items.length) return;
+  let i = items.findIndex(r => r.id === selectedId);
+  i = i < 0 ? (delta > 0 ? 0 : items.length - 1) : (i + delta + items.length) % items.length;
+  select(items[i].id, true);
+}
+
+function gotoNextPending() {
+  const all = records;
+  if (!all.length) return;
+  let start = all.findIndex(r => r.id === selectedId);
+  for (let step = 1; step <= all.length; step++) {
+    const r = all[(Math.max(start, -1) + step) % all.length];
+    if (!fullyDone(r.id)) return select(r.id, true);
+  }
+}
+
+function select(id, scroll) {
+  adding = false; selectedId = id; pendingImage = undefined;
+  renderList(); renderEditor();
+  if (scroll) { const el = $(`.row[data-id="${id}"]`); if (el) el.scrollIntoView({ block: "center" }); }
+}
+
+/* ------------------------------------------------------------ persistence */
+function snapshot() {
+  return { overrides, review, reviewer, selectedId, savedAt: Date.now() };
+}
+
+function autosave() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(snapshot())); } catch (e) { /* storage full/blocked */ }
+}
+
+function readLocal() {
+  try { const s = localStorage.getItem(LS_KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; }
+}
+
+function hasWork(local) {
+  if (!local) return false;
+  const o = normalOverrides(local.overrides);
+  return Object.keys(o.patch).length || o.hide.length || o.add.length || Object.keys(local.review || {}).length;
+}
+
+function restoreBanner(local, fileOv) {
+  const o = normalOverrides(local.overrides);
+  const n = Object.keys(o.patch).length + o.hide.length + o.add.length;
+  const rn = Object.keys(local.review || {}).length;
+  const el = document.createElement("div");
+  el.className = "banner";
+  el.style.margin = "0";
+  el.style.flexBasis = "100%";
+  el.innerHTML = `Akazi ka hafi kabitswe (${n} amahinduka, ${rn} byagenzuwe). ` +
+    `<button class="ghost" id="useFile" type="button">Simbuza dosiye (reload file)</button>` +
+    `<button class="ghost" id="keepLocal" type="button">Komeza aya (keep local)</button>`;
+  el.querySelector("#useFile").onclick = () => {
+    overrides = normalOverrides(fileOv);
+    review = (fileOv.review && fileOv.review.items) || {};
+    reviewer = (fileOv.review && fileOv.review.reviewer) || reviewer;
+    $("#reviewer").value = reviewer;
+    autosave(); el.remove(); renderList(); renderEditor(); renderProgress();
+  };
+  el.querySelector("#keepLocal").onclick = () => el.remove();
+  document.querySelector("header").appendChild(el);
+}
 
 async function load() {
   const res = await fetch("../data/questions.rw.json");
   records = await res.json();
+  let fileOv = { patch:{}, hide:[], add:[] };
   try {
     const o = await fetch("../data/overrides.json");
-    if (o.ok) overrides = await o.json();
+    if (o.ok) fileOv = await o.json();
   } catch (e) { /* no overrides yet */ }
-  overrides.patch ||= {}; overrides.hide ||= []; overrides.add ||= [];
-  renderList();
+
+  const local = readLocal();
+  if (hasWork(local)) {
+    overrides = normalOverrides(local.overrides);
+    review = local.review || {};
+    reviewer = local.reviewer || "";
+    restoreBanner(local, fileOv);
+  } else {
+    overrides = normalOverrides(fileOv);
+    review = (fileOv.review && fileOv.review.items) || {};
+    reviewer = (fileOv.review && fileOv.review.reviewer) || "";
+  }
+  $("#reviewer").value = reviewer;
+  renderList(); renderEditor(); renderProgress();
 }
 
+/* ------------------------------------------------------------ wire up */
 $("#search").oninput = renderList;
 $("#filter").onchange = renderList;
+$("#reviewer").oninput = () => { reviewer = $("#reviewer").value.trim(); autosave(); };
 $("#addNew").onclick = () => { adding = true; selectedId = null; newImage = undefined; renderEditor(); };
+$("#nextPend").onclick = () => gotoNextPending();
+$("#help").onclick = () => $("#helpBar").classList.toggle("show");
+$("#discard").onclick = () => {
+  if (!confirm("Sukuma akazi ka hafi? Ibiri muri dosiye bizagaruka gusa nyuma yo kongera gutangira.")) return;
+  localStorage.removeItem(LS_KEY);
+  location.reload();
+};
 $("#export").onclick = () => {
-  const blob = new Blob([JSON.stringify(overrides, null, 2)], { type: "application/json" });
+  const out = { patch: overrides.patch, hide: overrides.hide, add: overrides.add,
+    review: { reviewer, updatedAt: new Date().toISOString(), items: review } };
+  const blob = new Blob([JSON.stringify(out, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "overrides.json";
   a.click();
 };
+$("#csv").onclick = () => {
+  const head = ["id","source","status","page","key_done","wording_done","reviewer","reviewed_at","note","question"];
+  const rows = records.map(r => {
+    const rv = review[r.id] || {};
+    return [r.id, r.source_number, statusOf(r), r.page || "", rv.key ? "1" : "0", rv.wording ? "1" : "0",
+      rv.by || "", rv.at ? String(rv.at).slice(0,10) : "", (rv.note || "").replace(/[\r\n]+/g, " "),
+      currentOf(r).question.replace(/"/g, "'")].map(c => `"${String(c)}"`).join(",");
+  });
+  const blob = new Blob([head.join(",") + "\n" + rows.join("\n")], { type: "text/csv" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "review-progress.csv";
+  a.click();
+};
+
+document.addEventListener("keydown", (e) => {
+  const tag = (e.target.tagName || "").toLowerCase();
+  const typing = tag === "input" || tag === "textarea" || tag === "select";
+  if (e.key === "Escape") { if (e.target.blur) e.target.blur(); return; }
+  if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+    e.preventDefault();
+    const r = records.find(x => x.id === selectedId);
+    if (r) { saveCurrent(r); gotoNextPending(); }
+    return;
+  }
+  if (typing || adding) return;
+  if (e.key === "/") { e.preventDefault(); $("#search").focus(); return; }
+  if (e.key === "j" || e.key === "ArrowDown") { e.preventDefault(); move(1); return; }
+  if (e.key === "k" || e.key === "ArrowUp") { e.preventDefault(); move(-1); return; }
+  if (e.key === "n") { e.preventDefault(); gotoNextPending(); return; }
+  if (e.key === "h") { const b = $("#hide"); if (b) b.click(); return; }
+  if (e.key === "u") { const b = $("#unhide"); if (b) b.click(); return; }
+  if (e.key === "?") { $("#helpBar").classList.toggle("show"); return; }
+  if (/^[1-6]$/.test(e.key)) {
+    const L = LETTERS[Number(e.key) - 1];
+    const el = document.querySelector(`input[name=ans][value="${L}"]`);
+    if (el) { el.checked = true; }
+  }
+});
 
 load();
 </script>

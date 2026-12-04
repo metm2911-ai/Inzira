@@ -11,6 +11,8 @@ tools/link-review.csv
 tools/auto-report.json
 tools/auto-report.md
 tools/README.md
+tools/sign-check.html
+tools/heldback-worklist.csv
 supabase/
 
 # Source content and documents - not needed at runtime (data/bank.js is the bundle)
