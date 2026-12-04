@@ -95,6 +95,12 @@
       paywallBank: "Konti y'ubuntu ibona ibibazo 10 n'amasomo 2. Bona byose kugira ubone ibibazo 394.",
       notSignedIn: "Ntiwinjiye", wrongCreds: "Imeyili/telefone cyangwa ijambo ry'ibanga sibyo.",
       acctExists: "Iyi konti isanzweho.", weakPassword: "Ijambo ry'ibanga rigomba nibura inyuguti 6.",
+      forgotPassword: "Wibagiwe ijambo ry'ibanga?",
+      resetSent: "Ifatabuguzi ryo guhindura ijambo ry'ibanga ryoherejwe mu imeyili.",
+      resetNeedEmail: "Andika imeyili yawe mbere.",
+      recoverTitle: "Hindura ijambo ry'ibanga", recoverSub: "Andika ijambo ry'ibanga rishya.",
+      newPassword: "Ijambo ry'ibanga rishya", recoverSave: "Bika", recoverCancel: "Reka",
+      recoverDone: "Ijambo ry'ibanga ryahinduwe.",
       needIdentity: "Shyiramo imeyili cyangwa telefone.", checkEmail: "Reba imeyili yawe wemeze konti.",
       unlock: "Fungura", unlocked: "Byafunguwe", schoolWelcome: "Wafunguriwe n'ishuri", reset: "Siba amakuru yose",
       resetConfirm: "Siba amanota n'amakuru yose? Ntibishobora gusubizwa.",
@@ -243,6 +249,12 @@
       adminStatusPilot: "Pilot", adminStatusActive: "Bikora", adminStatusSuspended: "Byahagaritswe", adminStatusExpired: "Byarangiye",
       adminExportSchools: "Kurura amashuri (CSV)", adminExportSchoolPayments: "Kurura ubwishyu bw'ishuri (CSV)",
       adminExportSchoolReviews: "Kurura ibitekerezo (CSV)",
+      adminInsights: "Ibipimo (insights)",
+      adminInsEvents: "Ibyabaye", adminInsUsers: "Abakoresha", adminInsPaid: "Bishyuwe", adminInsPassed: "Batsinze",
+      adminInsFunnel: "Urugendo rw'umukoresha", adminInsWindow: "Iminsi",
+      adminInSignup: "Kwiyandikisha", adminInLesson: "Isomo", adminInMock: "Ikizamini", adminInPass: "Gutsinda", adminInPay: "Kwishyura",
+      adminInsDaily: "Buri munsi", adminInsByEvent: "Ibyabaye byinshi", adminInsNoData: "Nta makuru",
+      adminInsPrivacy: "Ibi bipimo ntibifata amazina, telefone cyangwa imeyili; ni ibarura ry'ibikorwa gusa.",
       schoolTitle: "Ishuri ryanjye", schoolAttributed: "Abiga bahujwe n'ishuri",
       schoolActive7: "Bakora mu minsi 7", schoolUnverifiedShort: "Ntibigenzuwe",
       schoolUnverifiedNotice: "Iyi mibare ishingiye kuri kode y'ishuri n'amakuru yanditswe n'umwiga; ntabwo ari abanyamuryango bagenzuwe kandi ntigaragaza umwiga ku giti cye.",
@@ -350,6 +362,12 @@
       paywallBank: "A free account sees 10 questions and 2 lessons. Unlock full to get all 394.",
       notSignedIn: "Not signed in", wrongCreds: "Wrong email/phone or password.",
       acctExists: "That account already exists.", weakPassword: "Password must be at least 6 characters.",
+      forgotPassword: "Forgot your password?",
+      resetSent: "A reset link has been sent to your email.",
+      resetNeedEmail: "Enter your email first.",
+      recoverTitle: "Set a new password", recoverSub: "Choose a new password for your account.",
+      newPassword: "New password", recoverSave: "Save", recoverCancel: "Cancel",
+      recoverDone: "Password updated.",
       needIdentity: "Add an email or a phone number.", checkEmail: "Check your email to confirm the account.",
       unlock: "Unlock", unlocked: "Unlocked", schoolWelcome: "Unlocked by your school", reset: "Erase all data",
       resetConfirm: "Erase all scores and data? This cannot be undone.",
@@ -498,6 +516,12 @@
       adminStatusPilot: "Pilot", adminStatusActive: "Active", adminStatusSuspended: "Suspended", adminStatusExpired: "Expired",
       adminExportSchools: "Export schools (CSV)", adminExportSchoolPayments: "Export school payments (CSV)",
       adminExportSchoolReviews: "Export reviews (CSV)",
+      adminInsights: "Insights",
+      adminInsEvents: "Events", adminInsUsers: "Users", adminInsPaid: "Paid", adminInsPassed: "Passed",
+      adminInsFunnel: "Activation funnel", adminInsWindow: "Days",
+      adminInSignup: "Signed up", adminInLesson: "Opened a lesson", adminInMock: "Took a mock", adminInPass: "Passed a mock", adminInPay: "Started payment",
+      adminInsDaily: "Daily activity", adminInsByEvent: "Top events", adminInsNoData: "No data yet",
+      adminInsPrivacy: "These metrics contain no names, phones or emails; they are event counts only.",
       schoolTitle: "My school", schoolAttributed: "Learners attributed to the school",
       schoolActive7: "Active in the last 7 days", schoolUnverifiedShort: "Unverified",
       schoolUnverifiedNotice: "These counts come from the school code and learner-synced data. They are unverified, not verified memberships, and never identify an individual learner.",
@@ -605,6 +629,12 @@
       paywallBank: "Un compte gratuit voit 10 questions et 2 leçons. Débloquez le complet pour les 394.",
       notSignedIn: "Non connecté", wrongCreds: "E-mail/téléphone ou mot de passe incorrect.",
       acctExists: "Ce compte existe déjà.", weakPassword: "Le mot de passe doit faire au moins 6 caractères.",
+      forgotPassword: "Mot de passe oublié ?",
+      resetSent: "Un lien de réinitialisation a été envoyé à votre e-mail.",
+      resetNeedEmail: "Saisissez d'abord votre e-mail.",
+      recoverTitle: "Définir un nouveau mot de passe", recoverSub: "Choisissez un nouveau mot de passe.",
+      newPassword: "Nouveau mot de passe", recoverSave: "Enregistrer", recoverCancel: "Annuler",
+      recoverDone: "Mot de passe mis à jour.",
       needIdentity: "Ajoutez un e-mail ou un téléphone.", checkEmail: "Vérifiez votre e-mail pour confirmer le compte.",
       unlock: "Débloquer", unlocked: "Débloqué", schoolWelcome: "Débloqué par votre école", reset: "Effacer toutes les données",
       resetConfirm: "Effacer tous les scores et données ? Action irréversible.",
@@ -752,6 +782,12 @@
       adminStatusPilot: "Pilote", adminStatusActive: "Actif", adminStatusSuspended: "Suspendu", adminStatusExpired: "Expiré",
       adminExportSchools: "Exporter les écoles (CSV)", adminExportSchoolPayments: "Exporter les paiements d'école (CSV)",
       adminExportSchoolReviews: "Exporter les avis (CSV)",
+      adminInsights: "Analytique",
+      adminInsEvents: "Événements", adminInsUsers: "Utilisateurs", adminInsPaid: "Payants", adminInsPassed: "Réussites",
+      adminInsFunnel: "Tunnel d'activation", adminInsWindow: "Jours",
+      adminInSignup: "Inscription", adminInLesson: "Leçon ouverte", adminInMock: "Examen blanc", adminInPass: "Réussi", adminInPay: "Paiement commencé",
+      adminInsDaily: "Activité quotidienne", adminInsByEvent: "Événements principaux", adminInsNoData: "Pas encore de données",
+      adminInsPrivacy: "Ces métriques ne contiennent aucun nom, téléphone ou e-mail ; ce sont des comptages d'événements.",
       schoolTitle: "Mon école", schoolAttributed: "Apprenants rattachés à l'école",
       schoolActive7: "Actifs ces 7 derniers jours", schoolUnverifiedShort: "Non vérifié",
       schoolUnverifiedNotice: "Ces chiffres viennent du code école et des données synchronisées par l'apprenant. Ils ne sont pas des adhésions vérifiées et n'identifient jamais un apprenant.",
@@ -1501,6 +1537,9 @@
   const FREE_LESSONS = 2;    // lessons readable for free
   const FREE_SIGNS = 10;     // teaching cards visible for free
 
+  function metric(name, props) {
+    try { if (window.INZIRA_METRICS) window.INZIRA_METRICS.track(name, props); } catch (e) { /* best effort */ }
+  }
   function authUser() {
     return window.INZIRA_AUTH && window.INZIRA_AUTH.current();
   }
@@ -1626,6 +1665,8 @@
   let adminCacheKeys = null;
   let adminStorage = null;
   let adminLastLoaded = null;
+  let adminInsightsData = null;
+  let adminInsightsLoading = false;
   let adminSchools = null;
   let adminSchoolsError = false;
   let adminSchoolsLoading = false;
@@ -2014,6 +2055,7 @@
       mock: n,
       filter: null
     };
+    metric("mock_start", { mock: n });
     current = "exam";
     document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
     render();
@@ -2163,6 +2205,7 @@
       correctIndex: q.options.findIndex((o) => o.correct),
       options: q.options
     }));
+    metric("mock_finish", { mock: record.mock || "drill", score: record.score, total: record.total, pass: record.pass });
     // Server-recorded result for school "verified" indicators. Fire and forget:
     // the learner's own device flow must not block on the network.
     if (cloudReady() && window.INZIRA_SYNC && window.INZIRA_SYNC.recordMockResult) {
@@ -2400,6 +2443,7 @@
     if (!state.lessons) state.lessons = {};
     state.lessons[id] = Date.now();
     save();
+    metric("lesson_open", { lesson: id });
     current = "lesson";
     render();
     window.scrollTo({ top: 0 });
@@ -2508,6 +2552,7 @@
       answered: false,
       correctCount: 0
     };
+    metric("drill_start", { topic });
     current = "practice";
     render();
     window.scrollTo({ top: 0 });
@@ -2836,6 +2881,7 @@
   function renderAuth() {
     const u = authUser();
     if (u) return renderProfile();
+    if (window.INZIRA_AUTH && window.INZIRA_AUTH.recoveryPending && window.INZIRA_AUTH.recoveryPending()) return renderRecovery();
 
     const isRegister = authTab === "register";
     view.innerHTML = `
@@ -2858,12 +2904,54 @@
           <div class="tiny muted" style="margin-bottom:10px">${esc(t("email"))} / ${esc(t("phone"))}</div>`}
         <div class="field-col"><label>${esc(t("password"))}</label><input id="a_pass" type="password" autocomplete="${isRegister ? "new-password" : "current-password"}"></div>
         <button class="btn btn-primary" data-act="auth-submit" style="margin-top:6px">${esc(isRegister ? t("register") : t("signIn"))}</button>
+        ${!isRegister && authMode() === "cloud" ? `<button class="link" data-act="auth-forgot" style="margin-top:10px">${esc(t("forgotPassword"))}</button>` : ""}
         <div class="tiny muted" style="margin-top:10px">${esc(authMode() === "cloud" ? "Cloud accounts (Supabase)" : "Local accounts (this device only)")}</div>
       </div>`;
 
     document.querySelectorAll("[data-atab]").forEach((b) => {
       b.onclick = () => { authTab = b.dataset.atab; renderAuth(); };
     });
+  }
+
+  function renderRecovery() {
+    view.innerHTML = `
+      <div class="screen-head">
+        <h1>${esc(t("recoverTitle"))}</h1>
+        <p>${esc(t("recoverSub"))}</p>
+      </div>
+      <div class="card">
+        <div class="field-col"><label>${esc(t("newPassword"))}</label><input id="r_pass" type="password" autocomplete="new-password"></div>
+        <button class="btn btn-primary" data-act="recover-save" style="margin-top:6px">${esc(t("recoverSave"))}</button>
+        <button class="link" data-act="recover-cancel" style="margin-top:10px">${esc(t("recoverCancel"))}</button>
+      </div>`;
+  }
+
+  async function requestReset() {
+    const A = window.INZIRA_AUTH;
+    if (!A || !A.requestPasswordReset) { toast(t("notSignedIn")); return; }
+    const email = ($("#a_email") && $("#a_email").value || "").trim();
+    if (!email) { toast(t("resetNeedEmail")); return; }
+    const res = await A.requestPasswordReset(email);
+    toast(res.ok ? t("resetSent") : t("payErr"));
+  }
+
+  async function saveRecoveredPassword() {
+    const A = window.INZIRA_AUTH;
+    if (!A || !A.updatePassword) return;
+    const pass = ($("#r_pass") && $("#r_pass").value) || "";
+    const res = await A.updatePassword(pass);
+    if (!res.ok) { toast(res.error === "weak_password" ? t("weakPassword") : t("payErr")); return; }
+    toast(t("recoverDone"));
+    current = "account";
+    render();
+    updateAccountBtn();
+    pullSync();
+  }
+
+  function cancelRecovery() {
+    if (window.INZIRA_AUTH) window.INZIRA_AUTH.signOut();
+    current = "account";
+    render();
   }
 
   function renderProfile() {
@@ -2915,6 +3003,7 @@
       toast(t(map[res.error] || "wrongCreds"));
       return;
     }
+    metric(authTab === "register" ? "signup" : "login", { method: email ? "email" : "phone" });
     if (res.pending) { toast(t("checkEmail")); return; }
     toast(t("profileSaved"));
     current = "account";
@@ -3127,6 +3216,8 @@
     adminSchoolLoading = false;
     adminSchoolBusy = false;
     adminSchoolNew = false;
+    adminInsightsData = null;
+    adminInsightsLoading = false;
   }
 
   async function loadAdmin(force) {
@@ -3382,6 +3473,7 @@
         plan: chosen.id, amount,
         ref: state.payRef || newRef(), txn, phone
       });
+      metric("pay_submit", { plan: chosen.id, amount });
       state.payRef = null;
       state.payPlan = null;
       save();
@@ -3586,6 +3678,7 @@
     const schoolPending = (adminSchools || []).reduce((n, s) => n + (Number(s.pendingPayments) || 0), 0);
     const tabs = [
       ["overview", "adminOverview", "layers", 0],
+      ["insights", "adminInsights", "bar-chart-3", 0],
       ["payments", "adminPayments", "credit-card", stats.pending.length],
       ["learners", "adminLearners", "user", 0],
       ["schools", "adminSchools", "map", schoolPending],
@@ -4593,6 +4686,7 @@
     schoolLoading = true;
     try {
       await window.INZIRA_SYNC.schoolJoin(code);
+      metric("school_join", {});
       await refreshSchoolContext();
       toast(t("schoolJoinSent"));
     } catch (e) { toast(t("schoolJoinErr")); }
@@ -4610,7 +4704,7 @@
   async function schoolSetConsent(grant) {
     if (schoolLoading) return;
     schoolLoading = true;
-    try { await window.INZIRA_SYNC.schoolSetConsent(grant); await refreshSchoolContext(); toast(grant ? t("schoolConsentOn") : t("schoolConsentOff")); }
+    try { await window.INZIRA_SYNC.schoolSetConsent(grant); metric("school_consent", { grant: !!grant }); await refreshSchoolContext(); toast(grant ? t("schoolConsentOn") : t("schoolConsentOff")); }
     catch (e) { toast(t("payErr")); }
     schoolLoading = false;
     if (current === "school") render();
@@ -4641,6 +4735,52 @@
     if (current === "school") render();
   }
 
+  async function loadAdminInsights() {
+    if (!cloudReady()) return;
+    adminInsightsLoading = true;
+    try { adminInsightsData = await window.INZIRA_SYNC.adminInsights(14); }
+    catch (e) { adminInsightsData = {}; }
+    adminInsightsLoading = false;
+  }
+  function renderAdminInsights() {
+    const d = adminInsightsData;
+    if (d === null) return adminLoadingCard();
+    const f = d.funnel || {};
+    const base = Math.max(1, Number(f.signup) || 0);
+    const maxDaily = Math.max(1, ...((d.daily || []).map((x) => Number(x.events) || 0)));
+    const funnelRows = [
+      ["adminInSignup", f.signup], ["adminInLesson", f.lesson], ["adminInMock", f.mock],
+      ["adminInPass", f.pass], ["adminInPay", f.pay]
+    ].map(([k, v]) => `<div class="admin-kv-row"><span>${esc(t(k))}</span><b>${Number(v) || 0}</b><span class="ins-bar"><i style="width:${Math.round((Number(v) || 0) / base * 100)}%"></i></span></div>`).join("");
+    const dailyRows = (d.daily || []).length
+      ? d.daily.map((x) => `<div class="admin-kv-row"><span>${esc(x.d)}</span><b>${Number(x.events) || 0}</b><span class="ins-bar"><i style="width:${Math.round((Number(x.events) || 0) / maxDaily * 100)}%"></i></span></div>`).join("")
+      : adminEmptyState("bar-chart-3", t("adminInsNoData"));
+    const eventRows = (d.by_event || []).length
+      ? d.by_event.map((x) => `<div class="admin-kv-row"><span>${esc(x.name)}</span><b>${Number(x.n) || 0}</b></div>`).join("")
+      : adminEmptyState("bar-chart-3", t("adminInsNoData"));
+    return `<div class="admin-stack">
+      <div class="admin-kpis">
+        ${kpiCard("bar-chart-3", Number(d.events) || 0, t("adminInsEvents"), null, "brand")}
+        ${kpiCard("user", Number(d.users) || 0, t("adminInsUsers"), null, "")}
+        ${kpiCard("credit-card", Number(d.paid) || 0, t("adminInsPaid"), null, "accent")}
+        ${kpiCard("trophy", Number(f.pass) || 0, t("adminInsPassed"), null, "")}
+      </div>
+      <div class="admin-block">
+        <div class="admin-block-head"><h2>${esc(t("adminInsFunnel"))}</h2><span class="tiny muted">${esc(t("adminInsWindow"))}: ${Number(d.days) || 14}</span></div>
+        ${funnelRows}
+      </div>
+      <div class="admin-block">
+        <div class="admin-block-head"><h2>${esc(t("adminInsDaily"))}</h2></div>
+        ${dailyRows}
+      </div>
+      <div class="admin-block">
+        <div class="admin-block-head"><h2>${esc(t("adminInsByEvent"))}</h2></div>
+        ${eventRows}
+      </div>
+      <div class="admin-note"><div>${esc(t("adminInsPrivacy"))}</div></div>
+    </div>`;
+  }
+
   function renderAdmin() {
     if (!isAdmin()) {
       view.innerHTML = `<div class="stack">
@@ -4649,7 +4789,7 @@
       </div>`;
       return;
     }
-    if (!["overview", "payments", "learners", "schools", "content", "system"].includes(adminTab)) adminTab = "overview";
+    if (!["overview", "insights", "payments", "learners", "schools", "content", "system"].includes(adminTab)) adminTab = "overview";
     const stats = adminStats();
     // Never re-render from a load already in flight: the original load's
     // .then will re-render. Without these guards a slow admin request can
@@ -4663,8 +4803,12 @@
     if (cloudReady() && adminTab === "schools" && adminSchoolId && adminSchool === null && !adminSchoolError && !adminSchoolLoading) {
       loadAdminSchool(adminSchoolId).then(() => { if (current === "admin") renderAdmin(); });
     }
+    if (cloudReady() && adminTab === "insights" && adminInsightsData === null && !adminInsightsLoading) {
+      loadAdminInsights().then(() => { if (current === "admin" && adminTab === "insights") renderAdmin(); });
+    }
     let body;
-    if (adminTab === "payments") body = renderAdminPayments();
+    if (adminTab === "insights") body = renderAdminInsights();
+    else if (adminTab === "payments") body = renderAdminPayments();
     else if (adminTab === "learners") body = renderAdminLearners();
     else if (adminTab === "schools") body = adminSchoolId ? renderAdminSchoolDetail() : renderAdminSchools();
     else if (adminTab === "content") body = renderAdminContent();
@@ -5012,6 +5156,9 @@
       case "check-updates": checkUpdates(); break;
       case "go-account": nav("account"); break;
       case "auth-submit": submitAuth(); break;
+      case "auth-forgot": requestReset(); break;
+      case "recover-save": saveRecoveredPassword(); break;
+      case "recover-cancel": cancelRecovery(); break;
       case "save-profile": saveProfile(); break;
       case "sign-out": signOut(); break;
       case "reset":
@@ -5105,6 +5252,7 @@
     } catch (err) { /* malformed URL: ignore */ }
 
     render();
+    metric("app_open", { mode: authMode() });
     if (cloudReady()) {
       const synced = await pullSync();
       if (!synced && entitlementActive()) {

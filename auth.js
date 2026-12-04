@@ -63,6 +63,23 @@
   function readSession() { return readJSON(SESSION_KEY, null); }
   function writeSession(s) { if (s) writeJSON(SESSION_KEY, s); else localStorage.removeItem(SESSION_KEY); }
 
+  // A recovery link lands with #access_token=...&type=recovery. Consume it once,
+  // keep the token in the session, and clear the hash. The app then shows the
+  // "set a new password" screen.
+  function consumeRecovery() {
+    if (!cloudOn) return false;
+    try {
+      const h = String(location.hash || "").replace(/^#/, "");
+      if (!h) return false;
+      const p = new URLSearchParams(h);
+      if (p.get("type") !== "recovery" || !p.get("access_token")) return false;
+      writeSession({ accessToken: p.get("access_token"), refreshToken: p.get("refresh_token") || null, user: null });
+      history.replaceState(null, "", location.pathname + location.search);
+      return true;
+    } catch (e) { return false; }
+  }
+  let recoveryMode = consumeRecovery();
+
   /* ------------------------------------------------------------ listeners */
   let listeners = [];
   function emit() { listeners.forEach((fn) => { try { fn(current()); } catch (e) {} }); }
@@ -177,7 +194,7 @@
     return { ok: true, user: publicUser(u) };
   }
 
-  function signOut() { writeSession(null); emit(); }
+  function signOut() { recoveryMode = false; writeSession(null); emit(); }
 
   // Used by the sync engine to talk to PostgREST as the signed-in user.
   function session() {
@@ -202,5 +219,39 @@
     return { ok: true, user: publicUser(u) };
   }
 
-  window.INZIRA_AUTH = { mode, current, signUp, signIn, signOut, update, onChange, session };
+  async function requestPasswordReset(email) {
+    email = normalizeEmail(email);
+    if (!cloudOn) return { ok: false, error: "cloud_only" };
+    if (!email) return { ok: false, error: "need_email" };
+    try {
+      const redirect = encodeURIComponent(location.origin + location.pathname);
+      await cloudFetch("/auth/v1/recover?redirect_to=" + redirect, {
+        method: "POST", headers: cloudHeaders(false), body: JSON.stringify({ email })
+      });
+      return { ok: true };
+    } catch (e) { return { ok: false, error: String(e.message || e) }; }
+  }
+
+  async function updatePassword(password) {
+    if (!cloudOn) return { ok: false, error: "cloud_only" };
+    if (!password || password.length < 6) return { ok: false, error: "weak_password" };
+    const s = readSession();
+    if (!s || !s.accessToken) return { ok: false, error: "no_session" };
+    try {
+      await cloudFetch("/auth/v1/user", {
+        method: "PUT", headers: cloudHeaders(true), body: JSON.stringify({ password })
+      });
+      const user = await cloudFetch("/auth/v1/user", { headers: cloudHeaders(true) });
+      const prof = await cloudProfile(s.accessToken, user);
+      writeSession({ accessToken: s.accessToken, refreshToken: s.refreshToken || null, user: prof });
+      recoveryMode = false;
+      emit();
+      return { ok: true, user: publicUser(prof) };
+    } catch (e) { return { ok: false, error: String(e.message || e) }; }
+  }
+
+  function recoveryPending() { return recoveryMode; }
+
+  window.INZIRA_AUTH = { mode, current, signUp, signIn, signOut, update, onChange, session,
+    requestPasswordReset, updatePassword, recoveryPending };
 })();

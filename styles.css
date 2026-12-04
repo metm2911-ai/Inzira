@@ -764,6 +764,14 @@ button { cursor: pointer; border: 0; background: none; }
 .school-home-card .nxt-go .ico { width: 18px; height: 18px; }
 @media (min-width: 1024px) { .school-home-card { display: none; } }
 
+/* ---------- admin insights ---------- */
+.ins-bar {
+  display: inline-block; width: 120px; height: 6px; border-radius: 999px;
+  background: rgba(148,163,184,.28); overflow: hidden; margin-left: auto; flex: 0 0 auto;
+}
+.ins-bar > i { display: block; height: 100%; background: var(--brand); }
+@media (max-width: 560px) { .ins-bar { width: 70px; } }
+
 /* ---------- admin console ---------- */
 #view[data-screen="admin"] { max-width: 1120px; }
 

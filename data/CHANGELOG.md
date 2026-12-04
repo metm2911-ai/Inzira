@@ -1,5 +1,16 @@
 # Content changelog
 
+## 2026-12-04 — Phase 4 measurement + account recovery (content stays 0.27.0-pilot)
+- **First-party analytics**: `public.events`, allow-listed `record_events`,
+  admin-only `admin_insights`; offline-first client queue in `analytics.js`;
+  admin **Insights** tab (activation funnel, daily activity, top events). No
+  PII: allow-listed names, scalar props, no free text. Migration/rollback
+  `2026-12-04-phase4-analytics.sql`; tests `tools/phase4_analytics_tests.py`
+  (9/9). SW `v46`.
+- **Password reset**: "Forgot your password?" on sign-in and a set-a-new-password
+  recovery screen (`auth.js` + account UI). Needs the Supabase Site URL set to
+  the production domain.
+
 ## 2026-12-04 — Phase 3 live; content review tooling (content stays 0.27.0-pilot)
 - Phase 2 school staff experience **applied to production and deployed**:
   commit `7db764d`, SW `inzira-v44`. DB has `school_me`, `school_overview`,

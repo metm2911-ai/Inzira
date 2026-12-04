@@ -2,6 +2,15 @@
 
 Living document. Ordered by value, not by enthusiasm.
 
+## Done in Phase 4 (measurement + account recovery) — live
+
+- **First-party analytics**: `events` table, allow-listed `record_events`,
+  admin-only `admin_insights`; an offline-first client queue (`analytics.js`)
+  and an admin **Insights** tab (funnel, daily activity, top events). No PII.
+- **Password reset + recovery screen** (`auth.js`, account UI).
+- `tools/phase4_analytics_tests.py` (9/9), docs/28. Applied and deployed
+  (SW `inzira-v46`).
+
 ## Done in Phase 3 (learner membership) — live
 
 - Verified learner membership, versioned + revocable consent, seat enforcement

@@ -325,6 +325,20 @@
     });
   }
 
+  /* ---------------------------------------------------------- metrics */
+  async function recordEvents(events) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/record_events`, {
+      method: "POST", headers: headers(true), body: JSON.stringify({ p_events: events })
+    });
+  }
+  async function adminInsights(days) {
+    if (!available()) return null;
+    return api(`/rest/v1/rpc/admin_insights`, {
+      method: "POST", headers: headers(true), body: JSON.stringify({ p_days: days || 14 })
+    });
+  }
+
   window.INZIRA_SYNC = {
     available, pull, push, merge, loadProfile, updateProfile,
     entitlement, redeemSchoolCode,
@@ -336,6 +350,6 @@
     schoolMe, schoolOverview, schoolPaymentsMine, schoolSubmitReview,
     schoolMyData, schoolJoin, schoolCancelRequest, schoolSetConsent,
     schoolRoster, schoolRequests, schoolApproveLearner, schoolRevokeLearner,
-    recordMockResult
+    recordMockResult, recordEvents, adminInsights
   };
 })();

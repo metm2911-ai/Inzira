@@ -185,6 +185,9 @@ grant select, insert, update on public.profiles to authenticated;
 -- Phase 3: then apply supabase/migrations/2026-12-04-phase3-learner-membership.sql
 -- (learner memberships, consent, mock_results, roster/requests RPCs and the
 -- membership-first get_entitlement()).
+--
+-- Phase 4: then apply supabase/migrations/2026-12-04-phase4-analytics.sql
+-- (events table, record_events, admin_insights).
 grant select, insert, update, delete on public.progress to authenticated;
 grant select, insert, update on public.payments to authenticated;
 
