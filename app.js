@@ -88,7 +88,7 @@
       qMaterialsHint: "Iyo bifunze, abiga ntibabona ibisobanuro. Iyo bifunguye, bigaragara gusa ku bibazo byemejwe.",
       qToastSubmitted: "Ikosora ryatanzwe.", qToastDecided: "Icyemezo cyabitswe.", qToastSetting: "Igenamiterere ryabitswe.",
       qLoading: "Turashakisha ibibazo…", qOffline: "Kugenzura ibibazo bisaba internet.",
-      qNoCorrections: "Nta kosora.",
+      qNoCorrections: "Nta kosora.", qKeySuspect: "Genzura urufunguzo rw'igisubizo", qNeedsVerification: "Bikeneye kwemezwa",
       statCorrect: "Ibisubizo byiza", statIncorrect: "Ibisubizo bibi", statPassRate: "Igipimo cyo gutsinda",
       statStrongest: "Ibyiciro bikomeye", statWeakest: "Ibyiciro bikennye",
       adminGenStats: "Imibare nyayo", adminActiveLearners: "Abiga bakoresha (iminsi 30)",
@@ -452,7 +452,7 @@
       qMaterialsHint: "When OFF, learners see no explanations. When ON, only approved question-material associations are shown.",
       qToastSubmitted: "Correction submitted.", qToastDecided: "Decision saved.", qToastSetting: "Setting saved.",
       qLoading: "Loading the question bank…", qOffline: "Reviewing questions needs a connection.",
-      qNoCorrections: "No corrections.",
+      qNoCorrections: "No corrections.", qKeySuspect: "Check answer key", qNeedsVerification: "Needs verification",
       statCorrect: "Correct answers", statIncorrect: "Incorrect answers", statPassRate: "Pass rate",
       statStrongest: "Strongest topics", statWeakest: "Weakest topics",
       adminGenStats: "Genuine statistics", adminActiveLearners: "Active learners (30d)",
@@ -816,7 +816,7 @@
       qMaterialsHint: "Lorsque OFF, les apprenants ne voient aucune explication. Lorsque ON, seules les associations approuvées s'affichent.",
       qToastSubmitted: "Correction soumise.", qToastDecided: "Décision enregistrée.", qToastSetting: "Réglage enregistré.",
       qLoading: "Chargement de la banque de questions…", qOffline: "La révision nécessite une connexion.",
-      qNoCorrections: "Aucune correction.",
+      qNoCorrections: "Aucune correction.", qKeySuspect: "Vérifier la clé de réponse", qNeedsVerification: "À vérifier",
       statCorrect: "Bonnes réponses", statIncorrect: "Mauvaises réponses", statPassRate: "Taux de réussite",
       statStrongest: "Points forts", statWeakest: "Points faibles",
       adminGenStats: "Statistiques réelles", adminActiveLearners: "Apprenants actifs (30j)",
@@ -5702,15 +5702,25 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     return q;
   }
 
+  // Some questions key the answer as a meta-option ("both a and b", "none of the
+  // above"). Those are exactly where a key goes wrong, so flag them for a human
+  // to confirm before the bank is trusted.
+  function qSuspect(q) {
+    const texts = (q.o || []).join(" | ").toLowerCase();
+    return /(a na b ni ibisubizo|nta gisubizo cy'ukuri|nta gisubizo kirimo|ibisubizo byombi|all of the above|none of the above|both a and b|aucune (des|de)|toutes? (les|ces) (réponses|propositions))/.test(texts);
+  }
+
   function adminQuestionRowHtml(entry) {
     const q = entry.q;
     const search = (q.id + " " + (q.q || "") + " " + (q.t || "")).toLowerCase().replace(/"/g, "");
+    const suspect = qSuspect(q) && entry.review.question_status !== "approved";
     return `<button class="admin-trow q-row" data-act="admin-q-open" data-id="${esc(q.id)}"
       data-qtopic="${esc(q.t || "")}" data-qstatus="${esc(entry.review.question_status)}"
+      data-suspect="${suspect ? "1" : "0"}"
       data-search="${esc(search)}">
       <div class="acell" data-l="ID"><b class="mono">${esc(q.id)}</b></div>
       <div class="acell" data-l="${esc(t("qQuestionText"))}"><b>${esc((q.q || "").slice(0, 70))}</b><small>${esc(topicName(q.t))}</small></div>
-      <div class="acell" data-l="${esc(t("qFilterStatus"))}">${qStatusChip(entry.review.question_status)}</div>
+      <div class="acell" data-l="${esc(t("qFilterStatus"))}">${qStatusChip(entry.review.question_status)}${suspect ? ` <span class="pchip wait">${ico("alert-triangle", "ico")} ${esc(t("qKeySuspect"))}</span>` : ""}</div>
       <div class="acell" data-l="${esc(t("qMaterialTitle"))}">${qMatChip(entry.review.material_status)}</div>
     </button>`;
   }
@@ -5722,9 +5732,13 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     if (!adminQuestionBankArr || !adminQuestionBankArr.length) {
       return `<div class="admin-stack">${adminNote(t("qOffline"), true)}</div>`;
     }
-    const rows = adminQuestionRows();
+    const rows = adminQuestionRows().slice().sort((a, b) => {
+      const rank = (r) => (qSuspect(r.q) && r.review.question_status !== "approved") ? 0 : (r.review.question_status === "approved" ? 2 : 1);
+      return rank(a) - rank(b);
+    });
     const reviewed = rows.filter((r) => r.review.question_status === "approved").length;
     const materials = rows.filter((r) => r.review.material_status === "approved").length;
+    const suspectCount = rows.filter((r) => qSuspect(r.q) && r.review.question_status !== "approved").length;
     const on = !!(adminQuestionData && adminQuestionData.materialsEnabled);
     return `<div class="admin-stack">
       <div class="admin-block">
@@ -5737,6 +5751,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
         <div class="tiny muted" style="margin-bottom:10px">${esc(t("qMaterialsHint"))}</div>
         <div class="admin-kpis">
           ${kpiCard("clipboard-check", rows.length, t("adminQuestions"), null, "brand")}
+          ${kpiCard("alert-triangle", suspectCount, t("qKeySuspect"), null, suspectCount ? "warn" : "")}
           ${kpiCard("check", reviewed, t("qStatusApproved"), reviewed + " / " + rows.length, "accent")}
           ${kpiCard("book-open", materials, t("qMatApproved"), materials + " / " + rows.length, "")}
         </div>
@@ -5748,9 +5763,11 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
           </select>
           <select id="adminQStatus" class="admin-search" style="width:auto">
             <option value="all">${esc(t("qFilterStatus"))}: ${esc(t("qAll"))}</option>
+            <option value="suspect" ${adminQStatusFilter === "suspect" ? "selected" : ""}>${esc(t("qKeySuspect"))} (${suspectCount})</option>
             ${["pending", "under_review", "approved", "needs_correction"].map((k) => `<option value="${k}" ${adminQStatusFilter === k ? "selected" : ""}>${esc(t(qStatusKey(k)))}</option>`).join("")}
           </select>
         </div>
+        ${suspectCount ? `<div class="admin-note warn">${ico("alert-triangle", "ico")}<div>${esc(t("qKeySuspect"))}: ${suspectCount}. ${esc(t("qNeedsVerification"))}</div></div>` : ""}
         <div class="admin-table q-table" id="adminQTable">${rows.map(adminQuestionRowHtml).join("")}</div>
         <div class="admin-no-match hide" id="adminQNoMatch">${esc(t("adminNoMatch"))}</div>
       </div>
@@ -5971,7 +5988,8 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       const ok =
         (!q || (row.dataset.search || "").includes(q)) &&
         (topic === "all" || row.dataset.qtopic === topic) &&
-        (status === "all" || row.dataset.qstatus === status);
+        (status === "all" ||
+          (status === "suspect" ? row.dataset.suspect === "1" : row.dataset.qstatus === status));
       row.hidden = !ok;
       if (ok) vis++;
     });

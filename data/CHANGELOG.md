@@ -8,6 +8,10 @@
   learning-material association; audit history. Server tables
   `question_reviews`, `question_corrections`, `question_events`, `app_settings`,
   all gated by `public.is_admin()`. **The bank is not moved into Postgres.**
+- **Check answer key**: questions whose key is a meta-option ("A na b ni
+  ibisubizo by'ukuri" / "Nta gisubizo cy'ukuri kirimo") are auto-flagged,
+  counted, listed first, and filterable, so an administrator verifies those keys
+  before anything else.
 - **Corrections overlay**: `public.get_corrections()` returns only *approved*
   corrections + *approved* material associations, tier-filtered (free vs premium)
   so premium text cannot leak to free callers. `applyCorrections()` patches the

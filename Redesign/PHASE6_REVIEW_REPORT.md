@@ -1,6 +1,6 @@
 # Phase 6 — Question review, material verification, answer-level records, statistics, Google sign-in
 
-Date: 2026-12-06 · SW `inzira-v62` · content `0.27.0-pilot`
+Date: 2026-12-06 · SW `inzira-v63` · content `0.27.0-pilot`
 Status: **implemented, migrated to production, tested (26/26 DB checks + rendered
 UI at 1280/800/390).**
 
@@ -44,6 +44,10 @@ the review UI), and the learner-facing `get_corrections`.
   **Approve/Reject** a pending correction; **Verified, no change**; **Needs
   correction**; material lesson/block/article with **Approve material / Reject
   material**; and the **audit history**.
+- **Check answer key**: questions whose key is a meta-option ("A na b ni
+  ibisubizo by'ukuri" / "Nta gisubizo cy'ukuri kirimo") are auto-detected,
+  counted in a KPI, shown first, given a warning chip and exposed through a
+  one-click filter, so the administrator verifies those keys first.
 
 ### Applying corrections to learners
 - `applyCorrections(overlay)` patches the in-memory bank by id (`q.o.a.t.img.e`),
@@ -145,7 +149,7 @@ key already in `data/cloud.config.js`.
 | `app.js` | `applyCorrections`/overlay cache/`ruleFor` gate/`suggestMaterial`; admin Questions tab (list + detail + handlers); `hashQuestion`; answer capture + `recordMockAttempt`; learner stats; admin exam stats; Google button + handler + startup consume; i18n |
 | `auth.js` | `signInWithGoogle`, `consumeOAuth` (PKCE) |
 | `theme-v3.css` | admin question-review styles, auth divider |
-| `sw.js` | cache → `inzira-v62` |
+| `sw.js` | cache → `inzira-v63` |
 | `tools/seed_app_settings.py` | seeds `free_question_ids` from `data/free.js` |
 | `tools/phase6_tests.py` | 26 DB checks |
 | `data/CHANGELOG.md` | entry |
@@ -168,6 +172,9 @@ later correction**.
   material controls and audit; **Submit** records and toasts “Correction
   submitted.”; **Approve** and **Approve material** record their calls.
 - Global switch flips and records `{on:true}` + toast.
+- **Check answer key**: on the free bundle, 9 questions with a meta-option key
+  are flagged (KPI “9 Check answer key”), listed first, chipped and returned by
+  the filter.
 - **Learner material OFF → no explanation**; **ON → approved material shown**
   (`.whytitle`, `.whydo`, lesson button) — verified in the DOM.
 - Learner Progress shows Correct/Incorrect/Pass rate/Strongest–Weakest.
