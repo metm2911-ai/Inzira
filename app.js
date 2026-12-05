@@ -63,6 +63,9 @@
       answeredCount: "Byasubijwe",
       pass: "Watsinze!", fail: "Ntibyagenze neza",
       passMsg: "Ufite amanota ahagije yo gutsinda ikizamini nyakuri.",
+      celebrate: "Turamkwifurije! Watsinze ikizamini!",
+      celebrateSub: "Ufite amanota ahagije. Komeza ukore imyitozo kugira ngo ugumane ubumenyi.",
+      confirmTitle: "Emeza", notifRegion: "Imenyesha",
       failMsg: "Ukeneye 12/20. Subiramo ibibazo wacitse, hanyuma ugerageze ukundi.",
       yourScore: "Amanota yawe", correctAnswers: "Ibisubizo byiza",
       review: "Reba ibisubizo", retry: "Gerageza ukundi", backHome: "Subira ahabanza",
@@ -396,6 +399,9 @@
       answeredCount: "Answered",
       pass: "You passed!", fail: "Not this time",
       passMsg: "Your score is in the passing range for the real test.",
+      celebrate: "Congratulations! You passed!",
+      celebrateSub: "You reached the passing mark. Keep practising to stay sharp.",
+      confirmTitle: "Please confirm", notifRegion: "Notifications",
       failMsg: "You need 12/20. Review the ones you missed, then try again.",
       yourScore: "Your score", correctAnswers: "Correct answers",
       review: "Review answers", retry: "Try again", backHome: "Back home",
@@ -729,6 +735,9 @@
       answeredCount: "Répondues",
       pass: "Réussi !", fail: "Pas cette fois",
       passMsg: "Votre score est dans la zone de réussite de l'examen réel.",
+      celebrate: "Félicitations ! Vous avez réussi !",
+      celebrateSub: "Vous avez atteint la note de passage. Continuez à vous entraîner.",
+      confirmTitle: "Veuillez confirmer", notifRegion: "Notifications",
       failMsg: "Il faut 12/20. Révisez vos erreurs puis réessayez.",
       yourScore: "Votre score", correctAnswers: "Bonnes réponses",
       review: "Voir les réponses", retry: "Réessayer", backHome: "Accueil",
@@ -1501,20 +1510,20 @@
   }
   async function redeemSchool(code, quiet) {
     const c = String(code || "").trim().toUpperCase();
-    if (!c) { if (!quiet) toast(t("invalidCode")); return false; }
+    if (!c) { if (!quiet) toast.warning(t("invalidCode")); return false; }
     if (!authUser()) {
       setPendingSchool(c);
-      if (!quiet) toast(t("schoolSignIn"));
+      if (!quiet) toast.warning(t("schoolSignIn"));
       return false;
     }
     if (!cloudReady()) {
       setPendingSchool(c);
-      if (!quiet) toast(t("schoolOffline"));
+      if (!quiet) toast.warning(t("schoolOffline"));
       return false;
     }
     if (entitlement.school && entitlement.school !== c) {
       setPendingSchool(null);
-      if (!quiet) toast(t("schoolAlready"));
+      if (!quiet) toast.warning(t("schoolAlready"));
       return false;
     }
     try {
@@ -1523,12 +1532,12 @@
       await refreshEntitlement();
       if (!quiet) {
         render();
-        toast(t("schoolWelcome") + (entitlement.schoolName ? ": " + entitlement.schoolName : ""));
+        toast.success(t("schoolWelcome") + (entitlement.schoolName ? ": " + entitlement.schoolName : ""));
       }
       return true;
     } catch (e) {
       setPendingSchool(null);
-      if (!quiet) toast(t("invalidCode"));
+      if (!quiet) toast.warning(t("invalidCode"));
       return false;
     }
   }
@@ -1671,6 +1680,8 @@
     if (mb) mb.setAttribute("aria-label", t("menu"));
     const cb = document.getElementById("drawerClose");
     if (cb) cb.setAttribute("aria-label", t("closeMenu"));
+    const region = document.getElementById("toasts");
+    if (region) region.setAttribute("aria-label", t("notifRegion"));
   }
 
   // One place that changes the UI language, so the <html lang> attribute, the
@@ -1706,12 +1717,202 @@
     return a;
   }
 
-  function toast(msg) {
-    const el = $("#toast");
-    el.textContent = msg;
-    el.classList.add("show");
-    clearTimeout(toast._t);
-    toast._t = setTimeout(() => el.classList.remove("show"), 2200);
+  /* =================================================================== toasts
+     One application-wide notification system. Toasts stack in a fixed region,
+     carry a type (success / error / warning / info / loading), are announced to
+     assistive tech, auto-dismiss after a sensible delay, can be dismissed by
+     hand and de-duplicate repeated identical messages. */
+  const TOAST_TYPES = {
+    success: { icon: "circle-check", ms: 3200, role: "status" },
+    error: { icon: "alert-triangle", ms: 5200, role: "alert" },
+    warning: { icon: "alert-triangle", ms: 4400, role: "alert" },
+    info: { icon: "info", ms: 3200, role: "status" },
+    loading: { icon: null, ms: 0, role: "status" }
+  };
+
+  function reduceMotion() {
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+
+  function toastRegion() {
+    let r = document.getElementById("toasts");
+    if (!r) {
+      r = document.createElement("div");
+      r.id = "toasts";
+      r.className = "toast-region";
+      r.setAttribute("role", "region");
+      document.body.appendChild(r);
+    }
+    return r;
+  }
+
+  function dismissToast(el) {
+    if (!el || el.classList.contains("out")) return;
+    clearTimeout(el._izTimer);
+    el.classList.add("out");
+    const done = () => { if (el.parentNode) el.parentNode.removeChild(el); };
+    if (reduceMotion()) done();
+    else setTimeout(done, 220);
+  }
+
+  function toastHandle(el) {
+    return {
+      el,
+      close: () => dismissToast(el),
+      update: (msg) => {
+        const m = el.querySelector(".toast-msg");
+        if (m) m.textContent = String(msg);
+      }
+    };
+  }
+
+  function toast(message, opts) {
+    opts = opts || {};
+    const type = TOAST_TYPES[opts.type] ? opts.type : "info";
+    const cfg = TOAST_TYPES[type];
+    const text = String(message == null ? "" : message);
+    const key = opts.key || (type + "|" + text);
+    const region = toastRegion();
+
+    // De-duplicate: refresh an identical toast instead of stacking a new one.
+    const existing = opts.force ? null : Array.prototype.find.call(region.children, (c) => c.dataset.toastKey === key);
+    if (existing) {
+      clearTimeout(existing._izTimer);
+      existing._izTimer = cfg.ms ? setTimeout(() => dismissToast(existing), cfg.ms) : null;
+      existing.classList.remove("pulse");
+      void existing.offsetWidth;
+      existing.classList.add("pulse");
+      return toastHandle(existing);
+    }
+
+    const el = document.createElement("div");
+    el.className = "toast toast-" + type;
+    el.dataset.toastKey = key;
+    el.setAttribute("role", cfg.role);
+    el.setAttribute("aria-live", cfg.role === "alert" ? "assertive" : "polite");
+    const iconHtml = cfg.icon
+      ? `<span class="toast-ico" aria-hidden="true">${ico(cfg.icon, "ico")}</span>`
+      : `<span class="toast-ico toast-spin" aria-hidden="true"></span>`;
+    el.innerHTML = `${iconHtml}<span class="toast-msg">${esc(text)}</span>` +
+      `<button class="toast-x" type="button" aria-label="${esc(t("closeMenu"))}">${ico("x", "ico")}</button>`;
+    region.appendChild(el);
+    if (!reduceMotion()) requestAnimationFrame(() => el.classList.add("in"));
+
+    const ms = typeof opts.duration === "number" ? opts.duration : cfg.ms;
+    if (ms) el._izTimer = setTimeout(() => dismissToast(el), ms);
+    el.querySelector(".toast-x").addEventListener("click", () => dismissToast(el));
+    return toastHandle(el);
+  }
+
+  ["success", "error", "warning", "info"].forEach((ty) => {
+    toast[ty] = (msg, opts) => toast(msg, Object.assign({}, opts, { type: ty }));
+  });
+  // Sticky processing feedback; resolve it by closing and showing a result toast.
+  toast.loading = (msg, opts) => toast(msg, Object.assign({}, opts, { type: "loading", duration: 0 }));
+  toast.dismissAll = () => { const r = document.getElementById("toasts"); if (r) Array.prototype.forEach.call(r.children, dismissToast); };
+
+  /* ==================================================================== modal
+     Promise-based dialog. confirm() / prompt() are replaced everywhere by
+     these so destructive actions still require explicit approval. */
+  let modalSeq = 0;
+
+  function modalRoot() {
+    let r = document.getElementById("modalRoot");
+    if (!r) {
+      r = document.createElement("div");
+      r.id = "modalRoot";
+      r.className = "modal-root";
+      r.hidden = true;
+      document.body.appendChild(r);
+    }
+    return r;
+  }
+
+  function openModal(o) {
+    o = o || {};
+    const root = modalRoot();
+    const id = "modal-" + (++modalSeq);
+    const danger = !!o.danger;
+    const withInput = !!o.input;
+    const inputField = withInput
+      ? (o.input.multiline
+        ? `<textarea id="${id}-in" class="modal-input" rows="3" placeholder="${esc(o.input.placeholder || "")}">${esc(o.input.value || "")}</textarea>`
+        : `<input id="${id}-in" class="modal-input" type="text" placeholder="${esc(o.input.placeholder || "")}" value="${esc(o.input.value || "")}">`)
+      : "";
+    root.innerHTML = `
+      <div class="modal-scrim" data-modal-scrim></div>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="${id}-t"${o.message ? ` aria-describedby="${id}-m"` : ""}>
+        <div class="modal-head">
+          <span class="modal-ico ${danger ? "danger" : ""}" aria-hidden="true">${ico(o.icon || (danger ? "alert-triangle" : "info"), "ico")}</span>
+          <h2 id="${id}-t">${esc(o.title || t("confirmTitle"))}</h2>
+        </div>
+        ${o.message ? `<p class="modal-msg" id="${id}-m">${esc(o.message)}</p>` : ""}
+        ${inputField}
+        <div class="modal-actions">
+          ${o.cancelText === null ? "" : `<button class="btn btn-ghost" type="button" data-modal-cancel>${esc(o.cancelText || t("cancel"))}</button>`}
+          <button class="btn ${danger ? "btn-danger" : "btn-primary"}" type="button" data-modal-ok>${esc(o.confirmText || t("ok"))}</button>
+        </div>
+      </div>`;
+    root.hidden = false;
+    document.body.classList.add("modal-open");
+    const prevFocus = document.activeElement;
+    const inputEl = withInput ? document.getElementById(id + "-in") : null;
+    const okBtn = root.querySelector("[data-modal-ok]");
+    const cancelBtn = root.querySelector("[data-modal-cancel]");
+    const focusTarget = inputEl || (danger && cancelBtn ? cancelBtn : okBtn);
+    if (focusTarget) setTimeout(() => focusTarget.focus({ preventScroll: true }), 20);
+
+    const value = () => (inputEl ? (inputEl.value || "") : true);
+
+    return new Promise((resolve) => {
+      let settled = false;
+      function finish(v) {
+        if (settled) return;
+        settled = true;
+        root.hidden = true;
+        root.innerHTML = "";
+        document.body.classList.remove("modal-open");
+        document.removeEventListener("keydown", onKey, true);
+        if (prevFocus && prevFocus.focus) { try { prevFocus.focus({ preventScroll: true }); } catch (e) {} }
+        resolve(v);
+      }
+      function accept() {
+        if (withInput && o.input.required && !String(inputEl.value || "").trim()) {
+          inputEl.focus();
+          return;
+        }
+        finish(value());
+      }
+      function cancel() { finish(withInput ? null : false); }
+      function onKey(e) {
+        if (e.key === "Escape") { e.preventDefault(); cancel(); return; }
+        if (e.key === "Enter" && !(withInput && o.input.multiline)) {
+          // Let Enter on the cancel button trigger its own click.
+          if (document.activeElement && document.activeElement.hasAttribute && document.activeElement.hasAttribute("data-modal-cancel")) return;
+          e.preventDefault(); accept(); return;
+        }
+        if (e.key === "Tab") {
+          const f = root.querySelectorAll('button, input, textarea, a[href], [tabindex]:not([tabindex="-1"])');
+          if (!f.length) return;
+          const first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      }
+      okBtn.addEventListener("click", accept);
+      if (cancelBtn) cancelBtn.addEventListener("click", cancel);
+      const scrim = root.querySelector("[data-modal-scrim]");
+      if (scrim) scrim.addEventListener("click", cancel);
+      document.addEventListener("keydown", onKey, true);
+    });
+  }
+
+  function confirmDialog(o) {
+    return openModal(Object.assign({ danger: true, icon: "alert-triangle", confirmText: t("ok"), cancelText: t("cancel") }, o || {}));
+  }
+  // Returns the entered string, or null when cancelled.
+  function promptDialog(o) {
+    return openModal(Object.assign({ input: { required: false } }, o || {}));
   }
 
   function fmtTime(ms) {
@@ -1938,6 +2139,7 @@
   /* ------------------------------------------------------------- nav state */
   let current = "home";
   let exam = null;      // live exam
+  let pendingCelebration = null; // result record awaiting a one-time pass flourish
   let practice = null;  // live practice session
   let learnTab = "questions"; // "questions" | "lessons"
   let activeLesson = null;
@@ -1946,15 +2148,23 @@
   let signFamily = "all";     // filter inside the exam tab
   let activeExamIndex = null; // index into state.exams for the attempt detail
 
-  function nav(screen) {
+  function nav(screen, opts) {
     // Re-entering the console always refetches: a stale payment list is worse
     // than one extra request.
     if (screen === "admin" && current !== "admin") resetAdminCache();
     // Only a live sit can be lost; the result screen already saved its record.
     if (exam && current === "exam" && screen !== "exam") {
-      if (!confirm(t("quitConfirm"))) return;
-      stopTimer();
-      exam = null;
+      if (opts && opts.force) {
+        stopTimer();
+        exam = null;
+      } else {
+        const target = screen;
+        confirmDialog({
+          title: t("quit"), message: t("quitConfirm"),
+          confirmText: t("quit"), cancelText: t("cancel"), danger: true
+        }).then((ok) => { if (ok) nav(target, { force: true }); });
+        return;
+      }
     }
     // The renew toggle is a one-screen choice; leaving the pay screen resets it.
     if (screen !== "pay") state.renew = false;
@@ -2218,7 +2428,7 @@
 
   function openMock(n) {
     if (!mockUnlocked(n)) { paywall("paywallMock"); return; }
-    if (!mockQuestions(n).length) { toast(t("noQuestions")); return; }
+    if (!mockQuestions(n).length) { toast.warning(t("noQuestions")); return; }
     if (exam) { stopTimer(); exam = null; }
     pendingMock = n;
     openExamIntro();
@@ -2309,7 +2519,7 @@
     if (!mockUnlocked(n)) { paywall("paywallMock"); return; }
 
     const fixed = mockQuestions(n);
-    if (!fixed.length) { toast(t("noQuestions")); return; }
+    if (!fixed.length) { toast.warning(t("noQuestions")); return; }
 
     const picked = fixed.slice(0, EXAM_SIZE).map(prep);
     exam = {
@@ -2425,7 +2635,10 @@
     if (!exam) return;
     if (exam.answers[exam.idx] === null) return;
     if (exam.idx === exam.questions.length - 1) {
-      if (confirm(t("confirmSubmit"))) finishExam();
+      confirmDialog({
+        title: t("submit"), message: t("confirmSubmit"),
+        confirmText: t("submit"), cancelText: t("cancel")
+      }).then((ok) => { if (ok) finishExam(); });
       return;
     }
     exam.idx++;
@@ -2476,6 +2689,9 @@
     });
 
     exam.result = record;
+    // Arm the one-time flourish only for a genuine pass; a re-render of the
+    // same result will not replay it.
+    pendingCelebration = record.pass ? record : null;
     exam.review = exam.questions.map((q, i) => ({
       q: q.q,
       img: q.img || null,
@@ -2506,6 +2722,8 @@
     if (!exam || !exam.result) return nav("home");
     const r = exam.result;
     const pct = Math.round((r.score / r.total) * 100);
+    // Only a fresh, genuine pass gets the celebration; re-renders do not replay it.
+    const celebrating = r.pass && pendingCelebration === r;
     const topics = Object.keys(r.byTopic).map((k) => ({
       key: k,
       ...r.byTopic[k],
@@ -2514,15 +2732,16 @@
 
     view.innerHTML = `
       <div class="stack">
-        <section class="band result-dark">
+        <section class="band result-dark${celebrating ? " celebrate" : ""}">
+          ${r.pass ? `<div class="celebrate-badge" aria-hidden="true"><svg class="celebrate-check" viewBox="0 0 52 52"><circle class="cc-circle" cx="26" cy="26" r="24"/><path class="cc-mark" d="M14 27l8 8 16-17"/></svg></div>` : ""}
           ${r.mock ? `<div class="r-kicker">${ico("clipboard-check", "ico")} ${esc(t("mockLabel"))} ${String(r.mock).padStart(2, "0")}</div>` : ""}
           <div class="score-ring ${r.pass ? "pass" : "fail"}">
             <strong>${r.score}<span>/${r.total}</span></strong>
             <span class="sc-pct">${pct}%</span>
           </div>
           <div style="text-align:center">
-            <h2>${esc(r.pass ? t("pass") : t("fail"))}</h2>
-            <p>${esc(r.pass ? t("passMsg") : t("failMsg"))}</p>
+            <h2>${esc(r.pass ? (celebrating ? t("celebrate") : t("pass")) : t("fail"))}</h2>
+            <p>${esc(r.pass ? (celebrating ? t("celebrateSub") : t("passMsg")) : t("failMsg"))}</p>
           </div>
         </section>
 
@@ -2579,6 +2798,114 @@
           }).join("")}
         </section>
       </div>`;
+
+    if (celebrating) {
+      pendingCelebration = null;
+      requestAnimationFrame(() => runPassCelebration(r));
+    }
+  }
+
+  // One-shot pass flourish: haptic, animated check (CSS), count-up score and a
+  // lightweight confetti burst. All motion is skipped under reduced-motion.
+  function runPassCelebration(record) {
+    const band = view.querySelector(".band.result-dark.celebrate");
+    if (window.__inziraHaptic) { try { window.__inziraHaptic("success"); } catch (e) {} }
+    if (!band || reduceMotion()) return;
+    const scoreEl = band.querySelector(".score-ring strong");
+    const pctEl = band.querySelector(".sc-pct");
+    countUp(scoreEl, record.score, record.total);
+    countUpText(pctEl, Math.round((record.score / record.total) * 100), "%");
+    confettiBurst();
+  }
+
+  function countUp(el, target, total) {
+    if (!el || !el.firstChild || el.firstChild.nodeType !== 3) return;
+    const node = el.firstChild;
+    const dur = 900;
+    const start = performance.now();
+    function step(now) {
+      const p = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      node.nodeValue = String(Math.round(target * eased));
+      if (p < 1) requestAnimationFrame(step);
+      else node.nodeValue = String(target);
+    }
+    node.nodeValue = "0";
+    requestAnimationFrame(step);
+  }
+
+  function countUpText(el, target, suffix) {
+    if (!el) return;
+    const dur = 900;
+    const start = performance.now();
+    function step(now) {
+      const p = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased) + (suffix || "");
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = target + (suffix || "");
+    }
+    el.textContent = "0" + (suffix || "");
+    requestAnimationFrame(step);
+  }
+
+  // Small canvas confetti: bounded particle count, one 2.6s pass, no library.
+  function confettiBurst() {
+    if (reduceMotion()) return;
+    const canvas = document.createElement("canvas");
+    canvas.className = "confetti-canvas";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.appendChild(canvas);
+    const ctx = canvas.getContext("2d");
+    if (!ctx) { canvas.remove(); return; }
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    let w = Math.round(window.innerWidth * dpr);
+    let h = Math.round(window.innerHeight * dpr);
+    canvas.width = w; canvas.height = h;
+    canvas.style.width = window.innerWidth + "px";
+    canvas.style.height = window.innerHeight + "px";
+    const colors = ["#f7c600", "#0b4f8a", "#59aaf0", "#ffffff", "#12804d"];
+    const count = window.innerWidth < 520 ? 90 : 140;
+    const parts = [];
+    for (let i = 0; i < count; i++) {
+      parts.push({
+        x: Math.random() * w,
+        y: -Math.random() * h * 0.35,
+        w0: (5 + Math.random() * 6) * dpr,
+        c: colors[(Math.random() * colors.length) | 0],
+        vx: (Math.random() - 0.5) * 2.4 * dpr,
+        vy: (2 + Math.random() * 3) * dpr,
+        rot: Math.random() * Math.PI,
+        vr: (Math.random() - 0.5) * 0.22,
+        ph: Math.random() * Math.PI * 2
+      });
+    }
+    const T = 2600;
+    const start = performance.now();
+    let done = false;
+    const stop = () => { if (!done) { done = true; canvas.remove(); } };
+    setTimeout(stop, T + 400);
+    function frame(now) {
+      const t = now - start;
+      ctx.clearRect(0, 0, w, h);
+      ctx.globalAlpha = Math.max(0, 1 - t / T);
+      for (let i = 0; i < parts.length; i++) {
+        const p = parts[i];
+        p.vy += 0.05 * dpr;
+        p.x += p.vx + Math.sin(t / 520 + p.ph) * 0.6 * dpr;
+        p.y += p.vy;
+        p.rot += p.vr;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.c;
+        ctx.fillRect(-p.w0 / 2, -p.w0 / 2, p.w0, p.w0 * 0.6);
+        ctx.restore();
+      }
+      if (t < T) requestAnimationFrame(frame);
+      else stop();
+    }
+    requestAnimationFrame(frame);
   }
 
   /* -------------------------------------------------------------- practice */
@@ -2683,7 +3010,7 @@
     const lesson = idx >= 0 ? LESSONS[idx] : null;
     if (!lesson) return nav("practice");
     if (lessonLocked(idx)) {
-      toast(t("lockedLesson"));
+      toast.warning(t("lockedLesson"));
       nav("pay");
       return;
     }
@@ -2772,7 +3099,7 @@
     if (at >= 0) s.splice(at, 1); else s.unshift(id);
     state.saved = s;
     save();
-    toast(at >= 0 ? t("unsavedToast") : t("savedToast"));
+    if (at >= 0) toast.info(t("unsavedToast")); else toast.success(t("savedToast"));
   }
 
   const DRILL_SIZE = 10;   // questions per practice session
@@ -2788,7 +3115,7 @@
     } else if (topic === "all") pool = base.slice();
     else if (topic === "__img") pool = BANK.filter((q) => q.img && ids.has(q.id));
     else pool = BANK.filter((q) => q.t === topic && ids.has(q.id));
-    if (!pool.length) { toast(t("noQuestions")); return; }
+    if (!pool.length) { toast.warning(t("noQuestions")); return; }
     const target = Math.min(DRILL_SIZE, pool.length);
     practice = {
       topic,
@@ -3424,25 +3751,25 @@ ${who ? `<div><b>${esc(who)}</b></div>` : ""}
     if (supportBusy) return;
     const val = (id) => (document.getElementById(id) || {}).value || "";
     const subject = val("sup_subject").trim(); const body = val("sup_body").trim();
-    if (!subject || !body) { toast(t("supportNeedFields")); return; }
+    if (!subject || !body) { toast.warning(t("supportNeedFields")); return; }
     supportBusy = true;
     try {
       await window.INZIRA_SYNC.supportCreate({ p_category: val("sup_cat") || "general", p_subject: subject, p_body: body });
-      supportListData = null; await loadSupportList(); toast(t("supportSent"));
-    } catch (e) { toast(t("payErr")); }
+      supportListData = null; await loadSupportList(); toast.success(t("supportSent"));
+    } catch (e) { toast.error(t("payErr")); }
     supportBusy = false;
     if (current === "support") render();
   }
   async function supportReplyHandler() {
     if (supportBusy || !supportThreadId) return;
     const body = ((document.getElementById("sup_reply") || {}).value || "").trim();
-    if (!body) { toast(t("supportNeedFields")); return; }
+    if (!body) { toast.warning(t("supportNeedFields")); return; }
     supportBusy = true;
     try {
       await window.INZIRA_SYNC.supportReply(supportThreadId, body);
       supportThreadData = null; supportListData = null;
-      await loadSupportThread(supportThreadId); toast(t("supportSent"));
-    } catch (e) { toast(t("payErr")); }
+      await loadSupportThread(supportThreadId); toast.success(t("supportSent"));
+    } catch (e) { toast.error(t("payErr")); }
     supportBusy = false;
     if (current === "support") render();
   }
@@ -3496,14 +3823,14 @@ ${who ? `<div><b>${esc(who)}</b></div>` : ""}
   async function adminSupportReplyHandler() {
     if (adminSupportBusy || !adminSupportThreadId) return;
     const body = ((document.getElementById("adm_reply") || {}).value || "").trim();
-    if (!body) { toast(t("supportNeedFields")); return; }
+    if (!body) { toast.warning(t("supportNeedFields")); return; }
     adminSupportBusy = true;
     try {
       await window.INZIRA_SYNC.adminSupportReply(adminSupportThreadId, body, null);
       adminSupportThreadData = null; adminSupportData = null;
       await loadAdminSupportThread(adminSupportThreadId);
       if (current === "admin") renderAdmin();
-    } catch (e) { toast(t("payErr")); }
+    } catch (e) { toast.error(t("payErr")); }
     adminSupportBusy = false;
   }
   async function adminSupportResolveHandler(status) {
@@ -3514,7 +3841,7 @@ ${who ? `<div><b>${esc(who)}</b></div>` : ""}
       adminSupportThreadData = null; adminSupportData = null;
       await loadAdminSupportThread(adminSupportThreadId);
       if (current === "admin") renderAdmin();
-    } catch (e) { toast(t("payErr")); }
+    } catch (e) { toast.error(t("payErr")); }
     adminSupportBusy = false;
   }
 
@@ -3616,11 +3943,13 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
   async function issueCertificateHandler() {
     if (certBusy) return;
     certBusy = true;
+    const busy = toast.loading(t("payBusy"));
     try {
       const r = await window.INZIRA_SYNC.issueCertificate();
-      if (r && r.ok) { certData = null; await loadCertificates(); toast(t("certIssuedToast")); }
-      else toast(t("certNotEligible"));
-    } catch (e) { toast(t("payErr")); }
+      busy.close();
+      if (r && r.ok) { certData = null; await loadCertificates(); toast.success(t("certIssuedToast")); }
+      else toast.warning(t("certNotEligible"));
+    } catch (e) { busy.close(); toast.error(t("payErr")); }
     certBusy = false;
     if (current === "certificates") render();
   }
@@ -3684,14 +4013,20 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
   }
   async function adminCertRevokeHandler(id) {
     if (!id) return;
-    const reason = prompt(t("certRevokeReason"));
+    const reason = await promptDialog({
+      title: t("certRevoke"), message: t("certRevokeReason"),
+      confirmText: t("certRevoke"), cancelText: t("cancel"), danger: true,
+      icon: "alert-triangle",
+      input: { required: false, placeholder: t("certRevokeReason"), multiline: true }
+    });
     if (reason === null) return;
     try {
       await window.INZIRA_SYNC.adminCertificateRevoke(id, (reason || "").trim() || null);
       adminCertData = null;
       await loadAdminCertificates();
       if (current === "admin") renderAdmin();
-    } catch (e) { toast(t("payErr")); }
+      toast.success(t("certRevoked"));
+    } catch (e) { toast.error(t("payErr")); }
   }
 
   /* ----------------------------------------------------------------- help */
@@ -3977,11 +4312,11 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
 
   async function requestReset() {
     const A = window.INZIRA_AUTH;
-    if (!A || !A.requestPasswordReset) { toast(t("notSignedIn")); return; }
+    if (!A || !A.requestPasswordReset) { toast.warning(t("notSignedIn")); return; }
     const email = ($("#a_email") && $("#a_email").value || "").trim();
-    if (!email) { toast(t("resetNeedEmail")); return; }
+    if (!email) { toast.warning(t("resetNeedEmail")); return; }
     const res = await A.requestPasswordReset(email);
-    toast(res.ok ? t("resetSent") : t("payErr"));
+    if (res.ok) toast.success(t("resetSent")); else toast.error(t("payErr"));
   }
 
   async function saveRecoveredPassword() {
@@ -3989,8 +4324,8 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     if (!A || !A.updatePassword) return;
     const pass = ($("#r_pass") && $("#r_pass").value) || "";
     const res = await A.updatePassword(pass);
-    if (!res.ok) { toast(res.error === "weak_password" ? t("weakPassword") : t("payErr")); return; }
-    toast(t("recoverDone"));
+    if (!res.ok) { if (res.error === "weak_password") toast.warning(t("weakPassword")); else toast.error(t("payErr")); return; }
+    toast.success(t("recoverDone"));
     current = "account";
     render();
     updateAccountBtn();
@@ -4069,7 +4404,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
   async function submitAuth() {
     if (authBusy) return;
     const A = window.INZIRA_AUTH;
-    if (!A) { toast(t("notSignedIn")); return; }
+    if (!A) { toast.warning(t("notSignedIn")); return; }
     const email = ($("#a_email") && $("#a_email").value) || "";
     const phone = ($("#a_phone") && $("#a_phone").value) || "";
     const pass = ($("#a_pass") && $("#a_pass").value) || "";
@@ -4083,12 +4418,12 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       const map = { exists: "acctExists", weak_password: "weakPassword", no_identity: "needIdentity",
                     need_email: "needEmail", bad_email: "badEmail", use_email: "useEmail",
                     no_user: "wrongCreds", bad_password: "wrongCreds", missing: "wrongCreds" };
-      toast(t(map[res.error] || "wrongCreds"));
+      toast.error(t(map[res.error] || "wrongCreds"));
       return;
     }
     metric(authTab === "register" ? "signup" : "login", { method: email ? "email" : "phone" });
-    if (res.pending) { toast(t("checkEmail")); return; }
-    toast(t("profileSaved"));
+    if (res.pending) { toast.info(t("checkEmail")); return; }
+    toast.success(t("profileSaved"));
     current = "account";
     render();
     updateAccountBtn();
@@ -4106,7 +4441,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       if (cloudReady()) {
         try { await window.INZIRA_SYNC.updateProfile({ name, phone }); } catch (e) { /* offline */ }
       }
-      toast(t("profileSaved"));
+      toast.success(t("profileSaved"));
     }
   }
 
@@ -4123,7 +4458,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     setPendingSchool(null);
     resetAdminCache();
     adminTab = "overview";
-    toast(t("signOut"));
+    toast.success(t("signOut"));
     current = "home";
     render();
     updateAccountBtn();
@@ -4544,9 +4879,9 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     const amtRaw = ($("#payAmount") ? $("#payAmount").value : "").replace(/[^\d]/g, "");
     const phoneEl = $("#payPhone");
     const phone = phoneEl ? phoneEl.value.trim() : "";
-    if (txn.length < 6) { toast(t("payNeedTxn")); return; }
+    if (txn.length < 6) { toast.warning(t("payNeedTxn")); return; }
     const amount = Number(amtRaw || 0);
-    if (!amount) { toast(t("payNeedAmt")); return; }
+    if (!amount) { toast.warning(t("payNeedAmt")); return; }
     const chosen = planById(pay.plan);
     pay.busy = true;
     renderPay();
@@ -4561,10 +4896,10 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       save();
       pay.busy = false;
       await loadPayments(true);
-      toast(t("payPending"));
+      toast.success(t("payPending"));
     } catch (e) {
       pay.busy = false;
-      toast(t("payErr"));
+      toast.error(t("payErr"));
     }
     if (current === "pay") renderPay();
   }
@@ -4597,7 +4932,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
   function runVerify() {
     const box = $("#smsBox");
     const text = box ? box.value : "";
-    if (!text.trim()) { toast(t("verifyNeedInput")); return; }
+    if (!text.trim()) { toast.warning(t("verifyNeedInput")); return; }
     const p = parseSms(text);
     const pending = (adminRows || []).filter((r) => r.status === "pending");
     const hit = p.ftId ? pending.filter((r) => normTxn(r.txn) === p.ftId)[0] : null;
@@ -5325,7 +5660,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       await loadAdminSchool(adminSchoolId);
     }
     renderAdmin();
-    toast(msg);
+    toast.success(msg);
   }
   async function adminSchoolCreate() {
     if (adminSchoolBusy) return;
@@ -5341,14 +5676,14 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       p_expires_at: dateToIso(val("ns_expires")),
       p_notes: val("ns_notes") || null
     };
-    if (!row.p_code || !row.p_name) { toast(t("invalidCode")); return; }
+    if (!row.p_code || !row.p_name) { toast.warning(t("invalidCode")); return; }
     adminSchoolBusy = true;
     renderAdmin();
     try {
       await window.INZIRA_SYNC.adminCreateSchool(row);
       adminSchoolNew = false;
       await adminAfterSchoolChange(t("adminSchoolCreated"));
-    } catch (e) { toast(t("payErr")); }
+    } catch (e) { toast.error(t("payErr")); }
     adminSchoolBusy = false;
   }
   async function adminSchoolSave(id) {
@@ -5368,13 +5703,13 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     try {
       await window.INZIRA_SYNC.adminUpdateSchool(row);
       await adminAfterSchoolChange(t("adminSchoolUpdated"));
-    } catch (e) { toast(t("payErr")); }
+    } catch (e) { toast.error(t("payErr")); }
     adminSchoolBusy = false;
   }
   async function adminMemberSave(schoolId) {
     if (adminSchoolBusy) return;
     const userId = val("m_user");
-    if (!userId) { toast(t("adminMemberChoose")); return; }
+    if (!userId) { toast.warning(t("adminMemberChoose")); return; }
     const row = {
       p_school_id: schoolId,
       p_user_id: userId,
@@ -5387,7 +5722,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     try {
       await window.INZIRA_SYNC.adminUpsertSchoolMember(row);
       await adminAfterSchoolChange(t("adminMemberSaved"));
-    } catch (e) { toast(t("payErr")); }
+    } catch (e) { toast.error(t("payErr")); }
     adminSchoolBusy = false;
   }
   async function adminMemberRevoke(id) {
@@ -5397,13 +5732,13 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     try {
       await window.INZIRA_SYNC.adminRevokeSchoolMember(id);
       await adminAfterSchoolChange(t("adminMemberSaved"));
-    } catch (e) { toast(t("payErr")); }
+    } catch (e) { toast.error(t("payErr")); }
     adminSchoolBusy = false;
   }
   async function adminPayCreate(schoolId) {
     if (adminSchoolBusy) return;
     const amount = num("pay_amount");
-    if (amount <= 0) { toast(t("adminLess")); return; }
+    if (amount <= 0) { toast.warning(t("adminLess")); return; }
     const row = {
       p_school_id: schoolId,
       p_seats: num("pay_seats"),
@@ -5420,7 +5755,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     try {
       await window.INZIRA_SYNC.adminCreateSchoolPayment(row);
       await adminAfterSchoolChange(t("adminPaySaved"));
-    } catch (e) { toast(t("payErr")); }
+    } catch (e) { toast.error(t("payErr")); }
     adminSchoolBusy = false;
   }
   async function adminPayDecide(id, approve) {
@@ -5430,13 +5765,13 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     try {
       await window.INZIRA_SYNC.adminDecideSchoolPayment(id, approve, null);
       await adminAfterSchoolChange(approve ? t("adminPayApproved") : t("adminPayRejected"));
-    } catch (e) { toast(t("payErr")); }
+    } catch (e) { toast.error(t("payErr")); }
     adminSchoolBusy = false;
   }
   async function adminReviewCreate(schoolId) {
     if (adminSchoolBusy) return;
     const rating = num("rev_rating");
-    if (rating < 1 || rating > 5) { toast(t("adminReviewRating")); return; }
+    if (rating < 1 || rating > 5) { toast.warning(t("adminReviewRating")); return; }
     const row = {
       p_school_id: schoolId,
       p_user_id: null,
@@ -5451,7 +5786,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     try {
       await window.INZIRA_SYNC.adminCreateSchoolReview(row);
       await adminAfterSchoolChange(t("adminReviewSaved"));
-    } catch (e) { toast(t("payErr")); }
+    } catch (e) { toast.error(t("payErr")); }
     adminSchoolBusy = false;
   }
   async function adminReviewStatus(id, status) {
@@ -5461,33 +5796,33 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     try {
       await window.INZIRA_SYNC.adminDecideSchoolReview(id, status);
       await adminAfterSchoolChange(t("adminReviewSaved"));
-    } catch (e) { toast(t("payErr")); }
+    } catch (e) { toast.error(t("payErr")); }
     adminSchoolBusy = false;
   }
   function exportSchools() {
     const rows = adminSchools || [];
-    if (!rows.length) { toast(t("adminSchoolNoData")); return; }
+    if (!rows.length) { toast.warning(t("adminSchoolNoData")); return; }
     downloadCsv("inzira-schools.csv",
       ["code", "name", "status", "seats", "staff", "active_learners", "pending_payments", "reviews", "expires"],
       rows.map((s) => [s.code, s.name, s.status, s.seats, s.staff, s.activeLearners, s.pendingPayments, s.reviews, s.expiresAt ? String(s.expiresAt).slice(0, 10) : ""]));
   }
   function exportSchoolMembers() {
     const members = (adminSchool && adminSchool.members) || [];
-    if (!members.length) { toast(t("adminEmpty")); return; }
+    if (!members.length) { toast.warning(t("adminEmpty")); return; }
     downloadCsv("inzira-school-members.csv",
       ["name", "phone", "role", "status", "seat_no", "joined"],
       members.map((m) => [m.name || "", m.phone || "", m.role || "", m.status || "", m.seatNo || "", m.joinedAt ? String(m.joinedAt).slice(0, 10) : ""]));
   }
   function exportSchoolPayments() {
     const rows = (adminSchool && adminSchool.payments) || [];
-    if (!rows.length) { toast(t("adminEmpty")); return; }
+    if (!rows.length) { toast.warning(t("adminEmpty")); return; }
     downloadCsv("inzira-school-payments.csv",
       ["date", "amount", "seats", "method", "ref", "ft_id", "status", "starts", "expires", "note"],
       rows.map((p) => [p.created_at ? String(p.created_at).slice(0, 10) : "", p.amount || "", p.seats || "", p.method || "", p.ref || "", p.txn || "", p.status || "", p.starts_at ? String(p.starts_at).slice(0, 10) : "", p.expires_at ? String(p.expires_at).slice(0, 10) : "", p.note || ""]));
   }
   function exportSchoolReviews() {
     const rows = (adminSchool && adminSchool.reviews) || [];
-    if (!rows.length) { toast(t("adminEmpty")); return; }
+    if (!rows.length) { toast.warning(t("adminEmpty")); return; }
     downloadCsv("inzira-school-reviews.csv",
       ["date", "rating", "body", "publish_name", "status", "period"],
       rows.map((r) => [r.created_at ? String(r.created_at).slice(0, 10) : "", r.rating || "", r.body || "", r.publish_name ? "yes" : "no", r.status || "", r.review_period || ""]));
@@ -5639,7 +5974,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
   async function schoolSubmitReview() {
     if (schoolLoading) return;
     const rating = Number(val("sch_rev_rating"));
-    if (rating < 1 || rating > 5) { toast(t("adminReviewRating")); return; }
+    if (rating < 1 || rating > 5) { toast.warning(t("adminReviewRating")); return; }
     const body = val("sch_rev_body") || null;
     const publish = !!(document.getElementById("sch_rev_publish") || {}).checked;
     schoolLoading = true;
@@ -5653,14 +5988,14 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       });
       schoolOverviewData = null;
       await loadSchoolOverview();
-      toast(t("schoolReviewDone"));
-    } catch (e) { toast(t("payErr")); }
+      toast.success(t("schoolReviewDone"));
+    } catch (e) { toast.error(t("payErr")); }
     schoolLoading = false;
     if (current === "school") render();
   }
   function exportMySchoolPayments() {
     const rows = schoolPaymentsData || [];
-    if (!rows.length) { toast(t("adminEmpty")); return; }
+    if (!rows.length) { toast.warning(t("adminEmpty")); return; }
     downloadCsv("inzira-school-payments.csv",
       ["date", "amount", "seats", "method", "ref", "status"],
       rows.map((p) => [p.created_at ? String(p.created_at).slice(0, 10) : "", p.amount || "", p.seats || "", p.method || "", p.ref || "", p.status || ""]));
@@ -5814,30 +6149,30 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
   async function schoolJoin() {
     if (schoolLoading) return;
     const code = (val("school_join_code") || "").trim();
-    if (!code) { toast(t("schoolCode")); return; }
+    if (!code) { toast.warning(t("schoolCode")); return; }
     schoolLoading = true;
     try {
       await window.INZIRA_SYNC.schoolJoin(code);
       metric("school_join", {});
       await refreshSchoolContext();
-      toast(t("schoolJoinSent"));
-    } catch (e) { toast(t("schoolJoinErr")); }
+      toast.success(t("schoolJoinSent"));
+    } catch (e) { toast.error(t("schoolJoinErr")); }
     schoolLoading = false;
     if (current === "school") render();
   }
   async function schoolCancelRequest() {
     if (schoolLoading) return;
     schoolLoading = true;
-    try { await window.INZIRA_SYNC.schoolCancelRequest(); await refreshSchoolContext(); toast(t("schoolCancelled")); }
-    catch (e) { toast(t("payErr")); }
+    try { await window.INZIRA_SYNC.schoolCancelRequest(); await refreshSchoolContext(); toast.success(t("schoolCancelled")); }
+    catch (e) { toast.error(t("payErr")); }
     schoolLoading = false;
     if (current === "school") render();
   }
   async function schoolSetConsent(grant) {
     if (schoolLoading) return;
     schoolLoading = true;
-    try { await window.INZIRA_SYNC.schoolSetConsent(grant); metric("school_consent", { grant: !!grant }); await refreshSchoolContext(); toast(grant ? t("schoolConsentOn") : t("schoolConsentOff")); }
-    catch (e) { toast(t("payErr")); }
+    try { await window.INZIRA_SYNC.schoolSetConsent(grant); metric("school_consent", { grant: !!grant }); await refreshSchoolContext(); toast.success(grant ? t("schoolConsentOn") : t("schoolConsentOff")); }
+    catch (e) { toast.error(t("payErr")); }
     schoolLoading = false;
     if (current === "school") render();
   }
@@ -5849,8 +6184,8 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       schoolRequestsData = null;
       schoolRosterData = null;
       await loadSchoolOverview();
-      toast(t("schoolApproved"));
-    } catch (e) { toast(t("payErr")); }
+      toast.success(t("schoolApproved"));
+    } catch (e) { toast.error(t("payErr")); }
     schoolLoading = false;
     if (current === "school") render();
   }
@@ -5861,8 +6196,8 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       await window.INZIRA_SYNC.schoolRevokeLearner(id);
       schoolRosterData = null;
       await loadSchoolOverview();
-      toast(t("schoolRevoked"));
-    } catch (e) { toast(t("payErr")); }
+      toast.success(t("schoolRevoked"));
+    } catch (e) { toast.error(t("payErr")); }
     schoolLoading = false;
     if (current === "school") render();
   }
@@ -5988,27 +6323,31 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       p_status: val("faq_status") || "draft",
       p_sort: Number(val("faq_sort")) || 0
     };
-    if (!row.p_title_rw.trim() || !row.p_body_rw.trim()) { toast(t("faqNeedRw")); return; }
+    if (!row.p_title_rw.trim() || !row.p_body_rw.trim()) { toast.warning(t("faqNeedRw")); return; }
     adminBusy = true;
     try {
       await window.INZIRA_SYNC.adminFaqSave(row);
       adminFaqData = null; adminFaqEditing = null; faqData = null;
       await loadAdminFaq();
-      toast(t("faqSaved"));
-    } catch (e) { toast(t("payErr")); }
+      toast.success(t("faqSaved"));
+    } catch (e) { toast.error(t("payErr")); }
     adminBusy = false;
     if (current === "admin") renderAdmin();
   }
   async function adminFaqDeleteHandler(id) {
     if (!id || adminBusy) return;
-    if (!confirm(t("faqDeleteConfirm"))) return;
+    const ok = await confirmDialog({
+      title: t("faqDelete"), message: t("faqDeleteConfirm"),
+      confirmText: t("faqDelete"), cancelText: t("cancel"), danger: true
+    });
+    if (!ok) return;
     adminBusy = true;
     try {
       await window.INZIRA_SYNC.adminFaqDelete(id);
       adminFaqData = null; adminFaqEditing = null; faqData = null;
       await loadAdminFaq();
-      toast(t("ok"));
-    } catch (e) { toast(t("payErr")); }
+      toast.success(t("ok"));
+    } catch (e) { toast.error(t("payErr")); }
     adminBusy = false;
     if (current === "admin") renderAdmin();
   }
@@ -6071,16 +6410,22 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       p_body_fr: val("notif_bfr") || null,
       p_link: null
     };
-    if (!row.p_title_rw.trim()) { toast(t("notifNeedTitle")); return; }
-    if (!row.p_user_id && !confirm(t("notifBroadcastConfirm"))) return;
+    if (!row.p_title_rw.trim()) { toast.warning(t("notifNeedTitle")); return; }
+    if (!row.p_user_id) {
+      const ok = await confirmDialog({
+        title: t("notifSendTitle"), message: t("notifBroadcastConfirm"),
+        confirmText: t("ok"), cancelText: t("cancel")
+      });
+      if (!ok) return;
+    }
     adminNotifSending = true;
     try {
       await window.INZIRA_SYNC.adminNotificationSend(row);
       adminNotifData = null;
       await loadAdminNotifications();
-      toast(t("notifSent"));
+      toast.success(t("notifSent"));
       refreshNotifications();
-    } catch (e) { toast(t("payErr")); }
+    } catch (e) { toast.error(t("payErr")); }
     adminNotifSending = false;
     if (current === "admin") renderAdmin();
   }
@@ -6162,12 +6507,12 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      toast(t("ok"));
-    } catch (e) { toast(t("payErr")); }
+      toast.success(t("ok"));
+    } catch (e) { toast.error(t("payErr")); }
   }
   function exportLearners() {
     const profiles = adminProfiles || [];
-    if (!profiles.length) { toast(t("adminNoLearners")); return; }
+    if (!profiles.length) { toast.warning(t("adminNoLearners")); return; }
     downloadCsv("inzira-learners.csv",
       ["name", "phone", "plan", "expires", "school", "role", "joined"],
       profiles.map((p) => [
@@ -6179,7 +6524,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
   }
   function exportPayments() {
     const rows = adminRows || [];
-    if (!rows.length) { toast(t("adminEmpty")); return; }
+    if (!rows.length) { toast.warning(t("adminEmpty")); return; }
     const byId = learnerById();
     downloadCsv("inzira-payments.csv",
       ["date", "learner", "phone", "plan", "amount_rwf", "ft_id", "ref", "status", "note"],
@@ -6215,16 +6560,16 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     try {
       if (ok) {
         await window.INZIRA_SYNC.approvePayment(id);
-        toast(t("adminDone"));
+        toast.success(t("adminDone"));
         if (authUser()) pullSync();
       } else {
         await window.INZIRA_SYNC.rejectPayment(id, null);
-        toast(t("adminRejected"));
+        toast.info(t("adminRejected"));
       }
       smsCheck = null;
       await loadAdmin(true);
     } catch (e) {
-      toast(t("payErr"));
+      toast.error(t("payErr"));
     }
     adminBusy = false;
     if (current === "admin") renderAdmin();
@@ -6232,7 +6577,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
 
   function copyText(value) {
     if (!value) return;
-    const done = () => toast(t("payCopied"));
+    const done = () => toast.success(t("payCopied"));
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(value).then(done, () => {});
@@ -6253,7 +6598,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
   async function unlock() {
     const input = $("#codeInput");
     const code = (input && input.value || "").trim().toUpperCase();
-    if (!code) { toast(t("invalidCode")); return; }
+    if (!code) { toast.warning(t("invalidCode")); return; }
     const ok = await redeemSchool(code);
     if (ok) renderSettings();
   }
@@ -6264,23 +6609,25 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     if (REVIEWER_CODES[code]) {
       state.reviewer = true;
       save();
-      toast(t("reviewerUnlocked"));
+      toast.success(t("reviewerUnlocked"));
       renderSettings();
     } else {
-      toast(t("invalidCode"));
+      toast.warning(t("invalidCode"));
     }
   }
 
   // Force the newest content: drop the offline cache and any installed worker,
   // then reload. This is the cure for a device stuck on an old bundle.
   async function checkUpdates() {
+    const busy = toast.loading(t("checkUpdates"));
     try {
       const regs = await navigator.serviceWorker.getRegistrations();
       await Promise.all(regs.map((r) => r.unregister()));
       const keys = await caches.keys();
       await Promise.all(keys.map((k) => caches.delete(k)));
     } catch (e) { /* ignore */ }
-    toast(t("updatesDone"));
+    busy.close();
+    toast.success(t("updatesDone"));
     setTimeout(() => location.reload(), 600);
   }
 
@@ -6492,7 +6839,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       case "welcome-role":
         state.onboardRole = act.dataset.role || "learner";
         save();
-        if (state.onboardRole === "staff") toast(t("welcomeStaffToast"));
+        if (state.onboardRole === "staff") toast.info(t("welcomeStaffToast"));
         finishWelcome();
         break;
       case "go-practice": nav("practice"); break;
@@ -6509,8 +6856,8 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       case "go-pay": nav("pay"); break;
       case "refresh-access":
         refreshEntitlement().then((ok) => {
-          if (ok) { render(); toast(t("adminRefreshDone")); }
-          else toast(t("payErr"));
+          if (ok) { render(); toast.success(t("adminRefreshDone")); }
+          else toast.error(t("payErr"));
         });
         break;
       case "pay-submit": submitPay(); break;
@@ -6520,7 +6867,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
         resetAdminCache();
         if (current === "admin") renderAdmin();
         loadAdmin(true).then(() => {
-          if (current === "admin") { toast(t("adminRefreshDone")); renderAdmin(); }
+          if (current === "admin") { toast.success(t("adminRefreshDone")); renderAdmin(); }
         });
         break;
       case "admin-export-learners": exportLearners(); break;
@@ -6577,7 +6924,10 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       case "next-q": nextQuestion(); break;
       case "prev-q": if (exam && exam.idx > 0) { exam.idx--; render(); } break;
       case "quit-exam":
-        if (confirm(t("quitConfirm"))) { stopTimer(); exam = null; nav("home"); }
+        confirmDialog({
+          title: t("quit"), message: t("quitConfirm"),
+          confirmText: t("quit"), cancelText: t("cancel"), danger: true
+        }).then((ok) => { if (ok) { stopTimer(); exam = null; nav("home"); } });
         break;
       case "next-practice": nextPractice(); break;
       case "exit-practice": practice = null; nav("practice"); break;
@@ -6593,7 +6943,11 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       case "save-profile": saveProfile(); break;
       case "sign-out": signOut(); break;
       case "reset":
-        if (confirm(t("resetConfirm"))) {
+        confirmDialog({
+          title: t("reset"), message: t("resetConfirm"),
+          confirmText: t("reset"), cancelText: t("cancel"), danger: true
+        }).then((ok) => {
+          if (!ok) return;
           state = defaults();
           save();
           clearEntitlement();
@@ -6605,9 +6959,9 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
           updateSchoolEntry();
           setPendingSchool(null);
           applyRole(null);
-          toast(t("ok"));
+          toast.success(t("ok"));
           nav("home");
-        }
+        });
         break;
     }
   });
@@ -6700,8 +7054,8 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       const code = params.get("school") || params.get("s");
       if (code) {
         setPendingSchool(String(code).trim().toUpperCase());
-        if (!authUser()) toast(t("schoolSignIn"));
-        else if (!cloudReady()) toast(t("schoolOffline"));
+        if (!authUser()) toast.warning(t("schoolSignIn"));
+        else if (!cloudReady()) toast.warning(t("schoolOffline"));
       }
     } catch (err) { /* malformed URL: ignore */ }
 
@@ -6737,7 +7091,12 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     back() {
       try {
         if (current === "exam") {
-          if (exam && confirm(t("quitConfirm"))) { stopTimer(); exam = null; nav("home"); }
+          if (exam) {
+            confirmDialog({
+              title: t("quit"), message: t("quitConfirm"),
+              confirmText: t("quit"), cancelText: t("cancel"), danger: true
+            }).then((ok) => { if (ok) { stopTimer(); exam = null; nav("home"); } });
+          }
           return true; // never drop the user straight out of a paper
         }
         if (current === "paywall") { nav("home"); return true; }

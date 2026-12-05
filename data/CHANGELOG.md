@@ -1,5 +1,24 @@
 # Content changelog
 
+## 2026-12-05 — Toast system, custom modals, pass celebration (content stays 0.27.0-pilot)
+- **Application-wide toast system**: stacked region with `success` / `error` /
+  `warning` / `info` / `loading` types, icons, close button, auto-dismiss,
+  de-duplication, screen-reader announcements (`role=status`/`alert`) and
+  responsive placement (bottom-right desktop, above the tab bar on mobile).
+  All ~90 call sites were classified by type.
+- **Native dialogs removed**: 8 `confirm()`/`prompt()` calls replaced by a
+  promise-based modal (`confirmDialog` / `promptDialog`) with focus trapping,
+  Escape/scrim cancel and danger styling. Destructive actions (erase data, quit
+  exam, delete FAQ, revoke certificate, broadcast) still require explicit
+  approval.
+- **Examination pass celebration** on the result screen: animated success
+  check, count-up score, lightweight canvas confetti and a congratulatory
+  message. Triggers only on a genuine fresh pass (score ≥ pass mark); never on
+  failure, and never replayed when an existing result is re-rendered. Fully
+  disabled under `prefers-reduced-motion`.
+- Files: `index.html`, `app.js`, `theme-v3.css`, `sw.js`. SW `inzira-v61`.
+  Report: `Redesign/PHASE6C_NOTIFICATIONS_REPORT.md`.
+
 ## 2026-12-05 — Exam navigator, exam history, mobile drawer, splash (content stays 0.27.0-pilot)
 - **Exam question navigator** on the active examination screen: numbered grid,
   answered / current / unanswered states, jump-to-question with answers
