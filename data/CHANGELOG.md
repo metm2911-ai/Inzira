@@ -1,5 +1,21 @@
 # Content changelog
 
+## 2026-12-05 — Mandatory visual redesign (content stays 0.27.0-pilot)
+- Replaced the repetitive rounded-card composition with an art-directed layout
+  system across the learner app, admin console and school console
+  (`theme-v3.css` + restructured screen markup). New primitives: colour bands,
+  editorial page headers, stat strips, open sections, list rows, quick tiles, a
+  dark result surface with a score ring, and a real exam-history chart.
+- Home, Progress, Mocks, Exam intro/active/result, Practice picker/question/
+  summary, Lessons/lesson, Road signs/detail, Profile, Settings, Auth, Payment,
+  Help, Receipts, Renewal, Certificates and admin/school shells were rebuilt.
+- Fixed: active top-bar icon white-on-white under low-end mode; invisible
+  exam-bar Back button; false "No signs found" panel (`[hidden]` override);
+  unstyled sign search; tab bar floating mid-page at 720–1023px; hard-coded
+  Kinyarwanda navigation labels (now RW/EN/FR).
+- Mapping: `Redesign/WIREFRAME_MAPPING.md`; report:
+  `Redesign/PHASE6_VISUAL_REDESIGN_REPORT.md`. SW `inzira-v59`.
+
 ## 2026-12-04 — Phase 4 measurement + account recovery (content stays 0.27.0-pilot)
 - **First-party analytics**: `public.events`, allow-listed `record_events`,
   admin-only `admin_insights`; offline-first client queue in `analytics.js`;
