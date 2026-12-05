@@ -532,3 +532,15 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 .notif-row.unread { border-color: color-mix(in srgb, var(--brand) 35%, var(--line)); box-shadow: inset 3px 0 0 var(--brand); }
 .notif-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); flex: 0 0 auto; margin-top: 6px; }
 .notif-dot.read { background: transparent; }
+
+/* ------------------------------------------------------- support inbox */
+.support-thread { display: flex; flex-direction: column; gap: 10px; }
+.support-msg {
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-md);
+  background: linear-gradient(180deg, var(--card), var(--card-2));
+}
+.support-msg.staff {
+  border-color: color-mix(in srgb, var(--brand) 30%, var(--line));
+  background: color-mix(in srgb, var(--brand) 6%, var(--card));
+}
+.support-msg > div:last-child { margin-top: 4px; white-space: pre-line; }

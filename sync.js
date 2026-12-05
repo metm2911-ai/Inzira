@@ -375,6 +375,36 @@
     return api(`/rest/v1/rpc/renewal_notice`, { method: "POST", headers: headers(true), body: "{}" });
   }
 
+  /* ---------------------------------------------------- support (5B) */
+  async function supportCreate(row) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/support_create`, { method: "POST", headers: headers(true), body: JSON.stringify(row) });
+  }
+  async function supportListMine() {
+    if (!available()) return [];
+    return (await api(`/rest/v1/rpc/support_list_mine`, { method: "POST", headers: headers(true), body: "{}" })) || [];
+  }
+  async function supportThread(id) {
+    if (!available()) return null;
+    return api(`/rest/v1/rpc/support_thread`, { method: "POST", headers: headers(true), body: JSON.stringify({ p_id: id }) });
+  }
+  async function supportReply(id, body) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/support_reply`, { method: "POST", headers: headers(true), body: JSON.stringify({ p_id: id, p_body: body }) });
+  }
+  async function adminSupportList(limit) {
+    if (!available()) return [];
+    return (await api(`/rest/v1/rpc/admin_support_list`, { method: "POST", headers: headers(true), body: JSON.stringify({ p_limit: limit || 60 }) })) || [];
+  }
+  async function adminSupportReply(id, body, status) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/admin_support_reply`, { method: "POST", headers: headers(true), body: JSON.stringify({ p_id: id, p_body: body, p_status: status || null }) });
+  }
+  async function adminSupportResolve(id, status) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/admin_support_resolve`, { method: "POST", headers: headers(true), body: JSON.stringify({ p_id: id, p_status: status }) });
+  }
+
   /* ------------------------------------------------------------ FAQ */
   async function faqList() {
     if (!available()) return [];
@@ -407,6 +437,8 @@
     recordMockResult, recordEvents, adminInsights,
     faqList, adminFaqList, adminFaqSave, adminFaqDelete,
     notificationsList, notificationsUnreadCount, notificationMarkRead,
-    adminNotificationSend, adminNotificationsList, myReceipts, renewalNotice
+    adminNotificationSend, adminNotificationsList, myReceipts, renewalNotice,
+    supportCreate, supportListMine, supportThread, supportReply,
+    adminSupportList, adminSupportReply, adminSupportResolve
   };
 })();

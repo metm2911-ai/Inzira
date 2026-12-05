@@ -330,6 +330,13 @@
       renewalRenew: "Ongera wishyure", renewalHistory: "Ubwishyu bwa mbere",
       renewalEndingMsg: "Uruhushya rurarenga mu minsi {n}. Ongera wishyure utakaza access.",
       renewalEndedMsg: "Uruhushya rwarangiye. Ongera wishyure kugira ngo ukomeze gukoresha Inzira.",
+      supportTitle: "Ubufasha bw'umuntu", supportSub: "Vugana n'itsinda ry'Inzira (asikuronike).", supportNew: "Tangira ikiganiro", supportCategory: "Icyiciro", supportSubject: "Umutwe", supportBody: "Ubutumwa", supportSend: "Ohereza",
+      supportEmpty: "Nta kiganiro urahari.", supportEmptySub: "Tangira ikiganiro hejuru.", supportOpen: "Vugana n'ubufasha", supportMine: "Ibiganiro byanjye",
+      supportReply: "Subiza", supportReplyPh: "Andika ubutumwa…", supportStatusOpen: "Bikira", supportStatusResolved: "Byakemutse",
+      supportAsyncNote: "Ubutumwa ni bwa asikuronike; itsinda risubiza ku gihe gikwiye.", supportSignIn: "Injira uvugane n'ubufasha", supportSignInSub: "Ibiganiro bibarizwa kuri konti yawe.",
+      supportStaff: "Itsinda", supportLearner: "Wowe", supportSent: "Byoherejwe.", supportNeedFields: "Uzuza umutwe n'ubutumwa.",
+      supportNoThreads: "Nta biganiro.", supportResolve: "Kemura", supportReopen: "Ongera ufungure", adminSupport: "Ubufasha (support)",
+      supCat_general: "Rusange", supCat_learning: "Kwiga", supCat_exams: "Ibizamini", supCat_payments: "Kwishyura", supCat_account: "Konti", supCat_schools: "Amashuri", supCat_other: "Ibindi",
     },
     en: {
       tagline: "Learn the rules. Pass the test.",
@@ -639,6 +646,13 @@
       renewalRenew: "Renew", renewalHistory: "Previous payments",
       renewalEndingMsg: "Your plan ends in {n} day(s). Renew so you keep access.",
       renewalEndedMsg: "Your plan has ended. Renew to keep using Inzira.",
+      supportTitle: "Support", supportSub: "Message the Inzira team (asynchronous).", supportNew: "Start a conversation", supportCategory: "Category", supportSubject: "Subject", supportBody: "Message", supportSend: "Send",
+      supportEmpty: "No conversations yet.", supportEmptySub: "Start one above.", supportOpen: "Contact support", supportMine: "My conversations",
+      supportReply: "Reply", supportReplyPh: "Write a message…", supportStatusOpen: "Open", supportStatusResolved: "Resolved",
+      supportAsyncNote: "This is an asynchronous inbox; the team replies during working hours.", supportSignIn: "Sign in to contact support", supportSignInSub: "Conversations are tied to your account.",
+      supportStaff: "Team", supportLearner: "You", supportSent: "Sent.", supportNeedFields: "Subject and message are required.",
+      supportNoThreads: "No conversations.", supportResolve: "Resolve", supportReopen: "Reopen", adminSupport: "Support",
+      supCat_general: "General", supCat_learning: "Learning", supCat_exams: "Exams", supCat_payments: "Payments", supCat_account: "Account", supCat_schools: "Schools", supCat_other: "Other",
     },
     fr: {
       tagline: "Apprenez le code. Réussissez l'examen.",
@@ -947,6 +961,13 @@
       renewalRenew: "Renouveler", renewalHistory: "Paiements précédents",
       renewalEndingMsg: "Votre formule se termine dans {n} jour(s). Renouvelez pour garder l'accès.",
       renewalEndedMsg: "Votre formule a expiré. Renouvelez pour continuer à utiliser Inzira.",
+      supportTitle: "Assistance", supportSub: "Écrivez à l'équipe Inzira (asynchrone).", supportNew: "Nouvelle conversation", supportCategory: "Catégorie", supportSubject: "Objet", supportBody: "Message", supportSend: "Envoyer",
+      supportEmpty: "Aucune conversation.", supportEmptySub: "Commencez ci-dessus.", supportOpen: "Contacter l'assistance", supportMine: "Mes conversations",
+      supportReply: "Répondre", supportReplyPh: "Écrire un message…", supportStatusOpen: "Ouverte", supportStatusResolved: "Résolue",
+      supportAsyncNote: "Boîte asynchrone ; l'équipe répond pendant les heures ouvrables.", supportSignIn: "Connectez-vous pour contacter l'assistance", supportSignInSub: "Les conversations sont liées à votre compte.",
+      supportStaff: "Équipe", supportLearner: "Vous", supportSent: "Envoyé.", supportNeedFields: "Objet et message requis.",
+      supportNoThreads: "Aucune conversation.", supportResolve: "Résoudre", supportReopen: "Rouvrir", adminSupport: "Assistance",
+      supCat_general: "Général", supCat_learning: "Apprentissage", supCat_exams: "Examens", supCat_payments: "Paiements", supCat_account: "Compte", supCat_schools: "Écoles", supCat_other: "Autre",
     }
   };
 
@@ -1806,6 +1827,16 @@
   let adminNotifLoading = false;
   let adminNotifSending = false;
   let receiptsData = null;
+  let supportListData = null;
+  let supportThreadId = null;
+  let supportThreadData = null;
+  let supportBusy = false;
+  let adminSupportData = null;
+  let adminSupportThreadId = null;
+  let adminSupportThreadData = null;
+  let adminSupportBusy = false;
+  let adminSupportLoading = false;
+  let adminSupportThreadLoading = false;
   let adminSchools = null;
   let adminSchoolsError = false;
   let adminSchoolsLoading = false;
@@ -1875,6 +1906,7 @@
     if (current === "notifications") return renderNotifications();
     if (current === "receipts") return renderReceipts();
     if (current === "renewal") return renderRenewal();
+    if (current === "support") return renderSupport();
     if (current === "exam-intro") return renderExamIntro();
     if (current === "exam") return renderExam();
     if (current === "result") return renderResult();
@@ -3224,6 +3256,183 @@ ${who ? `<div><b>${esc(who)}</b></div>` : ""}
     </div>`;
   }
 
+  /* -------------------------------------------------------------- support */
+  function supportCatLabel(c) {
+    const k = "supCat_" + c;
+    const l = t(k);
+    return l === k ? c : l;
+  }
+  async function loadSupportList() {
+    if (!cloudReady()) { supportListData = []; return; }
+    try { supportListData = (await window.INZIRA_SYNC.supportListMine()) || []; }
+    catch (e) { supportListData = []; }
+  }
+  async function loadSupportThread(id) {
+    if (!cloudReady()) { supportThreadData = null; return; }
+    try { supportThreadData = await window.INZIRA_SYNC.supportThread(id); }
+    catch (e) { supportThreadData = null; }
+  }
+  function supportMessagesHtml(msgs) {
+    return (msgs || []).map((m) => `<div class="support-msg ${m.role === "staff" ? "staff" : "learner"}">
+      <div class="tiny muted">${m.role === "staff" ? esc(t("supportStaff")) : esc(t("supportLearner"))} · ${esc(schoolDate(m.at))}</div>
+      <div>${esc(m.body)}</div>
+    </div>`).join("");
+  }
+  function renderSupport() {
+    if (!authUser()) {
+      view.innerHTML = `<div class="stack">${uiState("message-circle", t("supportSignIn"), t("supportSignInSub"), `<button class="btn btn-primary btn-sm" data-act="go-account">${esc(t("signIn"))}</button>`)}</div>`;
+      return;
+    }
+    if (supportThreadId) return renderSupportThread();
+    if (supportListData === null) {
+      if (!cloudReady()) { supportListData = []; }
+      else {
+        loadSupportList().then(() => { if (current === "support" && !supportThreadId) render(); });
+        view.innerHTML = `<div class="stack">${adminLoadingCard()}</div>`;
+        return;
+      }
+    }
+    const rows = supportListData || [];
+    const cats = ["general", "learning", "exams", "payments", "account", "schools", "other"];
+    const list = rows.length ? rows.map((c) => `
+      <button class="faq-row" data-support="${esc(c.id)}">
+        <span class="grow"><strong>${esc(c.subject)}</strong><span class="tiny muted">${esc(supportCatLabel(c.category))} · ${esc(schoolDate(c.updatedAt))} · ${c.status === "resolved" ? esc(t("supportStatusResolved")) : esc(t("supportStatusOpen"))}</span></span>
+        ${ico("chevron-right", "ico")}
+      </button>`).join("") : uiState("message-circle", t("supportEmpty"), t("supportEmptySub"));
+    view.innerHTML = `<div class="stack">
+      <button class="back-link" data-act="go-help">${ico("arrow-left", "ico")} ${esc(t("helpTitle"))}</button>
+      <div class="screen-head"><h1>${esc(t("supportTitle"))}</h1><p>${esc(t("supportSub"))}</p></div>
+      <div class="admin-block" style="padding:16px">
+        <div class="admin-block-head"><h2>${esc(t("supportNew"))}</h2></div>
+        <div class="admin-toolbar" style="align-items:flex-start">
+          <label class="field-col" style="min-width:160px"><span>${esc(t("supportCategory"))}</span><select id="sup_cat">${cats.map((c) => `<option value="${c}">${esc(supportCatLabel(c))}</option>`).join("")}</select></label>
+          <label class="field-col" style="flex:1;min-width:220px"><span>${esc(t("supportSubject"))}</span><input id="sup_subject"></label>
+        </div>
+        <label class="field-col" style="margin-top:8px"><span>${esc(t("supportBody"))}</span><textarea id="sup_body" rows="3"></textarea></label>
+        <div class="admin-actions" style="margin-top:10px"><button class="btn btn-primary btn-sm" data-act="support-create" ${supportBusy ? "disabled" : ""}>${esc(t("supportSend"))}</button></div>
+        <div style="margin-top:10px">${adminNote(t("supportAsyncNote"))}</div>
+      </div>
+      <div class="admin-block" style="padding:16px">
+        <div class="admin-block-head"><h2>${esc(t("supportMine"))}</h2></div>
+        <div class="faq-list">${list}</div>
+      </div>
+    </div>`;
+  }
+  function renderSupportThread() {
+    if (supportThreadData === null) {
+      loadSupportThread(supportThreadId).then(() => { if (current === "support" && supportThreadId) render(); });
+      view.innerHTML = `<div class="stack">${adminLoadingCard()}</div>`;
+      return;
+    }
+    const d = supportThreadData; const c = d.conversation || {};
+    view.innerHTML = `<div class="stack">
+      <button class="back-link" data-act="support-back">${ico("arrow-left", "ico")} ${esc(t("supportTitle"))}</button>
+      <div class="screen-head"><h1>${esc(c.subject || "")}</h1><div class="tiny muted">${esc(supportCatLabel(c.category))} · ${c.status === "resolved" ? esc(t("supportStatusResolved")) : esc(t("supportStatusOpen"))}</div></div>
+      <div class="support-thread">${supportMessagesHtml(d.messages)}</div>
+      <div class="admin-block" style="padding:16px">
+        <label class="field-col"><span>${esc(t("supportReply"))}</span><textarea id="sup_reply" rows="3" placeholder="${esc(t("supportReplyPh"))}"></textarea></label>
+        <div class="admin-actions" style="margin-top:10px"><button class="btn btn-primary btn-sm" data-act="support-reply" ${supportBusy ? "disabled" : ""}>${esc(t("supportSend"))}</button></div>
+      </div>
+    </div>`;
+  }
+  async function supportCreateHandler() {
+    if (supportBusy) return;
+    const val = (id) => (document.getElementById(id) || {}).value || "";
+    const subject = val("sup_subject").trim(); const body = val("sup_body").trim();
+    if (!subject || !body) { toast(t("supportNeedFields")); return; }
+    supportBusy = true;
+    try {
+      await window.INZIRA_SYNC.supportCreate({ p_category: val("sup_cat") || "general", p_subject: subject, p_body: body });
+      supportListData = null; await loadSupportList(); toast(t("supportSent"));
+    } catch (e) { toast(t("payErr")); }
+    supportBusy = false;
+    if (current === "support") render();
+  }
+  async function supportReplyHandler() {
+    if (supportBusy || !supportThreadId) return;
+    const body = ((document.getElementById("sup_reply") || {}).value || "").trim();
+    if (!body) { toast(t("supportNeedFields")); return; }
+    supportBusy = true;
+    try {
+      await window.INZIRA_SYNC.supportReply(supportThreadId, body);
+      supportThreadData = null; supportListData = null;
+      await loadSupportThread(supportThreadId); toast(t("supportSent"));
+    } catch (e) { toast(t("payErr")); }
+    supportBusy = false;
+    if (current === "support") render();
+  }
+  function openSupportThread(id) { supportThreadId = id; supportThreadData = null; current = "support"; render(); }
+
+  /* ------------------------------------------------------- admin · support */
+  async function loadAdminSupport() {
+    if (!cloudReady()) return;
+    adminSupportLoading = true;
+    try { adminSupportData = (await window.INZIRA_SYNC.adminSupportList(60)) || []; }
+    catch (e) { adminSupportData = []; }
+    adminSupportLoading = false;
+  }
+  async function loadAdminSupportThread(id) {
+    if (!cloudReady()) return;
+    adminSupportThreadLoading = true;
+    try { adminSupportThreadData = await window.INZIRA_SYNC.supportThread(id); }
+    catch (e) { adminSupportThreadData = null; }
+    adminSupportThreadLoading = false;
+  }
+  function renderAdminSupport() {
+    if (adminSupportThreadId) return renderAdminSupportThread();
+    if (adminSupportData === null) return adminLoadingCard();
+    const rows = adminSupportData || [];
+    const list = rows.length ? rows.map((c) => `
+      <div class="admin-trow">
+        <div class="acell" data-l="${esc(t("supportSubject"))}"><b>${esc(c.subject)}</b><small>${esc(c.name || "")} · ${esc(supportCatLabel(c.category))}</small></div>
+        <div class="acell" data-l="${esc(t("adminStatus"))}">${c.status === "resolved" ? `<span class="pchip ok">${esc(t("supportStatusResolved"))}</span>` : `<span class="pchip wait">${esc(t("supportStatusOpen"))}</span>`}</div>
+        <div class="acell"><button class="btn btn-ghost btn-sm" data-act="admin-support-open" data-id="${esc(c.id)}">${esc(t("supportOpen"))}</button></div>
+      </div>`).join("") : adminEmptyState("message-circle", t("supportNoThreads"));
+    return `<div class="admin-block"><div class="admin-block-head"><h2>${esc(t("adminSupport"))}</h2></div><div class="admin-table">${list}</div></div>`;
+  }
+  function renderAdminSupportThread() {
+    if (adminSupportThreadData === null) return adminLoadingCard();
+    const d = adminSupportThreadData; const c = d.conversation || {};
+    return `<div class="admin-stack">
+      <button class="back-link" data-act="admin-support-back">${ico("arrow-left", "ico")} ${esc(t("adminSupport"))}</button>
+      <div class="admin-block" style="padding:16px">
+        <div class="admin-block-head"><h2>${esc(c.subject || "")}</h2>${c.status === "resolved" ? `<span class="pchip ok">${esc(t("supportStatusResolved"))}</span>` : `<span class="pchip wait">${esc(t("supportStatusOpen"))}</span>`}</div>
+        <div class="support-thread">${supportMessagesHtml(d.messages)}</div>
+        <label class="field-col" style="margin-top:12px"><span>${esc(t("supportReply"))}</span><textarea id="adm_reply" rows="3"></textarea></label>
+        <div class="admin-actions" style="margin-top:10px">
+          <button class="btn btn-primary btn-sm" data-act="admin-support-reply" ${adminSupportBusy ? "disabled" : ""}>${esc(t("supportSend"))}</button>
+          ${c.status === "resolved"
+            ? `<button class="btn btn-ghost btn-sm" data-act="admin-support-reopen">${esc(t("supportReopen"))}</button>`
+            : `<button class="btn btn-ghost btn-sm" data-act="admin-support-resolve">${esc(t("supportResolve"))}</button>`}
+        </div>
+      </div>
+    </div>`;
+  }
+  async function adminSupportReplyHandler() {
+    if (adminSupportBusy || !adminSupportThreadId) return;
+    const body = ((document.getElementById("adm_reply") || {}).value || "").trim();
+    if (!body) { toast(t("supportNeedFields")); return; }
+    adminSupportBusy = true;
+    try {
+      await window.INZIRA_SYNC.adminSupportReply(adminSupportThreadId, body, null);
+      adminSupportThreadData = null; adminSupportData = null;
+      await loadAdminSupportThread(adminSupportThreadId);
+      if (current === "admin") renderAdmin();
+    } catch (e) { toast(t("payErr")); }
+    adminSupportBusy = false;
+  }
+  async function adminSupportResolveHandler(status) {
+    if (adminSupportBusy || !adminSupportThreadId) return;
+    adminSupportBusy = true;
+    try {
+      await window.INZIRA_SYNC.adminSupportResolve(adminSupportThreadId, status);
+      adminSupportThreadData = null; adminSupportData = null;
+      await loadAdminSupportThread(adminSupportThreadId);
+      if (current === "admin") renderAdmin();
+    } catch (e) { toast(t("payErr")); }
+    adminSupportBusy = false;
+  }
+
   /* ----------------------------------------------------------------- help */
   async function loadFaq() {
     if (!cloudReady()) { faqData = []; return; }
@@ -3276,6 +3485,7 @@ ${who ? `<div><b>${esc(who)}</b></div>` : ""}
       <button class="back-link" data-act="go-settings">${ico("arrow-left", "ico")} ${esc(t("back"))}</button>
       <div class="screen-head"><h1>${esc(t("helpTitle"))}</h1><p>${esc(t("helpSub"))}</p></div>
       ${rows.length ? `<div class="sign-tools"><div class="input-affix" style="max-width:420px"><input id="faq_search" type="search" placeholder="${esc(t("faqSearch"))}" value="${esc(faqQuery)}" autocomplete="off" aria-label="${esc(t("faqSearch"))}"></div></div>` : ""}
+      <button class="btn btn-ghost" data-act="go-support" style="margin-bottom:12px">${ico("message-circle", "ico")} ${esc(t("supportOpen"))}</button>
       <div class="faq-list">${body}</div>
       <div class="ui-state" id="faq_empty" hidden>${ico("search", "ui-state-ico")}<strong>${esc(t("faqNoResults"))}</strong></div>
     </div>`;
@@ -3751,6 +3961,12 @@ ${who ? `<div><b>${esc(who)}</b></div>` : ""}
     adminNotifData = null;
     adminNotifLoading = false;
     adminNotifSending = false;
+    adminSupportData = null;
+    adminSupportThreadId = null;
+    adminSupportThreadData = null;
+    adminSupportBusy = false;
+    adminSupportLoading = false;
+    adminSupportThreadLoading = false;
   }
 
   async function loadAdmin(force) {
@@ -4221,6 +4437,7 @@ ${who ? `<div><b>${esc(who)}</b></div>` : ""}
       ["schools", "adminSchools", "map", schoolPending],
       ["content", "adminContent", "book-open", 0],
       ["help", "adminHelp", "book-marked", 0],
+      ["support", "adminSupport", "message-circle", 0],
       ["system", "adminSystem", "settings", 0]
     ];
     return `<nav class="admin-tabs" role="tablist" aria-label="${esc(t("adminConsole"))}">${tabs.map(([id, label, icon, badge]) => `
@@ -5542,7 +5759,7 @@ ${who ? `<div><b>${esc(who)}</b></div>` : ""}
       </div>`;
       return;
     }
-    if (!["overview", "insights", "notifications", "payments", "learners", "schools", "content", "help", "system"].includes(adminTab)) adminTab = "overview";
+    if (!["overview", "insights", "notifications", "payments", "learners", "schools", "content", "help", "support", "system"].includes(adminTab)) adminTab = "overview";
     const stats = adminStats();
     // Never re-render from a load already in flight: the original load's
     // .then will re-render. Without these guards a slow admin request can
@@ -5565,9 +5782,16 @@ ${who ? `<div><b>${esc(who)}</b></div>` : ""}
     if (cloudReady() && adminTab === "notifications" && adminNotifData === null && !adminNotifLoading) {
       loadAdminNotifications().then(() => { if (current === "admin" && adminTab === "notifications") renderAdmin(); });
     }
+    if (cloudReady() && adminTab === "support" && adminSupportData === null && !adminSupportLoading) {
+      loadAdminSupport().then(() => { if (current === "admin" && adminTab === "support") renderAdmin(); });
+    }
+    if (cloudReady() && adminTab === "support" && adminSupportThreadId && adminSupportThreadData === null && !adminSupportThreadLoading) {
+      loadAdminSupportThread(adminSupportThreadId).then(() => { if (current === "admin" && adminTab === "support") renderAdmin(); });
+    }
     let body;
     if (adminTab === "insights") body = renderAdminInsights();
     else if (adminTab === "notifications") body = renderAdminNotifications();
+    else if (adminTab === "support") body = renderAdminSupport();
     else if (adminTab === "help") body = renderAdminFaq();
     else if (adminTab === "payments") body = renderAdminPayments();
     else if (adminTab === "learners") body = renderAdminLearners();
@@ -5748,6 +5972,9 @@ ${who ? `<div><b>${esc(who)}</b></div>` : ""}
     const nt = e.target.closest("[data-notif]");
     if (nt) { openNotification(nt.dataset.notif); return; }
 
+    const sup = e.target.closest("[data-support]");
+    if (sup) { openSupportThread(sup.dataset.support); return; }
+
     const learn = e.target.closest("[data-learn]");
     if (learn) { learnTab = learn.dataset.learn; render(); return; }
 
@@ -5902,6 +6129,15 @@ ${who ? `<div><b>${esc(who)}</b></div>` : ""}
       }
       case "go-settings": nav("settings"); break;
       case "go-help": nav("help"); break;
+      case "go-support": nav("support"); break;
+      case "support-back": supportThreadId = null; supportThreadData = null; render(); break;
+      case "support-create": supportCreateHandler(); break;
+      case "support-reply": supportReplyHandler(); break;
+      case "admin-support-open": adminSupportThreadId = act.dataset.id; adminSupportThreadData = null; renderAdmin(); break;
+      case "admin-support-back": adminSupportThreadId = null; adminSupportThreadData = null; renderAdmin(); break;
+      case "admin-support-reply": adminSupportReplyHandler(); break;
+      case "admin-support-resolve": adminSupportResolveHandler("resolved"); break;
+      case "admin-support-reopen": adminSupportResolveHandler("open"); break;
       case "go-receipts": nav("receipts"); break;
       case "go-renewal": nav("renewal"); break;
       case "receipt-download": downloadReceipt(act.dataset.id); break;
@@ -6019,6 +6255,9 @@ ${who ? `<div><b>${esc(who)}</b></div>` : ""}
           schoolRequestsData = null;
           notifUnread = 0;
           notifData = null;
+          supportListData = null;
+          supportThreadId = null;
+          supportThreadData = null;
           updateNotifBadge();
           updateSchoolEntry();
         }
