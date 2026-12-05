@@ -337,6 +337,21 @@
       supportStaff: "Itsinda", supportLearner: "Wowe", supportSent: "Byoherejwe.", supportNeedFields: "Uzuza umutwe n'ubutumwa.",
       supportNoThreads: "Nta biganiro.", supportResolve: "Kemura", supportReopen: "Ongera ufungure", adminSupport: "Ubufasha (support)",
       supCat_general: "Rusange", supCat_learning: "Kwiga", supCat_exams: "Ibizamini", supCat_payments: "Kwishyura", supCat_account: "Konti", supCat_schools: "Amashuri", supCat_other: "Ibindi",
+      certTitle: "Icyemezo cy'imyitozo", certSub: "Kiboneka nyuma y'ibizamini 3 ufite impuzandengo ya 70%+.", certOpen: "Reba icyemezo",
+      certProgress: "Uko bigeze", certMocks: "Ibizamini byakozwe", certAvg: "Impuzandengo", certEligible: "Ubuyobozi bwo kubona", certYes: "Yego", certNo: "Oya",
+      certGet: "Fata icyemezo", certNotEligible: "Kora ibizamini 3 nibura ufite impuzandengo ya 70% kugira ngo ubone icyemezo.",
+      certAchievement: "Icyo wagezeho", certPracticeReady: "Witeguye imyitozo", certIssuedAt: "Yatanzwe", certCode: "Kode yo kugenzura",
+      certDownload: "Kurura", certCopyVerify: "Koporora umurongo wo kugenzura", certIssued: "Yatanzwe", certRevoked: "Yakuweho",
+      certRevokedNote: "Iki cyemezo cyakuweho ntikigikora.", certIssuedToast: "Icyemezo cyatanzwe.", certSignIn: "Injira ubone icyemezo",
+      certDocTitle: "Icyemezo cy'imyitozo ya Inzira",
+      certDisclaimer: "Iki ni icyemezo cy'imyitozo cya Inzira gusa. Ntabwo ari uruhushya rwa Leta cyangwa impamyabumenyi y'igihugu, kandi ntisimbura ikizamini cyemewe.",
+      verifyTitle: "Kugenzura icyemezo", verifySub: "Andika kode y'icyemezo kugira ngo ukigenzure.", verifyValid: "Icyemezo ni ukuri", verifyInvalid: "Nta cyemezo kibonetse", verifyInvalidSub: "Kode ntiyumvikana cyangwa icyemezo ntikibaho.", verifyRevoked: "Icyemezo cyakuweho",
+      adminCertificates: "Ibyemezo", certRevoke: "Kuraho", certRevokeReason: "Impamvu yo gukuraho icyemezo", certNoCerts: "Nta byemezo.", certAdminNote: "Gukuraho icyemezo bibujijwe gusubizwa; kiguma mu byemezo byakuwemo.",
+      welcomeRoleTitle: "Uzakoresha Inzira ute?", welcomeRoleBody: "Hitamo uburyo bwo gutangira. Ntibihindura uburenganzira bwawe — inshingano zigenwa na seriveri.",
+      welcomeRoleLearner: "Ndi umwiga", welcomeRoleLearnerSub: "Kwiga amategeko, imyitozo n'ibizamini by'igerageza.",
+      welcomeRoleStaff: "Ndi umwarimu / ishuri", welcomeRoleStaffSub: "Konti z'ishuri zitangwa na Inzira; injira ukoresheje konti wahawe n'ishuri.",
+      welcomeRoleNote: "Konti za admin n'iz'ishuri ntizishobora kwiyandikisha ubwawe.",
+      welcomeStaffToast: "Konti z'ishuri zitangwa na Inzira. Injira ukoresheje konti wahawe n'ishuri.",
     },
     en: {
       tagline: "Learn the rules. Pass the test.",
@@ -653,6 +668,21 @@
       supportStaff: "Team", supportLearner: "You", supportSent: "Sent.", supportNeedFields: "Subject and message are required.",
       supportNoThreads: "No conversations.", supportResolve: "Resolve", supportReopen: "Reopen", adminSupport: "Support",
       supCat_general: "General", supCat_learning: "Learning", supCat_exams: "Exams", supCat_payments: "Payments", supCat_account: "Account", supCat_schools: "Schools", supCat_other: "Other",
+      certTitle: "Practice certificate", certSub: "Available after 3 mocks with an average of 70%+.", certOpen: "View certificate",
+      certProgress: "Progress", certMocks: "Mocks taken", certAvg: "Average", certEligible: "Eligibility", certYes: "Yes", certNo: "Not yet",
+      certGet: "Get certificate", certNotEligible: "Take at least 3 mocks with an average of 70% to earn a certificate.",
+      certAchievement: "Achievement", certPracticeReady: "Practice ready", certIssuedAt: "Issued", certCode: "Verification code",
+      certDownload: "Download", certCopyVerify: "Copy verification link", certIssued: "Issued", certRevoked: "Revoked",
+      certRevokedNote: "This certificate has been revoked and is no longer valid.", certIssuedToast: "Certificate issued.", certSignIn: "Sign in to see your certificate",
+      certDocTitle: "Inzira Practice Certificate",
+      certDisclaimer: "This is an Inzira practice record only. It is not a government licence or national qualification, and it does not replace the official exam.",
+      verifyTitle: "Verify a certificate", verifySub: "Enter a certificate code to verify it.", verifyValid: "Certificate is valid", verifyInvalid: "No certificate found", verifyInvalidSub: "The code is not recognised or no longer exists.", verifyRevoked: "Certificate revoked",
+      adminCertificates: "Certificates", certRevoke: "Revoke", certRevokeReason: "Reason for revoking this certificate", certNoCerts: "No certificates.", certAdminNote: "A revoked certificate cannot be re-issued; it remains listed as revoked.",
+      welcomeRoleTitle: "How will you use Inzira?", welcomeRoleBody: "Choose a starting path. This does not change your access — roles are set on the server.",
+      welcomeRoleLearner: "I'm a learner", welcomeRoleLearnerSub: "Study the rules, practise and take practice mocks.",
+      welcomeRoleStaff: "I'm a teacher / school", welcomeRoleStaffSub: "School accounts are created by Inzira; sign in with the account your school gave you.",
+      welcomeRoleNote: "Admin and school staff accounts cannot be self-registered.",
+      welcomeStaffToast: "School accounts are created by Inzira. Sign in with the account your school gave you.",
     },
     fr: {
       tagline: "Apprenez le code. Réussissez l'examen.",
@@ -968,6 +998,21 @@
       supportStaff: "Équipe", supportLearner: "Vous", supportSent: "Envoyé.", supportNeedFields: "Objet et message requis.",
       supportNoThreads: "Aucune conversation.", supportResolve: "Résoudre", supportReopen: "Rouvrir", adminSupport: "Assistance",
       supCat_general: "Général", supCat_learning: "Apprentissage", supCat_exams: "Examens", supCat_payments: "Paiements", supCat_account: "Compte", supCat_schools: "Écoles", supCat_other: "Autre",
+      certTitle: "Certificat de pratique", certSub: "Disponible après 3 examens blancs avec une moyenne de 70 %+.", certOpen: "Voir le certificat",
+      certProgress: "Progression", certMocks: "Examens passés", certAvg: "Moyenne", certEligible: "Éligibilité", certYes: "Oui", certNo: "Pas encore",
+      certGet: "Obtenir le certificat", certNotEligible: "Faites au moins 3 examens avec une moyenne de 70 % pour obtenir un certificat.",
+      certAchievement: "Réussite", certPracticeReady: "Prêt pour la pratique", certIssuedAt: "Délivré", certCode: "Code de vérification",
+      certDownload: "Télécharger", certCopyVerify: "Copier le lien de vérification", certIssued: "Délivré", certRevoked: "Révoqué",
+      certRevokedNote: "Ce certificat a été révoqué et n'est plus valide.", certIssuedToast: "Certificat délivré.", certSignIn: "Connectez-vous pour voir votre certificat",
+      certDocTitle: "Certificat de pratique Inzira",
+      certDisclaimer: "Ceci est un simple relevé de pratique Inzira. Ce n'est pas un permis officiel ni une qualification nationale, et il ne remplace pas l'examen officiel.",
+      verifyTitle: "Vérifier un certificat", verifySub: "Saisissez un code de certificat pour le vérifier.", verifyValid: "Certificat valide", verifyInvalid: "Aucun certificat trouvé", verifyInvalidSub: "Le code n'est pas reconnu ou n'existe plus.", verifyRevoked: "Certificat révoqué",
+      adminCertificates: "Certificats", certRevoke: "Révoquer", certRevokeReason: "Motif de révocation du certificat", certNoCerts: "Aucun certificat.", certAdminNote: "Un certificat révoqué ne peut pas être réémis ; il reste listé comme révoqué.",
+      welcomeRoleTitle: "Comment allez-vous utiliser Inzira ?", welcomeRoleBody: "Choisissez un point de départ. Cela ne change pas vos accès — les rôles sont définis côté serveur.",
+      welcomeRoleLearner: "Je suis apprenant", welcomeRoleLearnerSub: "Étudier le code, s'entraîner et faire des examens blancs.",
+      welcomeRoleStaff: "Je suis enseignant / école", welcomeRoleStaffSub: "Les comptes école sont créés par Inzira ; connectez-vous avec le compte fourni par votre école.",
+      welcomeRoleNote: "Les comptes admin et école ne peuvent pas être auto-enregistrés.",
+      welcomeStaffToast: "Les comptes école sont créés par Inzira. Connectez-vous avec le compte fourni par votre école.",
     }
   };
 
@@ -1837,6 +1882,13 @@
   let adminSupportBusy = false;
   let adminSupportLoading = false;
   let adminSupportThreadLoading = false;
+  let certData = null;
+  let certBusy = false;
+  let verifyCode = null;
+  let verifyResult = null;
+  let verifyLoading = false;
+  let adminCertData = null;
+  let adminCertLoading = false;
   let adminSchools = null;
   let adminSchoolsError = false;
   let adminSchoolsLoading = false;
@@ -1907,6 +1959,8 @@
     if (current === "receipts") return renderReceipts();
     if (current === "renewal") return renderRenewal();
     if (current === "support") return renderSupport();
+    if (current === "certificates") return renderCertificates();
+    if (current === "verify") return renderVerify();
     if (current === "exam-intro") return renderExamIntro();
     if (current === "exam") return renderExam();
     if (current === "result") return renderResult();
@@ -1928,16 +1982,36 @@
       { icon: "target", t: "welcome2Title", b: "welcome2Body" },
       { icon: "unlock", t: "welcome3Title", b: "welcome3Body" }
     ];
-    const s = steps[welcomeStep] || steps[0];
-    const last = welcomeStep === steps.length - 1;
     document.querySelector(".tabbar")?.classList.add("hide");
     document.querySelector(".sidebar")?.classList.add("hide");
+    if (welcomeStep >= steps.length) {
+      view.innerHTML = `
+        <div class="welcome">
+          <div class="w-ico">${ico("user", "ico")}</div>
+          <h1>${esc(t("welcomeRoleTitle"))}</h1>
+          <p>${esc(t("welcomeRoleBody"))}</p>
+          <div class="stack" style="width:100%;max-width:420px;gap:10px">
+            <button class="card" data-act="welcome-role" data-role="learner" style="text-align:left;padding:14px">
+              <b>${esc(t("welcomeRoleLearner"))}</b>
+              <div class="tiny muted" style="margin-top:3px">${esc(t("welcomeRoleLearnerSub"))}</div>
+            </button>
+            <button class="card" data-act="welcome-role" data-role="staff" style="text-align:left;padding:14px">
+              <b>${esc(t("welcomeRoleStaff"))}</b>
+              <div class="tiny muted" style="margin-top:3px">${esc(t("welcomeRoleStaffSub"))}</div>
+            </button>
+          </div>
+          <div class="tiny muted" style="margin-top:12px">${esc(t("welcomeRoleNote"))}</div>
+        </div>`;
+      return;
+    }
+    const s = steps[welcomeStep] || steps[0];
+    const last = welcomeStep === steps.length - 1;
     view.innerHTML = `
       <div class="welcome">
         <div class="w-ico">${ico(s.icon, "ico")}</div>
         <h1>${esc(t(s.t))}</h1>
         <p>${esc(t(s.b))}</p>
-        <div class="w-dots">${steps.map((_, i) => `<i class="${i === welcomeStep ? "on" : ""}"></i>`).join("")}</div>
+        <div class="w-dots">${steps.map((_, i) => `<i class="${i === welcomeStep ? "on" : ""}"></i>`).join("")}<i class="${welcomeStep >= steps.length ? "on" : ""}"></i></div>
         <div class="w-actions">
           <button class="btn btn-primary" data-act="welcome-next">${esc(last ? t("welcomeStart") : t("welcomeNext"))}</button>
           ${last ? "" : `<button class="btn btn-ghost" data-act="welcome-skip">${esc(t("welcomeSkip"))}</button>`}
@@ -3433,6 +3507,182 @@ ${who ? `<div><b>${esc(who)}</b></div>` : ""}
     adminSupportBusy = false;
   }
 
+  /* ---------------------------------------------------------- certificates */
+  async function loadCertificates() {
+    if (!cloudReady()) { certData = { mocks: 0, avg: 0, eligible: false, certificates: [] }; return; }
+    try { certData = await window.INZIRA_SYNC.certificateStatus(); }
+    catch (e) { certData = { mocks: 0, avg: 0, eligible: false, certificates: [] }; }
+  }
+  function certVerifyUrl(code) {
+    return location.origin + location.pathname + "?verify=" + encodeURIComponent(code);
+  }
+  function certificateHtml(c) {
+    const u = authUser() || {};
+    const who = u.name || u.email || "";
+    return `<!doctype html><html lang="${esc(state.lang)}"><head><meta charset="utf-8"><title>${esc(t("certTitle"))}</title>
+<style>
+body{font:15px/1.6 system-ui,"Segoe UI",sans-serif;color:#0f2233;max-width:720px;margin:40px auto;padding:0 24px;text-align:center}
+.frame{border:3px double #0b4f8a;border-radius:16px;padding:40px 28px}
+.mark{width:56px;height:56px;border-radius:14px;background:#f7c600;display:inline-grid;place-items:center;color:#0b4f8a;font-weight:800;font-size:22px}
+h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
+.name{font-size:26px;font-weight:800;margin:18px 0 4px}
+.ach{font-size:17px;margin-top:8px}.meta{margin-top:18px;font-size:13px;color:#5d7085}
+.code{margin-top:16px;font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.foot{margin-top:22px;font-size:12px;color:#5d7085}
+</style></head><body><div class="frame">
+<span class="mark">IZ</span>
+<h1>Inzira</h1><div class="muted">${esc(t("certDocTitle"))}</div>
+<div class="name">${esc(who)}</div>
+<div class="ach">${esc(t("certPracticeReady"))}</div>
+<div class="meta">${esc(t("certIssuedAt"))}: ${esc(schoolDate(c.issuedAt))} · ${esc(t("certMocks"))}: ${Number(c.mocks) || 0} · ${esc(t("certAvg"))}: ${Number(c.avg) || 0}%</div>
+<div class="code">${esc(t("certCode"))}: ${esc(c.code)}</div>
+<div class="code">${esc(certVerifyUrl(c.code))}</div>
+<div class="foot">${esc(t("certDisclaimer"))}</div>
+</div></body></html>`;
+  }
+  function downloadCertificate(id) {
+    const c = ((certData && certData.certificates) || []).filter((x) => String(x.id) === String(id))[0];
+    if (!c) return;
+    const blob = new Blob([certificateHtml(c)], { type: "text/html;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "inzira-certificate-" + c.code + ".html";
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  function renderCertificates() {
+    if (!authUser()) {
+      view.innerHTML = `<div class="stack">${uiState("lock", t("certSignIn"), t("receiptSignInSub"), `<button class="btn btn-primary btn-sm" data-act="go-account">${esc(t("signIn"))}</button>`)}</div>`;
+      return;
+    }
+    if (certData === null) {
+      loadCertificates().then(() => { if (current === "certificates") render(); });
+      view.innerHTML = `<div class="stack">${adminLoadingCard()}</div>`;
+      return;
+    }
+    const d = certData || {};
+    const mocks = Number(d.mocks) || 0; const avg = Number(d.avg) || 0;
+    const certs = d.certificates || [];
+    const issued = certs.filter((c) => c.status === "issued")[0];
+    const revoked = certs.filter((c) => c.status === "revoked")[0];
+    const u = authUser() || {}; const who = u.name || u.email || "";
+    const eligible = !!d.eligible;
+    let certCard = "";
+    if (issued) {
+      certCard = `<div class="admin-block" style="padding:16px">
+        <div class="admin-block-head"><h2>${esc(t("certTitle"))}</h2><span class="pchip ok">${esc(t("certIssued"))}</span></div>
+        <div class="admin-kv">
+          <div class="admin-kv-row"><span>${esc(t("adminName"))}</span><b>${esc(who)}</b></div>
+          <div class="admin-kv-row"><span>${esc(t("certAchievement"))}</span><b>${esc(t("certPracticeReady"))}</b></div>
+          <div class="admin-kv-row"><span>${esc(t("certIssuedAt"))}</span><b>${esc(schoolDate(issued.issuedAt))}</b></div>
+          <div class="admin-kv-row"><span>${esc(t("certCode"))}</span><b class="mono">${esc(issued.code)}</b></div>
+        </div>
+        <div class="admin-actions" style="margin-top:12px">
+          <button class="btn btn-primary" data-act="cert-download" data-id="${esc(issued.id)}">${esc(t("certDownload"))}</button>
+          <button class="btn btn-ghost" data-copy="${esc(certVerifyUrl(issued.code))}">${esc(t("certCopyVerify"))}</button>
+        </div>
+        <div style="margin-top:12px">${adminNote(t("certDisclaimer"))}</div>
+      </div>`;
+    } else if (revoked) {
+      certCard = `<div class="banner">${ico("info", "bico")}<div>${esc(t("certRevokedNote"))}</div></div>`;
+    }
+    view.innerHTML = `<div class="stack">
+      <button class="back-link" data-act="go-settings">${ico("arrow-left", "ico")} ${esc(t("back"))}</button>
+      <div class="screen-head"><h1>${esc(t("certTitle"))}</h1><p>${esc(t("certSub"))}</p></div>
+      <div class="admin-block" style="padding:16px">
+        <div class="admin-block-head"><h2>${esc(t("certProgress"))}</h2></div>
+        <div class="admin-kv">
+          <div class="admin-kv-row"><span>${esc(t("certMocks"))}</span><b>${Math.min(mocks, 99)} / 3</b></div>
+          <div class="admin-kv-row"><span>${esc(t("certAvg"))}</span><b>${avg}% / 70%</b></div>
+          <div class="admin-kv-row"><span>${esc(t("certEligible"))}</span><b>${eligible ? `<span class="pchip ok">${esc(t("certYes"))}</span>` : `<span class="pchip wait">${esc(t("certNo"))}</span>`}</b></div>
+        </div>
+        ${eligible && !issued ? `<div class="admin-actions" style="margin-top:12px"><button class="btn btn-primary" data-act="cert-issue" ${certBusy ? "disabled" : ""}>${ico("trophy", "ico")} ${esc(t("certGet"))}</button></div>` : ""}
+        ${!eligible && !issued && !revoked ? `<div style="margin-top:12px">${adminNote(t("certNotEligible"))}</div>` : ""}
+      </div>
+      ${certCard}
+      <div>${adminNote(t("certDisclaimer"))}</div>
+    </div>`;
+  }
+  async function issueCertificateHandler() {
+    if (certBusy) return;
+    certBusy = true;
+    try {
+      const r = await window.INZIRA_SYNC.issueCertificate();
+      if (r && r.ok) { certData = null; await loadCertificates(); toast(t("certIssuedToast")); }
+      else toast(t("certNotEligible"));
+    } catch (e) { toast(t("payErr")); }
+    certBusy = false;
+    if (current === "certificates") render();
+  }
+  function renderVerify() {
+    if (verifyResult === null) {
+      if (!verifyLoading) {
+        verifyLoading = true;
+        window.INZIRA_SYNC.verifyCertificate(verifyCode)
+          .then((r) => { verifyResult = r || { found: false, valid: false }; })
+          .catch(() => { verifyResult = { found: false, valid: false }; })
+          .finally(() => { verifyLoading = false; if (current === "verify") render(); });
+      }
+      view.innerHTML = `<div class="stack"><div class="screen-head"><h1>${esc(t("verifyTitle"))}</h1><p>${esc(t("verifySub"))}</p></div>${adminLoadingCard()}</div>`;
+      return;
+    }
+    const v = verifyResult || {};
+    let body;
+    if (!v.found) {
+      body = uiState("circle-x", t("verifyInvalid"), t("verifyInvalidSub"));
+    } else if (v.valid) {
+      body = `<div class="admin-block" style="padding:16px">
+        <div class="admin-block-head"><h2>${esc(t("verifyValid"))}</h2><span class="pchip ok">${esc(t("certIssued"))}</span></div>
+        <div class="admin-kv">
+          <div class="admin-kv-row"><span>${esc(t("adminName"))}</span><b>${esc(v.name || "")}</b></div>
+          <div class="admin-kv-row"><span>${esc(t("certAchievement"))}</span><b>${esc(t("certPracticeReady"))}</b></div>
+          <div class="admin-kv-row"><span>${esc(t("certIssuedAt"))}</span><b>${esc(schoolDate(v.issuedAt))}</b></div>
+        </div>
+        <div style="margin-top:12px">${adminNote(t("certDisclaimer"))}</div>
+      </div>`;
+    } else {
+      body = `<div class="admin-block" style="padding:16px">
+        <div class="admin-block-head"><h2>${esc(t("verifyRevoked"))}</h2><span class="pchip bad">${esc(t("certRevoked"))}</span></div>
+        <div style="margin-top:8px">${adminNote(t("certRevokedNote"))}</div>
+      </div>`;
+    }
+    view.innerHTML = `<div class="stack">
+      <div class="screen-head"><h1>${esc(t("verifyTitle"))}</h1><p>${esc(t("verifySub"))}</p></div>
+      ${body}
+    </div>`;
+  }
+
+  /* ------------------------------------------------------- admin · certs */
+  async function loadAdminCertificates() {
+    if (!cloudReady()) return;
+    adminCertLoading = true;
+    try { adminCertData = (await window.INZIRA_SYNC.adminCertificatesList(60)) || []; }
+    catch (e) { adminCertData = []; }
+    adminCertLoading = false;
+  }
+  function renderAdminCertificates() {
+    if (adminCertData === null) return adminLoadingCard();
+    const rows = adminCertData || [];
+    const list = rows.length ? rows.map((c) => `
+      <div class="admin-trow">
+        <div class="acell" data-l="${esc(t("adminName"))}"><b>${esc(c.name || "")}</b><small class="mono">${esc(c.code)}</small></div>
+        <div class="acell" data-l="${esc(t("certAvg"))}">${Number(c.avg) || 0}% · ${Number(c.mocks) || 0}</div>
+        <div class="acell" data-l="${esc(t("adminStatus"))}">${c.status === "revoked" ? `<span class="pchip bad">${esc(t("certRevoked"))}</span>` : `<span class="pchip ok">${esc(t("certIssued"))}</span>`}</div>
+        <div class="acell">${c.status !== "revoked" ? `<button class="btn btn-ghost btn-sm" data-act="admin-cert-revoke" data-id="${esc(c.id)}">${esc(t("certRevoke"))}</button>` : ""}</div>
+      </div>`).join("") : adminEmptyState("trophy", t("certNoCerts"));
+    return `<div class="admin-block"><div class="admin-block-head"><h2>${esc(t("adminCertificates"))}</h2></div><div class="admin-table">${list}</div><div style="margin-top:12px">${adminNote(t("certAdminNote"))}</div></div>`;
+  }
+  async function adminCertRevokeHandler(id) {
+    if (!id) return;
+    const reason = prompt(t("certRevokeReason"));
+    if (reason === null) return;
+    try {
+      await window.INZIRA_SYNC.adminCertificateRevoke(id, (reason || "").trim() || null);
+      adminCertData = null;
+      await loadAdminCertificates();
+      if (current === "admin") renderAdmin();
+    } catch (e) { toast(t("payErr")); }
+  }
+
   /* ----------------------------------------------------------------- help */
   async function loadFaq() {
     if (!cloudReady()) { faqData = []; return; }
@@ -3846,6 +4096,12 @@ ${who ? `<div><b>${esc(who)}</b></div>` : ""}
         </div>
 
         <div class="card">
+          <div class="row-between" style="margin-bottom:10px"><div class="bold">${esc(t("certTitle"))}</div></div>
+          <div class="small muted" style="margin-bottom:10px">${esc(t("certSub"))}</div>
+          <button class="btn btn-ghost" data-act="go-certificates">${ico("trophy", "ico")} ${esc(t("certOpen"))}</button>
+        </div>
+
+        <div class="card">
           <div class="bold" style="margin-bottom:10px">${esc(t("theme"))}</div>
           <div class="seg" id="themeSeg">
             <button data-theme-set="auto" class="${(state.theme || "auto") === "auto" ? "active" : ""}">${esc(t("themeAuto"))}</button>
@@ -3967,6 +4223,8 @@ ${who ? `<div><b>${esc(who)}</b></div>` : ""}
     adminSupportBusy = false;
     adminSupportLoading = false;
     adminSupportThreadLoading = false;
+    adminCertData = null;
+    adminCertLoading = false;
   }
 
   async function loadAdmin(force) {
@@ -4438,6 +4696,7 @@ ${who ? `<div><b>${esc(who)}</b></div>` : ""}
       ["content", "adminContent", "book-open", 0],
       ["help", "adminHelp", "book-marked", 0],
       ["support", "adminSupport", "message-circle", 0],
+      ["certificates", "adminCertificates", "trophy", 0],
       ["system", "adminSystem", "settings", 0]
     ];
     return `<nav class="admin-tabs" role="tablist" aria-label="${esc(t("adminConsole"))}">${tabs.map(([id, label, icon, badge]) => `
@@ -5759,7 +6018,7 @@ ${who ? `<div><b>${esc(who)}</b></div>` : ""}
       </div>`;
       return;
     }
-    if (!["overview", "insights", "notifications", "payments", "learners", "schools", "content", "help", "support", "system"].includes(adminTab)) adminTab = "overview";
+    if (!["overview", "insights", "notifications", "payments", "learners", "schools", "content", "help", "support", "certificates", "system"].includes(adminTab)) adminTab = "overview";
     const stats = adminStats();
     // Never re-render from a load already in flight: the original load's
     // .then will re-render. Without these guards a slow admin request can
@@ -5788,10 +6047,14 @@ ${who ? `<div><b>${esc(who)}</b></div>` : ""}
     if (cloudReady() && adminTab === "support" && adminSupportThreadId && adminSupportThreadData === null && !adminSupportThreadLoading) {
       loadAdminSupportThread(adminSupportThreadId).then(() => { if (current === "admin" && adminTab === "support") renderAdmin(); });
     }
+    if (cloudReady() && adminTab === "certificates" && adminCertData === null && !adminCertLoading) {
+      loadAdminCertificates().then(() => { if (current === "admin" && adminTab === "certificates") renderAdmin(); });
+    }
     let body;
     if (adminTab === "insights") body = renderAdminInsights();
     else if (adminTab === "notifications") body = renderAdminNotifications();
     else if (adminTab === "support") body = renderAdminSupport();
+    else if (adminTab === "certificates") body = renderAdminCertificates();
     else if (adminTab === "help") body = renderAdminFaq();
     else if (adminTab === "payments") body = renderAdminPayments();
     else if (adminTab === "learners") body = renderAdminLearners();
@@ -6083,9 +6346,15 @@ ${who ? `<div><b>${esc(who)}</b></div>` : ""}
       case "begin-exam": startExam(); break;
       case "welcome-next":
         if (welcomeStep < 2) { welcomeStep++; renderWelcome(); }
-        else finishWelcome();
+        else { welcomeStep = 3; renderWelcome(); }
         break;
       case "welcome-skip": finishWelcome(); break;
+      case "welcome-role":
+        state.onboardRole = act.dataset.role || "learner";
+        save();
+        if (state.onboardRole === "staff") toast(t("welcomeStaffToast"));
+        finishWelcome();
+        break;
       case "go-practice": nav("practice"); break;
       case "go-stats": nav("stats"); break;
       case "go-lessons": learnTab = "lessons"; nav("practice"); break;
@@ -6140,6 +6409,10 @@ ${who ? `<div><b>${esc(who)}</b></div>` : ""}
       case "admin-support-reopen": adminSupportResolveHandler("open"); break;
       case "go-receipts": nav("receipts"); break;
       case "go-renewal": nav("renewal"); break;
+      case "go-certificates": nav("certificates"); break;
+      case "cert-issue": issueCertificateHandler(); break;
+      case "cert-download": downloadCertificate(act.dataset.id); break;
+      case "admin-cert-revoke": adminCertRevokeHandler(act.dataset.id); break;
       case "receipt-download": downloadReceipt(act.dataset.id); break;
       case "notif-read-all": markAllNotifications(); break;
       case "faq-back": activeFaqId = null; render(); break;
@@ -6280,6 +6553,7 @@ ${who ? `<div><b>${esc(who)}</b></div>` : ""}
       }
     } catch (err) { /* malformed URL: ignore */ }
 
+    try { const vv = new URLSearchParams(location.search).get("verify"); if (vv) { verifyCode = vv.trim().toUpperCase(); current = "verify"; } } catch (e) {}
     render();
     metric("app_open", { mode: authMode() });
     refreshNotifications();

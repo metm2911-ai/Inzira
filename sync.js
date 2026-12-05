@@ -375,6 +375,28 @@
     return api(`/rest/v1/rpc/renewal_notice`, { method: "POST", headers: headers(true), body: "{}" });
   }
 
+  /* ------------------------------------------------ certificates (5G) */
+  async function certificateStatus() {
+    if (!available()) return null;
+    return api(`/rest/v1/rpc/certificate_status`, { method: "POST", headers: headers(true), body: "{}" });
+  }
+  async function issueCertificate() {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/issue_certificate`, { method: "POST", headers: headers(true), body: "{}" });
+  }
+  async function verifyCertificate(code) {
+    if (!available()) return null;
+    return api(`/rest/v1/rpc/verify_certificate`, { method: "POST", headers: headers(false), body: JSON.stringify({ p_code: code }) });
+  }
+  async function adminCertificatesList(limit) {
+    if (!available()) return [];
+    return (await api(`/rest/v1/rpc/admin_certificates_list`, { method: "POST", headers: headers(true), body: JSON.stringify({ p_limit: limit || 60 }) })) || [];
+  }
+  async function adminCertificateRevoke(id, reason) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/admin_certificate_revoke`, { method: "POST", headers: headers(true), body: JSON.stringify({ p_id: id, p_reason: reason || null }) });
+  }
+
   /* ---------------------------------------------------- support (5B) */
   async function supportCreate(row) {
     if (!available()) throw new Error("offline");
@@ -439,6 +461,8 @@
     notificationsList, notificationsUnreadCount, notificationMarkRead,
     adminNotificationSend, adminNotificationsList, myReceipts, renewalNotice,
     supportCreate, supportListMine, supportThread, supportReply,
-    adminSupportList, adminSupportReply, adminSupportResolve
+    adminSupportList, adminSupportReply, adminSupportResolve,
+    certificateStatus, issueCertificate, verifyCertificate,
+    adminCertificatesList, adminCertificateRevoke
   };
 })();
