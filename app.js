@@ -352,6 +352,8 @@
       welcomeRoleStaff: "Ndi umwarimu / ishuri", welcomeRoleStaffSub: "Konti z'ishuri zitangwa na Inzira; injira ukoresheje konti wahawe n'ishuri.",
       welcomeRoleNote: "Konti za admin n'iz'ishuri ntizishobora kwiyandikisha ubwawe.",
       welcomeStaffToast: "Konti z'ishuri zitangwa na Inzira. Injira ukoresheje konti wahawe n'ishuri.",
+      navigator: "Indanganturo y'ibibazo", examHistory: "Amateka y'ibizamini",
+      menu: "Menu", closeMenu: "Funga menu",
     },
     en: {
       tagline: "Learn the rules. Pass the test.",
@@ -683,6 +685,8 @@
       welcomeRoleStaff: "I'm a teacher / school", welcomeRoleStaffSub: "School accounts are created by Inzira; sign in with the account your school gave you.",
       welcomeRoleNote: "Admin and school staff accounts cannot be self-registered.",
       welcomeStaffToast: "School accounts are created by Inzira. Sign in with the account your school gave you.",
+      navigator: "Question navigator", examHistory: "Exam history",
+      menu: "Menu", closeMenu: "Close menu",
     },
     fr: {
       tagline: "Apprenez le code. Réussissez l'examen.",
@@ -1013,6 +1017,8 @@
       welcomeRoleStaff: "Je suis enseignant / école", welcomeRoleStaffSub: "Les comptes école sont créés par Inzira ; connectez-vous avec le compte fourni par votre école.",
       welcomeRoleNote: "Les comptes admin et école ne peuvent pas être auto-enregistrés.",
       welcomeStaffToast: "Les comptes école sont créés par Inzira. Connectez-vous avec le compte fourni par votre école.",
+      navigator: "Navigateur de questions", examHistory: "Historique des examens",
+      menu: "Menu", closeMenu: "Fermer le menu",
     }
   };
 
@@ -1661,6 +1667,10 @@
       const label = b.querySelector("span:last-child");
       if (label) label.textContent = t(key);
     });
+    const mb = document.getElementById("menuBtn");
+    if (mb) mb.setAttribute("aria-label", t("menu"));
+    const cb = document.getElementById("drawerClose");
+    if (cb) cb.setAttribute("aria-label", t("closeMenu"));
   }
 
   // One place that changes the UI language, so the <html lang> attribute, the
@@ -1934,6 +1944,7 @@
   let lessonAnchor = null;    // block to scroll to after opening a lesson
   let signTab = "cards";      // "cards" (20 teaching cards) | "exam" (exam pictures)
   let signFamily = "all";     // filter inside the exam tab
+  let activeExamIndex = null; // index into state.exams for the attempt detail
 
   function nav(screen) {
     // Re-entering the console always refetches: a stale payment list is worse
@@ -1969,6 +1980,7 @@
     if (current === "signs") return renderSigns();
     if (current === "mocks") return renderMocks();
     if (current === "stats") return renderStats();
+    if (current === "exam-detail") return renderExamDetail();
     if (current === "settings") return renderSettings();
     if (current === "help") return renderHelp();
     if (current === "notifications") return renderNotifications();
@@ -2365,6 +2377,17 @@
 
       <div class="progress" style="margin-bottom:18px"><i style="width:${pct}%"></i></div>
 
+      <div class="qnav" aria-label="${esc(t("navigator"))}">
+        <div class="qnav-head"><span>${esc(t("navigator"))}</span><span class="tiny muted">${esc(t("answeredCount"))}: ${answered}/${exam.questions.length}</span></div>
+        <div class="qnav-grid">
+          ${exam.questions.map((_, i) => {
+            const isCur = i === exam.idx;
+            const isAns = exam.answers[i] !== null;
+            return `<button type="button" class="qnav-btn${isAns ? " answered" : ""}${isCur ? " current" : ""}" data-q="${i}" aria-label="${esc(t("question"))} ${i + 1}" aria-current="${isCur ? "true" : "false"}">${i + 1}</button>`;
+          }).join("")}
+        </div>
+      </div>
+
       <div class="qtext">${esc(q.q)}</div>
       ${q.img ? `<div class="qimg"><img src="${esc(imgSrc(q.img))}" alt="" loading="lazy"></div>` : ""}
 
@@ -2394,6 +2417,8 @@
     });
     const next = $('[data-act="next-q"]');
     if (next) next.disabled = false;
+    const qb = document.querySelector(`.qnav-btn[data-q="${exam.idx}"]`);
+    if (qb) qb.classList.add("answered");
   }
 
   function nextQuestion() {
@@ -3824,10 +3849,75 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
           </div>
         </section>` : ""}
 
+      ${exams.length ? `
+        <section class="section">
+          ${sectionHead(t("examHistory"), `<span class="tiny muted">${exams.length}</span>`)}
+          <div class="section-group">
+            ${exams.map((e, i) => ({ e, i })).reverse().map(({ e, i }) => {
+              const epct = e.total ? Math.round((e.score / e.total) * 100) : 0;
+              return lrow({
+                icon: e.pass ? "check" : "target",
+                plain: true,
+                title: shortDate(e.date),
+                sub: (e.mock ? t("mockLabel") + " " + String(e.mock).padStart(2, "0") + " · " : "") + e.score + "/" + e.total,
+                bar: epct,
+                meta: e.pass ? `<span class="pchip ok">${esc(t("pass"))}</span>` : `<span class="pchip no">${esc(t("fail"))}</span>`,
+                attrs: `data-exam="${i}"`
+              });
+            }).join("")}
+          </div>
+        </section>` : ""}
+
       ${exams.length < 3 ? `<div class="banner" style="margin-top:14px">
         ${ico("info", "bico")}
         <div>${esc(t("needMore"))}</div>
       </div>` : ""}`;
+  }
+
+  // A single stored attempt. Only fields the record actually contains are shown:
+  // date, score, pass/fail and the per-topic breakdown saved at submission.
+  function renderExamDetail() {
+    const r = state.exams[activeExamIndex];
+    if (!r) return nav("stats");
+    const pct = r.total ? Math.round((r.score / r.total) * 100) : 0;
+    const topics = Object.keys(r.byTopic || {}).map((k) => ({
+      key: k,
+      ...r.byTopic[k],
+      pct: r.byTopic[k].total ? Math.round((r.byTopic[k].correct / r.byTopic[k].total) * 100) : 0
+    })).sort((a, b) => a.pct - b.pct);
+    view.innerHTML = `
+      <div class="stack">
+        ${pgHead({
+          back: t("navStats"), backAct: "go-stats",
+          eyebrow: r.mock ? t("mockLabel") + " " + String(r.mock).padStart(2, "0") : t("examHistory"),
+          title: shortDate(r.date),
+          sub: r.pass ? t("passMsg") : t("failMsg")
+        })}
+
+        <section class="band result-dark">
+          <div class="score-ring ${r.pass ? "pass" : "fail"}">
+            <strong>${r.score}<span>/${r.total}</span></strong>
+            <span class="sc-pct">${pct}%</span>
+          </div>
+          <div style="text-align:center">
+            <h2>${esc(r.pass ? t("pass") : t("fail"))}</h2>
+            <p>${esc(r.pass ? t("passMsg") : t("failMsg"))}</p>
+          </div>
+        </section>
+
+        <section class="section exam-detail">
+          ${sectionHead(t("breakdown"), `<span class="tiny muted">${r.score}/${r.total}</span>`)}
+          ${topics.length ? `<div class="bars">
+            ${topics.map((x) => `
+              <div class="bar-row">
+                <div class="bar-top"><span>${esc(topicName(x.key))}</span><span>${x.correct}/${x.total} · ${x.pct}%</span></div>
+                <div class="bar-track"><i class="${x.pct >= 60 ? "ok" : "bad"}" style="width:${x.pct}%"></i></div>
+              </div>`).join("")}
+          </div>` : uiState("clipboard-check", t("noData"), t("statsFirstHint"))}
+        </section>
+
+        <button class="btn btn-ghost" data-act="go-stats">${ico("arrow-left", "ico")} ${esc(t("navStats"))}</button>
+      </div>`;
   }
 
   /* -------------------------------------------------------------- accounts */
@@ -6195,9 +6285,56 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
   }
 
   /* ------------------------------------------------------------------ wire */
-  document.querySelectorAll(".tab, .side-item[data-nav]").forEach((btn) => {
-    btn.addEventListener("click", () => nav(btn.dataset.nav));
+  // Navigation is delegated so the sidebar, the bottom bar and the cloned
+  // mobile drawer all share one handler.
+  document.addEventListener("click", (e) => {
+    const navBtn = e.target.closest(".tab[data-nav], .side-item[data-nav]");
+    if (!navBtn) return;
+    nav(navBtn.dataset.nav);
+    closeDrawer();
   });
+
+  /* --------------------------------------------------------------- drawer */
+  const drawerEl = document.getElementById("drawer");
+  const drawerScrim = document.getElementById("drawerScrim");
+  const drawerPanel = document.getElementById("drawerPanel");
+  const menuBtn = document.getElementById("menuBtn");
+  let drawerTimer = null;
+
+  function openDrawer() {
+    if (!drawerEl || !drawerPanel) return;
+    const src = document.querySelector(".sidebar");
+    drawerPanel.innerHTML = src ? src.innerHTML : "";
+    drawerPanel.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+    hydrateIcons(drawerPanel);
+    clearTimeout(drawerTimer);
+    drawerScrim.hidden = false;
+    requestAnimationFrame(() => drawerScrim.classList.add("show"));
+    drawerEl.classList.add("open");
+    drawerEl.setAttribute("aria-hidden", "false");
+    if (menuBtn) menuBtn.setAttribute("aria-expanded", "true");
+    document.body.classList.add("drawer-open");
+    const closeBtn = document.getElementById("drawerClose");
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
+  }
+  function closeDrawer() {
+    if (!drawerEl || !drawerEl.classList.contains("open")) return;
+    drawerEl.classList.remove("open");
+    drawerEl.setAttribute("aria-hidden", "true");
+    if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("drawer-open");
+    drawerScrim.classList.remove("show");
+    clearTimeout(drawerTimer);
+    drawerTimer = setTimeout(() => {
+      if (drawerEl.classList.contains("open")) return;
+      drawerScrim.hidden = true;
+      if (drawerPanel) drawerPanel.innerHTML = "";
+    }, 240);
+  }
+  if (menuBtn) menuBtn.addEventListener("click", openDrawer);
+  document.getElementById("drawerClose")?.addEventListener("click", closeDrawer);
+  if (drawerScrim) drawerScrim.addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
 
   $("#langBtn").addEventListener("click", () => {
     const order = ["rw", "en", "fr"];
@@ -6207,6 +6344,24 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
   view.addEventListener("click", (e) => {
     const opt = e.target.closest("[data-opt]");
     if (opt) { selectOption(Number(opt.dataset.opt)); return; }
+
+    const qnav = e.target.closest("[data-q]");
+    if (qnav) {
+      if (exam) {
+        const q = Number(qnav.dataset.q);
+        if (q >= 0 && q < exam.questions.length) { exam.idx = q; render(); window.scrollTo({ top: 0 }); }
+      }
+      return;
+    }
+
+    const examRow = e.target.closest("[data-exam]");
+    if (examRow) {
+      activeExamIndex = Number(examRow.dataset.exam);
+      current = "exam-detail";
+      render();
+      window.scrollTo({ top: 0 });
+      return;
+    }
 
     const popt = e.target.closest("[data-popt]");
     if (popt) { answerPractice(Number(popt.dataset.popt)); return; }
@@ -6481,6 +6636,17 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
   if (state.lang !== "rw") document.documentElement.lang = state.lang;
   applyTheme();
   hydrateIcons();
+
+  function hideSplash() {
+    const el = document.getElementById("splash");
+    if (!el || el.classList.contains("hide")) return;
+    el.classList.add("hide");
+    setTimeout(() => { if (el.parentNode) el.remove(); }, 500);
+  }
+  // Leave the splash only once the first screen has actually rendered. A short
+  // minimum keeps it from flashing; the long fallback guarantees an escape.
+  requestAnimationFrame(() => setTimeout(hideSplash, 500));
+  setTimeout(hideSplash, 2800);
   if (window.matchMedia) {
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     if (mq.addEventListener) mq.addEventListener("change", () => {

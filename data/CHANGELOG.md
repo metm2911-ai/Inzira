@@ -1,5 +1,22 @@
 # Content changelog
 
+## 2026-12-05 — Exam navigator, exam history, mobile drawer, splash (content stays 0.27.0-pilot)
+- **Exam question navigator** on the active examination screen: numbered grid,
+  answered / current / unanswered states, jump-to-question with answers
+  preserved (state read from `exam.answers`; `selectOption` marks the cell
+  live). 7 columns at ≤420px.
+- **Exam history** on Progress: real stored attempts newest-first (date, score,
+  mock number, pass/fail, bar); rows open an attempt detail screen using the
+  record's saved `byTopic` breakdown. No fabricated data; local `state.exams`
+  model only.
+- **Mobile drawer menu**: hamburger below 1024px, clones the live sidebar
+  (role- and language-aware), closes by button, scrim, item selection or
+  Escape; bottom tab bar untouched.
+- **Splash screen**: branded web startup overlay (mark, wordmark, tagline,
+  indeterminate bar) removed after first render with JS/inline fallbacks.
+- Files: `index.html`, `app.js`, `theme-v3.css`, `sw.js`. SW `inzira-v60`.
+  Report: `Redesign/PHASE6B_FEATURES_REPORT.md`.
+
 ## 2026-12-05 — Mandatory visual redesign (content stays 0.27.0-pilot)
 - Replaced the repetitive rounded-card composition with an art-directed layout
   system across the learner app, admin console and school console

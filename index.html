@@ -36,8 +36,26 @@ try {
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="theme-v2.css">
 <link rel="stylesheet" href="theme-v3.css">
+<style>
+  /* Critical splash rules, inline so the branded screen paints before any
+     stylesheet finishes loading. */
+  #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;
+    background:linear-gradient(150deg,#0c2c50 0%,#071a30 100%);color:#fff;
+    transition:opacity .35s ease}
+  #splash.hide{opacity:0;pointer-events:none}
+</style>
 </head>
 <body>
+<div id="splash" class="splash" role="status" aria-live="polite" aria-label="Inzira">
+  <div class="splash-inner">
+    <span class="splash-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#f7c600"/><path d="M16 25V8" stroke="#0b4f8a" stroke-width="4" stroke-linecap="round"/><path d="M9 15l7-8 7 8" stroke="#0b4f8a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+    </span>
+    <div class="splash-word">Inzira</div>
+    <div class="splash-tag">Menya amategeko. Tsinda ikizamini.</div>
+    <div class="splash-bar" aria-hidden="true"><i></i></div>
+  </div>
+</div>
 <div class="app">
   <aside class="sidebar" aria-label="Ibice by'porogaramu">
     <div class="side-brand">
@@ -76,6 +94,9 @@ try {
         </div>
       </div>
       <div class="top-actions">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer">
+          <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
         <button class="icon-btn hide" id="notifBtn" aria-label="Notifications"><span data-ico="bell" data-size="20"></span><span class="notif-badge hide" id="notifBadge"></span></button>
         <button class="icon-btn hide" id="adminTopBtn" aria-label="Ubuyobozi"><span data-ico="shield-check" data-size="20"></span></button>
         <button class="icon-btn" id="accountBtn" aria-label="Konti"><span data-ico="user" data-size="20"></span></button>
@@ -110,6 +131,14 @@ try {
   </div>
 </div>
 
+<div id="drawerScrim" class="drawer-scrim" hidden></div>
+<aside id="drawer" class="drawer" aria-hidden="true" aria-label="Menu">
+  <div class="drawer-inner">
+    <button class="drawer-close" id="drawerClose" aria-label="Close menu">✕</button>
+    <div id="drawerPanel"></div>
+  </div>
+</aside>
+
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="data/cloud.config.js"></script>
@@ -126,5 +155,14 @@ try {
 <script src="analytics.js"></script>
 <script src="app.js"></script>
 <script src="native.js"></script>
+<script>
+/* Safety net: never let a startup error trap the user on the splash. */
+setTimeout(function () {
+  var s = document.getElementById("splash");
+  if (!s) return;
+  s.classList.add("hide");
+  setTimeout(function () { s.remove(); }, 500);
+}, 3000);
+</script>
 </body>
 </html>
