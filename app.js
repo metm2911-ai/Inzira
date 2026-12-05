@@ -104,6 +104,7 @@
       needEmail: "Andika imeyili yawe.", badEmail: "Iyi imeyili ntisa n'iyumvikana.",
       useEmail: "Injira ukoresheje imeyili yawe.", phoneOptional: "Telefone (si ngombwa)",
       signInWithEmail: "Injira ukoresheje imeyili", showPassword: "Erekana ijambo ry'ibanga", hidePassword: "Hisha ijambo ry'ibanga",
+      signSearch: "Shakisha icyapa…", signNoResults: "Nta cyapa kibonetse.", goPractice: "Jya kwiga",
       needIdentity: "Shyiramo imeyili cyangwa telefone.", checkEmail: "Reba imeyili yawe wemeze konti.",
       unlock: "Fungura", unlocked: "Byafunguwe", schoolWelcome: "Wafunguriwe n'ishuri", reset: "Siba amakuru yose",
       resetConfirm: "Siba amanota n'amakuru yose? Ntibishobora gusubizwa.",
@@ -374,6 +375,7 @@
       needEmail: "Enter your email.", badEmail: "That email doesn't look right.",
       useEmail: "Sign in with your email address.", phoneOptional: "Phone (optional)",
       signInWithEmail: "Sign in with your email", showPassword: "Show password", hidePassword: "Hide password",
+      signSearch: "Search signs…", signNoResults: "No signs found.", goPractice: "Go to practice",
       needIdentity: "Add an email or a phone number.", checkEmail: "Check your email to confirm the account.",
       unlock: "Unlock", unlocked: "Unlocked", schoolWelcome: "Unlocked by your school", reset: "Erase all data",
       resetConfirm: "Erase all scores and data? This cannot be undone.",
@@ -644,6 +646,7 @@
       needEmail: "Saisissez votre e-mail.", badEmail: "Cet e-mail semble incorrect.",
       useEmail: "Connectez-vous avec votre e-mail.", phoneOptional: "Téléphone (facultatif)",
       signInWithEmail: "Se connecter avec l'e-mail", showPassword: "Afficher le mot de passe", hidePassword: "Masquer le mot de passe",
+      signSearch: "Rechercher un panneau…", signNoResults: "Aucun panneau trouvé.", goPractice: "Aller à l'entraînement",
       needIdentity: "Ajoutez un e-mail ou un téléphone.", checkEmail: "Vérifiez votre e-mail pour confirmer le compte.",
       unlock: "Débloquer", unlocked: "Débloqué", schoolWelcome: "Débloqué par votre école", reset: "Effacer toutes les données",
       resetConfirm: "Effacer tous les scores et données ? Action irréversible.",
@@ -2353,27 +2356,27 @@
           </div>
         </div>` : ""}
 
-      <div class="topic-grid">
+      <div class="pick-list">
         ${keys.map((k) => {
           const s = state.topics[k] || { seen: 0, correct: 0 };
           const pct = s.seen ? Math.round((s.correct / s.seen) * 100) : 0;
           return `
-            <button class="topic" data-topic="${k}" style="--tc:${TOPIC_ACCENT[k] || "var(--brand)"}">
-              <span class="tile-ico">${ico(TOPIC_ICON[k] || "book-open", "ico")}</span>
-              <strong>${esc(topicName(k))}</strong>
-              <span>${poolCount(k)} ${state.lang === "rw" ? "ibibazo" : "questions"}${s.seen ? " · " + pct + "%" : ""}</span>
-              <span class="tbar"><i style="width:${pct}%"></i></span>
+            <button class="pick-row" data-topic="${k}">
+              <span class="pick-ico" style="--tc:${TOPIC_ACCENT[k] || "var(--brand)"}">${ico(TOPIC_ICON[k] || "book-open", "ico")}</span>
+              <span class="pick-main"><strong>${esc(topicName(k))}</strong><span class="tiny muted">${poolCount(k)} ${state.lang === "rw" ? "ibibazo" : "questions"}${s.seen ? " · " + pct + "%" : ""}</span></span>
+              <span class="pick-bar"><i style="width:${pct}%"></i></span>
+              ${ico("chevron-right", "ico")}
             </button>`;
         }).join("")}
-        <button class="topic" data-topic="__img" style="--tc:#7a3ea8">
-          <span class="tile-ico">${ico("image", "ico")}</span>
-          <strong>${esc(t("imageDrill"))}</strong>
-          <span>${picCount} ${state.lang === "rw" ? "ibibazo" : "questions"}</span>
+        <button class="pick-row" data-topic="__img">
+          <span class="pick-ico" style="--tc:#7a3ea8">${ico("image", "ico")}</span>
+          <span class="pick-main"><strong>${esc(t("imageDrill"))}</strong><span class="tiny muted">${picCount} ${state.lang === "rw" ? "ibibazo" : "questions"}</span></span>
+          ${ico("chevron-right", "ico")}
         </button>
-        <button class="topic" data-topic="all" style="--tc:var(--brand)">
-          <span class="tile-ico">${ico("list-checks", "ico")}</span>
-          <strong>${esc(t("allTopics"))}</strong>
-          <span>${pool.length} ${state.lang === "rw" ? "ibibazo" : "questions"}</span>
+        <button class="pick-row" data-topic="all">
+          <span class="pick-ico" style="--tc:var(--brand)">${ico("list-checks", "ico")}</span>
+          <span class="pick-main"><strong>${esc(t("allTopics"))}</strong><span class="tiny muted">${pool.length} ${state.lang === "rw" ? "ibibazo" : "questions"}</span></span>
+          ${ico("chevron-right", "ico")}
         </button>
       </div>
 
@@ -2677,6 +2680,11 @@
       </div>`;
   }
 
+  // Shared learner empty/error/state block (screen spec §49).
+  function uiState(icon, title, body, action) {
+    return `<div class="ui-state">${ico(icon, "ui-state-ico")}<strong>${esc(title)}</strong>${body ? `<p class="small muted">${esc(body)}</p>` : ""}${action || ""}</div>`;
+  }
+
   function renderSaved() {
     const byId = bankById();
     const qs = savedIds().map((id) => byId[id]).filter(Boolean);
@@ -2697,10 +2705,8 @@
               </div>
               <button class="icon-btn" data-unsave="${esc(q.id)}" aria-label="${esc(t("removeSaved"))}" title="${esc(t("removeSaved"))}">${ico("trash-2", "ico")}</button>
             </div>`).join("")}
-        </div>` : `<div class="card center locked-panel">
-          ${ico("bookmark", "ico")}
-          <p class="muted small" style="margin:10px 0 0">${esc(t("noSaved"))}</p>
-        </div>`}
+        </div>` : uiState("bookmark", t("savedQuestions"), t("noSaved"),
+          `<button class="btn btn-ghost btn-sm" data-act="go-practice">${esc(t("goPractice"))}</button>`)}
       </div>`;
   }
 
@@ -2733,6 +2739,7 @@
   }
 
   /* ----------------------------------------------------------------- signs */
+  let signQuery = "";
   const SIGN_FAMILIES = {
     all:         { rw: "Byose", en: "All", fr: "Tous" },
     warning:     { rw: "Iburira", en: "Warning", fr: "Danger" },
@@ -2774,28 +2781,56 @@
         ${Object.keys(SIGN_FAMILIES).map((f) => `<button class="chip ${signFamily === f ? "on" : ""}" data-family="${f}">${esc(SIGN_FAMILIES[f][state.lang] || SIGN_FAMILIES[f].rw)}</button>`).join("")}
       </div>` : ""}
 
+      ${signTab === "exam" && !examLocked ? `<div class="sign-tools">
+        <div class="input-affix" style="max-width:420px">
+          <input id="sign_search" type="search" placeholder="${esc(t("signSearch"))}" value="${esc(signQuery)}" autocomplete="off" aria-label="${esc(t("signSearch"))}">
+        </div>
+      </div>` : ""}
+
+      ${signTab === "cards" ? `<div class="sign-tools">
+        <div class="input-affix" style="max-width:420px">
+          <input id="sign_search" type="search" placeholder="${esc(t("signSearch"))}" value="${esc(signQuery)}" autocomplete="off" aria-label="${esc(t("signSearch"))}">
+        </div>
+      </div>` : ""}
+
       ${signTab === "exam" && examLocked ? `<div class="card center locked-panel">
         ${ico("lock", "ico")}
         <div class="bold" style="margin-top:8px">${esc(t("lockedSign"))}</div>
         <button class="btn btn-primary" style="margin-top:12px" data-act="go-pay">${esc(t("unlockMore"))}</button>
-      </div>` : ""}
-
-      ${keys.length ? `<div class="sign-grid">
-        ${keys.map((k) => {
-          const s = SIGNS[k];
-          return `
-            <button class="sign-card" data-sign="${k}">
-              <span class="sig">${s.svg}</span>
-              <strong>${esc(s.name[state.lang] || s.name.rw)}</strong>
-              <span>${esc(s.type[state.lang] || s.type.rw)}</span>
-            </button>`;
-        }).join("")}
-      </div>` : ""}
+      </div>` : (keys.length ? `
+        <div class="sign-grid" id="sign_grid">
+          ${keys.map((k) => {
+            const s = SIGNS[k];
+            const dn = ((s.name.rw || "") + " " + (s.name.en || "") + " " + (s.name.fr || "") + " " + (s.type.rw || "")).toLowerCase();
+            return `
+              <button class="sign-card" data-sign="${k}" data-name="${esc(dn)}">
+                <span class="sig">${s.svg}</span>
+                <strong>${esc(s.name[state.lang] || s.name.rw)}</strong>
+                <span>${esc(s.type[state.lang] || s.type.rw)}</span>
+              </button>`;
+          }).join("")}
+        </div>
+        <div class="ui-state" id="sign_empty" hidden>${ico("search", "ui-state-ico")}<strong>${esc(t("signNoResults"))}</strong></div>`
+        : uiState("search", t("signNoResults")))}
 
       ${signTab === "cards" && !isFull() ? `<div class="locked-note" style="margin-top:14px">
         ${ico("lock", "ico")} <span class="grow">${groups.cards.length - cards.length} ${esc(t("signsCurated")).toLowerCase()}</span>
         <button class="btn btn-sm btn-primary" style="width:auto" data-act="go-pay">${esc(t("unlockMore"))}</button>
       </div>` : ""}`;
+
+    const si = document.getElementById("sign_search");
+    if (si) si.oninput = () => {
+      signQuery = si.value;
+      const q = signQuery.trim().toLowerCase();
+      let visible = 0;
+      document.querySelectorAll("#sign_grid .sign-card").forEach((c) => {
+        const match = !q || (c.dataset.name || "").includes(q);
+        c.hidden = !match;
+        if (match) visible++;
+      });
+      const em = document.getElementById("sign_empty");
+      if (em) em.hidden = visible > 0;
+    };
   }
 
   let activeSign = null;
