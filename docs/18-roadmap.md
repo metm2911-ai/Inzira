@@ -170,6 +170,15 @@ Runbook: `docs/27-content-review-runbook.md`. Tools: `tools/review.html`
 - **Result and exam-intro screens** rebuilt with the new tokens and icons: a
   "what to do now" line that names the weakest topic and links to its lesson.
 
+## Planned — gamification (learner + school layers)
+
+Design: `docs/29-gamification-design.md`.
+- **Learner layer**: points/XP, badges, opt-in weekly leaderboards, streaks,
+  levels and challenges. Deliberately: no hearts, no leagues, no shaming.
+- **School layer (separate)**: consent- and k-anonymity-gated **cohort**
+  insights for instructors; no default learner-vs-learner ranking.
+- Depends on the guided path (item 1 below) for levels/unlock.
+
 ## In progress
 
 ### 1. Progressive path (Duolingo-style)
