@@ -1194,4 +1194,26 @@ body.modal-open { overflow: hidden; }
   .confetti-canvas { display: none; }
 }
 
+/* ================================================ ADMIN · QUESTION REVIEW == */
+.q-table .q-row { cursor: pointer; width: 100%; text-align: left; }
+.q-detail .back-link { margin-bottom: 6px; }
+.q-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 6px 0 12px; }
+@media (max-width: 900px) { .q-three { grid-template-columns: 1fr; } }
+.q-panel { background: var(--card-2, var(--card)); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.q-panel .eyebrow { margin-bottom: 6px; }
+.q-panel-q { font-weight: 700; font-size: 14px; line-height: 1.4; }
+.q-panel-opts { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+.q-panel-opts li { margin: 2px 0; }
+.q-panel-opts li.ok { color: var(--ok); font-weight: 700; }
+.q-edit { border-top: 1px dashed var(--line); padding-top: 12px; margin-top: 6px; display: flex; flex-direction: column; gap: 10px; }
+.qedit-opt { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.qedit-letter { width: 22px; height: 22px; border-radius: 6px; background: color-mix(in srgb, var(--brand) 12%, var(--card)); color: var(--brand); font-weight: 800; font-size: 12px; display: grid; place-items: center; flex: 0 0 auto; }
+.qedit-opt input[type="text"] { flex: 1; }
+.q-audit { display: flex; flex-direction: column; gap: 6px; }
+.qaudit-row { display: flex; gap: 10px; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 5px; }
+
+/* --------------------------------------------------------- auth · google */
+.auth-or { display: flex; align-items: center; gap: 10px; margin: 14px 0 10px; color: var(--muted); font-size: 12px; }
+.auth-or::before, .auth-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
 /* Deliverable HTML certificate / receipt share the same system. */

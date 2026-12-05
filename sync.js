@@ -445,6 +445,69 @@
     return api(`/rest/v1/rpc/admin_faq_delete`, { method: "POST", headers: headers(true), body: JSON.stringify({ p_id: id }) });
   }
 
+  /* --------------------------------------- question review overlay (6A) */
+  // Approved corrections + approved material associations, tier-filtered.
+  async function getCorrections() {
+    if (!available()) return null;
+    return api(`/rest/v1/rpc/get_corrections`, { method: "POST", headers: headers(true), body: "{}" });
+  }
+  async function adminContentKey() {
+    if (!available()) return null;
+    return api(`/rest/v1/rpc/admin_content_key`, { method: "POST", headers: headers(true), body: "{}" });
+  }
+  async function adminQuestionBankState() {
+    if (!available()) return null;
+    return api(`/rest/v1/rpc/admin_question_bank_state`, { method: "POST", headers: headers(true), body: "{}" });
+  }
+  async function adminQuestionState(id) {
+    if (!available()) return null;
+    return api(`/rest/v1/rpc/admin_question_state`, { method: "POST", headers: headers(true), body: JSON.stringify({ p_question_id: id }) });
+  }
+  async function adminQuestionSubmit(row) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/admin_question_submit`, { method: "POST", headers: headers(true), body: JSON.stringify(row) });
+  }
+  async function adminQuestionCorrectionDecide(id, approve, note) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/admin_question_correction_decide`, {
+      method: "POST", headers: headers(true),
+      body: JSON.stringify({ p_correction_id: id, p_approve: !!approve, p_note: note || null })
+    });
+  }
+  async function adminQuestionReviewSet(id, status, note) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/admin_question_review_set`, {
+      method: "POST", headers: headers(true),
+      body: JSON.stringify({ p_question_id: id, p_status: status, p_note: note || null })
+    });
+  }
+  async function adminMaterialDecide(row) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/admin_material_decide`, { method: "POST", headers: headers(true), body: JSON.stringify(row) });
+  }
+  async function adminLearningMaterialsSet(enabled) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/admin_learning_materials_set`, {
+      method: "POST", headers: headers(true), body: JSON.stringify({ p_enabled: !!enabled })
+    });
+  }
+  async function adminQuestionEvents(id, limit) {
+    if (!available()) return [];
+    return (await api(`/rest/v1/rpc/admin_question_events`, {
+      method: "POST", headers: headers(true), body: JSON.stringify({ p_question_id: id, p_limit: limit || 100 })
+    })) || [];
+  }
+  async function recordMockAttempt(row) {
+    if (!available()) return null;
+    return api(`/rest/v1/rpc/record_mock_attempt`, { method: "POST", headers: headers(true), body: JSON.stringify(row) });
+  }
+  async function adminExamStats(min) {
+    if (!available()) return null;
+    return api(`/rest/v1/rpc/admin_exam_stats`, {
+      method: "POST", headers: headers(true), body: JSON.stringify({ p_min: min || 10 })
+    });
+  }
+
   window.INZIRA_SYNC = {
     available, pull, push, merge, loadProfile, updateProfile,
     entitlement, redeemSchoolCode,
@@ -463,6 +526,10 @@
     supportCreate, supportListMine, supportThread, supportReply,
     adminSupportList, adminSupportReply, adminSupportResolve,
     certificateStatus, issueCertificate, verifyCertificate,
-    adminCertificatesList, adminCertificateRevoke
+    adminCertificatesList, adminCertificateRevoke,
+    getCorrections, adminContentKey, adminQuestionBankState, adminQuestionState,
+    adminQuestionSubmit, adminQuestionCorrectionDecide, adminQuestionReviewSet,
+    adminMaterialDecide, adminLearningMaterialsSet, adminQuestionEvents,
+    recordMockAttempt, adminExamStats
   };
 })();

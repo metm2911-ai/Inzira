@@ -10,6 +10,11 @@
   const RULES = window.INZIRA_RULES || [];
   const LINKS = window.INZIRA_LINKS || {};
   const RULEMAP = window.INZIRA_RULEMAP || {};
+
+  // Server-side corrections overlay (reviewed/approved) + learning-material gate.
+  // Fail closed: with no overlay, no corrections are applied and no material shows.
+  let materialsEnabled = false;
+  let approvedMaterials = {};
   const STORE = "inzira.v1";
   const ENTITLEMENT_KEY = "inzira.entitlement.v1";
   const FREE_BANK_META = window.INZIRA_BANK;
@@ -66,6 +71,34 @@
       celebrate: "Turamkwifurije! Watsinze ikizamini!",
       celebrateSub: "Ufite amanota ahagije. Komeza ukore imyitozo kugira ngo ugumane ubumenyi.",
       confirmTitle: "Emeza", notifRegion: "Imenyesha",
+      adminQuestionsTab: "Ibibazo", adminQuestionsSub: "Genzura ibibazo, kosora ibisubizo, wemeze ibisobanuro.",
+      qSearch: "Shakisha ku nimero cyangwa amagambo", qAll: "Byose",
+      qFilterTopic: "Ikiciro", qFilterStatus: "Imimerere",
+      qStatusPending: "Bitegereje", qStatusUnderReview: "Bigenzurwa", qStatusApproved: "Byemejwe", qStatusNeedsCorrection: "Bikeneye gukosorwa",
+      qMatUnverified: "Ibisobanuro ntibyemejwe", qMatPending: "Ibisobanuro bitegereje", qMatApproved: "Ibisobanuro byemejwe", qMatRejected: "Ibisobanuro byanzwe",
+      qOriginal: "Umwimerere", qProposed: "Icyifuzo cyo gukosora", qApprovedVersion: "Byemejwe",
+      qQuestionText: "Ikibazo", qOptions: "Ibisubizo", qCorrectAnswer: "Igisubizo cy'ukuri", qTopic: "Ikiciro",
+      qSubmitCorrection: "Ohereza ikosora", qApprove: "Emeza", qReject: "Anga",
+      qNoChange: "Ni byo (nta kosora)", qNeedsCorrection: "Bikeneye gukosorwa",
+      qMaterialTitle: "Ibikoresho byo kwiga n'ibisobanuro", qMaterialSuggested: "Icyifuzo",
+      qMaterialLesson: "Isomo", qMaterialBlock: "Igice", qMaterialArticle: "Ingingo",
+      qMaterialApprove: "Emeza ibikoresho", qMaterialReject: "Anga ibikoresho",
+      qNote: "Icyitonderwa", qAudit: "Amateka", qNoEvents: "Nta mateka.",
+      qMaterialsOn: "Ibikoresho byo kwiga: BIFUNGUYE", qMaterialsOff: "Ibikoresho byo kwiga: BIFUNZE",
+      qMaterialsHint: "Iyo bifunze, abiga ntibabona ibisobanuro. Iyo bifunguye, bigaragara gusa ku bibazo byemejwe.",
+      qToastSubmitted: "Ikosora ryatanzwe.", qToastDecided: "Icyemezo cyabitswe.", qToastSetting: "Igenamiterere ryabitswe.",
+      qLoading: "Turashakisha ibibazo…", qOffline: "Kugenzura ibibazo bisaba internet.",
+      qNoCorrections: "Nta kosora.",
+      statCorrect: "Ibisubizo byiza", statIncorrect: "Ibisubizo bibi", statPassRate: "Igipimo cyo gutsinda",
+      statStrongest: "Ibyiciro bikomeye", statWeakest: "Ibyiciro bikennye",
+      adminGenStats: "Imibare nyayo", adminActiveLearners: "Abiga bakoresha (iminsi 30)",
+      adminCompletedExams: "Ibizamini byarangiye", adminPassRate: "Igipimo cyo gutsinda", adminFailRate: "Igipimo cyo kunanirwa",
+      adminAvgPerf: "Impuzandengo y'amanota", adminTopicPerf: "Imikorere ku byiciro",
+      adminMostMissed: "Ibibazo bitsindwa kenshi", adminDifficulty: "Urwego rw'ibibazo",
+      adminNotEnoughData: "Nta makuru ahagije.", adminAnswerRecords: "Ibisubizo byanditswe",
+      adminTrend: "Ibikorwa ku munsi",
+      googleSignIn: "Komeza ukoresheje Google", googleError: "Kwinjira na Google ntibyakunze. Ongera ugerageze.",
+      googleOr: "cyangwa",
       failMsg: "Ukeneye 12/20. Subiramo ibibazo wacitse, hanyuma ugerageze ukundi.",
       yourScore: "Amanota yawe", correctAnswers: "Ibisubizo byiza",
       review: "Reba ibisubizo", retry: "Gerageza ukundi", backHome: "Subira ahabanza",
@@ -402,6 +435,34 @@
       celebrate: "Congratulations! You passed!",
       celebrateSub: "You reached the passing mark. Keep practising to stay sharp.",
       confirmTitle: "Please confirm", notifRegion: "Notifications",
+      adminQuestionsTab: "Questions", adminQuestionsSub: "Review questions, correct answers and approve explanations.",
+      qSearch: "Search by ID or text", qAll: "All",
+      qFilterTopic: "Topic", qFilterStatus: "Status",
+      qStatusPending: "Pending review", qStatusUnderReview: "Under review", qStatusApproved: "Approved", qStatusNeedsCorrection: "Needs correction",
+      qMatUnverified: "Material unverified", qMatPending: "Material pending", qMatApproved: "Material approved", qMatRejected: "Material rejected",
+      qOriginal: "Original", qProposed: "Proposed correction", qApprovedVersion: "Approved",
+      qQuestionText: "Question text", qOptions: "Answer options", qCorrectAnswer: "Correct answer", qTopic: "Topic",
+      qSubmitCorrection: "Submit correction", qApprove: "Approve", qReject: "Reject",
+      qNoChange: "Verified, no change", qNeedsCorrection: "Needs correction",
+      qMaterialTitle: "Learning material & explanation", qMaterialSuggested: "Suggested",
+      qMaterialLesson: "Lesson", qMaterialBlock: "Block", qMaterialArticle: "Article",
+      qMaterialApprove: "Approve material", qMaterialReject: "Reject material",
+      qNote: "Review note", qAudit: "Audit history", qNoEvents: "No history yet.",
+      qMaterialsOn: "Learning materials: ON", qMaterialsOff: "Learning materials: OFF",
+      qMaterialsHint: "When OFF, learners see no explanations. When ON, only approved question-material associations are shown.",
+      qToastSubmitted: "Correction submitted.", qToastDecided: "Decision saved.", qToastSetting: "Setting saved.",
+      qLoading: "Loading the question bank…", qOffline: "Reviewing questions needs a connection.",
+      qNoCorrections: "No corrections.",
+      statCorrect: "Correct answers", statIncorrect: "Incorrect answers", statPassRate: "Pass rate",
+      statStrongest: "Strongest topics", statWeakest: "Weakest topics",
+      adminGenStats: "Genuine statistics", adminActiveLearners: "Active learners (30d)",
+      adminCompletedExams: "Completed exams", adminPassRate: "Pass rate", adminFailRate: "Failure rate",
+      adminAvgPerf: "Average performance", adminTopicPerf: "Topic performance",
+      adminMostMissed: "Most-missed questions", adminDifficulty: "Question difficulty",
+      adminNotEnoughData: "Not enough data yet.", adminAnswerRecords: "Recorded answers",
+      adminTrend: "Activity trend",
+      googleSignIn: "Continue with Google", googleError: "Google sign-in didn't complete. Please try again.",
+      googleOr: "or",
       failMsg: "You need 12/20. Review the ones you missed, then try again.",
       yourScore: "Your score", correctAnswers: "Correct answers",
       review: "Review answers", retry: "Try again", backHome: "Back home",
@@ -738,6 +799,34 @@
       celebrate: "Félicitations ! Vous avez réussi !",
       celebrateSub: "Vous avez atteint la note de passage. Continuez à vous entraîner.",
       confirmTitle: "Veuillez confirmer", notifRegion: "Notifications",
+      adminQuestionsTab: "Questions", adminQuestionsSub: "Révisez les questions, corrigez les réponses et approuvez les explications.",
+      qSearch: "Rechercher par ID ou texte", qAll: "Tous",
+      qFilterTopic: "Thème", qFilterStatus: "Statut",
+      qStatusPending: "En attente", qStatusUnderReview: "En révision", qStatusApproved: "Approuvé", qStatusNeedsCorrection: "À corriger",
+      qMatUnverified: "Contenu non vérifié", qMatPending: "Contenu en attente", qMatApproved: "Contenu approuvé", qMatRejected: "Contenu rejeté",
+      qOriginal: "Original", qProposed: "Correction proposée", qApprovedVersion: "Approuvé",
+      qQuestionText: "Texte de la question", qOptions: "Options de réponse", qCorrectAnswer: "Bonne réponse", qTopic: "Thème",
+      qSubmitCorrection: "Soumettre la correction", qApprove: "Approuver", qReject: "Rejeter",
+      qNoChange: "Vérifié, sans changement", qNeedsCorrection: "À corriger",
+      qMaterialTitle: "Support d'apprentissage et explication", qMaterialSuggested: "Suggestion",
+      qMaterialLesson: "Leçon", qMaterialBlock: "Section", qMaterialArticle: "Article",
+      qMaterialApprove: "Approuver le support", qMaterialReject: "Rejeter le support",
+      qNote: "Note de révision", qAudit: "Historique", qNoEvents: "Aucun historique.",
+      qMaterialsOn: "Supports d'apprentissage : ON", qMaterialsOff: "Supports d'apprentissage : OFF",
+      qMaterialsHint: "Lorsque OFF, les apprenants ne voient aucune explication. Lorsque ON, seules les associations approuvées s'affichent.",
+      qToastSubmitted: "Correction soumise.", qToastDecided: "Décision enregistrée.", qToastSetting: "Réglage enregistré.",
+      qLoading: "Chargement de la banque de questions…", qOffline: "La révision nécessite une connexion.",
+      qNoCorrections: "Aucune correction.",
+      statCorrect: "Bonnes réponses", statIncorrect: "Mauvaises réponses", statPassRate: "Taux de réussite",
+      statStrongest: "Points forts", statWeakest: "Points faibles",
+      adminGenStats: "Statistiques réelles", adminActiveLearners: "Apprenants actifs (30j)",
+      adminCompletedExams: "Examens terminés", adminPassRate: "Taux de réussite", adminFailRate: "Taux d'échec",
+      adminAvgPerf: "Performance moyenne", adminTopicPerf: "Performance par thème",
+      adminMostMissed: "Questions les plus ratées", adminDifficulty: "Difficulté des questions",
+      adminNotEnoughData: "Pas encore assez de données.", adminAnswerRecords: "Réponses enregistrées",
+      adminTrend: "Tendance d'activité",
+      googleSignIn: "Continuer avec Google", googleError: "La connexion Google n'a pas abouti. Réessayez.",
+      googleOr: "ou",
       failMsg: "Il faut 12/20. Révisez vos erreurs puis réessayez.",
       yourScore: "Votre score", correctAnswers: "Bonnes réponses",
       review: "Voir les réponses", retry: "Réessayer", backHome: "Accueil",
@@ -1121,27 +1210,27 @@
     return null;
   }
 
-  // Which lesson block explains this question? Hand-written rules win; then the
-  // generated map (tools/build_rulemap.py); then the topic's first lesson.
-  function ruleFor(q) {
+  // Which lesson block explains this question? Two layers:
+  //   suggestMaterial()  — heuristics used ONLY to prefill the admin review UI.
+  //   ruleFor()          — the learner gate: an admin-approved association, and
+  //                        only while the global materials switch is ON.
+  function suggestMaterial(q) {
     const text = q.q || "";
-    // 1. A person has linked this exact question. Most precise.
     const linked = LINKS[q.id];
     if (linked) return { l: linked.l, b: linked.b, a: linked.a };
-    // 2. A hand-written keyword rule.
     for (let i = 0; i < RULES.length; i++) {
       if (RULES[i].m.test(text)) return RULES[i];
     }
-    // 3. The generated lesson map (lesson only, never the paragraph).
     const mapped = RULEMAP[q.id];
-    if (mapped) {
-      // The generated map is reliable at choosing the lesson but not the
-      // paragraph, so it deliberately drops the block. Hand-written rules in
-      // data/rules.js still carry an exact block and win above. The answer
-      // panel therefore quotes the article only when a person mapped it.
-      return { l: mapped.split("/")[0] };
-    }
+    if (mapped) return { l: mapped.split("/")[0] };
     return null;
+  }
+  // Learner-facing material: nothing heuristic, nothing unapproved, nothing when OFF.
+  function ruleFor(q) {
+    if (!materialsEnabled) return null;
+    const m = approvedMaterials[q.id];
+    if (!m) return null;
+    return { l: m.l, b: m.b, a: m.a, approved: true };
   }
   function ruleBlock(rule) {
     if (!rule) return null;
@@ -1149,6 +1238,15 @@
     if (!lesson) return null;
     const block = rule.b ? (lesson.blocks || []).filter((b) => b.id === rule.b)[0] : null;
     return { lesson, block, article: rule.a || (lesson.articles || []).join(", ") };
+  }
+
+  // Stable hash of a question record, frozen with each future attempt so a
+  // later correction can never be confused with how the question looked then.
+  function hashQuestion(q) {
+    const s = q.id + "|" + (q.q || "") + "|" + (q.o || []).join("~") + "|" + q.a;
+    let h = 5381;
+    for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+    return (h >>> 0).toString(16);
   }
 
   /* --------------------------------------------------------------- storage */
@@ -1462,6 +1560,101 @@
   async function clearPremiumCache() {
     restoreFree();
     await idbClear();
+  }
+
+  /* ============================================================ corrections
+     Server-side review overlay (Phase 6A). Approved corrections patch the
+     in-memory bank by id; approved material associations gate explanations.
+     Nothing here moves the bank into Postgres, and nothing is shown to a
+     learner unless an administrator approved it. */
+  const CORRECTIONS_KEY = "inzira.corrections.v1";
+  let adminBankData = null;   // full bank for the admin review UI only
+
+  // Decrypt the shipped premium bundle with a given AES key (no entitlement
+  // required — used by the admin-only content-key path).
+  async function decryptBundle(keyB64) {
+    const manifest = window.INZIRA_PREMIUM;
+    if (!manifest || !keyB64) return null;
+    const cached = await idbGet(manifest.bundle);
+    if (cached) return cached;
+    const res = await fetch(manifest.url + "?v=" + encodeURIComponent(manifest.bundle), { cache: "no-store" });
+    if (!res.ok) return null;
+    const buf = await res.arrayBuffer();
+    const key = await crypto.subtle.importKey("raw", b64Bytes(keyB64), { name: "AES-GCM" }, false, ["decrypt"]);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64Bytes(manifest.iv) }, key, buf);
+    const data = JSON.parse(new TextDecoder().decode(plain));
+    if (!data || data.bundle !== manifest.bundle) return null;
+    await idbSet(manifest.bundle, data);
+    return data;
+  }
+
+  // The full 394-question bank for admins, via the admin-only content key.
+  async function ensureAdminBank() {
+    if (adminBankData) return adminBankData;
+    if (!cloudReady() || !isAdmin()) return null;
+    try {
+      const k = await window.INZIRA_SYNC.adminContentKey();
+      if (!k || !k.key) return null;
+      adminBankData = await decryptBundle(k.key);
+      return adminBankData;
+    } catch (e) { return null; }
+  }
+
+  function resetCorrections() {
+    materialsEnabled = false;
+    approvedMaterials = {};
+  }
+
+  function applyCorrections(overlay) {
+    if (!overlay) return;
+    materialsEnabled = !!overlay.materialsEnabled;
+    approvedMaterials = overlay.materials || {};
+    const byId = {};
+    BANK.forEach((q) => { byId[q.id] = q; });
+    (overlay.corrections || []).forEach((c) => {
+      const q = byId[c.id];
+      const f = c.fields;
+      if (!q || !f) return;
+      if (typeof f.question === "string") q.q = f.question;
+      if (Array.isArray(f.options) && f.options.length) q.o = f.options.slice();
+      if (typeof f.answer === "number") q.a = f.answer;
+      else if (typeof f.answer === "string" && "abcd".indexOf(f.answer.toLowerCase()) >= 0) q.a = "abcd".indexOf(f.answer.toLowerCase());
+      if (typeof f.topic === "string") q.t = f.topic;
+      if ("image" in f) q.img = f.image || undefined;
+      if (typeof f.explanation === "string") q.e = f.explanation;
+    });
+    window.__inziraById = null;
+  }
+
+  function saveCorrectionsCache(overlay) {
+    try {
+      localStorage.setItem(CORRECTIONS_KEY, JSON.stringify({
+        at: Date.now(),
+        until: entitlement.offlineUntil || null,
+        overlay
+      }));
+    } catch (e) { /* storage */ }
+  }
+  function loadCorrectionsCache() {
+    try {
+      const c = JSON.parse(localStorage.getItem(CORRECTIONS_KEY) || "null");
+      if (!c || !c.overlay) return null;
+      if (c.until && Date.now() > Date.parse(c.until)) return null;
+      return c.overlay;
+    } catch (e) { return null; }
+  }
+  function clearCorrectionsCache() {
+    try { localStorage.removeItem(CORRECTIONS_KEY); } catch (e) {}
+  }
+  async function refreshCorrections() {
+    if (!cloudReady()) return false;
+    try {
+      const overlay = await window.INZIRA_SYNC.getCorrections();
+      if (!overlay) return false;
+      applyCorrections(overlay);
+      saveCorrectionsCache(overlay);
+      return true;
+    } catch (e) { return false; }
   }
   async function ensurePremium() {
     if (!entitlementActive()) { premiumReady = false; return false; }
@@ -2079,6 +2272,15 @@
   let adminBusy = false;
   let adminLoading = false;
   let adminTab = "overview";
+  let adminQuestionData = null;    // { materialsEnabled, reviews, corrections }
+  let adminQuestionLoading = false;
+  let adminQuestionId = null;      // selected question id (detail view)
+  let adminQuestionBankArr = null; // full 394-question bank for review
+  let adminQuestionBusy = false;
+  let adminQuestionEvents = [];
+  let adminQSearch = "";
+  let adminQTopicFilter = "all";
+  let adminQStatusFilter = "all";
   let adminPayFilter = "pending";
   let adminLearnerFilter = "all";
   let adminCacheKeys = null;
@@ -2086,6 +2288,7 @@
   let adminLastLoaded = null;
   let adminInsightsData = null;
   let adminInsightsLoading = false;
+  let adminExamStatsData = null;
   let faqData = null;
   let faqQuery = "";
   let activeFaqId = null;
@@ -2661,13 +2864,27 @@
       if (chosen !== null && q.options[chosen].correct) byTopic[q.t].correct++;
     });
 
+    const answerRows = exam.questions.map((q, i) => {
+      const chosen = exam.answers[i];
+      const correctIndex = q.options.findIndex((o) => o.correct);
+      return {
+        qid: q.id,
+        topic: q.t,
+        chosen: chosen === null ? -1 : chosen,
+        correct: correctIndex,
+        ok: chosen !== null && chosen === correctIndex,
+        hash: hashQuestion(q)
+      };
+    });
+
     const record = {
       date: new Date().toISOString(),
       score,
       total: exam.questions.length,
       pass: score >= PASS_MARK,
       mock: exam.mock || null,
-      byTopic
+      byTopic,
+      answers: answerRows
     };
     state.exams.push(record);
     if (state.exams.length > 50) state.exams = state.exams.slice(-50);
@@ -2693,6 +2910,7 @@
     // same result will not replay it.
     pendingCelebration = record.pass ? record : null;
     exam.review = exam.questions.map((q, i) => ({
+      id: q.id,
       q: q.q,
       img: q.img || null,
       topic: q.t,
@@ -2701,14 +2919,15 @@
       options: q.options
     }));
     metric("mock_finish", { mock: record.mock || "drill", score: record.score, total: record.total, pass: record.pass });
-    // Server-recorded result for school "verified" indicators. Fire and forget:
-    // the learner's own device flow must not block on the network.
-    if (cloudReady() && window.INZIRA_SYNC && window.INZIRA_SYNC.recordMockResult) {
+    // Server-recorded result + answer-level rows. Fire and forget: the learner's
+    // own device flow must not block on the network.
+    if (cloudReady() && window.INZIRA_SYNC && window.INZIRA_SYNC.recordMockAttempt) {
       const topics = {};
       Object.keys(byTopic).forEach((k) => { topics[k] = { a: byTopic[k].total, c: byTopic[k].correct }; });
-      window.INZIRA_SYNC.recordMockResult({
+      window.INZIRA_SYNC.recordMockAttempt({
         p_mock_id: String(record.mock || "drill"),
-        p_total: record.total, p_score: record.score, p_topics: topics
+        p_total: record.total, p_score: record.score, p_topics: topics,
+        p_answers: answerRows.map((a) => ({ qid: a.qid, topic: a.topic, chosen: a.chosen, correct: a.correct, ok: a.ok, hash: a.hash }))
       }).catch(() => {});
     }
     save();
@@ -2780,7 +2999,7 @@
           ${exam.review.map((item, i) => {
             const chosen = item.chosen;
             const ok = chosen !== null && chosen === item.correctIndex;
-            const hit = ok ? null : ruleBlock(ruleFor({ q: item.q }));
+            const hit = ok ? null : ruleBlock(ruleFor({ id: item.id, q: item.q }));
             return `
               <div class="review-item">
                 <div class="row-between">
@@ -3178,24 +3397,18 @@
       ${practice.answered ? (() => {
         const ok = picked !== null && prepared.options[picked].correct;
         const right = prepared.options.filter((o) => o.correct)[0];
+        // Only an administrator-approved association; nothing heuristic, and
+        // nothing at all while the global materials switch is OFF.
         const rule = ruleFor(q);
-        const hit = ruleBlock(rule);
-        const lesson = hit ? hit.lesson : lessonForTopic(q.t);
-        // Broad keyword rules are good for choosing the lesson, not for quoting a
-        // paragraph: "bujijwe" or "iburyo" appear in many unrelated questions.
-        // Only quote the article when the rule is specific enough to stand behind.
-        const block = hit && !(rule && rule.broad) ? hit.block : null;
+        const hit = rule ? ruleBlock(rule) : null;
+        const block = hit ? hit.block : null;
+        const lesson = hit ? hit.lesson : null;
         const article = block ? (rule.a || hit.article) : (hit ? hit.article : "");
-        // Quote the actual article when we know the block; otherwise introduce
-        // the lesson, never a generic topic blurb pretending to explain this
-        // exact question.
-        const guide = GUIDE[q.t];
-        const explainText = block
-          ? block.law
-          : (lesson ? (lesson.lede[state.lang] || lesson.lede.rw) : (guide ? guide[state.lang] || guide.rw : ""));
-        const label = block ? t("lawSays") : (lesson ? t("lessonCovers") : t("topicCovers"));
+        const explainText = block ? block.law : (lesson ? (lesson.lede[state.lang] || lesson.lede.rw) : "");
+        const label = block ? t("lawSays") : (lesson ? t("lessonCovers") : "");
         const blockTitle = block ? block.t : "";
-        const signKey = q.img ? signForQuestion(q.id) : null;
+        const signKey = (hit && q.img) ? signForQuestion(q.id) : null;
+        const hasMaterial = !!(block || lesson || explainText);
         return `
         <div class="explain">
           <strong>${ok ? "✓ " + esc(t("correct")) : "✗ " + esc(t("wrong"))}</strong>
@@ -3203,14 +3416,15 @@
             <span class="tiny muted bold">${esc(t("correctAnswer"))}</span>
             <div class="bold">${esc(right ? right.text : "—")}</div>
           </div>`}
-          <div class="whytitle">${esc(label)}</div>
-          <p>${esc(explainText)}</p>
-          ${block ? `<div class="whydo">${esc(t("whatYouDo"))}: ${esc(block.do)}</div>` : ""}
-          ${article ? `<div class="src">${esc(t("articles"))}: ${esc(article)}</div>` : ""}
-          ${lesson || signKey ? `<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">
-            ${lesson ? `<button class="btn btn-sm btn-soft" data-lesson="${esc(lesson.id)}"${block ? ` data-anchor="${esc(block.id)}"` : ""}>${esc(block ? t("readThis") : t("readLesson"))}${blockTitle ? ": " + esc(blockTitle) : ""}</button>` : ""}
-            ${signKey ? `<button class="btn btn-sm btn-ghost" data-sign="${esc(signKey)}">${esc(t("signsTitle"))}</button>` : ""}
-          </div>` : ""}
+          ${hasMaterial ? `
+            <div class="whytitle">${esc(label)}</div>
+            <p>${esc(explainText)}</p>
+            ${block ? `<div class="whydo">${esc(t("whatYouDo"))}: ${esc(block.do)}</div>` : ""}
+            ${article ? `<div class="src">${esc(t("articles"))}: ${esc(article)}</div>` : ""}
+            ${lesson || signKey ? `<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">
+              ${lesson ? `<button class="btn btn-sm btn-soft" data-lesson="${esc(lesson.id)}"${block ? ` data-anchor="${esc(block.id)}"` : ""}>${esc(block ? t("readThis") : t("readLesson"))}${blockTitle ? ": " + esc(blockTitle) : ""}</button>` : ""}
+              ${signKey ? `<button class="btn btn-sm btn-ghost" data-sign="${esc(signKey)}">${esc(t("signsTitle"))}</button>` : ""}
+            </div>` : ""}` : ""}
         </div>
         <button class="btn btn-primary" style="margin-top:14px" data-act="next-practice">${esc(last ? t("seeScore") : t("nextQ"))}</button>`;
       })() : ""}`;
@@ -4116,6 +4330,20 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       pct: Math.round((e.score / e.total) * 100),
       label: String(new Date(e.date).getDate())
     }));
+    const passRate = exams.length ? Math.round((exams.filter((e) => e.pass).length / exams.length) * 100) : 0;
+    let exCorrect = 0, exIncorrect = 0, hasAnswerData = false;
+    exams.forEach((e) => {
+      if (Array.isArray(e.answers) && e.answers.length) {
+        hasAnswerData = true;
+        e.answers.forEach((a) => { if (a.ok) exCorrect++; else exIncorrect++; });
+      }
+    });
+    const rated = Object.keys(state.topics)
+      .filter((k) => (state.topics[k] || {}).seen >= 3)
+      .map((k) => ({ key: k, pct: state.topics[k].correct / state.topics[k].seen }))
+      .sort((a, b) => b.pct - a.pct);
+    const strongest = rated[0] || null;
+    const weakest1 = rated.length ? rated[rated.length - 1] : null;
 
     view.innerHTML = `
       ${pgHead({ eyebrow: t("navStats"), title: t("statsTitle"), sub: hasData ? readinessLabel(r) + " · " + r + "%" : t("noData") })}
@@ -4127,9 +4355,14 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       ${statStrip([
         statTile("clipboard-check", String(exams.length), t("attempts")),
         statTile("target", exams.length ? avg.toFixed(1) + "/20" : "—", t("average"), "accent"),
-        statTile("trophy", exams.length ? best + "/20" : "—", t("best"), "ok"),
+        statTile("trophy", exams.length ? passRate + "%" : "—", t("statPassRate"), "ok"),
         statTile("check", acc + "%", t("accuracy"))
       ])}
+
+      ${hasAnswerData ? statStrip([
+        statTile("check", String(exCorrect), t("statCorrect"), "ok"),
+        statTile("x", String(exIncorrect), t("statIncorrect"), "warn")
+      ]) : ""}
 
       <section class="section">
         ${sectionHead(t("readiness"), `<span class="pchip ${r >= 70 ? "ok" : "wait"}">${r}%</span>`)}
@@ -4169,6 +4402,15 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
           }).join("")}
         </div>
       </section>` : ""}
+
+      ${(strongest || weakest1) ? `
+        <section class="section">
+          ${sectionHead(t("statStrongest") + " · " + t("statWeakest"))}
+          <div class="section-group">
+            ${strongest ? lrow({ icon: "trophy", plain: true, title: topicName(strongest.key), sub: Math.round(strongest.pct * 100) + "%", meta: `<span class="pchip ok">${esc(t("statStrongest"))}</span>`, chevron: false }) : ""}
+            ${weakest1 && (!strongest || weakest1.key !== strongest.key) ? lrow({ icon: "target", plain: true, title: topicName(weakest1.key), sub: Math.round(weakest1.pct * 100) + "%", meta: `<span class="pchip no">${esc(t("statWeakest"))}</span>`, chevron: false }) : ""}
+          </div>
+        </section>` : ""}
 
       ${weak.length ? `
         <section class="section">
@@ -4291,6 +4533,9 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
           </div>
         </div>
         <button class="btn btn-primary" data-act="auth-submit" style="margin-top:6px">${esc(isRegister ? t("register") : t("signIn"))}</button>
+        ${authMode() === "cloud" ? `
+          <div class="auth-or"><span>${esc(t("googleOr"))}</span></div>
+          <button class="btn btn-ghost" data-act="auth-google">${ico("user", "ico")} ${esc(t("googleSignIn"))}</button>` : ""}
         ${!isRegister && authMode() === "cloud" ? `<button class="link" data-act="auth-forgot" style="margin-top:10px">${esc(t("forgotPassword"))}</button>` : ""}
         <div class="tiny muted" style="margin-top:10px">${esc(authMode() === "cloud" ? "Cloud accounts (Supabase)" : "Local accounts (this device only)")}</div>
       </div>`;
@@ -4428,6 +4673,17 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     render();
     updateAccountBtn();
     pullSync();
+  }
+
+  async function googleAuthHandler() {
+    if (authBusy) return;
+    const A = window.INZIRA_AUTH;
+    if (!A || !A.signInWithGoogle) { toast.warning(t("notSignedIn")); return; }
+    authBusy = true;
+    const r = await A.signInWithGoogle();
+    authBusy = false;
+    if (r && r.error) { toast.error(t("googleError")); return; }
+    // Success redirects the browser to Google; the callback screen finishes it.
   }
 
   async function saveProfile() {
@@ -4626,6 +4882,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     adminSchoolNew = false;
     adminInsightsData = null;
     adminInsightsLoading = false;
+    adminExamStatsData = null;
     adminFaqData = null;
     adminFaqEditing = null;
     adminFaqLoading = false;
@@ -4640,6 +4897,11 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     adminSupportThreadLoading = false;
     adminCertData = null;
     adminCertLoading = false;
+    adminQuestionData = null;
+    adminQuestionLoading = false;
+    adminQuestionId = null;
+    adminQuestionBusy = false;
+    adminQuestionEvents = [];
   }
 
   async function loadAdmin(force) {
@@ -5104,6 +5366,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       ["learners", "adminLearners", "user", 0],
       ["schools", "adminSchools", "map", schoolPending],
       ["content", "adminContent", "book-open", 0],
+      ["questions", "adminQuestionsTab", "clipboard-check", 0],
       ["help", "adminHelp", "book-marked", 0],
       ["support", "adminSupport", "message-circle", 0],
       ["certificates", "adminCertificates", "trophy", 0],
@@ -5370,6 +5633,350 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
         <div style="margin-top:14px">${adminNote(t("adminNeedsNote"))}</div>
       </div>
     </div>`;
+  }
+
+  /* ============================================= admin · question bank (6A) */
+  const Q_TOPICS = ["signs", "priority", "speed", "lights", "safety", "docs"];
+
+  function qStatusChip(status) {
+    const map = {
+      pending: ["wait", "qStatusPending"], under_review: ["", "qStatusUnderReview"],
+      approved: ["ok", "qStatusApproved"], needs_correction: ["no", "qStatusNeedsCorrection"]
+    };
+    const [cls, key] = map[status] || ["wait", "qStatusPending"];
+    return `<span class="pchip ${cls}">${esc(t(key))}</span>`;
+  }
+  function qMatChip(status) {
+    const map = {
+      unverified: ["wait", "qMatUnverified"], pending: ["wait", "qMatPending"],
+      approved: ["ok", "qMatApproved"], rejected: ["no", "qMatRejected"]
+    };
+    const [cls, key] = map[status] || ["wait", "qMatUnverified"];
+    return `<span class="pchip ${cls}">${esc(t(key))}</span>`;
+  }
+
+  async function loadAdminQuestions() {
+    if (!cloudReady()) {
+      adminQuestionData = { materialsEnabled: false, reviews: [], corrections: [] };
+      return;
+    }
+    adminQuestionLoading = true;
+    try {
+      adminQuestionData = (await window.INZIRA_SYNC.adminQuestionBankState())
+        || { materialsEnabled: false, reviews: [], corrections: [] };
+    } catch (e) {
+      adminQuestionData = { materialsEnabled: false, reviews: [], corrections: [], error: true };
+    }
+    try {
+      const b = await ensureAdminBank();
+      adminQuestionBankArr = (b && b.bank && b.bank.questions) ? b.bank.questions : BANK.slice();
+    } catch (e) {
+      adminQuestionBankArr = BANK.slice();
+    }
+    adminQuestionLoading = false;
+  }
+
+  function adminQuestionRows() {
+    const reviews = {};
+    (adminQuestionData && adminQuestionData.reviews || []).forEach((r) => { reviews[r.question_id] = r; });
+    const corr = {};
+    (adminQuestionData && adminQuestionData.corrections || []).forEach((c) => {
+      (corr[c.question_id] = corr[c.question_id] || []).push(c);
+    });
+    return (adminQuestionBankArr || []).map((q) => {
+      const r = reviews[q.id] || { question_id: q.id, question_status: "pending", material_status: "unverified" };
+      const cs = corr[q.id] || [];
+      return { q, review: r, corrections: cs, approved: cs.filter((c) => c.status === "approved")[0] || null };
+    });
+  }
+
+  function applyFieldsTo(q, f) {
+    if (!q || !f) return q;
+    if (typeof f.question === "string") q.q = f.question;
+    if (Array.isArray(f.options) && f.options.length) q.o = f.options.slice();
+    if (typeof f.answer === "number") q.a = f.answer;
+    else if (typeof f.answer === "string" && "abcd".indexOf(f.answer.toLowerCase()) >= 0) q.a = "abcd".indexOf(f.answer.toLowerCase());
+    if (typeof f.topic === "string") q.t = f.topic;
+    if ("image" in f) q.img = f.image || undefined;
+    if (typeof f.explanation === "string") q.e = f.explanation;
+    return q;
+  }
+
+  function adminQuestionRowHtml(entry) {
+    const q = entry.q;
+    const search = (q.id + " " + (q.q || "") + " " + (q.t || "")).toLowerCase().replace(/"/g, "");
+    return `<button class="admin-trow q-row" data-act="admin-q-open" data-id="${esc(q.id)}"
+      data-qtopic="${esc(q.t || "")}" data-qstatus="${esc(entry.review.question_status)}"
+      data-search="${esc(search)}">
+      <div class="acell" data-l="ID"><b class="mono">${esc(q.id)}</b></div>
+      <div class="acell" data-l="${esc(t("qQuestionText"))}"><b>${esc((q.q || "").slice(0, 70))}</b><small>${esc(topicName(q.t))}</small></div>
+      <div class="acell" data-l="${esc(t("qFilterStatus"))}">${qStatusChip(entry.review.question_status)}</div>
+      <div class="acell" data-l="${esc(t("qMaterialTitle"))}">${qMatChip(entry.review.material_status)}</div>
+    </button>`;
+  }
+
+  function renderAdminQuestions() {
+    if (adminQuestionData === null) return adminLoadingCard();
+    if (adminQuestionId) return renderAdminQuestionDetail();
+    if (!cloudReady()) return adminEmptyState("wifi-off", t("qOffline"));
+    if (!adminQuestionBankArr || !adminQuestionBankArr.length) {
+      return `<div class="admin-stack">${adminNote(t("qOffline"), true)}</div>`;
+    }
+    const rows = adminQuestionRows();
+    const reviewed = rows.filter((r) => r.review.question_status === "approved").length;
+    const materials = rows.filter((r) => r.review.material_status === "approved").length;
+    const on = !!(adminQuestionData && adminQuestionData.materialsEnabled);
+    return `<div class="admin-stack">
+      <div class="admin-block">
+        <div class="admin-block-head">
+          <h2>${esc(t("adminQuestionsTab"))}</h2>
+          <button class="btn btn-sm ${on ? "btn-primary" : "btn-ghost"}" data-act="admin-q-toggle-materials">
+            ${ico(on ? "eye" : "eye-off", "ico")} ${esc(on ? t("qMaterialsOn") : t("qMaterialsOff"))}
+          </button>
+        </div>
+        <div class="tiny muted" style="margin-bottom:10px">${esc(t("qMaterialsHint"))}</div>
+        <div class="admin-kpis">
+          ${kpiCard("clipboard-check", rows.length, t("adminQuestions"), null, "brand")}
+          ${kpiCard("check", reviewed, t("qStatusApproved"), reviewed + " / " + rows.length, "accent")}
+          ${kpiCard("book-open", materials, t("qMatApproved"), materials + " / " + rows.length, "")}
+        </div>
+        <div class="admin-actions" style="gap:8px;flex-wrap:wrap;margin-bottom:10px">
+          <input id="adminQSearch" class="admin-search" type="text" placeholder="${esc(t("qSearch"))}" value="${esc(adminQSearch)}" style="flex:1;min-width:180px">
+          <select id="adminQTopic" class="admin-search" style="width:auto">
+            <option value="all">${esc(t("qFilterTopic"))}: ${esc(t("qAll"))}</option>
+            ${Q_TOPICS.map((k) => `<option value="${k}" ${adminQTopicFilter === k ? "selected" : ""}>${esc(topicName(k))}</option>`).join("")}
+          </select>
+          <select id="adminQStatus" class="admin-search" style="width:auto">
+            <option value="all">${esc(t("qFilterStatus"))}: ${esc(t("qAll"))}</option>
+            ${["pending", "under_review", "approved", "needs_correction"].map((k) => `<option value="${k}" ${adminQStatusFilter === k ? "selected" : ""}>${esc(t(qStatusKey(k)))}</option>`).join("")}
+          </select>
+        </div>
+        <div class="admin-table q-table" id="adminQTable">${rows.map(adminQuestionRowHtml).join("")}</div>
+        <div class="admin-no-match hide" id="adminQNoMatch">${esc(t("adminNoMatch"))}</div>
+      </div>
+    </div>`;
+  }
+
+  function qStatusKey(k) {
+    return { pending: "qStatusPending", under_review: "qStatusUnderReview", approved: "qStatusApproved", needs_correction: "qStatusNeedsCorrection" }[k] || "qStatusPending";
+  }
+
+  function renderAdminQuestionDetail() {
+    const id = adminQuestionId;
+    const q = (adminQuestionBankArr || []).filter((x) => x.id === id)[0];
+    if (!q) { adminQuestionId = null; return renderAdminQuestions(); }
+    const entry = adminQuestionRows().filter((r) => r.q.id === id)[0] || { corrections: [], review: {} };
+    const approvedCorr = entry.corrections.filter((c) => c.status === "approved")[0] || null;
+    const pendingCorr = entry.corrections.filter((c) => c.status === "pending" || c.status === "under_review")[0] || null;
+    const effective = applyFieldsTo(Object.assign({}, q), approvedCorr && approvedCorr.fields);
+    const proposed = pendingCorr ? applyFieldsTo(Object.assign({}, q), pendingCorr.fields) : null;
+    const suggested = suggestMaterial(q) || {};
+    const rev = entry.review || {};
+    const approvedMat = rev.material_status === "approved" ? { l: rev.material_lesson, b: rev.material_block, a: rev.material_article } : null;
+
+    const optionsHtml = (effective.o || []).map((o, i) => `
+      <div class="qedit-opt">
+        <input type="radio" name="qedit_answer" id="qedit_a${i}" value="${i}" ${effective.a === i ? "checked" : ""}>
+        <label for="qedit_a${i}" class="qedit-letter">${"abcd"[i]}</label>
+        <input id="qedit_o${i}" type="text" class="modal-input" value="${esc(o)}">
+      </div>`).join("");
+
+    const corrNote = pendingCorr && pendingCorr.note ? `<div class="tiny muted">${esc(pendingCorr.note)}</div>` : "";
+    const eventsHtml = adminQuestionEvents.length
+      ? adminQuestionEvents.map((e) => `<div class="qaudit-row"><span class="tiny muted">${esc(shortTime(Date.parse(e.created_at)))}</span><b>${esc(e.entity)}: ${esc(e.action)}</b></div>`).join("")
+      : `<div class="tiny muted">${esc(t("qNoEvents"))}</div>`;
+
+    return `<div class="admin-stack q-detail">
+      <button class="back-link" data-act="admin-q-back">${ico("arrow-left", "ico")} ${esc(t("adminQuestionsTab"))}</button>
+      <div class="admin-block">
+        <div class="admin-block-head">
+          <h2 class="mono">${esc(q.id)}</h2>
+          <div class="row" style="gap:6px">${qStatusChip(rev.question_status)}${qMatChip(rev.material_status)}</div>
+        </div>
+        <div class="q-three">
+          <div class="q-panel"><div class="eyebrow">${esc(t("qOriginal"))}</div>
+            <div class="q-panel-q">${esc(q.q)}</div>
+            <ol class="q-panel-opts">${(q.o || []).map((o, i) => `<li class="${q.a === i ? "ok" : ""}">${esc(o)}</li>`).join("")}</ol>
+          </div>
+          <div class="q-panel"><div class="eyebrow">${esc(t("qProposed"))}</div>
+            ${proposed ? `<div class="q-panel-q">${esc(proposed.q)}</div>
+              <ol class="q-panel-opts">${(proposed.o || []).map((o, i) => `<li class="${proposed.a === i ? "ok" : ""}">${esc(o)}</li>`).join("")}</ol>
+              ${corrNote}` : `<div class="tiny muted">${esc(t("qNoCorrections"))}</div>`}
+          </div>
+          <div class="q-panel"><div class="eyebrow">${esc(t("qApprovedVersion"))}</div>
+            ${approvedCorr ? `<div class="q-panel-q">${esc(effective.q)}</div>
+              <ol class="q-panel-opts">${(effective.o || []).map((o, i) => `<li class="${effective.a === i ? "ok" : ""}">${esc(o)}</li>`).join("")}</ol>`
+            : `<div class="tiny muted">${esc(t("qNoCorrections"))}</div>`}
+          </div>
+        </div>
+
+        ${pendingCorr ? `<div class="admin-actions" style="gap:8px;margin:8px 0">
+          <button class="btn btn-primary btn-sm" data-act="admin-q-approve" data-id="${esc(pendingCorr.id)}">${ico("check", "ico")} ${esc(t("qApprove"))}</button>
+          <button class="btn btn-danger btn-sm" data-act="admin-q-reject" data-id="${esc(pendingCorr.id)}">${ico("x", "ico")} ${esc(t("qReject"))}</button>
+        </div>` : ""}
+
+        <div class="q-edit">
+          <label class="field-col"><span>${esc(t("qQuestionText"))}</span>
+            <textarea id="qedit_text" class="modal-input" rows="2">${esc(effective.q)}</textarea></label>
+          <div class="field-col"><span>${esc(t("qOptions"))}</span>${optionsHtml}</div>
+          <div class="row" style="gap:10px;flex-wrap:wrap">
+            <label class="field-col" style="flex:1;min-width:140px"><span>${esc(t("qTopic"))}</span>
+              <select id="qedit_topic" class="modal-input">${Q_TOPICS.map((k) => `<option value="${k}" ${effective.t === k ? "selected" : ""}>${esc(topicName(k))}</option>`).join("")}</select></label>
+            <label class="field-col" style="flex:1;min-width:140px"><span>${esc(t("adminImages"))}</span>
+              <input id="qedit_image" type="text" class="modal-input" value="${esc(effective.img || "")}"></label>
+          </div>
+          <label class="field-col"><span>${esc(t("qNote"))}</span>
+            <input id="qedit_note" type="text" class="modal-input" placeholder="${esc(t("qNote"))}"></label>
+          <div class="admin-actions" style="gap:8px;flex-wrap:wrap">
+            <button class="btn btn-primary btn-sm" data-act="admin-q-submit">${ico("pencil", "ico")} ${esc(t("qSubmitCorrection"))}</button>
+            <button class="btn btn-ghost btn-sm" data-act="admin-q-noverify">${ico("check", "ico")} ${esc(t("qNoChange"))}</button>
+            <button class="btn btn-ghost btn-sm" data-act="admin-q-needs">${ico("flag", "ico")} ${esc(t("qNeedsCorrection"))}</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-block">
+        <div class="admin-block-head"><h2>${esc(t("qMaterialTitle"))}</h2>${qMatChip(rev.material_status)}</div>
+        ${approvedMat && approvedMat.l ? `<div class="tiny muted">${esc(t("qApprovedVersion"))}: <b>${esc(approvedMat.l)}${approvedMat.b ? " / " + esc(approvedMat.b) : ""}</b>${approvedMat.a ? " · " + esc(t("qMaterialArticle")) + " " + esc(approvedMat.a) : ""}</div>` : ""}
+        ${suggested.l ? `<div class="tiny muted">${esc(t("qMaterialSuggested"))}: <b>${esc(suggested.l)}${suggested.b ? " / " + esc(suggested.b) : ""}</b></div>` : ""}
+        <div class="row" style="gap:10px;flex-wrap:wrap;margin-top:8px">
+          <label class="field-col" style="flex:1;min-width:120px"><span>${esc(t("qMaterialLesson"))}</span>
+            <input id="qmat_lesson" type="text" class="modal-input" value="${esc((approvedMat && approvedMat.l) || suggested.l || "")}"></label>
+          <label class="field-col" style="flex:1;min-width:120px"><span>${esc(t("qMaterialBlock"))}</span>
+            <input id="qmat_block" type="text" class="modal-input" value="${esc((approvedMat && approvedMat.b) || suggested.b || "")}"></label>
+          <label class="field-col" style="flex:1;min-width:100px"><span>${esc(t("qMaterialArticle"))}</span>
+            <input id="qmat_article" type="text" class="modal-input" value="${esc((approvedMat && approvedMat.a) || suggested.a || "")}"></label>
+        </div>
+        <label class="field-col"><span>${esc(t("qNote"))}</span>
+          <input id="qmat_note" type="text" class="modal-input"></label>
+        <div class="admin-actions" style="gap:8px;flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm" data-act="admin-q-mat-approve">${ico("check", "ico")} ${esc(t("qMaterialApprove"))}</button>
+          <button class="btn btn-danger btn-sm" data-act="admin-q-mat-reject">${ico("x", "ico")} ${esc(t("qMaterialReject"))}</button>
+        </div>
+      </div>
+
+      <div class="admin-block">
+        <div class="admin-block-head"><h2>${esc(t("qAudit"))}</h2></div>
+        <div class="q-audit">${eventsHtml}</div>
+      </div>
+    </div>`;
+  }
+
+  async function adminQuestionSubmitHandler() {
+    if (adminQuestionBusy || !adminQuestionId) return;
+    const val = (id) => (document.getElementById(id) || {}).value || "";
+    const options = [0, 1, 2, 3].map((i) => val("qedit_o" + i).trim());
+    const answer = (document.querySelector('input[name="qedit_answer"]:checked') || {}).value;
+    const base = (adminQuestionBankArr || []).filter((x) => x.id === adminQuestionId)[0] || {};
+    const fields = {
+      question: val("qedit_text").trim(),
+      options: options.filter(Boolean),
+      answer: answer != null ? Number(answer) : base.a,
+      topic: val("qedit_topic") || base.t,
+      image: val("qedit_image").trim()
+    };
+    const before = { question: base.q, options: base.o, answer: base.a, topic: base.t, image: base.img || null };
+    const after = Object.assign({}, before, { question: fields.question, options: fields.options, answer: fields.answer, topic: fields.topic, image: fields.image || null });
+    if (!fields.question || fields.options.length < 2) { toast.warning(t("faqNeedRw")); return; }
+    adminQuestionBusy = true;
+    try {
+      await window.INZIRA_SYNC.adminQuestionSubmit({
+        p_question_id: adminQuestionId, p_fields: fields, p_before: before, p_after: after,
+        p_status: "pending", p_note: val("qedit_note") || null
+      });
+      toast.success(t("qToastSubmitted"));
+      await loadAdminQuestions();
+      await loadAdminQuestionEvents();
+    } catch (e) { toast.error(t("payErr")); }
+    adminQuestionBusy = false;
+    if (current === "admin") renderAdmin();
+  }
+
+  async function adminQuestionDecideHandler(correctionId, approve) {
+    if (adminQuestionBusy || !correctionId) return;
+    adminQuestionBusy = true;
+    try {
+      await window.INZIRA_SYNC.adminQuestionCorrectionDecide(correctionId, approve, null);
+      toast.success(t("qToastDecided"));
+      await loadAdminQuestions();
+      await loadAdminQuestionEvents();
+    } catch (e) { toast.error(t("payErr")); }
+    adminQuestionBusy = false;
+    if (current === "admin") renderAdmin();
+  }
+
+  async function adminQuestionReviewSetHandler(status) {
+    if (adminQuestionBusy || !adminQuestionId) return;
+    adminQuestionBusy = true;
+    try {
+      await window.INZIRA_SYNC.adminQuestionReviewSet(adminQuestionId, status, null);
+      toast.success(t("qToastDecided"));
+      await loadAdminQuestions();
+      await loadAdminQuestionEvents();
+    } catch (e) { toast.error(t("payErr")); }
+    adminQuestionBusy = false;
+    if (current === "admin") renderAdmin();
+  }
+
+  async function adminMaterialDecideHandler(approve) {
+    if (adminQuestionBusy || !adminQuestionId) return;
+    const val = (id) => (document.getElementById(id) || {}).value || "";
+    const lesson = val("qmat_lesson").trim();
+    if (approve && !lesson) { toast.warning(t("qMaterialLesson")); return; }
+    adminQuestionBusy = true;
+    try {
+      await window.INZIRA_SYNC.adminMaterialDecide({
+        p_question_id: adminQuestionId, p_approve: !!approve,
+        p_lesson: lesson || null, p_block: val("qmat_block").trim() || null,
+        p_article: val("qmat_article").trim() || null, p_note: val("qmat_note").trim() || null
+      });
+      toast.success(t("qToastDecided"));
+      await loadAdminQuestions();
+      await loadAdminQuestionEvents();
+    } catch (e) { toast.error(t("payErr")); }
+    adminQuestionBusy = false;
+    if (current === "admin") renderAdmin();
+  }
+
+  async function adminToggleMaterialsHandler() {
+    if (adminQuestionBusy) return;
+    const on = !(adminQuestionData && adminQuestionData.materialsEnabled);
+    adminQuestionBusy = true;
+    try {
+      await window.INZIRA_SYNC.adminLearningMaterialsSet(on);
+      if (adminQuestionData) adminQuestionData.materialsEnabled = on;
+      toast.success(t("qToastSetting"));
+      await refreshCorrections();
+    } catch (e) { toast.error(t("payErr")); }
+    adminQuestionBusy = false;
+    if (current === "admin") renderAdmin();
+  }
+
+  async function loadAdminQuestionEvents() {
+    if (!cloudReady() || !adminQuestionId) { adminQuestionEvents = []; return; }
+    try { adminQuestionEvents = (await window.INZIRA_SYNC.adminQuestionEvents(adminQuestionId, 50)) || []; }
+    catch (e) { adminQuestionEvents = []; }
+  }
+
+  function applyAdminQFilters() {
+    const search = (document.getElementById("adminQSearch") || {}).value;
+    const topic = (document.getElementById("adminQTopic") || {}).value || "all";
+    const status = (document.getElementById("adminQStatus") || {}).value || "all";
+    adminQSearch = search || "";
+    adminQTopicFilter = topic;
+    adminQStatusFilter = status;
+    const q = String(search || "").trim().toLowerCase();
+    let vis = 0;
+    document.querySelectorAll("#adminQTable .q-row").forEach((row) => {
+      const ok =
+        (!q || (row.dataset.search || "").includes(q)) &&
+        (topic === "all" || row.dataset.qtopic === topic) &&
+        (status === "all" || row.dataset.qstatus === status);
+      row.hidden = !ok;
+      if (ok) vis++;
+    });
+    const empty = document.getElementById("adminQNoMatch");
+    if (empty) empty.hidden = vis > 0;
   }
 
   function renderAdminSystem() {
@@ -6207,6 +6814,8 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     adminInsightsLoading = true;
     try { adminInsightsData = await window.INZIRA_SYNC.adminInsights(14); }
     catch (e) { adminInsightsData = {}; }
+    try { adminExamStatsData = await window.INZIRA_SYNC.adminExamStats(10); }
+    catch (e) { adminExamStatsData = null; }
     adminInsightsLoading = false;
   }
   function renderAdminInsights() {
@@ -6244,6 +6853,43 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
         <div class="admin-block-head"><h2>${esc(t("adminInsByEvent"))}</h2></div>
         ${eventRows}
       </div>
+      ${(() => {
+        const es = adminExamStatsData;
+        if (!es) return `<div class="admin-block"><div class="admin-block-head"><h2>${esc(t("adminGenStats"))}</h2></div>${adminEmptyState("bar-chart-3", t("adminNotEnoughData"))}</div>`;
+        const esExams = Number(es.exams) || 0;
+        const esPass = Number(es.passed) || 0;
+        const esFail = Number(es.failed) || 0;
+        const passRate = esExams ? Math.round(esPass / esExams * 100) : 0;
+        const failRate = esExams ? Math.round(esFail / esExams * 100) : 0;
+        const topicPerf = Object.keys(es.byTopic || {}).map((k) => {
+          const x = es.byTopic[k] || {};
+          const a = Number(x.attempts) || 0;
+          const pct = a ? Math.round((Number(x.correct) || 0) / a * 100) : 0;
+          return `<div class="bar-row"><div class="bar-top"><span>${esc(topicName(k))}</span><span>${pct}%</span></div><div class="bar-track"><i class="${pct >= 70 ? "ok" : "bad"}" style="width:${pct}%"></i></div></div>`;
+        }).join("");
+        const missRow = (m) => `<div class="admin-kv-row"><span class="mono">${esc(m.questionId)}</span><b>${esc(String(m.missRate))}%</b><span class="tiny muted">${esc(String(m.incorrect))}/${esc(String(m.attempts))}</span></div>`;
+        const missList = (es.mostMissed || []).length ? es.mostMissed.map(missRow).join("") : `<div class="tiny muted">${esc(t("adminNotEnoughData"))}</div>`;
+        const diffList = (es.difficulty || []).length ? es.difficulty.map((m) => `<div class="admin-kv-row"><span class="mono">${esc(m.questionId)}</span><b>${esc(String(m.accuracy))}%</b><span class="tiny muted">${esc(String(m.attempts))}</span></div>`).join("") : `<div class="tiny muted">${esc(t("adminNotEnoughData"))}</div>`;
+        const esTrend = (es.trend || []).length
+          ? es.trend.map((x) => `<div class="admin-kv-row"><span>${esc(x.day)}</span><b>${Number(x.exams) || 0}</b></div>`).join("")
+          : `<div class="tiny muted">${esc(t("adminNotEnoughData"))}</div>`;
+        return `
+        <div class="admin-block">
+          <div class="admin-block-head"><h2>${esc(t("adminGenStats"))}</h2><span class="tiny muted">${esc(t("adminAnswerRecords"))}: ${Number(es.answerCount) || 0}</span></div>
+          <div class="admin-kpis">
+            ${kpiCard("user", Number(es.learners) || 0, t("adminLearners"), null, "")}
+            ${kpiCard("user", Number(es.activeLearners) || 0, t("adminActiveLearners"), null, "brand")}
+            ${kpiCard("clipboard-check", esExams, t("adminCompletedExams"), null, "")}
+            ${kpiCard("target", esExams ? passRate + "%" : "—", t("adminPassRate"), null, "accent")}
+            ${kpiCard("x", esExams ? failRate + "%" : "—", t("adminFailRate"), null, "")}
+            ${kpiCard("bar-chart-3", (Number(es.avgPct) || 0) + "%", t("adminAvgPerf"), null, "")}
+          </div>
+        </div>
+        ${topicPerf ? `<div class="admin-block"><div class="admin-block-head"><h2>${esc(t("adminTopicPerf"))}</h2></div><div class="bars">${topicPerf}</div></div>` : ""}
+        <div class="admin-block"><div class="admin-block-head"><h2>${esc(t("adminMostMissed"))}</h2><span class="tiny muted">${esc(t("adminDifficulty"))}: ${Number(es.difficultyMin) || 10}+</span></div>${missList}</div>
+        <div class="admin-block"><div class="admin-block-head"><h2>${esc(t("adminDifficulty"))}</h2></div>${diffList}</div>
+        <div class="admin-block"><div class="admin-block-head"><h2>${esc(t("adminTrend"))}</h2></div>${esTrend}</div>`;
+      })()}
       <div class="admin-note"><div>${esc(t("adminInsPrivacy"))}</div></div>
     </div>`;
   }
@@ -6438,7 +7084,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       </div>`;
       return;
     }
-    if (!["overview", "insights", "notifications", "payments", "learners", "schools", "content", "help", "support", "certificates", "system"].includes(adminTab)) adminTab = "overview";
+    if (!["overview", "insights", "notifications", "payments", "learners", "schools", "content", "questions", "help", "support", "certificates", "system"].includes(adminTab)) adminTab = "overview";
     const stats = adminStats();
     // Never re-render from a load already in flight: the original load's
     // .then will re-render. Without these guards a slow admin request can
@@ -6470,6 +7116,9 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     if (cloudReady() && adminTab === "certificates" && adminCertData === null && !adminCertLoading) {
       loadAdminCertificates().then(() => { if (current === "admin" && adminTab === "certificates") renderAdmin(); });
     }
+    if (cloudReady() && adminTab === "questions" && adminQuestionData === null && !adminQuestionLoading) {
+      loadAdminQuestions().then(() => { if (current === "admin" && adminTab === "questions") renderAdmin(); });
+    }
     let body;
     if (adminTab === "insights") body = renderAdminInsights();
     else if (adminTab === "notifications") body = renderAdminNotifications();
@@ -6480,6 +7129,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     else if (adminTab === "learners") body = renderAdminLearners();
     else if (adminTab === "schools") body = adminSchoolId ? renderAdminSchoolDetail() : renderAdminSchools();
     else if (adminTab === "content") body = renderAdminContent();
+    else if (adminTab === "questions") body = renderAdminQuestions();
     else if (adminTab === "system") body = renderAdminSystem();
     else body = renderAdminOverview();
     view.innerHTML = `<div class="admin">
@@ -6915,6 +7565,20 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       case "admin-faq-save": adminFaqSaveHandler(); break;
       case "admin-faq-delete": adminFaqDeleteHandler(act.dataset.id); break;
       case "admin-notif-send": adminNotifSendHandler(); break;
+      case "admin-q-open":
+        adminQuestionId = act.dataset.id; adminQuestionEvents = [];
+        renderAdmin(); loadAdminQuestionEvents().then(() => { if (current === "admin" && adminQuestionId) renderAdmin(); });
+        window.scrollTo({ top: 0 });
+        break;
+      case "admin-q-back": adminQuestionId = null; adminQuestionEvents = []; renderAdmin(); break;
+      case "admin-q-submit": adminQuestionSubmitHandler(); break;
+      case "admin-q-approve": adminQuestionDecideHandler(act.dataset.id, true); break;
+      case "admin-q-reject": adminQuestionDecideHandler(act.dataset.id, false); break;
+      case "admin-q-noverify": adminQuestionReviewSetHandler("approved"); break;
+      case "admin-q-needs": adminQuestionReviewSetHandler("needs_correction"); break;
+      case "admin-q-mat-approve": adminMaterialDecideHandler(true); break;
+      case "admin-q-mat-reject": adminMaterialDecideHandler(false); break;
+      case "admin-q-toggle-materials": adminToggleMaterialsHandler(); break;
       case "school-join": schoolJoin(); break;
       case "school-cancel": schoolCancelRequest(); break;
       case "school-consent-on": schoolSetConsent(true); break;
@@ -6937,6 +7601,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       case "go-account": nav("account"); break;
       case "auth-submit": submitAuth(); break;
       case "auth-forgot": requestReset(); break;
+      case "auth-google": googleAuthHandler(); break;
       case "recover-save": saveRecoveredPassword(); break;
       case "recover-cancel": cancelRecovery(); break;
       case "toggle-pass": togglePassword(); break;
@@ -6952,6 +7617,9 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
           save();
           clearEntitlement();
           clearPremiumCache();
+          resetCorrections();
+          clearCorrectionsCache();
+          adminBankData = null;
           schoolContext = null;
           learnerSchoolData = null;
           schoolRosterData = null;
@@ -6970,6 +7638,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     if (e.target.id === "adminPaySearch") filterAdminRows(e.target, "adminPayNoMatch");
     else if (e.target.id === "adminLearnerSearch") filterAdminRows(e.target, "adminLearnerNoMatch");
     else if (e.target.id === "adminSchoolSearch") filterAdminRows(e.target, "adminSchoolNoMatch");
+    else if (e.target.id === "adminQSearch" || e.target.id === "adminQTopic" || e.target.id === "adminQStatus") applyAdminQFilters();
   });
 
   window.addEventListener("scroll", () => {
@@ -6983,6 +7652,14 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
   if (!state.onboarded) current = "welcome";
   render();
   updateAccountBtn();
+
+  // Finish a returning Google OAuth redirect (or surface a cancelled attempt).
+  if (window.INZIRA_AUTH && window.INZIRA_AUTH.consumeOAuth) {
+    window.INZIRA_AUTH.consumeOAuth().then((r) => {
+      if (r && r.error) { toast.error(t("googleError")); render(); }
+      else if (r && r.ok) { render(); updateAccountBtn(); }
+    });
+  }
 
   $("#langBtn").textContent = state.lang.toUpperCase();
   $("#brandSub").textContent = t("tagline");
@@ -7024,10 +7701,14 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
         pullSync();
         refreshNotifications();
         maybeRenewalNotice();
+        refreshCorrections();
       } else {
         if (!authUser()) {
           clearEntitlement();
           clearPremiumCache();
+          resetCorrections();
+          clearCorrectionsCache();
+          adminBankData = null;
           schoolContext = null;
           learnerSchoolData = null;
           schoolRosterData = null;
@@ -7047,6 +7728,10 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
 
   (async function bootEntitlement() {
     await loadEntitlementCache();
+    // Apply any cached approved corrections immediately (offline-safe),
+    // then refresh from the server when online.
+    const cachedOverlay = loadCorrectionsCache();
+    if (cachedOverlay) applyCorrections(cachedOverlay);
     // School join link: store the code and redeem it on the server after sign-in.
     // A code no longer unlocks a device by itself.
     try {
@@ -7070,6 +7755,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
         const loaded = await ensurePremium();
         if (loaded) render();
       }
+      if (await refreshCorrections()) render();
     } else if (entitlementActive()) {
       const ok = await ensurePremium();
       if (ok) render();

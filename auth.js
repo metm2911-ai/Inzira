@@ -258,6 +258,69 @@
 
   function recoveryPending() { return recoveryMode; }
 
+  /* ------------------------------------------------------- google (OAuth) */
+  // Legitimate Google OAuth through Supabase GoTrue, PKCE flow, no SDK and no
+  // secret in the client. Role stays server-assigned: this only creates/opens
+  // a normal account.
+  function b64url(bytes) {
+    let s = "";
+    for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function newVerifier() {
+    const a = new Uint8Array(32);
+    crypto.getRandomValues(a);
+    return b64url(a);
+  }
+  async function challengeFor(verifier) {
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
+    return b64url(new Uint8Array(digest));
+  }
+
+  async function signInWithGoogle() {
+    if (!cloudOn) return { ok: false, error: "cloud_only" };
+    try {
+      const verifier = newVerifier();
+      try { localStorage.setItem("inzira.oauth.verifier", verifier); } catch (e) {}
+      const challenge = await challengeFor(verifier);
+      const redirect = location.origin + location.pathname;
+      const url = cfg.url.replace(/\/$/, "") + "/auth/v1/authorize?provider=google" +
+        "&redirect_to=" + encodeURIComponent(redirect) +
+        "&code_challenge=" + encodeURIComponent(challenge) +
+        "&code_challenge_method=s256";
+      location.assign(url);
+      return { ok: true, redirecting: true };
+    } catch (e) { return { ok: false, error: String(e.message || e) }; }
+  }
+
+  let oauthHandled = false;
+  // Completes the PKCE exchange when the browser returns from Google.
+  async function consumeOAuth() {
+    if (!cloudOn || oauthHandled) return null;
+    let params;
+    try { params = new URLSearchParams(location.search); } catch (e) { return null; }
+    const code = params.get("code");
+    const error = params.get("error") || params.get("error_description");
+    if (!code && !error) return null;
+    oauthHandled = true;
+    try { history.replaceState(null, "", location.pathname); } catch (e) {}
+    if (error) return { error: "cancelled_or_failed" };
+    let verifier = null;
+    try { verifier = localStorage.getItem("inzira.oauth.verifier"); } catch (e) {}
+    if (!verifier) return { error: "missing_verifier" };
+    try {
+      const data = await cloudFetch("/auth/v1/token?grant_type=pkce", {
+        method: "POST", headers: cloudHeaders(false),
+        body: JSON.stringify({ auth_code: code, code_verifier: verifier })
+      });
+      const user = await cloudProfile(data.access_token, data.user);
+      writeSession({ accessToken: data.access_token, refreshToken: data.refresh_token, user });
+      try { localStorage.removeItem("inzira.oauth.verifier"); } catch (e) {}
+      emit();
+      return { ok: true, user: publicUser(user) };
+    } catch (e) { return { error: String(e.message || e) }; }
+  }
+
   window.INZIRA_AUTH = { mode, current, signUp, signIn, signOut, update, onChange, session,
-    requestPasswordReset, updatePassword, recoveryPending };
+    requestPasswordReset, updatePassword, recoveryPending, signInWithGoogle, consumeOAuth };
 })();

@@ -1,5 +1,39 @@
 # Content changelog
 
+## 2026-12-06 — Question review overlay, material verification, answer-level records, stats, Google (content stays 0.27.0-pilot)
+- **Admin question review (Phase 6A, additive)**: new admin **Questions** tab —
+  view/search/filter by ID, topic and status; inspect Original / Proposed /
+  Approved; edit wording, options, correct answer, topic and image; submit a
+  correction; approve/reject; set *needs correction*; approve/reject the
+  learning-material association; audit history. Server tables
+  `question_reviews`, `question_corrections`, `question_events`, `app_settings`,
+  all gated by `public.is_admin()`. **The bank is not moved into Postgres.**
+- **Corrections overlay**: `public.get_corrections()` returns only *approved*
+  corrections + *approved* material associations, tier-filtered (free vs premium)
+  so premium text cannot leak to free callers. `applyCorrections()` patches the
+  in-memory bank; approved corrections reach practice, mocks and review without a
+  rebuild. Original bank untouched.
+- **Learning-material verification**: the global switch
+  (`learning_materials_enabled`) is **OFF by default**; learner explanations show
+  only when it is ON *and* that question's association is approved. The old
+  heuristic links (`links.js`/`rules.js`/`rulemap.js`) are now admin-only
+  suggestions — never shown to learners. Offline with no overlay fails closed.
+- **Answer-level records (Phase 6B, additive)**: `mock_attempt_answers` +
+  `record_mock_attempt()` store the chosen/correct answer, topic, a content hash
+  and the correct answer *at the time*. A later correction never rewrites past
+  answers or scores; `public.mock_results` is untouched.
+- **Genuine statistics**: learner Progress adds pass rate, correct/incorrect and
+  strongest/weakest; admin Insights adds real exam stats (learners, active,
+  completed, pass/fail, average, topic performance, most-missed, trend) with
+  question difficulty only when ≥10 answer records exist, and explicit empty
+  states.
+- **Google sign-in**: legitimate PKCE OAuth via Supabase GoTrue (no SDK, no
+  secret in the client); server-assigned roles only; cancelled/denied handled.
+  Requires the one-time Supabase/Google Cloud setup (see report).
+- Migrations `2026-12-06-phase6a-question-review.sql`,
+  `2026-12-06-phase6b-mock-answers.sql` (+ rollbacks). SW `inzira-v62`.
+  Report: `Redesign/PHASE6_REVIEW_REPORT.md`.
+
 ## 2026-12-05 — Toast system, custom modals, pass celebration (content stays 0.27.0-pilot)
 - **Application-wide toast system**: stacked region with `success` / `error` /
   `warning` / `info` / `loading` types, icons, close button, auto-dismiss,
