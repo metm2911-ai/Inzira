@@ -323,6 +323,13 @@
       receiptPaid: "Byishyuwe", receiptPending: "Bitegereje kwemezwa", receiptRejected: "Byanzwe",
       receiptDoc: "Inyemezabwishyu y'ubwishyu", receiptFoot: "Iyi nyemezabwishyu ntiyemezwa nk'inyemezabwishyu ya Leta.",
       receiptSignIn: "Injira urebe inyemezabwishyu", receiptSignInSub: "Inyemezabwishyu zibarizwa kuri konti yawe.",
+      renewalTitle: "Uruhushya", renewalSub: "Reba uruhushya rwawe n'uko wongera kwishyura.", renewalOpen: "Reba uruhushya",
+      renewalStatus: "Imimerere", renewalActive: "Rurakora", renewalExpired: "Rwarangiye", renewalFree: "Ubuntu",
+      renewalPlan: "Gahunda", renewalEnds: "Rurangira", renewalDaysLeft: "Iminsi isigaye",
+      renewalManual: "Kwiyongera ni ukwishyura n'intoki: ohereza amafaranga, hanyuma umuyobozi yemeze. Nta kwiyongera ku buryo bwikora.",
+      renewalRenew: "Ongera wishyure", renewalHistory: "Ubwishyu bwa mbere",
+      renewalEndingMsg: "Uruhushya rurarenga mu minsi {n}. Ongera wishyure utakaza access.",
+      renewalEndedMsg: "Uruhushya rwarangiye. Ongera wishyure kugira ngo ukomeze gukoresha Inzira.",
     },
     en: {
       tagline: "Learn the rules. Pass the test.",
@@ -625,6 +632,13 @@
       receiptPaid: "Paid", receiptPending: "Awaiting verification", receiptRejected: "Rejected",
       receiptDoc: "Payment receipt", receiptFoot: "This is an Inzira payment receipt, not a government document.",
       receiptSignIn: "Sign in to see receipts", receiptSignInSub: "Receipts are tied to your account.",
+      renewalTitle: "Subscription", renewalSub: "See your plan and renew.", renewalOpen: "View subscription",
+      renewalStatus: "Status", renewalActive: "Active", renewalExpired: "Expired", renewalFree: "Free",
+      renewalPlan: "Plan", renewalEnds: "Ends", renewalDaysLeft: "Days left",
+      renewalManual: "Renewal is manual: send the payment and an administrator verifies it. There is no automatic renewal.",
+      renewalRenew: "Renew", renewalHistory: "Previous payments",
+      renewalEndingMsg: "Your plan ends in {n} day(s). Renew so you keep access.",
+      renewalEndedMsg: "Your plan has ended. Renew to keep using Inzira.",
     },
     fr: {
       tagline: "Apprenez le code. Réussissez l'examen.",
@@ -926,6 +940,13 @@
       receiptPaid: "Payé", receiptPending: "En attente de vérification", receiptRejected: "Rejeté",
       receiptDoc: "Reçu de paiement", receiptFoot: "Ceci est un reçu Inzira, pas un document officiel.",
       receiptSignIn: "Connectez-vous pour voir les reçus", receiptSignInSub: "Les reçus sont liés à votre compte.",
+      renewalTitle: "Abonnement", renewalSub: "Votre formule et son renouvellement.", renewalOpen: "Voir l'abonnement",
+      renewalStatus: "Statut", renewalActive: "Actif", renewalExpired: "Expiré", renewalFree: "Gratuit",
+      renewalPlan: "Formule", renewalEnds: "Fin", renewalDaysLeft: "Jours restants",
+      renewalManual: "Le renouvellement est manuel : envoyez le paiement et un administrateur le vérifie. Aucun renouvellement automatique.",
+      renewalRenew: "Renouveler", renewalHistory: "Paiements précédents",
+      renewalEndingMsg: "Votre formule se termine dans {n} jour(s). Renouvelez pour garder l'accès.",
+      renewalEndedMsg: "Votre formule a expiré. Renouvelez pour continuer à utiliser Inzira.",
     }
   };
 
@@ -1853,6 +1874,7 @@
     if (current === "help") return renderHelp();
     if (current === "notifications") return renderNotifications();
     if (current === "receipts") return renderReceipts();
+    if (current === "renewal") return renderRenewal();
     if (current === "exam-intro") return renderExamIntro();
     if (current === "exam") return renderExam();
     if (current === "result") return renderResult();
@@ -1938,6 +1960,18 @@
 
         <div class="home-cols">
           <div class="home-main">
+            ${(() => {
+              const expMs = planExpiryMs();
+              if (!expMs) return "";
+              if (expMs < Date.now()) {
+                return `<div class="banner" style="margin-bottom:14px">${ico("info", "bico")}<div class="grow">${esc(t("renewalEndedMsg"))}</div><button class="btn btn-sm btn-primary" style="width:auto" data-act="go-pay">${esc(t("renewalRenew"))}</button></div>`;
+              }
+              const d = daysLeft(expMs);
+              if (d <= 3) {
+                return `<div class="banner" style="margin-bottom:14px">${ico("info", "bico")}<div class="grow">${esc(t("renewalEndingMsg").replace("{n}", String(d)))}</div><button class="btn btn-sm btn-primary" style="width:auto" data-act="go-pay">${esc(t("renewalRenew"))}</button></div>`;
+              }
+              return "";
+            })()}
             <button class="next-card" data-act="${esc(next.act)}">
               <span class="nxt-ico">${ico(next.icon, "ico")}</span>
               <span class="grow">
@@ -3135,6 +3169,61 @@ ${who ? `<div><b>${esc(who)}</b></div>` : ""}
     </div>`;
   }
 
+  /* -------------------------------------------------------------- renewal */
+  function planExpiryMs() {
+    const v = entitlement && entitlement.planExpires;
+    return v ? Number(v) : 0;
+  }
+  async function maybeRenewalNotice() {
+    if (!cloudReady() || !authUser() || !window.INZIRA_SYNC.renewalNotice) return;
+    try {
+      const r = await window.INZIRA_SYNC.renewalNotice();
+      if (r && r.notice) refreshNotifications();
+    } catch (e) { /* best effort */ }
+  }
+  function renderRenewal() {
+    if (!authUser()) {
+      view.innerHTML = `<div class="stack">${uiState("lock", t("receiptSignIn"), t("receiptSignInSub"),
+        `<button class="btn btn-primary btn-sm" data-act="go-account">${esc(t("signIn"))}</button>`)}</div>`;
+      return;
+    }
+    if (receiptsData === null && cloudReady()) {
+      loadReceipts().then(() => { if (current === "renewal") render(); });
+    }
+    const exp = planExpiryMs();
+    const now = Date.now();
+    const active = isFull();
+    const expired = exp && exp < now;
+    const left = exp ? daysLeft(exp) : 0;
+    const latest = (receiptsData || []).filter((p) => p.status === "approved")[0];
+    const planName = latest ? receiptPlanLabel(latest.plan) : "";
+    const statusHtml = active ? `<span class="pchip ok">${esc(t("renewalActive"))}</span>`
+      : expired ? `<span class="pchip bad">${esc(t("renewalExpired"))}</span>`
+      : `<span class="pchip wait">${esc(t("renewalFree"))}</span>`;
+    const history = (receiptsData || []).slice(0, 5);
+    view.innerHTML = `<div class="stack">
+      <button class="back-link" data-act="go-settings">${ico("arrow-left", "ico")} ${esc(t("back"))}</button>
+      <div class="screen-head"><h1>${esc(t("renewalTitle"))}</h1><p>${esc(t("renewalSub"))}</p></div>
+      <div class="admin-block" style="padding:16px">
+        <div class="admin-kv">
+          <div class="admin-kv-row"><span>${esc(t("renewalStatus"))}</span><b>${statusHtml}</b></div>
+          ${planName ? `<div class="admin-kv-row"><span>${esc(t("renewalPlan"))}</span><b>${esc(planName)}</b></div>` : ""}
+          <div class="admin-kv-row"><span>${esc(t("renewalEnds"))}</span><b>${esc(exp ? fmtDate(exp) : "—")}</b></div>
+          ${exp ? `<div class="admin-kv-row"><span>${esc(t("renewalDaysLeft"))}</span><b>${left}</b></div>` : ""}
+        </div>
+        <div class="admin-actions" style="margin-top:12px">
+          <button class="btn btn-primary" data-act="go-pay">${ico("credit-card", "ico")} ${esc(t("renewalRenew"))}</button>
+          <button class="btn btn-ghost" data-act="go-receipts">${esc(t("receiptsOpen"))}</button>
+        </div>
+        <div style="margin-top:12px">${adminNote(t("renewalManual"))}</div>
+      </div>
+      ${history.length ? `<div class="admin-block" style="padding:16px">
+        <div class="admin-block-head"><h2>${esc(t("renewalHistory"))}</h2></div>
+        ${history.map((p) => `<div class="row-between" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>${esc(schoolDate(p.createdAt))} · ${esc(receiptPlanLabel(p.plan))}</span><span>${esc(money(p.amount))} Frw ${statusChip(p.status)}</span></div>`).join("")}
+      </div>` : ""}
+    </div>`;
+  }
+
   /* ----------------------------------------------------------------- help */
   async function loadFaq() {
     if (!cloudReady()) { faqData = []; return; }
@@ -3538,6 +3627,12 @@ ${who ? `<div><b>${esc(who)}</b></div>` : ""}
           <div class="row-between" style="margin-bottom:10px"><div class="bold">${esc(t("receiptsTitle"))}</div></div>
           <div class="small muted" style="margin-bottom:10px">${esc(t("receiptsSub"))}</div>
           <button class="btn btn-ghost" data-act="go-receipts">${ico("credit-card", "ico")} ${esc(t("receiptsOpen"))}</button>
+        </div>
+
+        <div class="card">
+          <div class="row-between" style="margin-bottom:10px"><div class="bold">${esc(t("renewalTitle"))}</div></div>
+          <div class="small muted" style="margin-bottom:10px">${esc(t("renewalSub"))}</div>
+          <button class="btn btn-ghost" data-act="go-renewal">${ico("refresh-cw", "ico")} ${esc(t("renewalOpen"))}</button>
         </div>
 
         <div class="card">
@@ -5808,6 +5903,7 @@ ${who ? `<div><b>${esc(who)}</b></div>` : ""}
       case "go-settings": nav("settings"); break;
       case "go-help": nav("help"); break;
       case "go-receipts": nav("receipts"); break;
+      case "go-renewal": nav("renewal"); break;
       case "receipt-download": downloadReceipt(act.dataset.id); break;
       case "notif-read-all": markAllNotifications(); break;
       case "faq-back": activeFaqId = null; render(); break;
@@ -5912,6 +6008,7 @@ ${who ? `<div><b>${esc(who)}</b></div>` : ""}
       if (authUser() && cloudReady()) {
         pullSync();
         refreshNotifications();
+        maybeRenewalNotice();
       } else {
         if (!authUser()) {
           clearEntitlement();
@@ -5947,6 +6044,7 @@ ${who ? `<div><b>${esc(who)}</b></div>` : ""}
     render();
     metric("app_open", { mode: authMode() });
     refreshNotifications();
+    maybeRenewalNotice();
     if (cloudReady()) {
       const synced = await pullSync();
       if (!synced && entitlementActive()) {

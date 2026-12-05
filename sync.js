@@ -369,6 +369,12 @@
     return (await api(`/rest/v1/rpc/my_receipts`, { method: "POST", headers: headers(true), body: "{}" })) || [];
   }
 
+  /* -------------------------------------------------- renewal (5E) */
+  async function renewalNotice() {
+    if (!available()) return null;
+    return api(`/rest/v1/rpc/renewal_notice`, { method: "POST", headers: headers(true), body: "{}" });
+  }
+
   /* ------------------------------------------------------------ FAQ */
   async function faqList() {
     if (!available()) return [];
@@ -401,6 +407,6 @@
     recordMockResult, recordEvents, adminInsights,
     faqList, adminFaqList, adminFaqSave, adminFaqDelete,
     notificationsList, notificationsUnreadCount, notificationMarkRead,
-    adminNotificationSend, adminNotificationsList, myReceipts
+    adminNotificationSend, adminNotificationsList, myReceipts, renewalNotice
   };
 })();
