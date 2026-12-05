@@ -5702,12 +5702,14 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     return q;
   }
 
-  // Some questions key the answer as a meta-option ("both a and b", "none of the
-  // above"). Those are exactly where a key goes wrong, so flag them for a human
-  // to confirm before the bank is trusted.
+  // Some questions key the answer as a meta-option ("both a and b are correct",
+  // "none of the above"). Keying "both/none" is exactly where an answer key goes
+  // wrong, so flag any question whose CORRECT option is such a meta-option for a
+  // human to confirm before the bank is trusted.
   function qSuspect(q) {
-    const texts = (q.o || []).join(" | ").toLowerCase();
-    return /(a na b ni ibisubizo|nta gisubizo cy'ukuri|nta gisubizo kirimo|ibisubizo byombi|all of the above|none of the above|both a and b|aucune (des|de)|toutes? (les|ces) (réponses|propositions))/.test(texts);
+    const opts = q.o || [];
+    const correct = String(opts[q.a] == null ? "" : opts[q.a]).toLowerCase();
+    return /(a na b ni ibisubizo|ibisubizo byombi|both a and b|all of the above|nta gisubizo cy'ukuri|nta gisubizo kirimo|none of the above|aucune (des|de)|ibisubizo byose)/.test(correct);
   }
 
   function adminQuestionRowHtml(entry) {
