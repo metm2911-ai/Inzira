@@ -105,6 +105,9 @@
       useEmail: "Injira ukoresheje imeyili yawe.", phoneOptional: "Telefone (si ngombwa)",
       signInWithEmail: "Injira ukoresheje imeyili", showPassword: "Erekana ijambo ry'ibanga", hidePassword: "Hisha ijambo ry'ibanga",
       signSearch: "Shakisha icyapa…", signNoResults: "Nta cyapa kibonetse.", goPractice: "Jya kwiga",
+      firstDataHint: "Soma isomo cyangwa ukore imyitozo, hanyuma ubone hano uko witeguye.",
+      startLearning: "Tangira kwiga",
+      statsFirstHint: "Nta manota arahari — tangira isomo cyangwa imyitozo.",
       needIdentity: "Shyiramo imeyili cyangwa telefone.", checkEmail: "Reba imeyili yawe wemeze konti.",
       unlock: "Fungura", unlocked: "Byafunguwe", schoolWelcome: "Wafunguriwe n'ishuri", reset: "Siba amakuru yose",
       resetConfirm: "Siba amanota n'amakuru yose? Ntibishobora gusubizwa.",
@@ -376,6 +379,9 @@
       useEmail: "Sign in with your email address.", phoneOptional: "Phone (optional)",
       signInWithEmail: "Sign in with your email", showPassword: "Show password", hidePassword: "Hide password",
       signSearch: "Search signs…", signNoResults: "No signs found.", goPractice: "Go to practice",
+      firstDataHint: "Read a lesson or do a drill and your readiness will appear here.",
+      startLearning: "Start learning",
+      statsFirstHint: "No scores yet — start a lesson or a drill.",
       needIdentity: "Add an email or a phone number.", checkEmail: "Check your email to confirm the account.",
       unlock: "Unlock", unlocked: "Unlocked", schoolWelcome: "Unlocked by your school", reset: "Erase all data",
       resetConfirm: "Erase all scores and data? This cannot be undone.",
@@ -647,6 +653,9 @@
       useEmail: "Connectez-vous avec votre e-mail.", phoneOptional: "Téléphone (facultatif)",
       signInWithEmail: "Se connecter avec l'e-mail", showPassword: "Afficher le mot de passe", hidePassword: "Masquer le mot de passe",
       signSearch: "Rechercher un panneau…", signNoResults: "Aucun panneau trouvé.", goPractice: "Aller à l'entraînement",
+      firstDataHint: "Lisez une leçon ou faites un exercice et votre préparation apparaîtra ici.",
+      startLearning: "Commencer",
+      statsFirstHint: "Pas encore de scores — commencez une leçon ou un exercice.",
       needIdentity: "Ajoutez un e-mail ou un téléphone.", checkEmail: "Vérifiez votre e-mail pour confirmer le compte.",
       unlock: "Débloquer", unlocked: "Débloqué", schoolWelcome: "Débloqué par votre école", reset: "Effacer toutes les données",
       resetConfirm: "Effacer tous les scores et données ? Action irréversible.",
@@ -1795,6 +1804,7 @@
     const weak = weakTopics();
     const u = authUser();
     const name = (u && (u.name || "").split(" ")[0]) || "";
+    const hasData = state.exams.length > 0 || state.answered > 0;
     const circumference = 2 * Math.PI * 46;
     const dash = (r / 100) * circumference;
 
@@ -1885,7 +1895,7 @@
           </div>
 
           <aside class="home-rail">
-            <div class="card">
+            ${hasData ? `<div class="card">
               <div class="readiness">
                 <div class="ring" role="img" aria-label="${esc(t("readiness"))}: ${r}%">
                   <svg viewBox="0 0 100 100">
@@ -1902,7 +1912,8 @@
                   <div class="small muted" style="margin-top:2px">${esc(t("answered"))}: ${state.answered || 0} · ${esc(t("best"))}: ${state.exams.length ? Math.max.apply(null, state.exams.map((e) => e.score)) : "—"}</div>
                 </div>
               </div>
-            </div>
+            </div>` : uiState("target", t("readiness"), t("firstDataHint"),
+              `<button class="btn btn-primary btn-sm" data-act="go-lessons">${esc(t("startLearning"))}</button>`)}
 
             ${isFull()
               ? `<div class="card payok">
@@ -2861,19 +2872,18 @@
     const best = exams.length ? Math.max.apply(null, exams.map((e) => e.score)) : "—";
     const acc = state.answered ? Math.round((state.correct / state.answered) * 100) : 0;
     const weak = weakTopics();
+    const hasData = exams.length > 0 || state.answered > 0;
 
     view.innerHTML = `
       <div class="screen-head">
         <h1>${esc(t("statsTitle"))}</h1>
-        <p>${esc(readinessLabel(readiness()))} · ${readiness()}%</p>
+        <p>${hasData ? esc(readinessLabel(readiness())) + " · " + readiness() + "%" : esc(t("noData"))}</p>
       </div>
 
-      ${exams.length ? "" : `<div class="card center" style="padding:30px 18px">
-        <div class="muted" style="margin-bottom:14px">${esc(t("noData"))}</div>
-        <button class="btn btn-primary" data-act="go-mocks">${esc(t("startExam"))}</button>
-      </div>`}
+      ${!hasData ? uiState("bar-chart-3", t("noData"), t("statsFirstHint"),
+        `<div class="btn-row"><button class="btn btn-primary" data-act="go-lessons">${esc(t("startLearning"))}</button><button class="btn btn-ghost" data-act="go-practice">${esc(t("goPractice"))}</button></div>`) : ""}
 
-      ${exams.length ? `
+      ${hasData ? `
       <div class="card stack" style="margin-bottom:14px">
         <div class="stat-list">
           <div class="stat-line"><span>${esc(t("attempts"))}</span><b>${exams.length}</b></div>
