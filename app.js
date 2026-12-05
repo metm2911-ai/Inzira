@@ -298,7 +298,17 @@
       schoolOfflineTitle: "Nta murandasi", schoolOfflineSub: "Ibikorwa by'ishuri bikeneye interineti.",
       schoolSearchLearners: "Shakisha umunyeshuri…", schoolNoMatch: "Nta munyeshuri ubonetse.",
       schoolLearnerPeriod: "Igihe: byose. Ibi bipimo ntibigenzuwe (byanditswe n'umwiga).",
-      schoolLearnerSupport: "Koresha aya makuru gufasha umunyeshuri, ntabwo kubarankanya."
+      schoolLearnerSupport: "Koresha aya makuru gufasha umunyeshuri, ntabwo kubarankanya.",
+      helpTitle: "Ubufasha", helpSub: "Ibibazo bikunze kubazwa n'ibisubizo.", helpOpen: "Fungura ubufasha",
+      faqSearch: "Shakisha ubufasha…", faqNoResults: "Nta gisubizo kibonetse.", faqEmpty: "Nta bufasha burahari.", faqEmptySub: "Buzaza vuba.",
+      faqCat_general: "Rusange", faqCat_learning: "Kwiga", faqCat_exams: "Ibizamini", faqCat_payments: "Kwishyura", faqCat_account: "Konti", faqCat_schools: "Amashuri",
+      adminHelp: "Ubufasha (FAQ)", faqTitle: "Umutwe", faqCategory: "Icyiciro", faqStatus: "Imimerere", faqSort: "Urutonde",
+      faqTitleRw: "Umutwe (RW)", faqTitleEn: "Umutwe (EN)", faqTitleFr: "Umutwe (FR)",
+      faqBodyRw: "Igisubizo (RW)", faqBodyEn: "Igisubizo (EN)", faqBodyFr: "Igisubizo (FR)",
+      faqDraft: "Umushinga", faqPublished: "Byatangajwe", faqEdit: "Hindura", faqNew: "Nshya",
+      faqSave: "Bika", faqDelete: "Siba", faqDeleteConfirm: "Siba iki gisubizo?", faqNeedRw: "Umutwe n'igisubizo (RW) ni ngombwa.",
+      faqSaved: "Byabitswe.", faqReviewNote: "Ibisubizo by'ubwishyu, ikizamini n'amategeko bigomba kwemezwa mbere yo gutangaza.",
+      faqAdminNote: "Ibi bisubizo bigaragara ku biga ari uko byatangajwe gusa.", cancel: "Reka",
     },
     en: {
       tagline: "Learn the rules. Pass the test.",
@@ -576,7 +586,17 @@
       schoolOfflineTitle: "No connection", schoolOfflineSub: "School features need network.",
       schoolSearchLearners: "Search learners…", schoolNoMatch: "No learners found.",
       schoolLearnerPeriod: "Reporting period: all time. Indicators are unverified (self-reported).",
-      schoolLearnerSupport: "Use this to support the learner, not to rank them."
+      schoolLearnerSupport: "Use this to support the learner, not to rank them.",
+      helpTitle: "Help", helpSub: "Frequently asked questions and answers.", helpOpen: "Open help",
+      faqSearch: "Search help…", faqNoResults: "No answers found.", faqEmpty: "No help articles yet.", faqEmptySub: "They will appear here soon.",
+      faqCat_general: "General", faqCat_learning: "Learning", faqCat_exams: "Exams", faqCat_payments: "Payments", faqCat_account: "Account", faqCat_schools: "Schools",
+      adminHelp: "Help (FAQ)", faqTitle: "Title", faqCategory: "Category", faqStatus: "Status", faqSort: "Sort",
+      faqTitleRw: "Title (RW)", faqTitleEn: "Title (EN)", faqTitleFr: "Title (FR)",
+      faqBodyRw: "Answer (RW)", faqBodyEn: "Answer (EN)", faqBodyFr: "Answer (FR)",
+      faqDraft: "Draft", faqPublished: "Published", faqEdit: "Edit", faqNew: "New",
+      faqSave: "Save", faqDelete: "Delete", faqDeleteConfirm: "Delete this article?", faqNeedRw: "Rwandan title and answer are required.",
+      faqSaved: "Saved.", faqReviewNote: "Payment, exam and legal answers should be reviewed before publishing.",
+      faqAdminNote: "Articles are visible to learners only when published.", cancel: "Cancel",
     },
     fr: {
       tagline: "Apprenez le code. Réussissez l'examen.",
@@ -853,7 +873,17 @@
       schoolOfflineTitle: "Pas de connexion", schoolOfflineSub: "Les fonctions scolaires nécessitent le réseau.",
       schoolSearchLearners: "Rechercher des apprenants…", schoolNoMatch: "Aucun apprenant trouvé.",
       schoolLearnerPeriod: "Période : tout l'historique. Indicateurs non vérifiés (auto-déclarés).",
-      schoolLearnerSupport: "À utiliser pour aider l'apprenant, pas pour le classer."
+      schoolLearnerSupport: "À utiliser pour aider l'apprenant, pas pour le classer.",
+      helpTitle: "Aide", helpSub: "Questions fréquentes et réponses.", helpOpen: "Ouvrir l'aide",
+      faqSearch: "Rechercher dans l'aide…", faqNoResults: "Aucune réponse trouvée.", faqEmpty: "Aucun article d'aide pour l'instant.", faqEmptySub: "Ils apparaîtront bientôt.",
+      faqCat_general: "Général", faqCat_learning: "Apprentissage", faqCat_exams: "Examens", faqCat_payments: "Paiements", faqCat_account: "Compte", faqCat_schools: "Écoles",
+      adminHelp: "Aide (FAQ)", faqTitle: "Titre", faqCategory: "Catégorie", faqStatus: "Statut", faqSort: "Ordre",
+      faqTitleRw: "Titre (RW)", faqTitleEn: "Titre (EN)", faqTitleFr: "Titre (FR)",
+      faqBodyRw: "Réponse (RW)", faqBodyEn: "Réponse (EN)", faqBodyFr: "Réponse (FR)",
+      faqDraft: "Brouillon", faqPublished: "Publié", faqEdit: "Modifier", faqNew: "Nouveau",
+      faqSave: "Enregistrer", faqDelete: "Supprimer", faqDeleteConfirm: "Supprimer cet article ?", faqNeedRw: "Le titre et la réponse en kinyarwanda sont requis.",
+      faqSaved: "Enregistré.", faqReviewNote: "Les réponses sur les paiements, examens et aspects juridiques doivent être relues avant publication.",
+      faqAdminNote: "Les articles ne sont visibles par les apprenants que lorsqu'ils sont publiés.", cancel: "Annuler",
     }
   };
 
@@ -1700,6 +1730,12 @@
   let adminLastLoaded = null;
   let adminInsightsData = null;
   let adminInsightsLoading = false;
+  let faqData = null;
+  let faqQuery = "";
+  let activeFaqId = null;
+  let adminFaqData = null;
+  let adminFaqEditing = null;
+  let adminFaqLoading = false;
   let adminSchools = null;
   let adminSchoolsError = false;
   let adminSchoolsLoading = false;
@@ -1765,6 +1801,7 @@
     if (current === "mocks") return renderMocks();
     if (current === "stats") return renderStats();
     if (current === "settings") return renderSettings();
+    if (current === "help") return renderHelp();
     if (current === "exam-intro") return renderExamIntro();
     if (current === "exam") return renderExam();
     if (current === "result") return renderResult();
@@ -2879,6 +2916,76 @@
       </div>`;
   }
 
+  /* ----------------------------------------------------------------- help */
+  async function loadFaq() {
+    if (!cloudReady()) { faqData = []; return; }
+    try { faqData = (await window.INZIRA_SYNC.faqList()) || []; }
+    catch (e) { faqData = []; }
+  }
+  function faqText(a, field) {
+    const v = a && a[field];
+    if (!v) return "";
+    return v[state.lang] || v.rw || v.en || "";
+  }
+  function faqCategoryLabel(c) {
+    const key = "faqCat_" + c;
+    const label = t(key);
+    return label === key ? c : label;
+  }
+  function renderHelp() {
+    if (faqData === null) {
+      if (!cloudReady()) { faqData = []; }
+      else {
+        loadFaq().then(() => { if (current === "help") render(); });
+        view.innerHTML = `<div class="stack">${adminLoadingCard()}</div>`;
+        return;
+      }
+    }
+    if (activeFaqId) {
+      const a = (faqData || []).filter((x) => String(x.id) === String(activeFaqId))[0];
+      if (a) {
+        view.innerHTML = `<div class="stack">
+          <button class="back-link" data-act="faq-back">${ico("arrow-left", "ico")} ${esc(t("helpTitle"))}</button>
+          <div class="screen-head"><h1>${esc(faqText(a, "title"))}</h1><div class="tiny muted">${esc(faqCategoryLabel(a.category))}</div></div>
+          <div class="card"><p class="prose" style="margin:0;white-space:pre-line">${esc(faqText(a, "body"))}</p></div>
+        </div>`;
+        return;
+      }
+      activeFaqId = null;
+    }
+    const rows = faqData || [];
+    const body = rows.length ? rows.map((a) => {
+      const title = faqText(a, "title");
+      const bodyText = faqText(a, "body");
+      const snippet = bodyText.length > 110 ? bodyText.slice(0, 110) + "…" : bodyText;
+      const hay = (title + " " + bodyText).toLowerCase();
+      return `<button class="faq-row" data-faq="${esc(a.id)}" data-search="${esc(hay)}">
+        <span class="grow"><strong>${esc(title)}</strong><span class="tiny muted">${esc(faqCategoryLabel(a.category))} · ${esc(snippet)}</span></span>
+        ${ico("chevron-right", "ico")}
+      </button>`;
+    }).join("") : uiState("book-open", t("faqEmpty"), t("faqEmptySub"));
+    view.innerHTML = `<div class="stack">
+      <button class="back-link" data-act="go-settings">${ico("arrow-left", "ico")} ${esc(t("back"))}</button>
+      <div class="screen-head"><h1>${esc(t("helpTitle"))}</h1><p>${esc(t("helpSub"))}</p></div>
+      ${rows.length ? `<div class="sign-tools"><div class="input-affix" style="max-width:420px"><input id="faq_search" type="search" placeholder="${esc(t("faqSearch"))}" value="${esc(faqQuery)}" autocomplete="off" aria-label="${esc(t("faqSearch"))}"></div></div>` : ""}
+      <div class="faq-list">${body}</div>
+      <div class="ui-state" id="faq_empty" hidden>${ico("search", "ui-state-ico")}<strong>${esc(t("faqNoResults"))}</strong></div>
+    </div>`;
+    const si = document.getElementById("faq_search");
+    if (si) si.oninput = () => {
+      faqQuery = si.value;
+      const q = faqQuery.trim().toLowerCase();
+      let vis = 0;
+      document.querySelectorAll(".faq-row").forEach((row) => {
+        const show = !q || (row.dataset.search || "").includes(q);
+        row.hidden = !show;
+        if (show) vis++;
+      });
+      const em = document.getElementById("faq_empty");
+      if (em) em.hidden = vis > 0;
+    };
+  }
+
   /* ----------------------------------------------------------------- stats */
   function renderStats() {
     const exams = state.exams;
@@ -3203,6 +3310,12 @@
         </div>
 
         <div class="card">
+          <div class="row-between" style="margin-bottom:10px"><div class="bold">${esc(t("helpTitle"))}</div></div>
+          <div class="small muted" style="margin-bottom:10px">${esc(t("helpSub"))}</div>
+          <button class="btn btn-ghost" data-act="go-help">${ico("book-open", "ico")} ${esc(t("helpOpen"))}</button>
+        </div>
+
+        <div class="card">
           <div class="bold" style="margin-bottom:10px">${esc(t("theme"))}</div>
           <div class="seg" id="themeSeg">
             <button data-theme-set="auto" class="${(state.theme || "auto") === "auto" ? "active" : ""}">${esc(t("themeAuto"))}</button>
@@ -3312,6 +3425,9 @@
     adminSchoolNew = false;
     adminInsightsData = null;
     adminInsightsLoading = false;
+    adminFaqData = null;
+    adminFaqEditing = null;
+    adminFaqLoading = false;
   }
 
   async function loadAdmin(force) {
@@ -3780,6 +3896,7 @@
       ["learners", "adminLearners", "user", 0],
       ["schools", "adminSchools", "map", schoolPending],
       ["content", "adminContent", "book-open", 0],
+      ["help", "adminHelp", "book-marked", 0],
       ["system", "adminSystem", "settings", 0]
     ];
     return `<nav class="admin-tabs" role="tablist" aria-label="${esc(t("adminConsole"))}">${tabs.map(([id, label, icon, badge]) => `
@@ -4921,6 +5038,106 @@
     </div>`;
   }
 
+  /* ------------------------------------------------------- admin · help */
+  async function loadAdminFaq() {
+    if (!cloudReady()) return;
+    adminFaqLoading = true;
+    try { adminFaqData = (await window.INZIRA_SYNC.adminFaqList()) || []; }
+    catch (e) { adminFaqData = []; }
+    adminFaqLoading = false;
+  }
+  function faqStatusChip(status) {
+    return status === "published"
+      ? `<span class="pchip ok">${esc(t("faqPublished"))}</span>`
+      : `<span class="pchip wait">${esc(t("faqDraft"))}</span>`;
+  }
+  function renderAdminFaqEditor() {
+    const a = (adminFaqEditing && adminFaqEditing.id) ? adminFaqEditing : {};
+    const cats = ["general", "learning", "exams", "payments", "account", "schools"];
+    return `<div class="admin-block">
+      <div class="admin-block-head"><h2>${esc(a.id ? t("faqEdit") : t("faqNew"))}</h2></div>
+      <div class="admin-toolbar" style="align-items:flex-start">
+        <label class="field-col" style="min-width:170px"><span>${esc(t("faqCategory"))}</span>
+          <select id="faq_cat">${cats.map((c) => `<option value="${c}" ${a.category === c ? "selected" : ""}>${esc(faqCategoryLabel(c))}</option>`).join("")}</select></label>
+        <label class="field-col" style="min-width:130px"><span>${esc(t("faqStatus"))}</span>
+          <select id="faq_status"><option value="draft" ${a.status !== "published" ? "selected" : ""}>${esc(t("faqDraft"))}</option><option value="published" ${a.status === "published" ? "selected" : ""}>${esc(t("faqPublished"))}</option></select></label>
+        <label class="field-col" style="min-width:90px"><span>${esc(t("faqSort"))}</span><input id="faq_sort" type="number" value="${Number(a.sort) || 0}"></label>
+      </div>
+      <div class="admin-toolbar" style="align-items:flex-start;margin-top:8px">
+        <label class="field-col" style="flex:1;min-width:200px"><span>${esc(t("faqTitleRw"))}</span><input id="faq_trw" value="${esc(a.title_rw || "")}"></label>
+        <label class="field-col" style="flex:1;min-width:200px"><span>${esc(t("faqTitleEn"))}</span><input id="faq_ten" value="${esc(a.title_en || "")}"></label>
+        <label class="field-col" style="flex:1;min-width:200px"><span>${esc(t("faqTitleFr"))}</span><input id="faq_tfr" value="${esc(a.title_fr || "")}"></label>
+      </div>
+      <div class="admin-toolbar" style="align-items:flex-start;margin-top:8px">
+        <label class="field-col" style="flex:1;min-width:220px"><span>${esc(t("faqBodyRw"))}</span><textarea id="faq_brw" rows="4">${esc(a.body_rw || "")}</textarea></label>
+        <label class="field-col" style="flex:1;min-width:220px"><span>${esc(t("faqBodyEn"))}</span><textarea id="faq_ben" rows="4">${esc(a.body_en || "")}</textarea></label>
+        <label class="field-col" style="flex:1;min-width:220px"><span>${esc(t("faqBodyFr"))}</span><textarea id="faq_bfr" rows="4">${esc(a.body_fr || "")}</textarea></label>
+      </div>
+      <div class="admin-actions" style="margin-top:12px">
+        <button class="btn btn-primary btn-sm" data-act="admin-faq-save" ${adminBusy ? "disabled" : ""}>${esc(t("faqSave"))}</button>
+        <button class="btn btn-ghost btn-sm" data-act="admin-faq-cancel">${esc(t("cancel"))}</button>
+        ${a.id ? `<button class="btn btn-ghost btn-sm" data-act="admin-faq-delete" data-id="${esc(a.id)}">${esc(t("faqDelete"))}</button>` : ""}
+      </div>
+      <div style="margin-top:12px">${adminNote(t("faqReviewNote"))}</div>
+    </div>`;
+  }
+  function renderAdminFaq() {
+    if (adminFaqEditing) return renderAdminFaqEditor();
+    if (adminFaqData === null) return adminLoadingCard();
+    const rows = adminFaqData || [];
+    const body = rows.length ? rows.map((a) => `
+      <div class="admin-trow">
+        <div class="acell" data-l="${esc(t("faqTitle"))}"><b>${esc(a.title_rw || "")}</b><small>${esc(faqCategoryLabel(a.category))} · #${Number(a.sort) || 0}</small></div>
+        <div class="acell" data-l="${esc(t("faqStatus"))}">${faqStatusChip(a.status)}</div>
+        <div class="acell"><button class="btn btn-ghost btn-sm" data-act="admin-faq-edit" data-id="${esc(a.id)}">${esc(t("faqEdit"))}</button></div>
+      </div>`).join("") : adminEmptyState("book-open", t("faqEmpty"));
+    return `<div class="admin-block">
+      <div class="admin-block-head"><h2>${esc(t("adminHelp"))}</h2><button class="btn btn-primary btn-sm" data-act="admin-faq-new">${esc(t("faqNew"))}</button></div>
+      <div class="admin-table">${body}</div>
+      <div style="margin-top:12px">${adminNote(t("faqAdminNote"))}</div>
+    </div>`;
+  }
+  async function adminFaqSaveHandler() {
+    if (adminBusy) return;
+    const a = (adminFaqEditing && adminFaqEditing.id) ? adminFaqEditing : {};
+    const val = (id) => (document.getElementById(id) || {}).value || "";
+    const row = {
+      p_id: a.id || null,
+      p_category: val("faq_cat") || "general",
+      p_title_rw: val("faq_trw"),
+      p_title_en: val("faq_ten") || null,
+      p_title_fr: val("faq_tfr") || null,
+      p_body_rw: val("faq_brw"),
+      p_body_en: val("faq_ben") || null,
+      p_body_fr: val("faq_bfr") || null,
+      p_status: val("faq_status") || "draft",
+      p_sort: Number(val("faq_sort")) || 0
+    };
+    if (!row.p_title_rw.trim() || !row.p_body_rw.trim()) { toast(t("faqNeedRw")); return; }
+    adminBusy = true;
+    try {
+      await window.INZIRA_SYNC.adminFaqSave(row);
+      adminFaqData = null; adminFaqEditing = null; faqData = null;
+      await loadAdminFaq();
+      toast(t("faqSaved"));
+    } catch (e) { toast(t("payErr")); }
+    adminBusy = false;
+    if (current === "admin") renderAdmin();
+  }
+  async function adminFaqDeleteHandler(id) {
+    if (!id || adminBusy) return;
+    if (!confirm(t("faqDeleteConfirm"))) return;
+    adminBusy = true;
+    try {
+      await window.INZIRA_SYNC.adminFaqDelete(id);
+      adminFaqData = null; adminFaqEditing = null; faqData = null;
+      await loadAdminFaq();
+      toast(t("ok"));
+    } catch (e) { toast(t("payErr")); }
+    adminBusy = false;
+    if (current === "admin") renderAdmin();
+  }
+
   function renderAdmin() {
     if (!isAdmin()) {
       view.innerHTML = `<div class="stack">
@@ -4929,7 +5146,7 @@
       </div>`;
       return;
     }
-    if (!["overview", "insights", "payments", "learners", "schools", "content", "system"].includes(adminTab)) adminTab = "overview";
+    if (!["overview", "insights", "payments", "learners", "schools", "content", "help", "system"].includes(adminTab)) adminTab = "overview";
     const stats = adminStats();
     // Never re-render from a load already in flight: the original load's
     // .then will re-render. Without these guards a slow admin request can
@@ -4946,8 +5163,12 @@
     if (cloudReady() && adminTab === "insights" && adminInsightsData === null && !adminInsightsLoading) {
       loadAdminInsights().then(() => { if (current === "admin" && adminTab === "insights") renderAdmin(); });
     }
+    if (cloudReady() && adminTab === "help" && adminFaqData === null && !adminFaqLoading) {
+      loadAdminFaq().then(() => { if (current === "admin" && adminTab === "help") renderAdmin(); });
+    }
     let body;
     if (adminTab === "insights") body = renderAdminInsights();
+    else if (adminTab === "help") body = renderAdminFaq();
     else if (adminTab === "payments") body = renderAdminPayments();
     else if (adminTab === "learners") body = renderAdminLearners();
     else if (adminTab === "schools") body = adminSchoolId ? renderAdminSchoolDetail() : renderAdminSchools();
@@ -5121,6 +5342,9 @@
     const sign = e.target.closest("[data-sign]");
     if (sign) { activeSign = sign.dataset.sign; current = "sign"; render(); window.scrollTo({ top: 0 }); return; }
 
+    const fq = e.target.closest("[data-faq]");
+    if (fq) { activeFaqId = fq.dataset.faq; render(); window.scrollTo({ top: 0 }); return; }
+
     const learn = e.target.closest("[data-learn]");
     if (learn) { learnTab = learn.dataset.learn; render(); return; }
 
@@ -5274,12 +5498,19 @@
         break;
       }
       case "go-settings": nav("settings"); break;
+      case "go-help": nav("help"); break;
+      case "faq-back": activeFaqId = null; render(); break;
       case "go-home": nav("home"); break;
       case "go-school": nav("school"); break;
       case "school-export-payments": exportMySchoolPayments(); break;
       case "school-roster-open": schoolLearnerId = act.dataset.id; render(); break;
       case "school-roster-back": schoolLearnerId = null; render(); break;
       case "school-review-submit": schoolSubmitReview(); break;
+      case "admin-faq-new": adminFaqEditing = {}; renderAdmin(); break;
+      case "admin-faq-edit": adminFaqEditing = (adminFaqData || []).filter((x) => String(x.id) === String(act.dataset.id))[0] || {}; renderAdmin(); break;
+      case "admin-faq-cancel": adminFaqEditing = null; renderAdmin(); break;
+      case "admin-faq-save": adminFaqSaveHandler(); break;
+      case "admin-faq-delete": adminFaqDeleteHandler(act.dataset.id); break;
       case "school-join": schoolJoin(); break;
       case "school-cancel": schoolCancelRequest(); break;
       case "school-consent-on": schoolSetConsent(true); break;

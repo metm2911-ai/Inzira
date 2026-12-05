@@ -339,6 +339,24 @@
     });
   }
 
+  /* ------------------------------------------------------------ FAQ */
+  async function faqList() {
+    if (!available()) return [];
+    return (await api(`/rest/v1/rpc/faq_list`, { method: "POST", headers: headers(true), body: "{}" })) || [];
+  }
+  async function adminFaqList() {
+    if (!available()) return [];
+    return (await api(`/rest/v1/rpc/admin_faq_list`, { method: "POST", headers: headers(true), body: "{}" })) || [];
+  }
+  async function adminFaqSave(row) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/admin_faq_save`, { method: "POST", headers: headers(true), body: JSON.stringify(row) });
+  }
+  async function adminFaqDelete(id) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/admin_faq_delete`, { method: "POST", headers: headers(true), body: JSON.stringify({ p_id: id }) });
+  }
+
   window.INZIRA_SYNC = {
     available, pull, push, merge, loadProfile, updateProfile,
     entitlement, redeemSchoolCode,
@@ -350,6 +368,7 @@
     schoolMe, schoolOverview, schoolPaymentsMine, schoolSubmitReview,
     schoolMyData, schoolJoin, schoolCancelRequest, schoolSetConsent,
     schoolRoster, schoolRequests, schoolApproveLearner, schoolRevokeLearner,
-    recordMockResult, recordEvents, adminInsights
+    recordMockResult, recordEvents, adminInsights,
+    faqList, adminFaqList, adminFaqSave, adminFaqDelete
   };
 })();

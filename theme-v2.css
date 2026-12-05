@@ -500,3 +500,18 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 }
 .roster-row:hover { background: color-mix(in srgb, var(--brand) 4%, var(--card)); }
 .roster-row:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+
+/* ------------------------------------------------------- help / FAQ list */
+.faq-list { display: flex; flex-direction: column; gap: 8px; }
+.faq-row {
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+  padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-md);
+  background: linear-gradient(180deg, var(--card), var(--card-2)); color: inherit;
+  font: inherit; cursor: pointer;
+  transition: box-shadow .2s var(--ease), border-color .15s var(--ease), transform .15s var(--ease);
+}
+.faq-row:hover { box-shadow: var(--shadow-sm); border-color: color-mix(in srgb, var(--brand) 30%, var(--line)); }
+.faq-row:active { transform: scale(.99); }
+.faq-row .grow { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.faq-row strong { font-size: 15px; }
+.faq-row > .ico { color: var(--muted); width: 18px; height: 18px; flex: 0 0 auto; }
