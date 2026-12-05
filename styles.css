@@ -791,6 +791,11 @@ button { cursor: pointer; border: 0; background: none; }
 .admin-eyebrow { display: inline-flex; align-items: center; gap: 6px; }
 .admin-eyebrow .ico { width: 14px; height: 14px; color: var(--brand); }
 .admin-head-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+.admin-who { display: inline-flex; align-items: center; gap: 8px; max-width: 280px; padding: 4px 10px 4px 8px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--card) 80%, transparent); }
+.admin-who .ico { width: 16px; height: 16px; color: var(--muted); flex: 0 0 auto; }
+.admin-who-name { font-size: 13px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.admin-who .pchip { flex: 0 0 auto; }
+@media (max-width: 560px) { .admin-who-name { display: none; } }
 .admin-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
 .admin-live {

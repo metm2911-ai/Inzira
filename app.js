@@ -262,6 +262,7 @@
       adminInSignup: "Kwiyandikisha", adminInLesson: "Isomo", adminInMock: "Ikizamini", adminInPass: "Gutsinda", adminInPay: "Kwishyura",
       adminInsDaily: "Buri munsi", adminInsByEvent: "Ibyabaye byinshi", adminInsNoData: "Nta makuru",
       adminInsPrivacy: "Ibi bipimo ntibifata amazina, telefone cyangwa imeyili; ni ibarura ry'ibikorwa gusa.",
+      adminRoleAdmin: "Ubuyobozi",
       schoolTitle: "Ishuri ryanjye", schoolAttributed: "Abiga bahujwe n'ishuri",
       schoolActive7: "Bakora mu minsi 7", schoolUnverifiedShort: "Ntibigenzuwe",
       schoolUnverifiedNotice: "Iyi mibare ishingiye kuri kode y'ishuri n'amakuru yanditswe n'umwiga; ntabwo ari abanyamuryango bagenzuwe kandi ntigaragaza umwiga ku giti cye.",
@@ -536,6 +537,7 @@
       adminInSignup: "Signed up", adminInLesson: "Opened a lesson", adminInMock: "Took a mock", adminInPass: "Passed a mock", adminInPay: "Started payment",
       adminInsDaily: "Daily activity", adminInsByEvent: "Top events", adminInsNoData: "No data yet",
       adminInsPrivacy: "These metrics contain no names, phones or emails; they are event counts only.",
+      adminRoleAdmin: "Admin",
       schoolTitle: "My school", schoolAttributed: "Learners attributed to the school",
       schoolActive7: "Active in the last 7 days", schoolUnverifiedShort: "Unverified",
       schoolUnverifiedNotice: "These counts come from the school code and learner-synced data. They are unverified, not verified memberships, and never identify an individual learner.",
@@ -809,6 +811,7 @@
       adminInSignup: "Inscription", adminInLesson: "Leçon ouverte", adminInMock: "Examen blanc", adminInPass: "Réussi", adminInPay: "Paiement commencé",
       adminInsDaily: "Activité quotidienne", adminInsByEvent: "Événements principaux", adminInsNoData: "Pas encore de données",
       adminInsPrivacy: "Ces métriques ne contiennent aucun nom, téléphone ou e-mail ; ce sont des comptages d'événements.",
+      adminRoleAdmin: "Admin",
       schoolTitle: "Mon école", schoolAttributed: "Apprenants rattachés à l'école",
       schoolActive7: "Actifs ces 7 derniers jours", schoolUnverifiedShort: "Non vérifié",
       schoolUnverifiedNotice: "Ces chiffres viennent du code école et des données synchronisées par l'apprenant. Ils ne sont pas des adhésions vérifiées et n'identifient jamais un apprenant.",
@@ -3741,6 +3744,8 @@
 
   function adminHeader() {
     const live = cloudReady();
+    const u = authUser() || {};
+    const who = u.name || u.email || u.phone || "";
     return `<div class="admin-head">
       <div class="admin-head-main">
         <div class="eyebrow admin-eyebrow">${ico("shield-check", "ico")} Inzira · Admin</div>
@@ -3748,6 +3753,7 @@
         <p>${esc(t("adminSub"))}</p>
       </div>
       <div class="admin-head-actions">
+        ${who ? `<span class="admin-who" title="${esc(who)}">${ico("user", "ico")}<span class="admin-who-name">${esc(who)}</span><b class="pchip ok">${esc(t("adminRoleAdmin"))}</b></span>` : ""}
         <span class="admin-live ${live ? "on" : ""}"><i></i>${esc(live ? t("adminLive") : t("adminOffline"))}</span>
         <button class="btn btn-ghost btn-sm admin-refresh" data-act="admin-refresh">${ico("refresh-cw", "ico")} ${esc(t("adminRefresh"))}</button>
       </div>
