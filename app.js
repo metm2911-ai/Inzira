@@ -315,6 +315,14 @@
       notifUserIdPh: "UUID y'ukoresha cyangwa ubusa = bose", notifSend: "Ohereza", notifSendNote: "Muri app gusa; nta push/imeyili/SMS.",
       notifRecent: "Iheruka koherejwe", notifReads: "Byasomwe", notifToOne: "Kuri umwe", notifBroadcast: "Kuri bose",
       notifNeedTitle: "Umutwe (RW) ni ngombwa.", notifBroadcastConfirm: "Ohereza kuri bose?", notifSent: "Byoherejwe.",
+      receiptsTitle: "Inyemezabwishyu", receiptsSub: "Inyemezabwishyu z'ubwishyu bwawe.", receiptsOpen: "Reba inyemezabwishyu",
+      receiptDownload: "Kurura", receiptNone: "Nta nyemezabwishyu irahari.", receiptNoneSub: "Izagaragara hano nyuma y'ubwishyu.",
+      receiptNote: "Inyemezabwishyu ziva ku bwishyu bwemejwe gusa; izitaragenzurwa zigaragaramo imimerere yazo.",
+      receiptNo: "Nimero y'inyemezabwishyu", receiptDate: "Itariki", receiptPlan: "Gahunda", receiptAmount: "Amafaranga",
+      receiptMethod: "Uburyo", receiptRef: "Nimero y'iyemezo", receiptTxn: "FT Id",
+      receiptPaid: "Byishyuwe", receiptPending: "Bitegereje kwemezwa", receiptRejected: "Byanzwe",
+      receiptDoc: "Inyemezabwishyu y'ubwishyu", receiptFoot: "Iyi nyemezabwishyu ntiyemezwa nk'inyemezabwishyu ya Leta.",
+      receiptSignIn: "Injira urebe inyemezabwishyu", receiptSignInSub: "Inyemezabwishyu zibarizwa kuri konti yawe.",
     },
     en: {
       tagline: "Learn the rules. Pass the test.",
@@ -609,6 +617,14 @@
       notifUserIdPh: "User UUID, or leave blank for everyone", notifSend: "Send", notifSendNote: "In-app only; no push, email or SMS.",
       notifRecent: "Recently sent", notifReads: "Reads", notifToOne: "One user", notifBroadcast: "Everyone",
       notifNeedTitle: "Rwandan title is required.", notifBroadcastConfirm: "Send to everyone?", notifSent: "Sent.",
+      receiptsTitle: "Receipts", receiptsSub: "Receipts for your payments.", receiptsOpen: "View receipts",
+      receiptDownload: "Download", receiptNone: "No receipts yet.", receiptNoneSub: "They will appear here after a payment.",
+      receiptNote: "Receipts are generated only from verified payments; unverified ones show their status.",
+      receiptNo: "Receipt number", receiptDate: "Date", receiptPlan: "Plan", receiptAmount: "Amount",
+      receiptMethod: "Method", receiptRef: "Reference", receiptTxn: "FT Id",
+      receiptPaid: "Paid", receiptPending: "Awaiting verification", receiptRejected: "Rejected",
+      receiptDoc: "Payment receipt", receiptFoot: "This is an Inzira payment receipt, not a government document.",
+      receiptSignIn: "Sign in to see receipts", receiptSignInSub: "Receipts are tied to your account.",
     },
     fr: {
       tagline: "Apprenez le code. Réussissez l'examen.",
@@ -902,6 +918,14 @@
       notifUserIdPh: "UUID utilisateur, ou vide pour tous", notifSend: "Envoyer", notifSendNote: "In-app uniquement ; pas de push, e-mail ni SMS.",
       notifRecent: "Envoyées récemment", notifReads: "Lectures", notifToOne: "Un utilisateur", notifBroadcast: "Tous",
       notifNeedTitle: "Le titre en kinyarwanda est requis.", notifBroadcastConfirm: "Envoyer à tous ?", notifSent: "Envoyé.",
+      receiptsTitle: "Reçus", receiptsSub: "Reçus de vos paiements.", receiptsOpen: "Voir les reçus",
+      receiptDownload: "Télécharger", receiptNone: "Aucun reçu pour l'instant.", receiptNoneSub: "Ils apparaîtront ici après un paiement.",
+      receiptNote: "Les reçus proviennent uniquement de paiements vérifiés ; les non vérifiés affichent leur statut.",
+      receiptNo: "Numéro de reçu", receiptDate: "Date", receiptPlan: "Formule", receiptAmount: "Montant",
+      receiptMethod: "Méthode", receiptRef: "Référence", receiptTxn: "FT Id",
+      receiptPaid: "Payé", receiptPending: "En attente de vérification", receiptRejected: "Rejeté",
+      receiptDoc: "Reçu de paiement", receiptFoot: "Ceci est un reçu Inzira, pas un document officiel.",
+      receiptSignIn: "Connectez-vous pour voir les reçus", receiptSignInSub: "Les reçus sont liés à votre compte.",
     }
   };
 
@@ -1760,6 +1784,7 @@
   let adminNotifData = null;
   let adminNotifLoading = false;
   let adminNotifSending = false;
+  let receiptsData = null;
   let adminSchools = null;
   let adminSchoolsError = false;
   let adminSchoolsLoading = false;
@@ -1827,6 +1852,7 @@
     if (current === "settings") return renderSettings();
     if (current === "help") return renderHelp();
     if (current === "notifications") return renderNotifications();
+    if (current === "receipts") return renderReceipts();
     if (current === "exam-intro") return renderExamIntro();
     if (current === "exam") return renderExam();
     if (current === "result") return renderResult();
@@ -3022,6 +3048,93 @@
     if (current === "notifications") render();
   }
 
+  /* --------------------------------------------------------------- receipts */
+  async function loadReceipts() {
+    if (!cloudReady()) { receiptsData = []; return; }
+    try { receiptsData = (await window.INZIRA_SYNC.myReceipts()) || []; }
+    catch (e) { receiptsData = []; }
+  }
+  function receiptPlanLabel(id) {
+    const p = planById(id);
+    return p ? (p.label[state.lang] || p.label.rw) : (id || "");
+  }
+  function receiptHtml(p) {
+    const statusText = p.status === "approved" ? t("receiptPaid")
+      : p.status === "pending" ? t("receiptPending") : t("receiptRejected");
+    const u = authUser() || {};
+    const who = u.name || u.email || "";
+    const rows = [
+      [t("receiptNo"), p.receiptNo],
+      [t("receiptDate"), schoolDate(p.createdAt)],
+      [t("receiptPlan"), receiptPlanLabel(p.plan)],
+      [t("receiptAmount"), money(p.amount) + " " + (p.currency || "RWF")],
+      [t("receiptMethod"), p.method || "MoMo"],
+      [t("receiptRef"), p.ref || "—"],
+      [t("receiptTxn"), p.txn || "—"],
+      [t("adminStatus"), statusText]
+    ];
+    return `<!doctype html><html lang="${esc(state.lang)}"><head><meta charset="utf-8"><title>${esc(p.receiptNo)}</title>
+<style>
+body{font:14px/1.5 system-ui,"Segoe UI",sans-serif;color:#0f2233;max-width:640px;margin:40px auto;padding:0 20px}
+h1{color:#0b4f8a;margin:0;font-size:20px}.muted{color:#5d7085}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.mark{width:36px;height:36px;border-radius:9px;background:#f7c600;display:grid;place-items:center;color:#0b4f8a;font-weight:800}
+table{width:100%;border-collapse:collapse;margin-top:16px}td{padding:9px 0;border-bottom:1px solid #e2e8f0}
+td:first-child{color:#5d7085}td:last-child{text-align:right;font-weight:600}
+.status{margin-top:18px;padding:10px 14px;border-radius:10px;background:#eef4fb;border:1px solid #cfe0f5;font-weight:700}
+.foot{margin-top:26px;font-size:12px;color:#5d7085}
+</style></head><body>
+<div class="brand"><span class="mark">IZ</span><div><h1>Inzira</h1><div class="muted">${esc(t("receiptDoc"))}</div></div></div>
+${who ? `<div><b>${esc(who)}</b></div>` : ""}
+<table>${rows.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(String(v))}</td></tr>`).join("")}</table>
+<div class="status">${esc(statusText)}</div>
+<div class="foot">${esc(t("receiptFoot"))}</div>
+</body></html>`;
+  }
+  function downloadReceipt(id) {
+    const p = (receiptsData || []).filter((x) => String(x.id) === String(id))[0];
+    if (!p) return;
+    const blob = new Blob([receiptHtml(p)], { type: "text/html;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "inzira-" + p.receiptNo + ".html";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+  function renderReceipts() {
+    if (!authUser()) {
+      view.innerHTML = `<div class="stack">${uiState("lock", t("receiptSignIn"), t("receiptSignInSub"),
+        `<button class="btn btn-primary btn-sm" data-act="go-account">${esc(t("signIn"))}</button>`)}</div>`;
+      return;
+    }
+    if (receiptsData === null) {
+      if (!cloudReady()) { receiptsData = []; }
+      else {
+        loadReceipts().then(() => { if (current === "receipts") render(); });
+        view.innerHTML = `<div class="stack">${adminLoadingCard()}</div>`;
+        return;
+      }
+    }
+    const rows = receiptsData || [];
+    const body = rows.length ? rows.map((p) => `
+      <div class="faq-row" style="cursor:default">
+        <span class="grow">
+          <strong>${esc(money(p.amount))} ${esc(p.currency || "RWF")} · ${esc(receiptPlanLabel(p.plan))}</strong>
+          <span class="tiny muted">${esc(p.receiptNo)} · ${esc(schoolDate(p.createdAt))}</span>
+        </span>
+        <span class="row" style="gap:6px;align-items:center">${statusChip(p.status)}
+          <button class="btn btn-ghost btn-sm" data-act="receipt-download" data-id="${esc(p.id)}">${esc(t("receiptDownload"))}</button>
+        </span>
+      </div>`).join("") : uiState("credit-card", t("receiptNone"), t("receiptNoneSub"));
+    view.innerHTML = `<div class="stack">
+      <button class="back-link" data-act="go-settings">${ico("arrow-left", "ico")} ${esc(t("back"))}</button>
+      <div class="screen-head"><h1>${esc(t("receiptsTitle"))}</h1><p>${esc(t("receiptsSub"))}</p></div>
+      <div class="faq-list">${body}</div>
+      <div>${adminNote(t("receiptNote"))}</div>
+    </div>`;
+  }
+
   /* ----------------------------------------------------------------- help */
   async function loadFaq() {
     if (!cloudReady()) { faqData = []; return; }
@@ -3419,6 +3532,12 @@
           <div class="row-between" style="margin-bottom:10px"><div class="bold">${esc(t("helpTitle"))}</div></div>
           <div class="small muted" style="margin-bottom:10px">${esc(t("helpSub"))}</div>
           <button class="btn btn-ghost" data-act="go-help">${ico("book-open", "ico")} ${esc(t("helpOpen"))}</button>
+        </div>
+
+        <div class="card">
+          <div class="row-between" style="margin-bottom:10px"><div class="bold">${esc(t("receiptsTitle"))}</div></div>
+          <div class="small muted" style="margin-bottom:10px">${esc(t("receiptsSub"))}</div>
+          <button class="btn btn-ghost" data-act="go-receipts">${ico("credit-card", "ico")} ${esc(t("receiptsOpen"))}</button>
         </div>
 
         <div class="card">
@@ -5688,6 +5807,8 @@
       }
       case "go-settings": nav("settings"); break;
       case "go-help": nav("help"); break;
+      case "go-receipts": nav("receipts"); break;
+      case "receipt-download": downloadReceipt(act.dataset.id); break;
       case "notif-read-all": markAllNotifications(); break;
       case "faq-back": activeFaqId = null; render(); break;
       case "go-home": nav("home"); break;

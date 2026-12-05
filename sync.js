@@ -363,6 +363,12 @@
     return (await api(`/rest/v1/rpc/admin_notifications_list`, { method: "POST", headers: headers(true), body: JSON.stringify({ p_limit: limit || 40 }) })) || [];
   }
 
+  /* -------------------------------------------------- receipts (5F) */
+  async function myReceipts() {
+    if (!available()) return [];
+    return (await api(`/rest/v1/rpc/my_receipts`, { method: "POST", headers: headers(true), body: "{}" })) || [];
+  }
+
   /* ------------------------------------------------------------ FAQ */
   async function faqList() {
     if (!available()) return [];
@@ -395,6 +401,6 @@
     recordMockResult, recordEvents, adminInsights,
     faqList, adminFaqList, adminFaqSave, adminFaqDelete,
     notificationsList, notificationsUnreadCount, notificationMarkRead,
-    adminNotificationSend, adminNotificationsList
+    adminNotificationSend, adminNotificationsList, myReceipts
   };
 })();
