@@ -2,7 +2,9 @@
 
 Date: 2026-12-05 · SW `inzira-v50`
 Scope: `INZIRA_SCREEN_SPECIFICATIONS.md` Part A (learner), presentation only.
-Status: **in progress** — slices 2a and 2b complete.
+Status: **complete** — slices 2a (practice/signs/states) and 2b (first-data
+states) shipped; 2c (exam, results, payment) verified against the screen spec
+and already compliant, so no functional change was required.
 
 ## 1. What was inspected / changed
 - Redesigned the **practice selection** (screen spec §6): the 7–9 tile
@@ -51,7 +53,18 @@ None new. External blockers unchanged (Phase 5: OTP/push/email providers).
 Practice and signs now use the shared premium components and a compact,
 scan-first layout instead of a card wall; new learners see guidance, not zeros.
 
-## 9. Remaining in Phase 2 (next slice, 2c)
-- Exam intro / active exam / results: presentation polish, keep evaluation.
-- Payment/upgrade presentation: clarify terms/state from real data.
-- Apply the shared state block across remaining data screens.
+## 9. Slice 2c — verified, no change needed
+Read against the screen spec and found already compliant:
+- **Active exam** (§12): question count, answered count, timer with low-time
+  styling, progress bar, selectable options with `aria-pressed`, prev/submit
+  with confirmation, and duplicate-submit prevention (submit disabled until an
+  answer is chosen).
+- **Results** (§13): score/denominator, pass threshold, per-topic breakdown,
+  mistake review, retake — all from the authoritative evaluation.
+- **Payment / upgrade** (§18/§19): plans with price, currency, duration and
+  per-day cost; manual MoMo steps; unique reference; pending state; transaction
+  history.
+Preserved as-is to avoid regression. **Phase 2 complete.**
+
+## 10. Next phase
+Phase 3 — Admin Console redesign.
