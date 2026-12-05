@@ -12,6 +12,10 @@
   ibisubizo by'ukuri" / "Nta gisubizo cy'ukuri kirimo") are auto-flagged,
   counted, listed first, and filterable, so an administrator verifies those keys
   before anything else.
+- **Hide until verified**: an administrator can hide any question. Hidden
+  questions are excluded from practice, mocks and future exams, and are revealed
+  automatically once the question is verified (approved). Hidden ids ride the
+  same tier-filtered overlay.
 - **Corrections overlay**: `public.get_corrections()` returns only *approved*
   corrections + *approved* material associations, tier-filtered (free vs premium)
   so premium text cannot leak to free callers. `applyCorrections()` patches the
@@ -35,7 +39,8 @@
   secret in the client); server-assigned roles only; cancelled/denied handled.
   Requires the one-time Supabase/Google Cloud setup (see report).
 - Migrations `2026-12-06-phase6a-question-review.sql`,
-  `2026-12-06-phase6b-mock-answers.sql` (+ rollbacks). SW `inzira-v62`.
+  `2026-12-06-phase6b-mock-answers.sql`, `2026-12-06-phase6c-hide-until-verified.sql`
+  (+ rollbacks). SW `inzira-v65`.
   Report: `Redesign/PHASE6_REVIEW_REPORT.md`.
 
 ## 2026-12-05 — Toast system, custom modals, pass celebration (content stays 0.27.0-pilot)

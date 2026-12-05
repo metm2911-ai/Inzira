@@ -497,6 +497,12 @@
       method: "POST", headers: headers(true), body: JSON.stringify({ p_question_id: id, p_limit: limit || 100 })
     })) || [];
   }
+  async function adminQuestionHide(id, hidden) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/admin_question_hide`, {
+      method: "POST", headers: headers(true), body: JSON.stringify({ p_question_id: id, p_hidden: !!hidden })
+    });
+  }
   async function recordMockAttempt(row) {
     if (!available()) return null;
     return api(`/rest/v1/rpc/record_mock_attempt`, { method: "POST", headers: headers(true), body: JSON.stringify(row) });
@@ -530,6 +536,6 @@
     getCorrections, adminContentKey, adminQuestionBankState, adminQuestionState,
     adminQuestionSubmit, adminQuestionCorrectionDecide, adminQuestionReviewSet,
     adminMaterialDecide, adminLearningMaterialsSet, adminQuestionEvents,
-    recordMockAttempt, adminExamStats
+    adminQuestionHide, recordMockAttempt, adminExamStats
   };
 })();

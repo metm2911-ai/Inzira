@@ -1,6 +1,6 @@
 # Phase 6 — Question review, material verification, answer-level records, statistics, Google sign-in
 
-Date: 2026-12-06 · SW `inzira-v64` · content `0.27.0-pilot`
+Date: 2026-12-06 · SW `inzira-v65` · content `0.27.0-pilot`
 Status: **implemented, migrated to production, tested (26/26 DB checks + rendered
 UI at 1280/800/390).**
 
@@ -49,6 +49,12 @@ the review UI), and the learner-facing `get_corrections`.
   counted in a KPI, shown first, given a warning chip and exposed through a
   one-click filter, so the administrator verifies those keys first. (80 of 394
   in the full bank.)
+- **Hide until verified**: the detail screen has a **Hide until verified /
+  Unhide** toggle. Hidden questions are removed from practice, mocks and future
+  exams (a mock is topped back up from the same topics) and are revealed
+  automatically once the question is approved. Hidden ids travel in the same
+  tier-filtered `get_corrections()` overlay, so a free caller sees only free
+  ids and offline falls back to baseline.
 
 ### Applying corrections to learners
 - `applyCorrections(overlay)` patches the in-memory bank by id (`q.o.a.t.img.e`),
@@ -146,11 +152,12 @@ key already in `data/cloud.config.js`.
 |---|---|
 | `supabase/migrations/2026-12-06-phase6a-question-review.sql` (+ `.rollback.sql`) | review tables, corrections, audit, settings, RPCs, `get_corrections` |
 | `supabase/migrations/2026-12-06-phase6b-mock-answers.sql` (+ `.rollback.sql`) | answer-level table, `record_mock_attempt`, `admin_exam_stats` |
+| `supabase/migrations/2026-12-06-phase6c-hide-until-verified.sql` (+ `.rollback.sql`) | `hidden` flag, `admin_question_hide`, auto-reveal on approve, hidden ids in `get_corrections` |
 | `sync.js` | RPC wrappers for all new endpoints |
 | `app.js` | `applyCorrections`/overlay cache/`ruleFor` gate/`suggestMaterial`; admin Questions tab (list + detail + handlers); `hashQuestion`; answer capture + `recordMockAttempt`; learner stats; admin exam stats; Google button + handler + startup consume; i18n |
 | `auth.js` | `signInWithGoogle`, `consumeOAuth` (PKCE) |
 | `theme-v3.css` | admin question-review styles, auth divider |
-| `sw.js` | cache → `inzira-v64` |
+| `sw.js` | cache → `inzira-v65` |
 | `tools/seed_app_settings.py` | seeds `free_question_ids` from `data/free.js` |
 | `tools/phase6_tests.py` | 26 DB checks |
 | `data/CHANGELOG.md` | entry |
@@ -173,9 +180,13 @@ later correction**.
   material controls and audit; **Submit** records and toasts “Correction
   submitted.”; **Approve** and **Approve material** record their calls.
 - Global switch flips and records `{on:true}` + toast.
-- **Check answer key**: on the free bundle, 9 questions with a meta-option key
-  are flagged (KPI “9 Check answer key”), listed first, chipped and returned by
-  the filter.
+- **Check answer key**: on the free bundle, 4 questions whose meta-option is the
+  **key** are flagged (KPI “4 Check answer key”), listed first, chipped and
+  returned by the filter.
+- **Hide until verified**: toggling **Hide until verified → Unhide** flips the
+  label and the “Hidden until verified” chip and records `{hidden:true}` /
+  `{hidden:false}`; a hidden question is excluded from a started mock (20 → 19 in
+  the 20-question free bank, none of the hidden text present).
 - **Learner material OFF → no explanation**; **ON → approved material shown**
   (`.whytitle`, `.whydo`, lesson button) — verified in the DOM.
 - Learner Progress shows Correct/Incorrect/Pass rate/Strongest–Weakest.

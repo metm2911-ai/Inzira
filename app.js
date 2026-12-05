@@ -15,6 +15,7 @@
   // Fail closed: with no overlay, no corrections are applied and no material shows.
   let materialsEnabled = false;
   let approvedMaterials = {};
+  let hiddenQuestions = new Set();
   const STORE = "inzira.v1";
   const ENTITLEMENT_KEY = "inzira.entitlement.v1";
   const FREE_BANK_META = window.INZIRA_BANK;
@@ -89,6 +90,7 @@
       qToastSubmitted: "Ikosora ryatanzwe.", qToastDecided: "Icyemezo cyabitswe.", qToastSetting: "Igenamiterere ryabitswe.",
       qLoading: "Turashakisha ibibazo…", qOffline: "Kugenzura ibibazo bisaba internet.",
       qNoCorrections: "Nta kosora.", qKeySuspect: "Genzura urufunguzo rw'igisubizo", qNeedsVerification: "Bikeneye kwemezwa",
+      qHideUntilVerified: "Hisha kugeza byemejwe", qUnhide: "Kwerekana", qHidden: "Byahishwe kugeza byemejwe",
       statCorrect: "Ibisubizo byiza", statIncorrect: "Ibisubizo bibi", statPassRate: "Igipimo cyo gutsinda",
       statStrongest: "Ibyiciro bikomeye", statWeakest: "Ibyiciro bikennye",
       adminGenStats: "Imibare nyayo", adminActiveLearners: "Abiga bakoresha (iminsi 30)",
@@ -453,6 +455,7 @@
       qToastSubmitted: "Correction submitted.", qToastDecided: "Decision saved.", qToastSetting: "Setting saved.",
       qLoading: "Loading the question bank…", qOffline: "Reviewing questions needs a connection.",
       qNoCorrections: "No corrections.", qKeySuspect: "Check answer key", qNeedsVerification: "Needs verification",
+      qHideUntilVerified: "Hide until verified", qUnhide: "Unhide", qHidden: "Hidden until verified",
       statCorrect: "Correct answers", statIncorrect: "Incorrect answers", statPassRate: "Pass rate",
       statStrongest: "Strongest topics", statWeakest: "Weakest topics",
       adminGenStats: "Genuine statistics", adminActiveLearners: "Active learners (30d)",
@@ -817,6 +820,7 @@
       qToastSubmitted: "Correction soumise.", qToastDecided: "Décision enregistrée.", qToastSetting: "Réglage enregistré.",
       qLoading: "Chargement de la banque de questions…", qOffline: "La révision nécessite une connexion.",
       qNoCorrections: "Aucune correction.", qKeySuspect: "Vérifier la clé de réponse", qNeedsVerification: "À vérifier",
+      qHideUntilVerified: "Masquer jusqu'à vérification", qUnhide: "Réafficher", qHidden: "Masqué jusqu'à vérification",
       statCorrect: "Bonnes réponses", statIncorrect: "Mauvaises réponses", statPassRate: "Taux de réussite",
       statStrongest: "Points forts", statWeakest: "Points faibles",
       adminGenStats: "Statistiques réelles", adminActiveLearners: "Apprenants actifs (30j)",
@@ -1603,12 +1607,14 @@
   function resetCorrections() {
     materialsEnabled = false;
     approvedMaterials = {};
+    hiddenQuestions = new Set();
   }
 
   function applyCorrections(overlay) {
     if (!overlay) return;
     materialsEnabled = !!overlay.materialsEnabled;
     approvedMaterials = overlay.materials || {};
+    hiddenQuestions = new Set(overlay.hidden || []);
     const byId = {};
     BANK.forEach((q) => { byId[q.id] = q; });
     (overlay.corrections || []).forEach((c) => {
@@ -2162,7 +2168,8 @@
     return !isFull() && i >= FREE_LESSONS;
   }
   function practicePool() {
-    return isFull() ? BANK.slice() : freeSample();
+    const pool = isFull() ? BANK : freeSample();
+    return pool.filter((q) => !hiddenQuestions.has(q.id));
   }
   // Evenly-spaced pick of n items across an array (deterministic).
   function even(arr, n) {
@@ -2175,12 +2182,13 @@
   function freeSample() {
     const out = [];
     const used = new Set();
+    const src = BANK.filter((q) => !hiddenQuestions.has(q.id));
     Object.keys(TOPICS).forEach((k) => {
-      const list = BANK.filter((q) => q.t === k);
+      const list = src.filter((q) => q.t === k);
       const pick = list.filter((q) => q.img)[0] || list[0];
       if (pick && !used.has(pick.id)) { out.push(pick); used.add(pick.id); }
     });
-    const rest = BANK.filter((q) => !used.has(q.id));
+    const rest = src.filter((q) => !used.has(q.id));
     const pics = rest.filter((q) => q.img);
     const text = rest.filter((q) => !q.img);
     while (out.length < FREE_SAMPLE && (pics.length || text.length)) {
@@ -2625,13 +2633,33 @@
     const byId = bankById();
     return item.ids.map((id) => byId[id]).filter(Boolean);
   }
+  // A mock's fixed ids, minus any hidden question, topped back up to EXAM_SIZE
+  // from the same topics so hiding a question never shortens (or unbalances) an
+  // exam. Hidden questions stay in the bank for the admin, never in a paper.
+  function buildExamQuestions(n) {
+    const fixed = mockQuestions(n).filter((q) => !hiddenQuestions.has(q.id));
+    if (fixed.length >= EXAM_SIZE) return fixed.slice(0, EXAM_SIZE);
+    const used = new Set(fixed.map((q) => q.id));
+    const pool = BANK.filter((q) => !hiddenQuestions.has(q.id) && !used.has(q.id));
+    const byTopic = {};
+    pool.forEach((q) => { (byTopic[q.t] = byTopic[q.t] || []).push(q); });
+    const topics = Object.keys(byTopic);
+    let guard = 0;
+    while (fixed.length < EXAM_SIZE && topics.length && guard < 1000) {
+      guard++;
+      const k = topics[fixed.length % topics.length];
+      const cand = (byTopic[k] || []).shift();
+      if (cand && !used.has(cand.id)) { fixed.push(cand); used.add(cand.id); }
+    }
+    return fixed.slice(0, EXAM_SIZE);
+  }
   // The first mock is the free sample; the rest need an active plan.
   function mockUnlocked(n) { return isFull() || n <= FREE_MOCKS; }
   function mockRecord(n) { return (state.mocks || {})[n] || null; }
 
   function openMock(n) {
     if (!mockUnlocked(n)) { paywall("paywallMock"); return; }
-    if (!mockQuestions(n).length) { toast.warning(t("noQuestions")); return; }
+    if (!buildExamQuestions(n).length) { toast.warning(t("noQuestions")); return; }
     if (exam) { stopTimer(); exam = null; }
     pendingMock = n;
     openExamIntro();
@@ -2721,10 +2749,10 @@
     const n = pendingMock || 1;
     if (!mockUnlocked(n)) { paywall("paywallMock"); return; }
 
-    const fixed = mockQuestions(n);
+    const fixed = buildExamQuestions(n);
     if (!fixed.length) { toast.warning(t("noQuestions")); return; }
 
-    const picked = fixed.slice(0, EXAM_SIZE).map(prep);
+    const picked = fixed.map(prep);
     exam = {
       questions: picked,
       idx: 0,
@@ -3330,7 +3358,7 @@
     let pool;
     if (topic === "saved") {
       const byId = bankById();
-      pool = savedIds().map((id) => byId[id]).filter(Boolean);
+      pool = savedIds().map((id) => byId[id]).filter((q) => q && !hiddenQuestions.has(q.id));
     } else if (topic === "all") pool = base.slice();
     else if (topic === "__img") pool = BANK.filter((q) => q.img && ids.has(q.id));
     else pool = BANK.filter((q) => q.t === topic && ids.has(q.id));
@@ -3502,7 +3530,7 @@
 
   function renderSaved() {
     const byId = bankById();
-    const qs = savedIds().map((id) => byId[id]).filter(Boolean);
+    const qs = savedIds().map((id) => byId[id]).filter((q) => q && !hiddenQuestions.has(q.id));
     view.innerHTML = `
       <div class="stack">
         ${pgHead({ back: t("drillTab"), backAct: "go-practice", title: t("savedQuestions"), sub: t("savedSub") })}
@@ -5722,7 +5750,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       data-search="${esc(search)}">
       <div class="acell" data-l="ID"><b class="mono">${esc(q.id)}</b></div>
       <div class="acell" data-l="${esc(t("qQuestionText"))}"><b>${esc((q.q || "").slice(0, 70))}</b><small>${esc(topicName(q.t))}</small></div>
-      <div class="acell" data-l="${esc(t("qFilterStatus"))}">${qStatusChip(entry.review.question_status)}${suspect ? ` <span class="pchip wait">${ico("alert-triangle", "ico")} ${esc(t("qKeySuspect"))}</span>` : ""}</div>
+      <div class="acell" data-l="${esc(t("qFilterStatus"))}">${qStatusChip(entry.review.question_status)}${suspect ? ` <span class="pchip wait">${ico("alert-triangle", "ico")} ${esc(t("qKeySuspect"))}</span>` : ""}${(entry.review.hidden && entry.review.question_status !== "approved") ? ` <span class="pchip no">${esc(t("qHidden"))}</span>` : ""}</div>
       <div class="acell" data-l="${esc(t("qMaterialTitle"))}">${qMatChip(entry.review.material_status)}</div>
     </button>`;
   }
@@ -5810,7 +5838,11 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       <div class="admin-block">
         <div class="admin-block-head">
           <h2 class="mono">${esc(q.id)}</h2>
-          <div class="row" style="gap:6px">${qStatusChip(rev.question_status)}${qMatChip(rev.material_status)}</div>
+          <div class="row" style="gap:6px;flex-wrap:wrap">
+            ${rev.hidden ? `<span class="pchip no">${esc(t("qHidden"))}</span>` : ""}
+            ${qStatusChip(rev.question_status)}${qMatChip(rev.material_status)}
+            <button class="btn btn-ghost btn-sm" data-act="admin-q-hide" data-hide="${rev.hidden ? "0" : "1"}">${ico(rev.hidden ? "eye" : "eye-off", "ico")} ${esc(rev.hidden ? t("qUnhide") : t("qHideUntilVerified"))}</button>
+          </div>
         </div>
         <div class="q-three">
           <div class="q-panel"><div class="eyebrow">${esc(t("qOriginal"))}</div>
@@ -5937,8 +5969,20 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     if (current === "admin") renderAdmin();
   }
 
-  async function adminMaterialDecideHandler(approve) {
+  async function adminQuestionHideHandler(hide) {
     if (adminQuestionBusy || !adminQuestionId) return;
+    adminQuestionBusy = true;
+    try {
+      await window.INZIRA_SYNC.adminQuestionHide(adminQuestionId, hide);
+      toast.success(t("qToastDecided"));
+      await loadAdminQuestions();
+      await loadAdminQuestionEvents();
+    } catch (e) { toast.error(t("payErr")); }
+    adminQuestionBusy = false;
+    if (current === "admin") renderAdmin();
+  }
+
+  async function adminMaterialDecideHandler(approve) {    if (adminQuestionBusy || !adminQuestionId) return;
     const val = (id) => (document.getElementById(id) || {}).value || "";
     const lesson = val("qmat_lesson").trim();
     if (approve && !lesson) { toast.warning(t("qMaterialLesson")); return; }
@@ -7599,6 +7643,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       case "admin-q-mat-approve": adminMaterialDecideHandler(true); break;
       case "admin-q-mat-reject": adminMaterialDecideHandler(false); break;
       case "admin-q-toggle-materials": adminToggleMaterialsHandler(); break;
+      case "admin-q-hide": adminQuestionHideHandler(act.dataset.hide === "1"); break;
       case "school-join": schoolJoin(); break;
       case "school-cancel": schoolCancelRequest(); break;
       case "school-consent-on": schoolSetConsent(true); break;

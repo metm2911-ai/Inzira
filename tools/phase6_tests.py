@@ -19,6 +19,7 @@ from psycopg2.extras import RealDictCursor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MIG_A = os.path.join(ROOT, "supabase", "migrations", "2026-12-06-phase6a-question-review.sql")
 MIG_B = os.path.join(ROOT, "supabase", "migrations", "2026-12-06-phase6b-mock-answers.sql")
+MIG_C = os.path.join(ROOT, "supabase", "migrations", "2026-12-06-phase6c-hide-until-verified.sql")
 
 
 def read(path):
@@ -62,6 +63,7 @@ def main() -> int:
         if not applied:
             cur.execute(read(MIG_A))
             cur.execute(read(MIG_B))
+            cur.execute(read(MIG_C))
 
         cur.execute("select id from public.profiles where role='admin' limit 1")
         admin = cur.fetchone()["id"]
@@ -199,6 +201,26 @@ def main() -> int:
 
         cur.execute("select correct_index from public.mock_attempt_answers where result_id=%s and question_id=%s", (result_id, free_q))
         check("stored correct answer unchanged by correction", cur.fetchone()["correct_index"] == 1, "")
+
+        # ------------------------------------------------ 6C: hide until verified
+        hide_q = free_ids[1]
+        claim(learner)
+        denies(lambda: cur.execute("select public.admin_question_hide(%s, true)", (hide_q,)), "learner cannot hide questions")
+        claim(admin)
+        cur.execute("select public.admin_question_hide(%s, true) h", (hide_q,))
+        check("admin hides a question", cur.fetchone()["h"]["hidden"] is True, "")
+
+        claim(learner)
+        cur.execute("select public.get_corrections() c")
+        check("hidden question reaches learner overlay", hide_q in cur.fetchone()["c"]["hidden"], "")
+
+        claim(admin)
+        cur.execute("select public.admin_question_review_set(%s, 'approved', null) r", (hide_q,))
+        check("admin verifies the question", cur.fetchone()["r"]["ok"] is True, "")
+
+        claim(learner)
+        cur.execute("select public.get_corrections() c")
+        check("verified question is revealed", hide_q not in cur.fetchone()["c"]["hidden"], "")
 
     finally:
         conn.rollback()
