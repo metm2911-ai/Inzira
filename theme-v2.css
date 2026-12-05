@@ -515,3 +515,20 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 .faq-row .grow { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .faq-row strong { font-size: 15px; }
 .faq-row > .ico { color: var(--muted); width: 18px; height: 18px; flex: 0 0 auto; }
+
+/* ------------------------------------------------------- notifications */
+#notifBtn { position: relative; }
+.notif-badge {
+  position: absolute; top: 3px; right: 3px; min-width: 16px; height: 16px; padding: 0 4px;
+  border-radius: 999px; background: var(--bad); color: #fff; font-size: 10px; font-weight: 800;
+  display: grid; place-items: center; line-height: 1;
+}
+.notif-badge.hide { display: none; }
+.notif-row {
+  display: flex; gap: 12px; width: 100%; text-align: left; padding: 14px 16px;
+  border: 1px solid var(--line); border-radius: var(--r-md);
+  background: linear-gradient(180deg, var(--card), var(--card-2)); color: inherit; font: inherit; cursor: pointer;
+}
+.notif-row.unread { border-color: color-mix(in srgb, var(--brand) 35%, var(--line)); box-shadow: inset 3px 0 0 var(--brand); }
+.notif-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); flex: 0 0 auto; margin-top: 6px; }
+.notif-dot.read { background: transparent; }

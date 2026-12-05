@@ -339,6 +339,30 @@
     });
   }
 
+  /* ---------------------------------------------------- notifications */
+  async function notificationsList(limit) {
+    if (!available()) return [];
+    return (await api(`/rest/v1/rpc/notifications_list`, {
+      method: "POST", headers: headers(true), body: JSON.stringify({ p_limit: limit || 30 })
+    })) || [];
+  }
+  async function notificationsUnreadCount() {
+    if (!available()) return 0;
+    return (await api(`/rest/v1/rpc/notifications_unread_count`, { method: "POST", headers: headers(true), body: "{}" })) || 0;
+  }
+  async function notificationMarkRead(id) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/notification_mark_read`, { method: "POST", headers: headers(true), body: JSON.stringify({ p_id: id }) });
+  }
+  async function adminNotificationSend(row) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/admin_notification_send`, { method: "POST", headers: headers(true), body: JSON.stringify(row) });
+  }
+  async function adminNotificationsList(limit) {
+    if (!available()) return [];
+    return (await api(`/rest/v1/rpc/admin_notifications_list`, { method: "POST", headers: headers(true), body: JSON.stringify({ p_limit: limit || 40 }) })) || [];
+  }
+
   /* ------------------------------------------------------------ FAQ */
   async function faqList() {
     if (!available()) return [];
@@ -369,6 +393,8 @@
     schoolMyData, schoolJoin, schoolCancelRequest, schoolSetConsent,
     schoolRoster, schoolRequests, schoolApproveLearner, schoolRevokeLearner,
     recordMockResult, recordEvents, adminInsights,
-    faqList, adminFaqList, adminFaqSave, adminFaqDelete
+    faqList, adminFaqList, adminFaqSave, adminFaqDelete,
+    notificationsList, notificationsUnreadCount, notificationMarkRead,
+    adminNotificationSend, adminNotificationsList
   };
 })();

@@ -309,6 +309,12 @@
       faqSave: "Bika", faqDelete: "Siba", faqDeleteConfirm: "Siba iki gisubizo?", faqNeedRw: "Umutwe n'igisubizo (RW) ni ngombwa.",
       faqSaved: "Byabitswe.", faqReviewNote: "Ibisubizo by'ubwishyu, ikizamini n'amategeko bigomba kwemezwa mbere yo gutangaza.",
       faqAdminNote: "Ibi bisubizo bigaragara ku biga ari uko byatangajwe gusa.", cancel: "Reka",
+      notifTitle: "Imenyesha", notifSub: "Ubutumwa n'imenyesha yawe.", notifEmpty: "Nta menyesha arahari.", notifEmptySub: "Uzabona ubutumwa hano.",
+      notifMarkAll: "Menyekanisha byose nk'ibyasomwe", notifSignIn: "Injira urebe imenyesha", notifSignInSub: "Imenyesha ibarizwa kuri konti yawe.",
+      adminNotifications: "Imenyesha", notifSendTitle: "Ohereza imenyesha", notifUserId: "Konti (ID, usige ubusa kuri bose)",
+      notifUserIdPh: "UUID y'ukoresha cyangwa ubusa = bose", notifSend: "Ohereza", notifSendNote: "Muri app gusa; nta push/imeyili/SMS.",
+      notifRecent: "Iheruka koherejwe", notifReads: "Byasomwe", notifToOne: "Kuri umwe", notifBroadcast: "Kuri bose",
+      notifNeedTitle: "Umutwe (RW) ni ngombwa.", notifBroadcastConfirm: "Ohereza kuri bose?", notifSent: "Byoherejwe.",
     },
     en: {
       tagline: "Learn the rules. Pass the test.",
@@ -597,6 +603,12 @@
       faqSave: "Save", faqDelete: "Delete", faqDeleteConfirm: "Delete this article?", faqNeedRw: "Rwandan title and answer are required.",
       faqSaved: "Saved.", faqReviewNote: "Payment, exam and legal answers should be reviewed before publishing.",
       faqAdminNote: "Articles are visible to learners only when published.", cancel: "Cancel",
+      notifTitle: "Notifications", notifSub: "Your messages and alerts.", notifEmpty: "No notifications yet.", notifEmptySub: "Messages will appear here.",
+      notifMarkAll: "Mark all as read", notifSignIn: "Sign in to see notifications", notifSignInSub: "Notifications are tied to your account.",
+      adminNotifications: "Notifications", notifSendTitle: "Send a notification", notifUserId: "Account (ID, blank = everyone)",
+      notifUserIdPh: "User UUID, or leave blank for everyone", notifSend: "Send", notifSendNote: "In-app only; no push, email or SMS.",
+      notifRecent: "Recently sent", notifReads: "Reads", notifToOne: "One user", notifBroadcast: "Everyone",
+      notifNeedTitle: "Rwandan title is required.", notifBroadcastConfirm: "Send to everyone?", notifSent: "Sent.",
     },
     fr: {
       tagline: "Apprenez le code. Réussissez l'examen.",
@@ -884,6 +896,12 @@
       faqSave: "Enregistrer", faqDelete: "Supprimer", faqDeleteConfirm: "Supprimer cet article ?", faqNeedRw: "Le titre et la réponse en kinyarwanda sont requis.",
       faqSaved: "Enregistré.", faqReviewNote: "Les réponses sur les paiements, examens et aspects juridiques doivent être relues avant publication.",
       faqAdminNote: "Les articles ne sont visibles par les apprenants que lorsqu'ils sont publiés.", cancel: "Annuler",
+      notifTitle: "Notifications", notifSub: "Vos messages et alertes.", notifEmpty: "Aucune notification pour l'instant.", notifEmptySub: "Les messages apparaîtront ici.",
+      notifMarkAll: "Tout marquer comme lu", notifSignIn: "Connectez-vous pour voir les notifications", notifSignInSub: "Les notifications sont liées à votre compte.",
+      adminNotifications: "Notifications", notifSendTitle: "Envoyer une notification", notifUserId: "Compte (ID, vide = tous)",
+      notifUserIdPh: "UUID utilisateur, ou vide pour tous", notifSend: "Envoyer", notifSendNote: "In-app uniquement ; pas de push, e-mail ni SMS.",
+      notifRecent: "Envoyées récemment", notifReads: "Lectures", notifToOne: "Un utilisateur", notifBroadcast: "Tous",
+      notifNeedTitle: "Le titre en kinyarwanda est requis.", notifBroadcastConfirm: "Envoyer à tous ?", notifSent: "Envoyé.",
     }
   };
 
@@ -1736,6 +1754,12 @@
   let adminFaqData = null;
   let adminFaqEditing = null;
   let adminFaqLoading = false;
+  let notifData = null;
+  let notifUnread = 0;
+  let notifLoading = false;
+  let adminNotifData = null;
+  let adminNotifLoading = false;
+  let adminNotifSending = false;
   let adminSchools = null;
   let adminSchoolsError = false;
   let adminSchoolsLoading = false;
@@ -1802,6 +1826,7 @@
     if (current === "stats") return renderStats();
     if (current === "settings") return renderSettings();
     if (current === "help") return renderHelp();
+    if (current === "notifications") return renderNotifications();
     if (current === "exam-intro") return renderExamIntro();
     if (current === "exam") return renderExam();
     if (current === "result") return renderResult();
@@ -2916,6 +2941,87 @@
       </div>`;
   }
 
+  /* ------------------------------------------------------- notifications */
+  function updateNotifBadge() {
+    const btn = document.getElementById("notifBtn");
+    const badge = document.getElementById("notifBadge");
+    const on = !!authUser();
+    if (btn) btn.classList.toggle("hide", !on);
+    if (badge) {
+      const n = Number(notifUnread) || 0;
+      badge.textContent = n > 99 ? "99+" : String(n);
+      badge.classList.toggle("hide", !on || n <= 0);
+    }
+  }
+  async function refreshNotifications() {
+    if (!cloudReady() || !authUser()) { notifUnread = 0; updateNotifBadge(); return; }
+    try { notifUnread = Number(await window.INZIRA_SYNC.notificationsUnreadCount()) || 0; }
+    catch (e) { /* keep current */ }
+    updateNotifBadge();
+  }
+  async function loadNotifications() {
+    if (!cloudReady()) { notifData = []; return; }
+    notifLoading = true;
+    try { notifData = (await window.INZIRA_SYNC.notificationsList(30)) || []; }
+    catch (e) { notifData = []; }
+    notifLoading = false;
+  }
+  function notifText(n, field) {
+    const v = n && n[field];
+    return v ? (v[state.lang] || v.rw || v.en || "") : "";
+  }
+  function renderNotifications() {
+    if (!authUser()) {
+      view.innerHTML = `<div class="stack">${uiState("bell", t("notifSignIn"), t("notifSignInSub"), `<button class="btn btn-primary btn-sm" data-act="go-account">${esc(t("signIn"))}</button>`)}</div>`;
+      return;
+    }
+    if (notifData === null) {
+      if (!cloudReady()) { notifData = []; }
+      else {
+        loadNotifications().then(() => { if (current === "notifications") render(); });
+        view.innerHTML = `<div class="stack">${adminLoadingCard()}</div>`;
+        return;
+      }
+    }
+    const rows = notifData || [];
+    const body = rows.length ? rows.map((n) => `
+      <button class="notif-row ${n.read ? "" : "unread"}" data-notif="${esc(n.id)}">
+        <span class="notif-dot ${n.read ? "read" : ""}"></span>
+        <span class="grow">
+          <strong>${esc(notifText(n, "title"))}</strong>
+          ${notifText(n, "body") ? `<span class="small muted">${esc(notifText(n, "body"))}</span>` : ""}
+          <span class="tiny muted">${esc(faqCategoryLabel(n.category))} · ${esc(schoolDate(n.at))}</span>
+        </span>
+      </button>`).join("") : uiState("bell", t("notifEmpty"), t("notifEmptySub"));
+    view.innerHTML = `<div class="stack">
+      <button class="back-link" data-act="go-home">${ico("arrow-left", "ico")} ${esc(t("back"))}</button>
+      <div class="screen-head"><h1>${esc(t("notifTitle"))}</h1><p>${esc(t("notifSub"))}</p></div>
+      <div class="faq-list">${body}</div>
+      ${rows.some((n) => !n.read) ? `<button class="btn btn-ghost" data-act="notif-read-all">${esc(t("notifMarkAll"))}</button>` : ""}
+    </div>`;
+  }
+  async function openNotification(id) {
+    const n = (notifData || []).filter((x) => String(x.id) === String(id))[0];
+    if (!n) return;
+    if (!n.read) {
+      try {
+        await window.INZIRA_SYNC.notificationMarkRead(n.id);
+        n.read = true;
+        notifUnread = Math.max(0, (Number(notifUnread) || 0) - 1);
+        updateNotifBadge();
+      } catch (e) { /* offline */ }
+    }
+    render();
+  }
+  async function markAllNotifications() {
+    const unread = (notifData || []).filter((n) => !n.read);
+    for (const n of unread) {
+      try { await window.INZIRA_SYNC.notificationMarkRead(n.id); n.read = true; } catch (e) { /* skip */ }
+    }
+    notifUnread = 0; updateNotifBadge();
+    if (current === "notifications") render();
+  }
+
   /* ----------------------------------------------------------------- help */
   async function loadFaq() {
     if (!cloudReady()) { faqData = []; return; }
@@ -3428,6 +3534,9 @@
     adminFaqData = null;
     adminFaqEditing = null;
     adminFaqLoading = false;
+    adminNotifData = null;
+    adminNotifLoading = false;
+    adminNotifSending = false;
   }
 
   async function loadAdmin(force) {
@@ -3892,6 +4001,7 @@
     const tabs = [
       ["overview", "adminOverview", "layers", 0],
       ["insights", "adminInsights", "bar-chart-3", 0],
+      ["notifications", "adminNotifications", "bell", 0],
       ["payments", "adminPayments", "credit-card", stats.pending.length],
       ["learners", "adminLearners", "user", 0],
       ["schools", "adminSchools", "map", schoolPending],
@@ -5138,6 +5248,78 @@
     if (current === "admin") renderAdmin();
   }
 
+  /* ------------------------------------------------- admin · notifications */
+  async function loadAdminNotifications() {
+    if (!cloudReady()) return;
+    adminNotifLoading = true;
+    try { adminNotifData = (await window.INZIRA_SYNC.adminNotificationsList(40)) || []; }
+    catch (e) { adminNotifData = []; }
+    adminNotifLoading = false;
+  }
+  function renderAdminNotifications() {
+    if (adminNotifData === null) return adminLoadingCard();
+    const rows = adminNotifData || [];
+    const cats = ["general", "learning", "exams", "payments", "account", "schools", "support"];
+    const list = rows.length ? rows.map((n) => `
+      <div class="admin-trow">
+        <div class="acell" data-l="${esc(t("notifTitle"))}"><b>${esc(n.title || "")}</b><small>${esc(faqCategoryLabel(n.category))} · ${n.userId ? esc(t("notifToOne")) : esc(t("notifBroadcast"))}</small></div>
+        <div class="acell" data-l="${esc(t("adminDate"))}">${esc(schoolDate(n.at))}</div>
+        <div class="acell" data-l="${esc(t("notifReads"))}">${Number(n.reads) || 0}</div>
+      </div>`).join("") : adminEmptyState("bell", t("notifEmpty"));
+    return `<div class="admin-stack">
+      <div class="admin-block">
+        <div class="admin-block-head"><h2>${esc(t("notifSendTitle"))}</h2></div>
+        <div class="admin-toolbar" style="align-items:flex-start">
+          <label class="field-col" style="min-width:160px"><span>${esc(t("faqCategory"))}</span><select id="notif_cat">${cats.map((c) => `<option value="${c}">${esc(faqCategoryLabel(c))}</option>`).join("")}</select></label>
+          <label class="field-col" style="flex:1;min-width:240px"><span>${esc(t("notifUserId"))}</span><input id="notif_user" placeholder="${esc(t("notifUserIdPh"))}"></label>
+        </div>
+        <div class="admin-toolbar" style="align-items:flex-start;margin-top:8px">
+          <label class="field-col" style="flex:1;min-width:200px"><span>${esc(t("faqTitleRw"))}</span><input id="notif_trw"></label>
+          <label class="field-col" style="flex:1;min-width:200px"><span>${esc(t("faqTitleEn"))}</span><input id="notif_ten"></label>
+          <label class="field-col" style="flex:1;min-width:200px"><span>${esc(t("faqTitleFr"))}</span><input id="notif_tfr"></label>
+        </div>
+        <div class="admin-toolbar" style="align-items:flex-start;margin-top:8px">
+          <label class="field-col" style="flex:1;min-width:220px"><span>${esc(t("faqBodyRw"))}</span><textarea id="notif_brw" rows="2"></textarea></label>
+          <label class="field-col" style="flex:1;min-width:220px"><span>${esc(t("faqBodyEn"))}</span><textarea id="notif_ben" rows="2"></textarea></label>
+          <label class="field-col" style="flex:1;min-width:220px"><span>${esc(t("faqBodyFr"))}</span><textarea id="notif_bfr" rows="2"></textarea></label>
+        </div>
+        <div class="admin-actions" style="margin-top:12px"><button class="btn btn-primary btn-sm" data-act="admin-notif-send" ${adminNotifSending ? "disabled" : ""}>${esc(t("notifSend"))}</button></div>
+        <div style="margin-top:12px">${adminNote(t("notifSendNote"))}</div>
+      </div>
+      <div class="admin-block">
+        <div class="admin-block-head"><h2>${esc(t("notifRecent"))}</h2></div>
+        <div class="admin-table">${list}</div>
+      </div>
+    </div>`;
+  }
+  async function adminNotifSendHandler() {
+    if (adminNotifSending) return;
+    const val = (id) => (document.getElementById(id) || {}).value || "";
+    const row = {
+      p_user_id: val("notif_user").trim() || null,
+      p_category: val("notif_cat") || "general",
+      p_title_rw: val("notif_trw"),
+      p_title_en: val("notif_ten") || null,
+      p_title_fr: val("notif_tfr") || null,
+      p_body_rw: val("notif_brw") || null,
+      p_body_en: val("notif_ben") || null,
+      p_body_fr: val("notif_bfr") || null,
+      p_link: null
+    };
+    if (!row.p_title_rw.trim()) { toast(t("notifNeedTitle")); return; }
+    if (!row.p_user_id && !confirm(t("notifBroadcastConfirm"))) return;
+    adminNotifSending = true;
+    try {
+      await window.INZIRA_SYNC.adminNotificationSend(row);
+      adminNotifData = null;
+      await loadAdminNotifications();
+      toast(t("notifSent"));
+      refreshNotifications();
+    } catch (e) { toast(t("payErr")); }
+    adminNotifSending = false;
+    if (current === "admin") renderAdmin();
+  }
+
   function renderAdmin() {
     if (!isAdmin()) {
       view.innerHTML = `<div class="stack">
@@ -5146,7 +5328,7 @@
       </div>`;
       return;
     }
-    if (!["overview", "insights", "payments", "learners", "schools", "content", "help", "system"].includes(adminTab)) adminTab = "overview";
+    if (!["overview", "insights", "notifications", "payments", "learners", "schools", "content", "help", "system"].includes(adminTab)) adminTab = "overview";
     const stats = adminStats();
     // Never re-render from a load already in flight: the original load's
     // .then will re-render. Without these guards a slow admin request can
@@ -5166,8 +5348,12 @@
     if (cloudReady() && adminTab === "help" && adminFaqData === null && !adminFaqLoading) {
       loadAdminFaq().then(() => { if (current === "admin" && adminTab === "help") renderAdmin(); });
     }
+    if (cloudReady() && adminTab === "notifications" && adminNotifData === null && !adminNotifLoading) {
+      loadAdminNotifications().then(() => { if (current === "admin" && adminTab === "notifications") renderAdmin(); });
+    }
     let body;
     if (adminTab === "insights") body = renderAdminInsights();
+    else if (adminTab === "notifications") body = renderAdminNotifications();
     else if (adminTab === "help") body = renderAdminFaq();
     else if (adminTab === "payments") body = renderAdminPayments();
     else if (adminTab === "learners") body = renderAdminLearners();
@@ -5345,6 +5531,9 @@
     const fq = e.target.closest("[data-faq]");
     if (fq) { activeFaqId = fq.dataset.faq; render(); window.scrollTo({ top: 0 }); return; }
 
+    const nt = e.target.closest("[data-notif]");
+    if (nt) { openNotification(nt.dataset.notif); return; }
+
     const learn = e.target.closest("[data-learn]");
     if (learn) { learnTab = learn.dataset.learn; render(); return; }
 
@@ -5499,6 +5688,7 @@
       }
       case "go-settings": nav("settings"); break;
       case "go-help": nav("help"); break;
+      case "notif-read-all": markAllNotifications(); break;
       case "faq-back": activeFaqId = null; render(); break;
       case "go-home": nav("home"); break;
       case "go-school": nav("school"); break;
@@ -5511,6 +5701,7 @@
       case "admin-faq-cancel": adminFaqEditing = null; renderAdmin(); break;
       case "admin-faq-save": adminFaqSaveHandler(); break;
       case "admin-faq-delete": adminFaqDeleteHandler(act.dataset.id); break;
+      case "admin-notif-send": adminNotifSendHandler(); break;
       case "school-join": schoolJoin(); break;
       case "school-cancel": schoolCancelRequest(); break;
       case "school-consent-on": schoolSetConsent(true); break;
@@ -5589,6 +5780,9 @@
   if (acctBtn) acctBtn.addEventListener("click", () => nav("account"));
   const adminTop = document.getElementById("adminTopBtn");
   if (adminTop) adminTop.addEventListener("click", () => nav("admin"));
+  const notifTop = document.getElementById("notifBtn");
+  if (notifTop) notifTop.addEventListener("click", () => nav("notifications"));
+  updateNotifBadge();
   updateAdminEntry();
   if (window.INZIRA_AUTH) {
     window.INZIRA_AUTH.onChange(() => {
@@ -5596,6 +5790,7 @@
       updateAccountBtn();
       if (authUser() && cloudReady()) {
         pullSync();
+        refreshNotifications();
       } else {
         if (!authUser()) {
           clearEntitlement();
@@ -5604,6 +5799,9 @@
           learnerSchoolData = null;
           schoolRosterData = null;
           schoolRequestsData = null;
+          notifUnread = 0;
+          notifData = null;
+          updateNotifBadge();
           updateSchoolEntry();
         }
         if (current === "account" || current === "admin") render();
@@ -5627,6 +5825,7 @@
 
     render();
     metric("app_open", { mode: authMode() });
+    refreshNotifications();
     if (cloudReady()) {
       const synced = await pullSync();
       if (!synced && entitlementActive()) {
