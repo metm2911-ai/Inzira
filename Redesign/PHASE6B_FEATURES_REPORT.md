@@ -99,6 +99,21 @@ tested in renderer at 1280 / 800 / 390:
 
 **Screenshots** captured for: desktop navigator, desktop exam history,
 desktop attempt detail, mobile drawer, 800px drawer, mobile navigator, splash.
+Saved (not committed, to keep the repo text-only) at
+`C:\Users\User\AppData\Local\Temp\opencode\phase6b-shots\`:
+
+| File | Screen |
+|---|---|
+| `01-desktop-exam-navigator.jpeg` | exam navigator, 1280px |
+| `02-desktop-progress-stats.jpeg` | Progress, 1280px |
+| `03-desktop-attempt-detail.jpeg` | attempt detail, 1280px |
+| `04-mobile-drawer.jpeg` | drawer open, 390px |
+| `05-mobile-drawer-geometry.jpeg` | drawer geometry check, 390px |
+| `06-splash-startup.jpeg` | splash at first paint |
+| `07-desktop-exam-history.jpeg` | Exam history section, 1280px |
+| `08-mobile-navigator.jpeg` | navigator, 390px |
+| `09-tablet-800-drawer.jpeg` | drawer, 800px |
+| `10-mobile-navigator-7col.jpeg` | navigator, 390px, 7 columns |
 
 ## Honest limitations
 
