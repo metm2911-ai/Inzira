@@ -101,6 +101,9 @@
       recoverTitle: "Hindura ijambo ry'ibanga", recoverSub: "Andika ijambo ry'ibanga rishya.",
       newPassword: "Ijambo ry'ibanga rishya", recoverSave: "Bika", recoverCancel: "Reka",
       recoverDone: "Ijambo ry'ibanga ryahinduwe.",
+      needEmail: "Andika imeyili yawe.", badEmail: "Iyi imeyili ntisa n'iyumvikana.",
+      useEmail: "Injira ukoresheje imeyili yawe.", phoneOptional: "Telefone (si ngombwa)",
+      signInWithEmail: "Injira ukoresheje imeyili", showPassword: "Erekana ijambo ry'ibanga", hidePassword: "Hisha ijambo ry'ibanga",
       needIdentity: "Shyiramo imeyili cyangwa telefone.", checkEmail: "Reba imeyili yawe wemeze konti.",
       unlock: "Fungura", unlocked: "Byafunguwe", schoolWelcome: "Wafunguriwe n'ishuri", reset: "Siba amakuru yose",
       resetConfirm: "Siba amanota n'amakuru yose? Ntibishobora gusubizwa.",
@@ -368,6 +371,9 @@
       recoverTitle: "Set a new password", recoverSub: "Choose a new password for your account.",
       newPassword: "New password", recoverSave: "Save", recoverCancel: "Cancel",
       recoverDone: "Password updated.",
+      needEmail: "Enter your email.", badEmail: "That email doesn't look right.",
+      useEmail: "Sign in with your email address.", phoneOptional: "Phone (optional)",
+      signInWithEmail: "Sign in with your email", showPassword: "Show password", hidePassword: "Hide password",
       needIdentity: "Add an email or a phone number.", checkEmail: "Check your email to confirm the account.",
       unlock: "Unlock", unlocked: "Unlocked", schoolWelcome: "Unlocked by your school", reset: "Erase all data",
       resetConfirm: "Erase all scores and data? This cannot be undone.",
@@ -635,6 +641,9 @@
       recoverTitle: "Définir un nouveau mot de passe", recoverSub: "Choisissez un nouveau mot de passe.",
       newPassword: "Nouveau mot de passe", recoverSave: "Enregistrer", recoverCancel: "Annuler",
       recoverDone: "Mot de passe mis à jour.",
+      needEmail: "Saisissez votre e-mail.", badEmail: "Cet e-mail semble incorrect.",
+      useEmail: "Connectez-vous avec votre e-mail.", phoneOptional: "Téléphone (facultatif)",
+      signInWithEmail: "Se connecter avec l'e-mail", showPassword: "Afficher le mot de passe", hidePassword: "Masquer le mot de passe",
       needIdentity: "Ajoutez un e-mail ou un téléphone.", checkEmail: "Vérifiez votre e-mail pour confirmer le compte.",
       unlock: "Débloquer", unlocked: "Débloqué", schoolWelcome: "Débloqué par votre école", reset: "Effacer toutes les données",
       resetConfirm: "Effacer tous les scores et données ? Action irréversible.",
@@ -2898,11 +2907,20 @@
       <div class="card">
         ${isRegister ? `
           <div class="field-col"><label>${esc(t("name"))}</label><input id="a_name" autocomplete="name"></div>` : ""}
-        <div class="field-col"><label>${esc(t("email"))}</label><input id="a_email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+        <div class="field-col">
+          <label>${esc(t("email"))}${authMode() === "cloud" ? " *" : ""}</label>
+          <input id="a_email" type="email" autocomplete="email" placeholder="you@example.com"${authMode() === "cloud" ? " required" : ""}>
+        </div>
         ${isRegister ? `
-          <div class="field-col"><label>${esc(t("phone"))}</label><input id="a_phone" type="tel" autocomplete="tel" placeholder="+2507..."></div>` : `
-          <div class="tiny muted" style="margin-bottom:10px">${esc(t("email"))} / ${esc(t("phone"))}</div>`}
-        <div class="field-col"><label>${esc(t("password"))}</label><input id="a_pass" type="password" autocomplete="${isRegister ? "new-password" : "current-password"}"></div>
+          <div class="field-col"><label>${esc(t("phoneOptional"))}</label><input id="a_phone" type="tel" autocomplete="tel" placeholder="+2507..."></div>` : `
+          <div class="tiny muted" style="margin-bottom:10px">${esc(authMode() === "cloud" ? t("signInWithEmail") : t("email") + " / " + t("phone"))}</div>`}
+        <div class="field-col">
+          <label>${esc(t("password"))}</label>
+          <div class="input-affix">
+            <input id="a_pass" type="password" autocomplete="${isRegister ? "new-password" : "current-password"}">
+            <button type="button" class="affix-btn" data-act="toggle-pass" aria-label="${esc(t("showPassword"))}" aria-pressed="false" title="${esc(t("showPassword"))}">${ico("eye", "ico")}</button>
+          </div>
+        </div>
         <button class="btn btn-primary" data-act="auth-submit" style="margin-top:6px">${esc(isRegister ? t("register") : t("signIn"))}</button>
         ${!isRegister && authMode() === "cloud" ? `<button class="link" data-act="auth-forgot" style="margin-top:10px">${esc(t("forgotPassword"))}</button>` : ""}
         <div class="tiny muted" style="margin-top:10px">${esc(authMode() === "cloud" ? "Cloud accounts (Supabase)" : "Local accounts (this device only)")}</div>
@@ -2954,6 +2972,22 @@
     render();
   }
 
+  // Password visibility toggle on the auth screen (spec 16).
+  function togglePassword() {
+    const el = document.getElementById("a_pass");
+    if (!el) return;
+    const show = el.type === "password";
+    el.type = show ? "text" : "password";
+    const btn = document.querySelector('[data-act="toggle-pass"]');
+    if (btn) {
+      btn.innerHTML = ico(show ? "eye-off" : "eye", "ico");
+      btn.setAttribute("aria-pressed", show ? "true" : "false");
+      const label = show ? t("hidePassword") : t("showPassword");
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("title", label);
+    }
+  }
+
   function renderProfile() {
     const u = authUser();
     const full = isFull();
@@ -2999,6 +3033,7 @@
     authBusy = false;
     if (!res.ok) {
       const map = { exists: "acctExists", weak_password: "weakPassword", no_identity: "needIdentity",
+                    need_email: "needEmail", bad_email: "badEmail", use_email: "useEmail",
                     no_user: "wrongCreds", bad_password: "wrongCreds", missing: "wrongCreds" };
       toast(t(map[res.error] || "wrongCreds"));
       return;
@@ -5159,6 +5194,7 @@
       case "auth-forgot": requestReset(); break;
       case "recover-save": saveRecoveredPassword(); break;
       case "recover-cancel": cancelRecovery(); break;
+      case "toggle-pass": togglePassword(); break;
       case "save-profile": saveProfile(); break;
       case "sign-out": signOut(); break;
       case "reset":

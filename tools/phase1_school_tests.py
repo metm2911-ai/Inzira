@@ -56,7 +56,9 @@ def main() -> int:
     try:
         if not applied:
             cur.execute(read(MIGRATION))
-        cur.execute("select id from public.profiles where role='learner' order by created_at limit 1")
+        cur.execute("""select id from public.profiles p where p.role='learner'
+                       and not exists (select 1 from public.school_members m where m.user_id=p.id)
+                       order by p.created_at limit 1""")
         learner = cur.fetchone()
         cur.execute("select id from public.profiles where role='admin' order by created_at limit 1")
         admin = cur.fetchone()

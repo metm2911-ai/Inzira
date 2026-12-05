@@ -33,6 +33,7 @@
     try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* private mode */ }
   }
   function normalizeEmail(s) { return (s || "").trim().toLowerCase(); }
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   function normalizePhone(s) { return (s || "").replace(/[^\d+]/g, ""); }
   function rid() {
     return (crypto.randomUUID && crypto.randomUUID()) || ("u_" + Math.random().toString(36).slice(2) + Date.now().toString(36));
@@ -134,6 +135,10 @@
     if (!password || password.length < 6) return { ok: false, error: "weak_password" };
 
     if (cloudOn) {
+      // Cloud (GoTrue) accounts are email-based: the password grant cannot sign
+      // in a phone-only account and there is no SMS/OTP provider yet.
+      if (!email) return { ok: false, error: "need_email" };
+      if (!EMAIL_RE.test(email)) return { ok: false, error: "bad_email" };
       try {
         const data = await cloudFetch("/auth/v1/signup", {
           method: "POST", headers: cloudHeaders(false),
@@ -169,7 +174,8 @@
     if (!identifier || !password) return { ok: false, error: "missing" };
 
     if (cloudOn) {
-      // Supabase password grant is email-based; a phone identifier must be an email.
+      // Supabase password grant is email-based; require an email identifier.
+      if (identifier.indexOf("@") < 0) return { ok: false, error: "use_email" };
       const email = normalizeEmail(identifier);
       try {
         const data = await cloudFetch("/auth/v1/token?grant_type=password", {

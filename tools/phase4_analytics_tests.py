@@ -61,15 +61,23 @@ def main() -> int:
 
         cur.execute("select id from public.profiles where role='admin' limit 1")
         admin = cur.fetchone()["id"]
-        cur.execute("select id from public.profiles where role='learner' limit 1")
+        # A learner with no school membership, so assertions stay clean even when
+        # the database already holds real users.
+        cur.execute("""select id from public.profiles p where p.role='learner'
+                       and not exists (select 1 from public.school_members m where m.user_id=p.id)
+                       order by p.created_at limit 1""")
         learner = cur.fetchone()["id"]
+
+        cur.execute("select count(*) n from public.events")
+        baseline = cur.fetchone()["n"]
+        marker = "t4-" + os.urandom(6).hex()
 
         claim(learner)
         batch = [
             {"n": "signup", "p": {"method": "email"}},
             {"n": "mock_finish", "p": {"pass": True, "score": 16}},
             {"n": "not_allowed", "p": {}},
-            {"n": "app_open", "p": {"obj": {"x": 1}, "long": "x" * 200, "platform": "web"}},
+            {"n": "app_open", "p": {"obj": {"x": 1}, "long": "x" * 200, "platform": "web", "marker": marker}},
         ]
         cur.execute("select public.record_events(%s) r", (json.dumps(batch),))
         stored = cur.fetchone()["r"]["stored"]
@@ -80,17 +88,17 @@ def main() -> int:
 
         claim(admin)
         cur.execute("select count(*) n from public.events")
-        check("admin sees events", cur.fetchone()["n"] == 3, "")
+        check("admin sees events", cur.fetchone()["n"] == baseline + 3, {"baseline": baseline})
 
-        cur.execute("select props from public.events where name='app_open'")
+        cur.execute("select props from public.events where name='app_open' and props->>'marker' = %s", (marker,))
         props = cur.fetchone()["props"]
         check("props sanitised (objects dropped, strings capped)",
-              set(props.keys()) == {"long", "platform"} and len(props["long"]) == 80,
+              set(props.keys()) == {"long", "platform", "marker"} and len(props["long"]) == 80,
               {k: (len(v) if isinstance(v, str) else v) for k, v in props.items()})
 
         cur.execute("select public.admin_insights(14) i")
         ins = cur.fetchone()["i"]
-        check("funnel counts users", ins["users"] == 1 and ins["funnel"]["signup"] == 1 and ins["funnel"]["pass"] == 1,
+        check("funnel counts users", ins["users"] >= 1 and ins["funnel"]["signup"] >= 1 and ins["funnel"]["pass"] >= 1,
               {"users": ins["users"], "funnel": ins["funnel"]})
         check("insights includes daily + by_event", isinstance(ins["daily"], list) and len(ins["by_event"]) >= 2, "")
 

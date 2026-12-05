@@ -399,3 +399,56 @@ html.perf-low .pay-cta { box-shadow: var(--shadow); }
 html.perf-low .ring { filter: none; }
 html.perf-low .next-card::after { display: none; }
 html.perf-low .ripple { display: none; }
+
+/* ============================================================================
+   Phase 1 — component states, accessibility and shared primitives
+   Formalised on top of the premium tokens above. Additive; no layout rewrite.
+   ============================================================================ */
+
+/* Visible keyboard focus (WCAG 2.4.7). */
+:where(.btn, .icon-btn, .option, .tab, .side-item, .chip, .seg button, .link,
+       .quick, .topic, .mock-card, .sign-card, .lesson-item, .next-card,
+       .pay-cta, .affix-btn, .admin-tab):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+}
+
+/* Comfortable touch targets without bloating dense operator tables. */
+.icon-btn { min-width: 44px; min-height: 44px; }
+.btn { min-height: 44px; }
+.btn.btn-sm { min-height: 36px; }
+
+/* Disabled state. */
+.btn:disabled, .btn[aria-disabled="true"],
+.icon-btn:disabled, .icon-btn[aria-disabled="true"] {
+  opacity: .55; cursor: not-allowed; transform: none !important; box-shadow: none;
+}
+
+/* Loading state prevents duplicate submissions and keeps the label width. */
+.btn.is-loading { position: relative; color: transparent !important; pointer-events: none; }
+.btn.is-loading::after {
+  content: ""; position: absolute; top: 50%; left: 50%; width: 16px; height: 16px;
+  margin: -8px 0 0 -8px; border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  border-top-color: var(--brand);
+  animation: iz-spin .7s linear infinite;
+}
+@keyframes iz-spin { to { transform: rotate(360deg); } }
+
+/* Password field with an inline show/hide toggle. */
+.input-affix { position: relative; display: flex; align-items: center; }
+.input-affix input { padding-right: 50px; }
+.affix-btn {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  width: 40px; height: 40px; border-radius: 12px;
+  background: transparent; border: 0; color: var(--muted);
+  display: grid; place-items: center; cursor: pointer;
+  transition: color .15s var(--ease), background .15s var(--ease);
+}
+.affix-btn:hover { color: var(--ink); background: color-mix(in srgb, var(--line) 60%, transparent); }
+.affix-btn .ico { width: 20px; height: 20px; }
