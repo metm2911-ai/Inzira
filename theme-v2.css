@@ -1,0 +1,401 @@
+/* ============================================================================
+   Inzira — Theme v2 (premium UI layer)
+   Loaded AFTER styles.css. Refines tokens and upgrades components into a
+   high-end, modern, native-feeling interface. Android-first.
+   ============================================================================ */
+
+/* ---------------------------------------------------------------- tokens v2 */
+:root {
+  --bg: #eef2f9;
+  --bg-2: #e6ecf6;
+  --card: #ffffff;
+  --card-2: #fbfcff;
+  --ink: #0c1f31;
+  --muted: #5a6d84;
+  --line: #e3e9f2;
+  --line-strong: #d3dceb;
+
+  --brand: #0b4f8a;
+  --brand-2: #073c6b;
+  --brand-3: #052a4d;
+  --accent: #f7c600;
+  --accent-2: #e0ad00;
+
+  --ok: #12804d;
+  --ok-soft: #e7f6ee;
+  --bad: #d01536;
+  --bad-soft: #fdecef;
+  --warn-soft: #fff6d6;
+
+  --radius: 22px;
+  --r-md: 16px;
+  --r-sm: 12px;
+
+  --shadow-xs: 0 1px 2px rgba(12, 31, 49, .06);
+  --shadow-sm: 0 1px 2px rgba(12, 31, 49, .05), 0 6px 18px rgba(12, 31, 49, .06);
+  --shadow: 0 2px 6px rgba(12, 31, 49, .07), 0 18px 44px rgba(12, 31, 49, .12);
+  --shadow-lg: 0 30px 70px rgba(7, 42, 77, .20);
+
+  --glow: 0 10px 30px color-mix(in srgb, var(--brand) 35%, transparent);
+  --ease: cubic-bezier(.2, .7, .3, 1);
+}
+
+:root[data-theme="dark"] {
+  --bg: #070f1a;
+  --bg-2: #0a1524;
+  --card: #101d2e;
+  --card-2: #13233a;
+  --ink: #eaf2fb;
+  --muted: #9db1c8;
+  --line: #1e3149;
+  --line-strong: #2a405d;
+
+  --brand: #59aaf0;
+  --brand-2: #3d8fd8;
+  --brand-3: #2f79bb;
+  --accent: #f7c600;
+  --accent-2: #d9ab00;
+
+  --ok: #4ed693;
+  --ok-soft: #0f2b1e;
+  --bad: #ff7188;
+  --bad-soft: #341521;
+  --warn-soft: #322a0f;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .45), 0 8px 22px rgba(0, 0, 0, .35);
+  --shadow: 0 2px 8px rgba(0, 0, 0, .5), 0 22px 50px rgba(0, 0, 0, .5);
+  --shadow-lg: 0 30px 80px rgba(0, 0, 0, .6);
+  --glow: 0 12px 34px color-mix(in srgb, var(--brand) 45%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    --bg: #070f1a; --bg-2: #0a1524; --card: #101d2e; --card-2: #13233a;
+    --ink: #eaf2fb; --muted: #9db1c8; --line: #1e3149; --line-strong: #2a405d;
+    --brand: #59aaf0; --brand-2: #3d8fd8; --brand-3: #2f79bb;
+    --ok: #4ed693; --ok-soft: #0f2b1e; --bad: #ff7188; --bad-soft: #341521; --warn-soft: #322a0f;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.45), 0 8px 22px rgba(0,0,0,.35);
+    --shadow: 0 2px 8px rgba(0,0,0,.5), 0 22px 50px rgba(0,0,0,.5);
+    --shadow-lg: 0 30px 80px rgba(0,0,0,.6);
+    --glow: 0 12px 34px color-mix(in srgb, var(--brand) 45%, transparent);
+  }
+}
+
+/* ------------------------------------------------------------------- base */
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  background:
+    radial-gradient(1200px 620px at 100% -12%, color-mix(in srgb, var(--brand) 13%, transparent), transparent 60%),
+    radial-gradient(900px 520px at -12% 6%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 55%),
+    linear-gradient(180deg, var(--bg), var(--bg-2));
+  background-attachment: fixed;
+  letter-spacing: -.01em;
+}
+
+#view { -webkit-overflow-scrolling: touch; }
+
+/* Screen entrance motion (skipped on practice/exam to avoid distraction). */
+@keyframes screenIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+#view > * { animation: screenIn .3s var(--ease) both; }
+#view[data-screen="practice"] > *,
+#view[data-screen="exam"] > * { animation: none; }
+
+::selection { background: color-mix(in srgb, var(--brand) 30%, transparent); }
+
+/* --------------------------------------------------------------- top bar */
+.topbar {
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter: saturate(160%) blur(18px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .2s var(--ease), background .2s var(--ease);
+}
+.topbar.scrolled { border-bottom-color: var(--line); background: color-mix(in srgb, var(--bg) 86%, transparent); }
+.brand-mark { filter: drop-shadow(0 6px 14px rgba(247, 198, 0, .35)); }
+.brand-text strong { font-weight: 800; letter-spacing: -.4px; }
+
+.icon-btn {
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--card) 80%, transparent);
+  border: 1px solid var(--line);
+  transition: transform .12s var(--ease), background .15s var(--ease), border-color .15s var(--ease), box-shadow .15s var(--ease);
+}
+.icon-btn:active { transform: scale(.94); }
+.icon-btn.on { background: linear-gradient(180deg, var(--brand), var(--brand-2)); border-color: transparent; box-shadow: var(--glow); }
+
+/* ------------------------------------------------------------------ cards */
+.card {
+  background: linear-gradient(180deg, var(--card), var(--card-2));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow .25s var(--ease), transform .25s var(--ease), border-color .2s var(--ease);
+}
+@media (hover: hover) {
+  .card:hover { box-shadow: var(--shadow); }
+}
+
+.divider { background: linear-gradient(90deg, transparent, var(--line), transparent); }
+
+/* ---------------------------------------------------------------- buttons */
+.btn {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  font-weight: 750;
+  letter-spacing: -.01em;
+  transition: transform .1s var(--ease), box-shadow .2s var(--ease), background .2s var(--ease), opacity .2s var(--ease);
+}
+.btn:active { transform: scale(.97); }
+.btn-primary {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--brand) 92%, #fff), var(--brand) 55%, var(--brand-2));
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--brand) 38%, transparent), inset 0 1px 0 rgba(255,255,255,.22);
+  color: #fff;
+}
+.btn-primary:hover { background: linear-gradient(180deg, color-mix(in srgb, var(--brand) 90%, #fff), var(--brand-2) 60%, var(--brand-3)); }
+.btn-accent {
+  background: linear-gradient(180deg, #ffdd55, var(--accent) 55%, var(--accent-2));
+  color: #2a2100;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 45%, transparent), inset 0 1px 0 rgba(255,255,255,.4);
+}
+.btn-ghost { background: color-mix(in srgb, var(--card) 88%, transparent); backdrop-filter: blur(8px); }
+.btn-soft { background: color-mix(in srgb, var(--brand) 12%, var(--card)); color: var(--brand); border: 1px solid color-mix(in srgb, var(--brand) 22%, transparent); }
+.btn-danger { background: var(--bad-soft); color: var(--bad); border: 1px solid color-mix(in srgb, var(--bad) 25%, transparent); }
+
+/* --------------------------------------------------------- chips + segments */
+.chip { border-radius: 99px; font-weight: 700; transition: all .18s var(--ease); }
+.chip.on { background: linear-gradient(180deg, var(--brand), var(--brand-2)); border-color: transparent; color: #fff; box-shadow: 0 4px 12px color-mix(in srgb, var(--brand) 35%, transparent); }
+
+.seg { background: color-mix(in srgb, var(--line) 70%, transparent); border-radius: 99px; padding: 5px; gap: 4px; }
+.seg button { border-radius: 99px; font-weight: 700; transition: color .18s var(--ease), background .18s var(--ease), box-shadow .18s var(--ease); }
+.seg button.active {
+  background: var(--card);
+  color: var(--brand);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------------------------------------------------------------- options */
+.option {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--line);
+  transition: transform .12s var(--ease), border-color .18s var(--ease), background .18s var(--ease), box-shadow .18s var(--ease);
+}
+.option:not(:disabled):active { transform: scale(.985); }
+.option:not(:disabled):hover { border-color: color-mix(in srgb, var(--brand) 40%, var(--line)); }
+.option .letter {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--line) 70%, var(--card)), color-mix(in srgb, var(--line) 40%, var(--card)));
+  font-weight: 800;
+}
+.option.selected { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 9%, var(--card)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 16%, transparent); }
+.option.selected .letter { background: linear-gradient(180deg, var(--brand), var(--brand-2)); color: #fff; }
+.option.correct { border-color: var(--ok); background: var(--ok-soft); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 18%, transparent); }
+.option.correct .letter { background: linear-gradient(180deg, var(--ok), color-mix(in srgb, var(--ok) 70%, #000)); color: #fff; }
+.option.wrong { border-color: var(--bad); background: var(--bad-soft); box-shadow: 0 0 0 3px color-mix(in srgb, var(--bad) 16%, transparent); }
+.option.wrong .letter { background: linear-gradient(180deg, var(--bad), color-mix(in srgb, var(--bad) 70%, #000)); color: #fff; }
+.option.correct, .option.wrong { animation: pop .28s var(--ease); }
+@keyframes pop { 0% { transform: scale(.98); } 60% { transform: scale(1.012); } 100% { transform: scale(1); } }
+
+.explain {
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--card), var(--card-2));
+  box-shadow: var(--shadow-sm);
+  animation: screenIn .28s var(--ease) both;
+}
+
+/* ------------------------------------------------------- progress + ring */
+.progress { height: 8px; background: color-mix(in srgb, var(--line) 75%, transparent); }
+.progress > i { background: linear-gradient(90deg, var(--brand-2), var(--brand)); box-shadow: 0 0 12px color-mix(in srgb, var(--brand) 45%, transparent); transition: width .45s var(--ease); }
+
+.ring { filter: drop-shadow(0 8px 20px color-mix(in srgb, var(--brand) 22%, transparent)); }
+.ring .track { stroke: color-mix(in srgb, var(--line) 80%, transparent); }
+.ring .bar { stroke: var(--brand); stroke-width: 10; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--brand) 55%, transparent)); }
+.ring .val strong { font-weight: 800; letter-spacing: -1.5px; }
+
+/* ------------------------------------------------------------------- home */
+.next-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 62%, var(--brand-3) 100%);
+  box-shadow: var(--shadow-lg);
+  border-radius: var(--radius);
+}
+.next-card::after {
+  content: "";
+  position: absolute; right: -60px; top: -80px; width: 220px; height: 220px; border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 45%, transparent), transparent 70%);
+  pointer-events: none;
+}
+.next-card .nxt-ico { background: rgba(255,255,255,.18); backdrop-filter: blur(4px); }
+.next-card:active { transform: scale(.99); }
+
+.quick { transition: transform .18s var(--ease), box-shadow .18s var(--ease), border-color .18s var(--ease); }
+.quick:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.quick:active { transform: scale(.98); }
+.quick .qico { background: linear-gradient(180deg, color-mix(in srgb, var(--brand) 16%, var(--card)), color-mix(in srgb, var(--brand) 8%, var(--card))); }
+
+.pay-cta {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 60%, var(--brand-3) 100%);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+}
+.pay-cta .pcta { background: linear-gradient(180deg, var(--accent), var(--accent-2)); color: #2a2100; font-weight: 800; }
+
+.topic, .mock-card, .sign-card, .lesson-item, .saved-item {
+  transition: transform .18s var(--ease), box-shadow .18s var(--ease), border-color .18s var(--ease);
+}
+.topic:hover, .mock-card:hover, .sign-card:hover, .lesson-item:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.topic:active, .mock-card:active, .sign-card:active, .lesson-item:active { transform: scale(.985); }
+.topic::before { height: 5px; }
+.topic .tile-ico, .quick .qico { box-shadow: inset 0 1px 0 rgba(255,255,255,.35); }
+
+.mock-n { font-weight: 850; }
+
+/* -------------------------------------------------------- sign + lesson */
+.sign-card .sig { background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--line) 30%, var(--card)), color-mix(in srgb, var(--line) 55%, var(--card))); }
+.sign-detail .big { background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--line) 30%, var(--card)), color-mix(in srgb, var(--line) 55%, var(--card))); box-shadow: inset 0 2px 10px rgba(0,0,0,.05); }
+.keybox { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 16%, var(--card)), var(--warn-soft)); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); }
+.lesson-item .lnum { font-weight: 800; }
+
+/* ---------------------------------------------------------------- result */
+.score-hero { position: relative; overflow: hidden; }
+.score-hero::before {
+  content: ""; position: absolute; inset: -40% -10% auto -10%; height: 70%;
+  background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--brand) 16%, transparent), transparent 70%);
+  pointer-events: none;
+}
+.score-hero .grade {
+  width: 148px; height: 148px; margin: 0 auto 14px; border-radius: 50%;
+  border: 6px solid var(--line);
+  background: radial-gradient(circle at 50% 35%, var(--card), var(--card-2));
+  box-shadow: var(--shadow);
+  animation: pop .4s var(--ease);
+}
+.score-hero .grade.pass { border-color: var(--ok); box-shadow: 0 14px 40px color-mix(in srgb, var(--ok) 30%, transparent); }
+.score-hero .grade.fail { border-color: var(--bad); box-shadow: 0 14px 40px color-mix(in srgb, var(--bad) 26%, transparent); }
+.score-hero .grade strong { font-weight: 850; }
+.score-hero h2 { font-weight: 800; letter-spacing: -.4px; }
+
+.bar-track { height: 9px; }
+.bar-track > i { background: linear-gradient(90deg, var(--brand-2), var(--brand)); transition: width .6s var(--ease); }
+
+/* ----------------------------------------------------------------- stats */
+.kpi, .stat-list { border-radius: var(--radius); }
+.stat-list { border: 1px solid var(--line); }
+
+/* ------------------------------------------------------------ forms etc. */
+.field input, .field-col input {
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--line);
+  background: color-mix(in srgb, var(--card) 92%, var(--bg));
+  transition: border-color .18s var(--ease), box-shadow .18s var(--ease);
+}
+.field input:focus, .field-col input:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 18%, transparent);
+}
+
+.banner {
+  border-radius: var(--r-md);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 14%, var(--card)), var(--warn-soft));
+}
+
+.toast {
+  background: color-mix(in srgb, var(--ink) 92%, transparent);
+  color: var(--bg);
+  box-shadow: var(--shadow-lg);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+}
+
+/* -------------------------------------------------------------- tab bar */
+.tabbar {
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -12px 30px rgba(12, 31, 49, .08);
+}
+.tab { position: relative; border-radius: 16px; transition: color .2s var(--ease); }
+.tab .tab-ico { transition: transform .22s var(--ease); }
+.tab.active .tab-ico { transform: translateY(-1px) scale(1.08); }
+.tab.active { color: var(--brand); font-weight: 800; }
+.tab.active::after {
+  content: ""; position: absolute; top: 3px; width: 22px; height: 3px; border-radius: 99px;
+  background: var(--brand); box-shadow: 0 0 10px color-mix(in srgb, var(--brand) 60%, transparent);
+}
+.tab.active .tab-ico svg { stroke-width: 2.5; }
+
+/* --------------------------------------------------------------- sidebar */
+.side-item { transition: background .16s var(--ease), color .16s var(--ease); border-radius: 14px; }
+.side-item.active { background: linear-gradient(180deg, color-mix(in srgb, var(--brand) 15%, var(--card)), color-mix(in srgb, var(--brand) 8%, var(--card))); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 18%, transparent); }
+
+/* ------------------------------------------------------------ ripple fx */
+.btn, .option, .tab, .quick, .topic, .sign-card, .mock-card, .lesson-item, .next-card, .pay-cta, .icon-btn, .chip, .seg button, .side-item {
+  position: relative;
+  overflow: hidden;
+}
+.ripple {
+  position: absolute; border-radius: 50%; transform: scale(0);
+  background: currentColor; opacity: .22; pointer-events: none;
+  animation: ripple .6s var(--ease) forwards;
+}
+@keyframes ripple { to { transform: scale(2.6); opacity: 0; } }
+
+/* --------------------------------------------------------------- skeletons */
+.skeleton {
+  position: relative; overflow: hidden;
+  background: color-mix(in srgb, var(--line) 55%, var(--card));
+  border-radius: 12px; color: transparent !important;
+}
+.skeleton::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--card) 70%, transparent), transparent);
+  transform: translateX(-100%); animation: shimmer 1.3s infinite;
+}
+@keyframes shimmer { to { transform: translateX(100%); } }
+
+/* --------------------------------------------------- native safe areas */
+html.native .app { padding-top: env(safe-area-inset-top, 0px); }
+html.native .topbar { padding-top: 14px; }
+html.native body { overscroll-behavior: none; }
+
+/* Offline banner injected by native.js */
+#iz-offline {
+  position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+  z-index: 60; display: flex; align-items: center; gap: 8px;
+  padding: 8px 14px; border-radius: 99px; font-size: 12px; font-weight: 700;
+  background: color-mix(in srgb, var(--bad) 92%, #000); color: #fff; box-shadow: var(--shadow);
+}
+#iz-offline[hidden] { display: none; }
+
+/* Share button injected on the result screen */
+.iz-share-row { display: flex; gap: 10px; margin-top: 14px; }
+
+/* ------------------------------------------------------- reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
+/* ------------------------------------------------ low-end performance mode */
+/* Added to <html> by native.js on cheap devices. Drops the expensive
+   backdrop blurs and heavy shadows so scrolling stays smooth on low RAM. */
+html.perf-low .topbar,
+html.perf-low .tabbar,
+html.perf-low .icon-btn,
+html.perf-low .btn-ghost,
+html.perf-low .toast { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html.perf-low .topbar { background: var(--bg); }
+html.perf-low .tabbar { background: var(--card); }
+html.perf-low .icon-btn { background: var(--card); }
+html.perf-low .btn-ghost { background: var(--card); }
+html.perf-low .card { box-shadow: var(--shadow-xs); }
+html.perf-low .next-card,
+html.perf-low .pay-cta { box-shadow: var(--shadow); }
+html.perf-low .ring { filter: none; }
+html.perf-low .next-card::after { display: none; }
+html.perf-low .ripple { display: none; }

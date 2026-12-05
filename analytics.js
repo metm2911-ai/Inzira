@@ -36,8 +36,10 @@
     try { return (window.INZIRA_BANK && window.INZIRA_BANK.version) || ""; } catch (e) { return ""; }
   }
   function platform() {
-    try { return (navigator.standalone || (window.matchMedia && matchMedia("(display-mode: standalone)").matches)) ? "pwa" : "web"; }
-    catch (e) { return "web"; }
+    try {
+      if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) return "android";
+      return (navigator.standalone || (window.matchMedia && matchMedia("(display-mode: standalone)").matches)) ? "pwa" : "web";
+    } catch (e) { return "web"; }
   }
 
   let timer = null;

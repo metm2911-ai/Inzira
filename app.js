@@ -5265,9 +5265,37 @@
     }
   })();
 
-  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  var inNativeShell = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  if ("serviceWorker" in navigator && location.protocol !== "file:" && !inNativeShell) {
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("sw.js").catch(() => {});
     });
   }
+
+  /* ------------------------------------------------- native shell bridge */
+  // Used by native.js (Android/Capacitor) for the hardware back button and
+  // to know which screen is active. Never meant for the public web build.
+  window.__inzira = {
+    get screen() { return current; },
+    back() {
+      try {
+        if (current === "exam") {
+          if (exam && confirm(t("quitConfirm"))) { stopTimer(); exam = null; nav("home"); }
+          return true; // never drop the user straight out of a paper
+        }
+        if (current === "paywall") { nav("home"); return true; }
+        if (current === "practice" && practice) { practice = null; nav("practice"); return true; }
+        if (current === "saved") { nav("practice"); return true; }
+        if (current === "lesson") { nav("practice"); return true; }
+        if (current === "sign") { nav("signs"); return true; }
+        if (current === "result") { nav("mocks"); return true; }
+        if (current === "exam-intro") { nav("mocks"); return true; }
+        if (current === "welcome") { finishWelcome(); return true; }
+        if (current === "home") return false; // let Android close the app
+        nav("home");
+        return true;
+      } catch (e) { return false; }
+    },
+    refresh() { try { render(); } catch (e) {} }
+  };
 })();
