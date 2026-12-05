@@ -295,7 +295,10 @@
       schoolConsentOn: "Wemeye.", schoolConsentOff: "Wanze.",
       schoolConsentPrivacy: "Iyo ukuyeho uburenganzira, ishuri ntirikubona ako kanya; ariko uguma ukoresha Inzira.",
       schoolSeesTitle: "Ibyo ishuri ribona", schoolSeesHidden: "Ishuri ntiribona amakuru yawe kuri ubu.",
-      schoolOfflineTitle: "Nta murandasi", schoolOfflineSub: "Ibikorwa by'ishuri bikeneye interineti."
+      schoolOfflineTitle: "Nta murandasi", schoolOfflineSub: "Ibikorwa by'ishuri bikeneye interineti.",
+      schoolSearchLearners: "Shakisha umunyeshuri…", schoolNoMatch: "Nta munyeshuri ubonetse.",
+      schoolLearnerPeriod: "Igihe: byose. Ibi bipimo ntibigenzuwe (byanditswe n'umwiga).",
+      schoolLearnerSupport: "Koresha aya makuru gufasha umunyeshuri, ntabwo kubarankanya."
     },
     en: {
       tagline: "Learn the rules. Pass the test.",
@@ -570,7 +573,10 @@
       schoolConsentOn: "Permission granted.", schoolConsentOff: "Permission withdrawn.",
       schoolConsentPrivacy: "Withdrawing hides you from the school immediately. You keep using Inzira.",
       schoolSeesTitle: "What your school sees", schoolSeesHidden: "Your school cannot see your data right now.",
-      schoolOfflineTitle: "No connection", schoolOfflineSub: "School features need network."
+      schoolOfflineTitle: "No connection", schoolOfflineSub: "School features need network.",
+      schoolSearchLearners: "Search learners…", schoolNoMatch: "No learners found.",
+      schoolLearnerPeriod: "Reporting period: all time. Indicators are unverified (self-reported).",
+      schoolLearnerSupport: "Use this to support the learner, not to rank them."
     },
     fr: {
       tagline: "Apprenez le code. Réussissez l'examen.",
@@ -844,7 +850,10 @@
       schoolConsentOn: "Autorisation accordée.", schoolConsentOff: "Autorisation retirée.",
       schoolConsentPrivacy: "Le retrait vous masque immédiatement à l'école. Vous continuez à utiliser Inzira.",
       schoolSeesTitle: "Ce que votre école voit", schoolSeesHidden: "Votre école ne peut pas voir vos données actuellement.",
-      schoolOfflineTitle: "Pas de connexion", schoolOfflineSub: "Les fonctions scolaires nécessitent le réseau."
+      schoolOfflineTitle: "Pas de connexion", schoolOfflineSub: "Les fonctions scolaires nécessitent le réseau.",
+      schoolSearchLearners: "Rechercher des apprenants…", schoolNoMatch: "Aucun apprenant trouvé.",
+      schoolLearnerPeriod: "Période : tout l'historique. Indicateurs non vérifiés (auto-déclarés).",
+      schoolLearnerSupport: "À utiliser pour aider l'apprenant, pas pour le classer."
     }
   };
 
@@ -1708,6 +1717,8 @@
   let learnerSchoolData = null;
   let schoolRosterData = null;
   let schoolRequestsData = null;
+  let schoolRosterQuery = "";
+  let schoolLearnerId = null;
 
   /* ------------------------------------------------------------- nav state */
   let current = "home";
@@ -4615,6 +4626,23 @@
       ${schoolTabs()}
       ${body}
     </div>`;
+    if (schoolTab === "roster") {
+      const si = document.getElementById("roster_search");
+      if (si) si.oninput = () => {
+        schoolRosterQuery = si.value;
+        const q = schoolRosterQuery.trim().toLowerCase();
+        let vis = 0;
+        document.querySelectorAll(".roster-row").forEach((b) => {
+          const nameEl = b.querySelector("b");
+          const name = ((nameEl && nameEl.textContent) || "").toLowerCase();
+          const show = !q || name.includes(q);
+          b.hidden = !show;
+          if (show) vis++;
+        });
+        const em = document.getElementById("roster_empty");
+        if (em) em.hidden = vis > 0;
+      };
+    }
   }
   async function schoolSubmitReview() {
     if (schoolLoading) return;
@@ -4723,27 +4751,53 @@
       ${body}
     </div>`;
   }
+  function renderSchoolRosterList(rows) {
+    const body = rows.length ? rows.map((r) => {
+      const st = r.stats || {};
+      return `<button type="button" class="admin-trow roster-row" data-act="school-roster-open" data-id="${esc(r.memberId)}">
+        <div class="acell" data-l="${esc(t("adminName"))}"><b>${esc(r.name || "")}</b><small>${esc(t("schoolSeat"))} ${Number(r.seatNo) || "—"}</small></div>
+        <div class="acell" data-l="${esc(t("attempts"))}">${Number(st.mocks) || 0}</div>
+        <div class="acell" data-l="${esc(t("average"))}">${st.avg != null ? Number(st.avg) + "%" : "—"}</div>
+        <div class="acell" data-l="${esc(t("schoolBand"))}">${esc(schoolBandLabel(st.band))}</div>
+        <div class="acell" data-l="${esc(t("schoolLastActive"))}">${esc(schoolDate(r.lastActive))}</div>
+      </button>`;
+    }).join("") : adminEmptyState("users", t("schoolNoLearners"));
+    return `<div class="admin-block">
+      <div class="admin-block-head"><h2>${esc(t("schoolRoster"))}</h2><span class="tiny muted">${esc(t("schoolReportUnverified"))}</span></div>
+      ${rows.length ? `<div class="sign-tools"><div class="input-affix" style="max-width:360px"><input id="roster_search" type="search" placeholder="${esc(t("schoolSearchLearners"))}" value="${esc(schoolRosterQuery)}" autocomplete="off" aria-label="${esc(t("schoolSearchLearners"))}"></div></div>` : ""}
+      <div class="admin-table">${body}</div>
+      <div id="roster_empty" hidden>${adminEmptyState("search", t("schoolNoMatch"))}</div>
+      <div style="margin-top:12px">${adminNote(t("schoolRosterNote"))}</div>
+    </div>`;
+  }
+  function renderSchoolRosterDetail(rows) {
+    const r = rows.filter((x) => x.memberId === schoolLearnerId)[0];
+    if (!r) return renderSchoolRosterList(rows);
+    const st = r.stats || {};
+    return `<div class="admin-stack">
+      <button class="back-link" data-act="school-roster-back">${ico("arrow-left", "ico")} ${esc(t("schoolRoster"))}</button>
+      <div class="admin-block">
+        <div class="admin-block-head"><h2>${esc(r.name || "")}</h2><span class="tiny muted">${esc(t("schoolSeat"))} ${Number(r.seatNo) || "—"}</span></div>
+        <div class="admin-kv">
+          <div class="admin-kv-row"><span>${esc(t("attempts"))}</span><b>${Number(st.mocks) || 0}</b></div>
+          <div class="admin-kv-row"><span>${esc(t("best"))}</span><b>${st.best != null ? Number(st.best) : "—"}</b></div>
+          <div class="admin-kv-row"><span>${esc(t("average"))}</span><b>${st.avg != null ? Number(st.avg) + "%" : "—"}</b></div>
+          <div class="admin-kv-row"><span>${esc(t("schoolBand"))}</span><b>${esc(schoolBandLabel(st.band))}</b></div>
+          <div class="admin-kv-row"><span>${esc(t("schoolWeakTopics"))}</span><b>${(st.weakTopics && st.weakTopics.length) ? st.weakTopics.map(schoolTopicName).map(esc).join(", ") : esc(t("schoolNone"))}</b></div>
+          <div class="admin-kv-row"><span>${esc(t("schoolLastActive"))}</span><b>${esc(schoolDate(r.lastActive))}</b></div>
+        </div>
+        <div style="margin-top:12px">${adminNote(t("schoolLearnerPeriod"))}</div>
+        <div style="margin-top:10px">${adminNote(t("schoolLearnerSupport"))}</div>
+      </div>
+    </div>`;
+  }
   function renderSchoolRoster() {
     if (schoolRosterData === null) {
       if (!schoolLoading) loadSchoolRoster().then(() => { if (current === "school") render(); });
       return adminLoadingCard();
     }
     const rows = schoolRosterData || [];
-    const body = rows.length ? rows.map((r) => {
-      const st = r.stats || {};
-      return `<div class="admin-trow">
-        <div class="acell" data-l="${esc(t("adminName"))}"><b>${esc(r.name || "")}</b><small>${esc(t("schoolSeat"))} ${Number(r.seatNo) || "—"}</small></div>
-        <div class="acell" data-l="${esc(t("attempts"))}">${Number(st.mocks) || 0}</div>
-        <div class="acell" data-l="${esc(t("average"))}">${st.avg != null ? Number(st.avg) + "%" : "—"}</div>
-        <div class="acell" data-l="${esc(t("schoolBand"))}">${esc(schoolBandLabel(st.band))}</div>
-        <div class="acell" data-l="${esc(t("schoolLastActive"))}">${esc(schoolDate(r.lastActive))}</div>
-      </div>`;
-    }).join("") : adminEmptyState("users", t("schoolNoLearners"));
-    return `<div class="admin-block">
-      <div class="admin-block-head"><h2>${esc(t("schoolRoster"))}</h2><span class="tiny muted">${esc(t("schoolReportUnverified"))}</span></div>
-      <div class="admin-table">${body}</div>
-      <div style="margin-top:12px">${adminNote(t("schoolRosterNote"))}</div>
-    </div>`;
+    return schoolLearnerId ? renderSchoolRosterDetail(rows) : renderSchoolRosterList(rows);
   }
   function renderSchoolRequests() {
     if (schoolRequestsData === null) {
@@ -5116,7 +5170,7 @@
     if (atab) { adminTab = atab.dataset.adminTab; renderAdmin(); return; }
 
     const stab = e.target.closest("[data-school-tab]");
-    if (stab) { schoolTab = stab.dataset.schoolTab; render(); return; }
+    if (stab) { schoolTab = stab.dataset.schoolTab; schoolLearnerId = null; render(); return; }
 
     const pfilter = e.target.closest("[data-pay-filter]");
     if (pfilter) { adminPayFilter = pfilter.dataset.payFilter; renderAdmin(); return; }
@@ -5223,6 +5277,8 @@
       case "go-home": nav("home"); break;
       case "go-school": nav("school"); break;
       case "school-export-payments": exportMySchoolPayments(); break;
+      case "school-roster-open": schoolLearnerId = act.dataset.id; render(); break;
+      case "school-roster-back": schoolLearnerId = null; render(); break;
       case "school-review-submit": schoolSubmitReview(); break;
       case "school-join": schoolJoin(); break;
       case "school-cancel": schoolCancelRequest(); break;
