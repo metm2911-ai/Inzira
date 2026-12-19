@@ -80,6 +80,26 @@ python tools/phase05_security_tests.py
 rolled back, so production is not changed. It checks RLS, admin RPCs, payment
 approval metadata, cross-school isolation and the rollback file.
 
+## Option shuffle regression test (no database)
+
+```powershell
+node tools/test_option_shuffle.js
+```
+
+Loads `options.js` and the real static banks (`data/free.js`, `data/bank.js`).
+Shuffles every question through all 24 option orders and checks that:
+
+- combination answers such as "A na B ni ibisubizo by'ukuri" are re-lettered to
+  the new letters of the two options they name (e.g. "C na D ni ibisubizo
+  by'ukuri" when those statements move to C and D);
+- the correct-answer key stays on the same answer identity;
+- "Ntagisubizo cy'ukuri" stays a separate option and plain statements keep
+  their text;
+- sign codes ("Icyapa A19", "Icyapa A 20"), units ("70 km/h") and
+  "Ibisubizo byose nibyo" are never rewritten.
+
+Run it after any change to `options.js` or the question bank.
+
 ## Auto-linked batches (step 1)
 
 - Sign pictures are linked from the sign catalogue (`data/signs.bank.js`) by

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inzira Home — before / after</title>
+<style>
+  :root{--bg:#eef1f6;--ink:#0c1f31;--muted:#5a6d84;--line:#e4e9f1;--navy:#0c2c50;--accent:#f7c600}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  header{background:var(--navy);color:#fff;padding:18px 24px}
+  header h1{margin:0;font-size:20px}
+  header p{margin:5px 0 0;color:#b9c6da;font-size:13px}
+  .wrap{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:1000px;margin:0 auto;padding:24px}
+  .col figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(12,31,49,.08)}
+  .col img{display:block;width:100%;height:auto}
+  .col figcaption{padding:12px 14px;font-weight:700;border-top:1px solid var(--line)}
+  .col figcaption small{display:block;font-weight:400;color:var(--muted);margin-top:3px}
+  .tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;margin-bottom:8px}
+  .tag.before{background:#fdecef;color:#d01536}
+  .tag.after{background:#e7f6ee;color:#12804d}
+  ul{margin:14px 0 0;padding-left:18px;font-size:13.5px;line-height:1.55;color:var(--muted)}
+  ul b{color:var(--ink)}
+  @media(max-width:760px){.wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Inzira — Home redesign (Civic Learning)</h1>
+  <p>Real app, seeded learner state, 390&nbsp;px mobile. Left = committed version. Right = new port. Same data and behaviour.</p>
+</header>
+<div class="wrap">
+  <div class="col">
+    <figure>
+      <img src="home-before.jpg" alt="Old Home">
+      <figcaption><span class="tag before">BEFORE</span> Card-heavy Home
+        <small>Navy greeting band, 2×2 stat tiles, 4-tile grid, path list, readiness ring panel.</small>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="col">
+    <figure>
+      <img src="home-after.jpg" alt="New Home">
+      <figcaption><span class="tag after">AFTER</span> Civic Learning Home
+        <small>One learning focus, compact metric strip, one recommendation, recent activity.</small>
+      </figcaption>
+    </figure>
+  </div>
+</div>
+<div class="wrap" style="grid-template-columns:1fr;max-width:520px;padding-top:0">
+  <div class="col">
+    <figure>
+      <img src="home-drawer.jpg" alt="Mobile drawer">
+      <figcaption><span class="tag after">MOBILE CHROME</span> Brand + menu only; the rest is in the drawer
+        <small>Account, language, notifications and settings now live in the hamburger menu.</small>
+      </figcaption>
+    </figure>
+  </div>
+</div>
+<div style="max-width:1000px;margin:0 auto;padding:0 24px 40px">
+  <ul>
+    <li><b>Home answers “what now?”</b> — a single navy focus band with the next action and one yellow CTA, replacing the tile grid.</li>
+    <li><b>Metrics, not a dashboard</b> — lessons / questions / mock average as a compact strip; readiness is a small cue, not a big ring.</li>
+    <li><b>Three levels of hierarchy</b> — focus → progress → recent activity, separated by rules and spacing rather than repeated cards.</li>
+    <li><b>Mobile topbar simplified</b> — brand + hamburger only; account, language, notifications and admin moved into the drawer.</li>
+    <li><b>Preserved</b> — same routing, i18n (rw/en/fr), pay CTA, school row, streak, offline data, and all <code>data-act</code> handlers.</li>
+  </ul>
+</div>
+</body>
+</html>

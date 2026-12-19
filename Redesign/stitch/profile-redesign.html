@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inzira — profile redesign</title>
+<style>
+  :root{--bg:#eef1f6;--ink:#0c1f31;--muted:#5a6d84;--line:#e4e9f1;--navy:#0c2c50;--ok:#12804d;--warn:#8a5a00}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  header{background:var(--navy);color:#fff;padding:18px 24px}
+  header h1{margin:0;font-size:20px}
+  header p{margin:5px 0 0;color:#b9c6da;font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1180px;margin:0 auto;padding:24px}
+  figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(12,31,49,.08);align-self:start}
+  figure img{display:block;width:100%;height:auto}
+  figcaption{padding:11px 13px;font-weight:700;border-top:1px solid var(--line);font-size:14px}
+  figcaption small{display:block;font-weight:400;color:var(--muted);margin-top:2px}
+  .note{max-width:1180px;margin:0 auto;padding:0 24px 40px}
+  .note h2{font-size:16px;margin:0 0 8px}
+  ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.6;color:var(--muted)}
+  ul b{color:var(--ink)}
+  .badge{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#e7f6ee;color:var(--ok);margin-bottom:6px}
+  .badge.warn{background:#fdf3dc;color:var(--warn)}
+  code{background:#e9edf4;padding:1px 5px;border-radius:4px;font-size:12px}
+  @media(max-width:780px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Profile — Civic Learning redesign</h1>
+  <p>Identity, verified subscription, documents, language and preferences in one banded screen. Captured from the live app at 390&nbsp;px.</p>
+</header>
+<div class="grid">
+  <figure><img src="profile-paid.jpg" alt="Profile with an active monthly pass"><figcaption>1 · Active monthly pass<small>“Umwirondoro wanjye” · initials avatar · name + “Konti irakora” chip · phone/email · “Ifatabuguzi ry'ukwezi” with Premium tag and expiry · full-width “Ongera ifatabuguzi”.</small></figcaption></figure>
+  <figure><img src="profile-free.jpg" alt="Profile on the free plan"><figcaption>2 · Free plan<small>Tag “Ubuntu”, plan “Gahunda y'ubuntu”, one-line explanation and “Bona byose” → pay screen.</small></figcaption></figure>
+  <figure><img src="profile-edit.jpg" alt="Edit profile form"><figcaption>3 · Edit profile<small>Pencil in the header toggles the inline form (name / email / phone) with Bika and Reka. Same <code>saveProfile()</code> save path as before.</small></figcaption></figure>
+</div>
+<div class="grid">
+  <figure><img src="profile-dark.jpg" alt="Profile in dark mode"><figcaption>4 · Dark mode<small>Card surfaces, band labels, avatar, chips and sign-out all remain readable.</small></figcaption></figure>
+  <figure><img src="profile-en.jpg" alt="Profile in English"><figcaption>5 · English<small>All new labels, the plan block and the rows are translated (FR checked live too).</small></figcaption></figure>
+  <figure style="padding: 22px 24px; background:#fff"><div>
+    <span class="badge">VERIFIED</span>
+    <h2 style="margin:0 0 8px;font-size:16px">What changed &amp; what was kept</h2>
+    <ul>
+      <li><b>New layout:</b> header with edit action, identity block (64&nbsp;px initials avatar, active-account chip, contact lines), subscription block, full-bleed hairline list rows with band labels, three language chips, notifications / settings / help rows and a centred red sign-out row.</li>
+      <li><b>Kept:</b> signed-out account view (sign-in / register + staff note), profile editing behind the pencil (same fields, save + cloud sync + toast), language switching through <code>setLang</code>, links to certificates, receipts, settings, help, notifications and pay, sign-out, auth gating on every document screen.</li>
+      <li><b>Plan block:</b> driven only by the verified entitlement — free, paid (day / week / month pass with expiry) or school seat (school name + expiry), plus the “connect once” note and refresh link when the lease is active but premium content is not downloaded yet.</li>
+      <li><b>Removed:</b> the old navy band, 4-tile stats strip (those numbers live on Stats), the always-open edit form and the separate upgrade row.</li>
+      <li><b>Tested:</b> free, paid and school plan renders; edit → focus name → save closes the form and updates name/initials/phone; cancel discards; RW → EN → FR → RW; every row navigates to its screen; sign-out returns home, clears the session and restores the sign-in view; 390 and 360&nbsp;px; light + dark; 0 runtime errors.</li>
+    </ul>
+  </div></figure>
+</div>
+<div class="grid">
+  <figure style="grid-column: 1 / -1; padding: 22px 24px; background:#fff"><div>
+    <span class="badge warn">DEVIATION — ONE CONTROL</span>
+    <h2 style="margin:0 0 8px;font-size:16px">Notifications row is a link, not a switch</h2>
+    <ul>
+      <li>The approved mockup shows an on/off switch for “Amamenyesha”. The app has no push delivery and no notification-preference store, so a switch would either do nothing or lie.</li>
+      <li>Instead the row opens the notifications inbox (the same screen as the bell / drawer entry) and shows an unread count badge when there are unread messages. A real switch can be added once push or a preference field exists.</li>
+      <li>The mockup's corner check icon and row bookmarks are decorative; they were not added.</li>
+    </ul>
+  </div></figure>
+</div>
+</body>
+</html>

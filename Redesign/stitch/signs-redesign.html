@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inzira — signs redesign</title>
+<style>
+  :root{--bg:#eef1f6;--ink:#0c1f31;--muted:#5a6d84;--line:#e4e9f1;--navy:#0c2c50;--ok:#12804d;--warn:#8a5a00}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  header{background:var(--navy);color:#fff;padding:18px 24px}
+  header h1{margin:0;font-size:20px}
+  header p{margin:5px 0 0;color:#b9c6da;font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1180px;margin:0 auto;padding:24px}
+  figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(12,31,49,.08);align-self:start}
+  figure img{display:block;width:100%;height:auto}
+  figcaption{padding:11px 13px;font-weight:700;border-top:1px solid var(--line);font-size:14px}
+  figcaption small{display:block;font-weight:400;color:var(--muted);margin-top:2px}
+  .note{max-width:1180px;margin:0 auto;padding:0 24px 40px}
+  .note h2{font-size:16px;margin:0 0 8px}
+  ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.6;color:var(--muted)}
+  ul b{color:var(--ink)}
+  .badge{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#e7f6ee;color:var(--ok);margin-bottom:6px}
+  .badge.warn{background:#fdf3dc;color:var(--warn)}
+  code{background:#e9edf4;padding:1px 5px;border-radius:4px;font-size:12px}
+  @media(max-width:780px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Signs &amp; sign detail — Civic Learning redesign</h1>
+  <p>Search-first sign library with family filters, a two-column tile grid, and a focused reading view. Captured from the live app at 390&nbsp;px.</p>
+</header>
+<div class="grid">
+  <figure><img src="signs-list.jpg" alt="Signs list"><figcaption>1 · Sign library<small>“Ibyapa byo mu muhanda” · cards/exam tabs · search · horizontally scrolling family chips · real local SVGs, name and type in each tile · free plan shows 10 of 20 teaching cards with an unlock note.</small></figcaption></figure>
+  <figure><img src="signs-filter.jpg" alt="Prohibition filter"><figcaption>2 · Family filter<small>“Ibyapa bibuza” selected: the grid narrows to the 4 prohibition signs in the free set and the chip row keeps its selected state.</small></figcaption></figure>
+  <figure><img src="signs-dark.jpg" alt="Signs in dark mode"><figcaption>3 · Dark mode<small>Same layout and hierarchy; sign artwork stays on a white tile so every symbol keeps its real contrast.</small></figcaption></figure>
+</div>
+<div class="grid">
+  <figure><img src="signs-detail.jpg" alt="Sign detail"><figcaption>4 · Sign detail<small>Focused view: app bar and tab bar step out · back + type chip stay pinned · large sign, name, meaning and source · previous / next through the same filtered set.</small></figcaption></figure>
+  <figure><img src="signs-detail-dark.jpg" alt="Sign detail in dark mode"><figcaption>5 · Detail in dark mode<small>Pinned header, meaning text and prev/next all stay readable.</small></figcaption></figure>
+  <figure style="padding: 22px 24px; background:#fff"><div>
+    <span class="badge">VERIFIED</span>
+    <h2 style="margin:0 0 8px;font-size:16px">What changed &amp; what was kept</h2>
+    <ul>
+      <li><b>New layout:</b> search-first list, family chips derived from the real signs in view, two-column tiles with local SVG artwork, and a focused detail page with sticky back/type header, 232&nbsp;px sign, meaning, source and prev/next.</li>
+      <li><b>Kept:</b> both tabs (teaching cards and exam signs), <code>FREE_SIGNS</code> limit (10 of 20), premium lock on the exam tab, text search across RW/EN/FR names, family filtering, <code>data-sign</code> navigation, <code>SIGN_LESSON</code> links and the paywall CTA.</li>
+      <li><b>Removed:</b> the old card chrome, generic header and inline filter row. No bookmark control was added because the app has no saved-signs feature.</li>
+      <li><b>Tested:</b> 2 columns at 390&nbsp;px (3 at ≥620, 4 at ≥960), both tabs fit at 360&nbsp;px, search “stop” → 1 result, “zzzz” → empty state, family filter, open detail → prev/next → back restores the tab, Escape returns to the list, exam tab lock, light + dark, 0 runtime errors.</li>
+    </ul>
+  </div></figure>
+</div>
+<div class="grid">
+  <figure style="grid-column: 1 / -1; padding: 22px 24px; background:#fff"><div>
+    <span class="badge warn">CONTENT GAP — NOT INVENTED</span>
+    <h2 style="margin:0 0 8px;font-size:16px">Sections still waiting on verified copy</h2>
+    <ul>
+      <li>The approved design adds “Icyo umushoferi agomba gukora” (what the driver must do) and a practical example. The sign records only carry <code>name</code>, <code>type</code>, <code>meaning</code>, <code>article</code>, <code>ref</code> and <code>svg</code>; no approved per-sign action or example text exists.</li>
+      <li>Both sections render automatically as soon as a sign record supplies <code>do[]</code> / <code>example</code>; until then they stay hidden rather than showing invented guidance.</li>
+      <li>The related lesson link appears when the sign's family lesson is available on the current plan (free bundle holds 2 of 16 lessons). Detail also shows the article/ref source when the record has one.</li>
+    </ul>
+  </div></figure>
+</div>
+</body>
+</html>

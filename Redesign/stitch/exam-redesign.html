@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inzira — exam redesign</title>
+<style>
+  :root{--bg:#eef1f6;--ink:#0c1f31;--muted:#5a6d84;--line:#e4e9f1;--navy:#0c2c50;--ok:#12804d}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  header{background:var(--navy);color:#fff;padding:18px 24px}
+  header h1{margin:0;font-size:20px}
+  header p{margin:5px 0 0;color:#b9c6da;font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1180px;margin:0 auto;padding:24px}
+  figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(12,31,49,.08)}
+  figure img{display:block;width:100%;height:auto}
+  figcaption{padding:11px 13px;font-weight:700;border-top:1px solid var(--line);font-size:14px}
+  figcaption small{display:block;font-weight:400;color:var(--muted);margin-top:2px}
+  .note{max-width:1180px;margin:0 auto;padding:0 24px 40px}
+  .note h2{font-size:16px;margin:0 0 8px}
+  ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.6;color:var(--muted)}
+  ul b{color:var(--ink)}
+  .badge{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#e7f6ee;color:var(--ok);margin-bottom:6px}
+  code{background:#e9edf4;padding:1px 5px;border-radius:4px;font-size:12px}
+  @media(max-width:780px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Active exam — Civic Learning redesign</h1>
+  <p>Focused chrome, bottom-sheet navigator, unanswered-aware submit. Captured from the live app at 390&nbsp;px.</p>
+</header>
+<div class="grid">
+  <figure><img src="exam-question.jpg" alt="Exam question"><figcaption>1 · Question<small>Title · n/N · mono timer; thin progress; “Ibibazo byose” trigger; sticky Inyuma / Komeza + “Soza ikizamini”.</small></figcaption></figure>
+  <figure><img src="exam-sheet.jpg" alt="Question navigator sheet"><figcaption>2 · Navigator sheet<small>Five across, answered = navy, current = accent ring; jump closes the sheet.</small></figcaption></figure>
+  <figure><img src="exam-confirm.jpg" alt="Unanswered submit confirm"><figcaption>3 · Submit with unanswered<small>“Bitarasubijwe: 19/20. Wemeza ko wohereje ikizamini?”</small></figcaption></figure>
+</div>
+<div class="grid">
+  <figure><img src="exam-dark.jpg" alt="Dark mode exam"><figcaption>4 · Dark mode<small>Same paper, adaptive ink title, selected option and footer.</small></figcaption></figure>
+  <figure><img src="exam-dark-sheet.jpg" alt="Dark mode sheet"><figcaption>5 · Dark mode sheet<small>Panel, close button and grid states hold up.</small></figcaption></figure>
+  <figure style="display:grid;place-items:center;padding:24px;text-align:left"><div>
+    <h2 style="margin:0 0 8px;font-size:16px">What changed</h2>
+    <ul>
+      <li><b>Focus mode:</b> app top bar and tab bar are hidden on the exam screen only; the timer and quit control live in the exam header.</li>
+      <li><b>Navigator:</b> always-expanded grid replaced by a bottom sheet; veil, ✕ and <code>Esc</code> close it; the question count updates live.</li>
+      <li><b>Kept:</b> countdown and auto-submit, answer selection, prev/next guard, quit confirm, mock number, result recording + server sync, <code>mockUnlocked</code> paywall.</li>
+    </ul>
+  </div></figure>
+</div>
+</body>
+</html>

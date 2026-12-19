@@ -17,7 +17,7 @@ and tells a learner whether they look ready.
 | Service worker | `inzira-v29` |
 | Questions | 394 verified, 124 with the exam's own sign images |
 | Content source | Official Gazette, *Livre du Maître — Code de la Route* |
-| Lessons | 15, written as short blocks that end on what you do |
+| Lessons | 16, written as short blocks that end on what you do |
 | Sign library | 69 cards: 20 teaching cards + 49 exam pictures |
 | Icons | Lucide, vendored (no runtime dependency) |
 | Themes | Auto / Light / Dark |
@@ -30,7 +30,7 @@ and tells a learner whether they look ready.
 - **Mock exam** in the real shape: 20 questions, 20 minutes, 12/20 to pass, no
   feedback until submission.
 - **Practice** by topic, plus a picture drill for the 124 image questions.
-- **15 lessons** written from the gazette, each citing its article, broken into
+- **16 lessons** written from the gazette, each citing its article, broken into
   blocks: what the law says, what you do, an example.
 - **69 sign cards**, filterable by family (warning, prohibition, mandatory,
   priority, information, lights).
@@ -40,7 +40,7 @@ and tells a learner whether they look ready.
 
 ## Free and paid
 
-Free: 10 questions (6 with pictures), 2 of the 15 lessons, 10 of the 69 sign
+Free: 10 questions (6 with pictures), 2 of the 16 lessons, 10 of the 69 sign
 cards, and one mock exam.
 
 Paid: all 394 questions, the full picture drill, every lesson and sign, and
@@ -90,7 +90,7 @@ data/
   rulemap.js          generated question -> lesson map (do not edit)
   signs.js            20 hand-drawn teaching cards
   signs.bank.js       generated 49-card exam catalogue (do not edit)
-  lessons.js          15 lessons, article-cited
+  lessons.js          16 lessons, article-cited
   schools.js          school registry (name, seats, expiry, active)
   cloud.config.js     Supabase URL + anon key (public by design)
   overrides.json      human edits: patch / hide / add questions

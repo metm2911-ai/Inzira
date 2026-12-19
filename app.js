@@ -32,16 +32,23 @@
       tagline: "Menya amategeko. Tsinda ikizamini.",
       navHome: "Ahabanza", navPractice: "Kwiga", navMocks: "Ibizamini", navSigns: "Ibyapa", navStats: "Amanota",
       greeting: "Muraho", heroTitle: "Witegure ikizamini cyo gutwara",
+      continueLearning: "Komeza kwiga", whatNext: "Ubutaha wakora iki?", recentActivity: "Ibikorwa bya vuba",
+      avgMock: "Impuzandengo y'ibizamini", lessonsDone: "Amasomo yarangiye", questionsPracticed: "Ibibazo byakozwe",
+      lastMock: "Ikizamini cya vuba", lastLesson: "Isomo rya vuba", noRecent: "Nta bikorwa bihari.",
+      startLearningSub: "Tangira isomo rya mbere.",
       readiness: "Uko witeguye", ready: "Witeguye",
       almost: "Uragera", notReady: "Ugikeneye kwiga",
       startExam: "Tangira ikizamini", startExamSub: "Ibibazo 20 · iminota 20 · 12/20 ni byo bisabwa",
       mocksTitle: "Ibizamini by'imyitozo",
       mocksSub: "Hitamo ikizamini. Ikizamini cya mbere ni ubuntu; ibindi bisaba ifatabuguzi.",
-      mockFree: "Ubuntu", mockLocked: "Bifunze",
+      mockFree: "Ubuntu", mockLocked: "Bifunze", mockUnlocked: "Byafunguwe",
       mockStart: "Tangira", mockBest: "Amanota menshi", mockAttempts: "Byakozwe",
       mockQuestions: "ibibazo", mockUnlockAll: "Fungura ibizamini byose",
       mockNote: "Ikizamini cya 01 ni ubuntu. Ibindi bisaba ifatabuguzi.",
       mockLabel: "Ikizamini cya", mockOf: "kuri",
+      mockNext: "Ikizamini gikurikira", mockList: "Ibizamini byose",
+      examFactQuestions: "Ibibazo", examFactTime: "Igihe", examFactPass: "Amanota yo gutsinda",
+      examIntroTimer: "Igihe gitangira guhita ukanda 'Tangira'. Nta bisobanuro bizagaragara kugeza ikizamini kirangiye.",
       minutesLabel: "iminota", blocksLabel: "ibice",
       topicSummary: "Ingingo",
       drillTitle: "Imyitozo y'ibibazo",
@@ -56,6 +63,7 @@
       drillDone: "Imyitozo yarangiye", drillResult: "Amanota yawe", seeScore: "Reba amanota",
       restart: "Subiramo", chooseOther: "Hitamo ikindi",
       practice: "Kwiga", practiceSub: "Kora ibibazo, ubone igisubizo n'itegeko.",
+      hubSub: "Soma amasomo kandi wimenyereze ibibazo", hubTopics: "Imyitozo ku ngingo", hubStart: "Tangira imyitozo",
       signsTitle: "Ibyapa", signsSub: "Reba ibyapa byose n'ibisobanuro byabyo.",
       weak: "Ibyo ugomba gusubiramo", weakSub: "Subiramo ibibazo bikugora",
       streak: "Iminsi ikurikiranye", answered: "Ibibazo byasubijwe", best: "Amanota menshi",
@@ -67,6 +75,15 @@
       next: "Ibikurikira", submit: "Ohereza ikizamini", confirmSubmit: "Wemeza ko wohereje ikizamini?",
       quit: "Hagarika", quitConfirm: "Gusohoka bizakura amanota. Wemeza?",
       answeredCount: "Byasubijwe",
+      examTitle: "Ikizamini", allQuestions: "Ibibazo byose", unansweredCount: "Bitarasubijwe", finishExam: "Soza ikizamini",
+      resultTitle: "Ibisubizo by'ikizamini", statusPass: "WATSINZE", statusFail: "ONGERA UGERAGEZE", toPass: "kugira ngo utsinde",
+      answersCorrect: "zisubijwe neza", answersWrong: "zitari zo",
+      interpPass: "Wakoze neza cyane mu mategeko shingiro y'umuhanda. Komeza witegure neza kugira ngo ugere ku manota yo hejuru.",
+      interpPassWeak: "Watsinze, ariko wongere wibande kuri", interpFail: "Nturagera ku manota yo gutsinda. Ongera wibande kuri",
+      focusArea: "Icyo wakwihuguraho", practiceAction: "Kora imyitozo",
+      reviewTitle: "Ibibazo n'ibisubizo", correctShort: "Byagenze neza", wrongShort: "Ntibyagenze neza", yourAnswer: "Igisubizo cyawe",
+      retryAnswers: "Subiramo ibisubizo", backToMocks: "Garuka ku bizamini",
+      practiceOnly: "Iki ni ikizamini cy'imyitozo gusa, si ikizamini cya Leta.",
       pass: "Watsinze!", fail: "Ntibyagenze neza",
       passMsg: "Ufite amanota ahagije yo gutsinda ikizamini nyakuri.",
       celebrate: "Turamkwifurije! Watsinze ikizamini!",
@@ -110,9 +127,18 @@
       contentInfo: "Uburyo bw'ibiri muri porogaramu", withImages: "bifite amafoto",
       checkUpdates: "Reba niba hari ibishya", updatesDone: "Byongeye kugaruka.",
       guide: "Icyo wakwiye kumenya", nextQ: "Ikibazo gikurikira",
-      correct: "Ni byo!", wrong: "Si byo",
-      signsHeading: "Ibyapa by'umuhanda", signsHeadingSub: "Kanda ku cyapa urebe icyo gisobanura.",
-      statsTitle: "Amanota yawe", attempts: "Ikizamini cyakozwe", average: "Impuzandengo",
+      correct: "Ni byo!", wrong: "Si byo", checkAnswer: "Reba igisubizo",
+      signsHeading: "Ibyapa byo mu muhanda", signsHeadingSub: "Kanda ku cyapa urebe icyo gisobanura.",
+      signMeaning: "Icyo gisobanura", signWhatToDo: "Icyo umushoferi agomba gukora", signExample: "Urugero mu buzima busanzwe", signPrev: "Icyabanjirije", signNext: "Igikurikira",
+      statsTitle: "Iterambere ryanjye", attempts: "Ikizamini cyakozwe", average: "Impuzandengo",
+      statsSub: "Reba uko urugendo rwawe rwo kwiga ruhagaze.",
+      readinessTitle: "Kwitegura ikizamini", readinessNote: "Iki ni kigereranyo cya Inzira gusa, si isezano ryo gutsinda.",
+      readinessHow: "Bishingiye ku bizamini bya nyuma n'ibisubizo by'imyitozo.",
+      statQuestions: "Ibibazo byakozwe", practiceAccuracy: "Umusaruro w'imyitozo",
+      topicsStand: "Uko uhagaze mu ngingo", weakArea: "Ahantu wakongera imbaraga",
+      weakHint: "Kora imyitozo kuri iyi ngingo kugira ngo wongere amahirwe yo gutsinda.",
+      recentExams: "Ibizamini bya vuba", today: "Uyu munsi", yesterday: "Ejo hashize",
+      histPass: "Watsinze", histFail: "Ntiwatsinze", showAll: "Reba byose", showLess: "Reba bike",
       accuracy: "Umusaruro w'ibibazo", weakTopics: "Ingingo zigikeneye imbaraga",
       noData: "Nta makuru arahari. Tangira ikizamini.",
       settings: "Igenamiterere", language: "Ururimi", schoolCode: "Kode y'ishuri",
@@ -128,6 +154,16 @@
       accountSub: "Injira kugira ngo amanota yawe aboneke kuri telefone zose, kandi ufungure ikizamini cyose.",
       haveAccount: "Usanzwe ufite konti? Injira", noAccount: "Nta konti ufite? Fungura",
       saveProfile: "Bika", profileSaved: "Byabitswe.", planFree: "Ubuntu", planFull: "Byuzuye",
+      profTitle: "Umwirondoro wanjye", profActive: "Konti irakora",
+      profEdit: "Hindura umwirondoro", profCancel: "Reka",
+      profPlanEyebrow: "Ifatabuguzi", profPlanPremium: "Premium", profPlanSchool: "Ishuri",
+      profExpires: "Rizarangira",
+      planTitleDay: "Ifatabuguzi ry'umunsi", planTitleWeek: "Ifatabuguzi ry'iminsi 7", planTitleMonth: "Ifatabuguzi ry'ukwezi",
+      profFreeTitle: "Gahunda y'ubuntu", profFreeSub: "Ubu ukoresha gahunda y'ubuntu. Fungura ibibazo byose, amasomo yose n'ibizamini byose.",
+      profRenew: "Ongera ifatabuguzi",
+      profDocs: "Inyandiko n'ibimenyetso", profCerts: "Ibimenyetso byanjye", profReceipts: "Inyemezabwishyu",
+      profPrefs: "Ururimi n'igenamiterere", profNotif: "Amamenyesha", profNewNotif: "nshya",
+      profSignOut: "Sohoka muri konti",
       upgrade: "Bona byose", paywallTitle: "Bisaba kwishyura",
       paywallMock: "Konti y'ubuntu ifite ikizamini kimwe. Bona byose kugira ukore ibizamini byinshi.",
       paywallBank: "Konti y'ubuntu ibona ibibazo 10 n'amasomo 2. Bona byose kugira ubone ibibazo 394.",
@@ -166,6 +202,7 @@
       nextLesson: "Isomo rikurikira", prevLesson: "Isomo ribanza",
       contentRw: "Ibisobanuro biri mu Kinyarwanda.",
       signsCurated: "Amasomo y'ibyapa", signsExam: "Ibyapa by'ikizamini",
+      signsTabCards: "Amasomo", signsTabExam: "Ibizamini",
       correctAnswer: "Igisubizo cy'ukuri", readLesson: "Soma isomo",
       lessonsProgress: "wasomye", backLessons: "Amasomo",
       theme: "Isura", themeAuto: "Nk'uko telefone iri", themeLight: "Umucyo", themeDark: "Umwijima",
@@ -253,6 +290,10 @@
       adminOfflineNote: "Nta murandasi cyangwa nta konti: ubwishyu n'abiga ntibishobora kuboneka.",
       adminNoMatch: "Nta kintu gihuye n'ishakisha.",
       adminAllClear: "Nta kintu gitegereje.",
+      adminWorkQueue: "Ibikorwa bitegereje", adminMorePending: "Reba ubwishyu bwose butegereje",
+      adminWorkSchoolsSub: "Amashuri afite ubwishyu butegereje.",
+      adminWorkSupportSub: "Ibibazo abakoresha bategereje igisubizo.",
+      adminWorkQuestionsSub: "Ikosora cyangwa ibisobanuro bitegereje kwemezwa.",
       adminAmount: "Amafaranga", adminDate: "Itariki", adminStatus: "Imimerere",
       adminActions: "Ibikorwa", adminLearner: "Umwiga", adminRejectShort: "Kosa",
       adminSearchLearners: "Shakisha izina, telefone cyangwa ishuri...",
@@ -321,6 +362,9 @@
       schoolReportUnverified: "Ntibigenzuwe (byanditswe n'umwiga)",
       schoolRosterNote: "Hano hagaragara gusa abiga bemewe kandi batanze uburenganzira. Nta nimero za telefone.",
       schoolRequestsNote: "Kwemeza biha umwanya; ntibigaragaza amakuru y'umwiga mbere y'uburenganzira.",
+      schoolWorkRequestsSub: "Abiga basaba kwinjira mu ishuri.",
+      schoolWorkPaymentsSub: "Bitegereje ko admin yemeza.",
+      schoolWorkReviewSub: "Ntarasohoka ibitekerezo by'iki cyiciro.",
       schoolJoinTitle: "Injira mu ishuri", schoolJoin: "Ohereza ubusabe", schoolCode: "Kode y'ishuri",
       schoolJoinNote: "Andika kode y'ishuri wahawe n'umwarimu cyangwa umuyobozi w'ishuri.",
       schoolJoinPrivacy: "Nyuma y'uko ishuri rikomeza, ni wowe uhitamo niba ishuri ribona amanota yawe.",
@@ -386,6 +430,7 @@
       verifyTitle: "Kugenzura icyemezo", verifySub: "Andika kode y'icyemezo kugira ngo ukigenzure.", verifyValid: "Icyemezo ni ukuri", verifyInvalid: "Nta cyemezo kibonetse", verifyInvalidSub: "Kode ntiyumvikana cyangwa icyemezo ntikibaho.", verifyRevoked: "Icyemezo cyakuweho",
       adminCertificates: "Ibyemezo", certRevoke: "Kuraho", certRevokeReason: "Impamvu yo gukuraho icyemezo", certNoCerts: "Nta byemezo.", certAdminNote: "Gukuraho icyemezo bibujijwe gusubizwa; kiguma mu byemezo byakuwemo.",
       welcomeRoleTitle: "Uzakoresha Inzira ute?", welcomeRoleBody: "Hitamo uburyo bwo gutangira. Ntibihindura uburenganzira bwawe — inshingano zigenwa na seriveri.",
+      staffNoteTitle: "Uri umwarimu cyangwa ishuri?",
       welcomeRoleLearner: "Ndi umwiga", welcomeRoleLearnerSub: "Kwiga amategeko, imyitozo n'ibizamini by'igerageza.",
       welcomeRoleStaff: "Ndi umwarimu / ishuri", welcomeRoleStaffSub: "Konti z'ishuri zitangwa na Inzira; injira ukoresheje konti wahawe n'ishuri.",
       welcomeRoleNote: "Konti za admin n'iz'ishuri ntizishobora kwiyandikisha ubwawe.",
@@ -397,16 +442,23 @@
       tagline: "Learn the rules. Pass the test.",
       navHome: "Home", navPractice: "Learn", navMocks: "Mocks", navSigns: "Signs", navStats: "Stats",
       greeting: "Hello", heroTitle: "Get ready for your driving theory test",
+      continueLearning: "Continue learning", whatNext: "What to do next?", recentActivity: "Recent activity",
+      avgMock: "Mock average", lessonsDone: "Lessons completed", questionsPracticed: "Questions practiced",
+      lastMock: "Last mock exam", lastLesson: "Last lesson", noRecent: "No activity yet.",
+      startLearningSub: "Start your first lesson.",
       readiness: "Test readiness", ready: "Ready",
       almost: "Almost ready", notReady: "Keep studying",
       startExam: "Start a mock exam", startExamSub: "20 questions · 20 minutes · 12/20 to pass",
       mocksTitle: "Practice mock exams",
       mocksSub: "Choose an exam. The first one is free; the rest need a subscription.",
-      mockFree: "Free", mockLocked: "Locked",
+      mockFree: "Free", mockLocked: "Locked", mockUnlocked: "Unlocked",
       mockStart: "Start", mockBest: "Best score", mockAttempts: "Taken",
       mockQuestions: "questions", mockUnlockAll: "Unlock all mocks",
       mockNote: "Mock 01 is free. The rest need a subscription.",
       mockLabel: "Mock", mockOf: "of",
+      mockNext: "Next mock", mockList: "All mock exams",
+      examFactQuestions: "Questions", examFactTime: "Time", examFactPass: "Pass mark",
+      examIntroTimer: "The timer starts the moment you tap Start. No feedback until you submit.",
       minutesLabel: "min", blocksLabel: "blocks",
       topicSummary: "Topics",
       drillTitle: "Question practice",
@@ -421,6 +473,7 @@
       drillDone: "Practice complete", drillResult: "Your score", seeScore: "See score",
       restart: "Try again", chooseOther: "Choose another",
       practice: "Practice", practiceSub: "Questions with explanations",
+      hubSub: "Read lessons and practise questions", hubTopics: "Practise by topic", hubStart: "Start practice",
       signsTitle: "Road signs", signsSub: "Learn every sign",
       weak: "Weak spots", weakSub: "Repeat what trips you up",
       streak: "Day streak", answered: "Questions answered", best: "Best score",
@@ -432,6 +485,15 @@
       next: "Next", submit: "Submit exam", confirmSubmit: "Submit your exam now?",
       quit: "Quit", quitConfirm: "Leaving will discard your score. Continue?",
       answeredCount: "Answered",
+      examTitle: "Exam", allQuestions: "All questions", unansweredCount: "Unanswered", finishExam: "Finish exam",
+      resultTitle: "Exam result", statusPass: "PASSED", statusFail: "TRY AGAIN", toPass: "to pass",
+      answersCorrect: "correct", answersWrong: "incorrect",
+      interpPass: "Strong work on the core road rules. Keep practising so you stay above the pass mark.",
+      interpPassWeak: "You passed, but put more work into", interpFail: "You are below the pass mark. Focus next on",
+      focusArea: "What to work on", practiceAction: "Practise",
+      reviewTitle: "Questions and answers", correctShort: "Correct", wrongShort: "Incorrect", yourAnswer: "Your answer",
+      retryAnswers: "Retake exam", backToMocks: "Back to mocks",
+      practiceOnly: "This is a practice mock only — not the national exam.",
       pass: "You passed!", fail: "Not this time",
       passMsg: "Your score is in the passing range for the real test.",
       celebrate: "Congratulations! You passed!",
@@ -475,9 +537,18 @@
       contentInfo: "Content in this app", withImages: "with pictures",
       checkUpdates: "Check for updates", updatesDone: "Reloaded.",
       guide: "Remember this", nextQ: "Next question",
-      correct: "Correct", wrong: "Not quite",
+      correct: "Correct", wrong: "Not quite", checkAnswer: "Check answer",
       signsHeading: "Road signs", signsHeadingSub: "Tap a sign to see what it means.",
-      statsTitle: "Your numbers", attempts: "Mock exams taken", average: "Average score",
+      signMeaning: "What it means", signWhatToDo: "What the driver must do", signExample: "Real-life example", signPrev: "Previous", signNext: "Next",
+      statsTitle: "My progress", attempts: "Mock exams taken", average: "Average score",
+      statsSub: "See how your learning journey is going.",
+      readinessTitle: "Exam readiness", readinessNote: "This is an Inzira estimate only — not a guarantee of passing.",
+      readinessHow: "Based on recent mocks and practice answers.",
+      statQuestions: "Questions practised", practiceAccuracy: "Practice accuracy",
+      topicsStand: "How you stand by topic", weakArea: "Where to build strength",
+      weakHint: "Practise this topic to improve your chances of passing.",
+      recentExams: "Recent exams", today: "Today", yesterday: "Yesterday",
+      histPass: "Passed", histFail: "Not passed", showAll: "Show all", showLess: "Show fewer",
       accuracy: "Question accuracy", weakTopics: "Topics that need work",
       noData: "No data yet. Take a mock exam.",
       settings: "Settings", language: "Language", schoolCode: "School code",
@@ -493,6 +564,16 @@
       accountSub: "Sign in to keep your results on every phone, and to unlock the full exam.",
       haveAccount: "Already have an account? Sign in", noAccount: "No account? Create one",
       saveProfile: "Save", profileSaved: "Saved.", planFree: "Free", planFull: "Full",
+      profTitle: "My profile", profActive: "Account active",
+      profEdit: "Edit profile", profCancel: "Cancel",
+      profPlanEyebrow: "Subscription", profPlanPremium: "Premium", profPlanSchool: "School",
+      profExpires: "Expires",
+      planTitleDay: "1-day pass", planTitleWeek: "7-day pass", planTitleMonth: "Monthly pass",
+      profFreeTitle: "Free plan", profFreeSub: "You are on the free plan. Unlock all questions, lessons and mock exams.",
+      profRenew: "Renew subscription",
+      profDocs: "Documents & certificates", profCerts: "My certificates", profReceipts: "Receipts",
+      profPrefs: "Language & preferences", profNotif: "Notifications", profNewNotif: "new",
+      profSignOut: "Sign out of account",
       upgrade: "Unlock full", paywallTitle: "Free limit reached",
       paywallMock: "A free account gets one mock exam. Unlock full to practise without limits.",
       paywallBank: "A free account sees 10 questions and 2 lessons. Unlock full to get all 394.",
@@ -531,6 +612,7 @@
       nextLesson: "Next lesson", prevLesson: "Previous lesson",
       contentRw: "Lesson text is in Kinyarwanda.",
       signsCurated: "Teaching cards", signsExam: "Exam signs",
+      signsTabCards: "Cards", signsTabExam: "Exam signs",
       correctAnswer: "Correct answer", readLesson: "Read the lesson",
       lessonsProgress: "read", backLessons: "Lessons",
       theme: "Appearance", themeAuto: "Follow device", themeLight: "Light", themeDark: "Dark",
@@ -618,6 +700,10 @@
       adminOfflineNote: "Offline or signed out: payments and learners cannot load.",
       adminNoMatch: "Nothing matches your search.",
       adminAllClear: "Nothing needs attention.",
+      adminWorkQueue: "Work queue", adminMorePending: "Open all pending payments",
+      adminWorkSchoolsSub: "Schools with payments waiting.",
+      adminWorkSupportSub: "Learner conversations waiting for a reply.",
+      adminWorkQuestionsSub: "Corrections or materials waiting for approval.",
       adminAmount: "Amount", adminDate: "Date", adminStatus: "Status",
       adminActions: "Actions", adminLearner: "Learner", adminRejectShort: "Reject",
       adminSearchLearners: "Search name, phone or school...",
@@ -686,6 +772,9 @@
       schoolReportUnverified: "Unverified (self-reported)",
       schoolRosterNote: "Only verified learners who have consented appear here. No phone numbers.",
       schoolRequestsNote: "Approving gives a seat; it does not reveal learner data before consent.",
+      schoolWorkRequestsSub: "Learners asking to join the school.",
+      schoolWorkPaymentsSub: "Waiting for admin approval.",
+      schoolWorkReviewSub: "No review for this period yet.",
       schoolJoinTitle: "Join a school", schoolJoin: "Send request", schoolCode: "School code",
       schoolJoinNote: "Enter the school code from your teacher or school office.",
       schoolJoinPrivacy: "After the school verifies you, you choose whether the school can see your scores.",
@@ -751,6 +840,7 @@
       verifyTitle: "Verify a certificate", verifySub: "Enter a certificate code to verify it.", verifyValid: "Certificate is valid", verifyInvalid: "No certificate found", verifyInvalidSub: "The code is not recognised or no longer exists.", verifyRevoked: "Certificate revoked",
       adminCertificates: "Certificates", certRevoke: "Revoke", certRevokeReason: "Reason for revoking this certificate", certNoCerts: "No certificates.", certAdminNote: "A revoked certificate cannot be re-issued; it remains listed as revoked.",
       welcomeRoleTitle: "How will you use Inzira?", welcomeRoleBody: "Choose a starting path. This does not change your access — roles are set on the server.",
+      staffNoteTitle: "Are you a teacher or school?",
       welcomeRoleLearner: "I'm a learner", welcomeRoleLearnerSub: "Study the rules, practise and take practice mocks.",
       welcomeRoleStaff: "I'm a teacher / school", welcomeRoleStaffSub: "School accounts are created by Inzira; sign in with the account your school gave you.",
       welcomeRoleNote: "Admin and school staff accounts cannot be self-registered.",
@@ -762,16 +852,23 @@
       tagline: "Apprenez le code. Réussissez l'examen.",
       navHome: "Accueil", navPractice: "Apprendre", navMocks: "Examens", navSigns: "Panneaux", navStats: "Stats",
       greeting: "Bonjour", heroTitle: "Préparez votre examen du code",
+      continueLearning: "Continuer à apprendre", whatNext: "Que faire ensuite ?", recentActivity: "Activité récente",
+      avgMock: "Moyenne aux examens", lessonsDone: "Leçons terminées", questionsPracticed: "Questions pratiquées",
+      lastMock: "Dernier examen blanc", lastLesson: "Dernière leçon", noRecent: "Aucune activité.",
+      startLearningSub: "Commencez votre première leçon.",
       readiness: "Préparation à l'examen", ready: "Prêt",
       almost: "Presque prêt", notReady: "Continuez à étudier",
       startExam: "Lancer un examen blanc", startExamSub: "20 questions · 20 minutes · 12/20 pour réussir",
       mocksTitle: "Examens blancs d'entraînement",
       mocksSub: "Choisissez un examen. Le premier est gratuit ; les autres nécessitent un abonnement.",
-      mockFree: "Gratuit", mockLocked: "Verrouillé",
+      mockFree: "Gratuit", mockLocked: "Verrouillé", mockUnlocked: "Débloqué",
       mockStart: "Commencer", mockBest: "Meilleur score", mockAttempts: "Effectués",
       mockQuestions: "questions", mockUnlockAll: "Débloquer tous les examens",
       mockNote: "L'examen 01 est gratuit. Les autres nécessitent un abonnement.",
       mockLabel: "Examen", mockOf: "sur",
+      mockNext: "Prochain examen", mockList: "Tous les examens blancs",
+      examFactQuestions: "Questions", examFactTime: "Temps", examFactPass: "Note de réussite",
+      examIntroTimer: "Le chrono démarre dès que vous appuyez sur Commencer. Aucune correction avant la fin.",
       minutesLabel: "min", blocksLabel: "blocs",
       topicSummary: "Thèmes",
       drillTitle: "Entraînement",
@@ -786,6 +883,7 @@
       drillDone: "Entraînement terminé", drillResult: "Votre score", seeScore: "Voir le score",
       restart: "Recommencer", chooseOther: "Choisir un autre",
       practice: "S'entraîner", practiceSub: "Questions avec explications",
+      hubSub: "Lisez les leçons et entraînez-vous", hubTopics: "S'entraîner par thème", hubStart: "S'entraîner",
       signsTitle: "Panneaux", signsSub: "Apprenez tous les panneaux",
       weak: "Points faibles", weakSub: "Révisez ce qui vous bloque",
       streak: "Jours d'affilée", answered: "Questions répondues", best: "Meilleur score",
@@ -797,6 +895,15 @@
       next: "Suivant", submit: "Envoyer l'examen", confirmSubmit: "Envoyer l'examen maintenant ?",
       quit: "Quitter", quitConfirm: "Quitter effacera votre score. Continuer ?",
       answeredCount: "Répondues",
+      examTitle: "Examen", allQuestions: "Toutes les questions", unansweredCount: "Sans réponse", finishExam: "Terminer l'examen",
+      resultTitle: "Résultat de l'examen", statusPass: "RÉUSSI", statusFail: "RÉESSAYEZ", toPass: "pour réussir",
+      answersCorrect: "correctes", answersWrong: "incorrectes",
+      interpPass: "Bon travail sur les règles essentielles de la route. Continuez à vous entraîner pour rester au-dessus de la note de passage.",
+      interpPassWeak: "Vous avez réussi, mais travaillez encore", interpFail: "Vous êtes sous la note de passage. Concentrez-vous sur",
+      focusArea: "À travailler", practiceAction: "S'entraîner",
+      reviewTitle: "Questions et réponses", correctShort: "Correct", wrongShort: "Incorrect", yourAnswer: "Votre réponse",
+      retryAnswers: "Refaire l'examen", backToMocks: "Retour aux examens",
+      practiceOnly: "Ceci est un examen blanc d'entraînement uniquement — pas l'examen national.",
       pass: "Réussi !", fail: "Pas cette fois",
       passMsg: "Votre score est dans la zone de réussite de l'examen réel.",
       celebrate: "Félicitations ! Vous avez réussi !",
@@ -840,9 +947,18 @@
       contentInfo: "Contenu de l'application", withImages: "avec images",
       checkUpdates: "Vérifier les mises à jour", updatesDone: "Rechargé.",
       guide: "À retenir", nextQ: "Question suivante",
-      correct: "Correct", wrong: "Incorrect",
+      correct: "Correct", wrong: "Incorrect", checkAnswer: "Vérifier la réponse",
       signsHeading: "Panneaux routiers", signsHeadingSub: "Touchez un panneau pour voir sa signification.",
-      statsTitle: "Vos chiffres", attempts: "Examens blancs", average: "Moyenne",
+      signMeaning: "Ce que cela signifie", signWhatToDo: "Ce que le conducteur doit faire", signExample: "Exemple concret", signPrev: "Précédent", signNext: "Suivant",
+      statsTitle: "Ma progression", attempts: "Examens blancs", average: "Moyenne",
+      statsSub: "Voyez où en est votre parcours d'apprentissage.",
+      readinessTitle: "Préparation à l'examen", readinessNote: "Ceci est une estimation d'Inzira uniquement — pas une garantie de réussite.",
+      readinessHow: "Basé sur les examens blancs récents et vos réponses d'entraînement.",
+      statQuestions: "Questions travaillées", practiceAccuracy: "Précision à l'entraînement",
+      topicsStand: "Votre niveau par thème", weakArea: "Où renforcer",
+      weakHint: "Entraînez-vous sur ce thème pour augmenter vos chances de réussir.",
+      recentExams: "Examens récents", today: "Aujourd'hui", yesterday: "Hier",
+      histPass: "Réussi", histFail: "Non réussi", showAll: "Tout voir", showLess: "Afficher moins",
       accuracy: "Précision", weakTopics: "Thèmes à travailler",
       noData: "Pas encore de données. Faites un examen blanc.",
       settings: "Réglages", language: "Langue", schoolCode: "Code école",
@@ -858,6 +974,16 @@
       accountSub: "Connectez-vous pour garder vos résultats sur tous les téléphones, et débloquer l'examen complet.",
       haveAccount: "Déjà un compte ? Se connecter", noAccount: "Pas de compte ? Créer",
       saveProfile: "Enregistrer", profileSaved: "Enregistré.", planFree: "Gratuit", planFull: "Complet",
+      profTitle: "Mon profil", profActive: "Compte actif",
+      profEdit: "Modifier le profil", profCancel: "Annuler",
+      profPlanEyebrow: "Abonnement", profPlanPremium: "Premium", profPlanSchool: "École",
+      profExpires: "Expire le",
+      planTitleDay: "Pass 1 jour", planTitleWeek: "Pass 7 jours", planTitleMonth: "Pass mensuel",
+      profFreeTitle: "Forfait gratuit", profFreeSub: "Vous êtes sur le forfait gratuit. Débloquez toutes les questions, leçons et examens blancs.",
+      profRenew: "Renouveler l'abonnement",
+      profDocs: "Documents et certificats", profCerts: "Mes certificats", profReceipts: "Reçus",
+      profPrefs: "Langue et préférences", profNotif: "Notifications", profNewNotif: "nouvelles",
+      profSignOut: "Se déconnecter du compte",
       upgrade: "Débloquer complet", paywallTitle: "Limite gratuite atteinte",
       paywallMock: "Un compte gratuit a un examen blanc. Débloquez le complet pour un accès illimité.",
       paywallBank: "Un compte gratuit voit 10 questions et 2 leçons. Débloquez le complet pour les 394.",
@@ -896,6 +1022,7 @@
       nextLesson: "Leçon suivante", prevLesson: "Leçon précédente",
       contentRw: "Le texte de la leçon est en kinyarwanda.",
       signsCurated: "Fiches", signsExam: "Panneaux de l'examen",
+      signsTabCards: "Fiches", signsTabExam: "Examen",
       correctAnswer: "Bonne réponse", readLesson: "Lire la leçon",
       lessonsProgress: "lues", backLessons: "Leçons",
       theme: "Apparence", themeAuto: "Suivre l'appareil", themeLight: "Clair", themeDark: "Sombre",
@@ -982,6 +1109,10 @@
       adminOfflineNote: "Hors ligne ou déconnecté : paiements et apprenants indisponibles.",
       adminNoMatch: "Aucun résultat.",
       adminAllClear: "Rien à traiter.",
+      adminWorkQueue: "À traiter", adminMorePending: "Voir tous les paiements en attente",
+      adminWorkSchoolsSub: "Écoles avec paiements en attente.",
+      adminWorkSupportSub: "Conversations en attente de réponse.",
+      adminWorkQuestionsSub: "Corrections ou supports en attente d'approbation.",
       adminAmount: "Montant", adminDate: "Date", adminStatus: "Statut",
       adminActions: "Actions", adminLearner: "Apprenant", adminRejectShort: "Refuser",
       adminSearchLearners: "Rechercher nom, téléphone ou école...",
@@ -1050,6 +1181,9 @@
       schoolReportUnverified: "Non vérifié (auto-déclaré)",
       schoolRosterNote: "Seuls les apprenants vérifiés et consentants apparaissent ici. Aucun numéro de téléphone.",
       schoolRequestsNote: "Approuver attribue une place ; aucune donnée n'est révélée avant le consentement.",
+      schoolWorkRequestsSub: "Apprenants demandant à rejoindre l'école.",
+      schoolWorkPaymentsSub: "En attente d'approbation de l'admin.",
+      schoolWorkReviewSub: "Aucun avis pour cette période.",
       schoolJoinTitle: "Rejoindre une école", schoolJoin: "Envoyer la demande", schoolCode: "Code de l'école",
       schoolJoinNote: "Saisissez le code fourni par votre enseignant ou le bureau de l'école.",
       schoolJoinPrivacy: "Après la vérification, vous choisissez si l'école peut voir vos résultats.",
@@ -1115,6 +1249,7 @@
       verifyTitle: "Vérifier un certificat", verifySub: "Saisissez un code de certificat pour le vérifier.", verifyValid: "Certificat valide", verifyInvalid: "Aucun certificat trouvé", verifyInvalidSub: "Le code n'est pas reconnu ou n'existe plus.", verifyRevoked: "Certificat révoqué",
       adminCertificates: "Certificats", certRevoke: "Révoquer", certRevokeReason: "Motif de révocation du certificat", certNoCerts: "Aucun certificat.", certAdminNote: "Un certificat révoqué ne peut pas être réémis ; il reste listé comme révoqué.",
       welcomeRoleTitle: "Comment allez-vous utiliser Inzira ?", welcomeRoleBody: "Choisissez un point de départ. Cela ne change pas vos accès — les rôles sont définis côté serveur.",
+      staffNoteTitle: "Vous êtes enseignant ou école ?",
       welcomeRoleLearner: "Je suis apprenant", welcomeRoleLearnerSub: "Étudier le code, s'entraîner et faire des examens blancs.",
       welcomeRoleStaff: "Je suis enseignant / école", welcomeRoleStaffSub: "Les comptes école sont créés par Inzira ; connectez-vous avec le compte fourni par votre école.",
       welcomeRoleNote: "Les comptes admin et école ne peuvent pas être auto-enregistrés.",
@@ -2143,8 +2278,16 @@
   }
 
   function prep(q) {
-    const opts = q.o.map((text, i) => ({ text, correct: i === q.a }));
-    return { id: q.id, q: q.q, img: q.img || null, e: q.e || null, t: q.t, options: shuffle(opts) };
+    // Options are shuffled per attempt. Combination answers ("A na B ni
+    // ibisubizo by'ukuri") are re-lettered against the new positions of the
+    // options they name, while each answer keeps its own identity and correct
+    // flag (see options.js). If the helper failed to load, show the original
+    // order rather than shuffling with stale letters.
+    const O = window.INZIRA_OPTIONS;
+    const options = O
+      ? O.prepare(q.o, q.a).options
+      : q.o.map((text, i) => ({ text, correct: i === q.a }));
+    return { id: q.id, q: q.q, img: q.img || null, e: q.e || null, t: q.t, options };
   }
 
   /* ------------------------------------------------------------- accounts */
@@ -2350,9 +2493,11 @@
   /* ------------------------------------------------------------- nav state */
   let current = "home";
   let exam = null;      // live exam
+  let resultReviewOpen = true;  // result screen: review list expanded?
+  let resultOpenRow = -1;       // result screen: which answer row is open
+  let statsHistoryAll = false;  // stats: show every recorded attempt
   let pendingCelebration = null; // result record awaiting a one-time pass flourish
   let practice = null;  // live practice session
-  let learnTab = "questions"; // "questions" | "lessons"
   let activeLesson = null;
   let lessonAnchor = null;    // block to scroll to after opening a lesson
   let signTab = "cards";      // "cards" (20 teaching cards) | "exam" (exam pictures)
@@ -2394,6 +2539,8 @@
 
   function render() {
     view.dataset.screen = current;
+    document.body.classList.toggle("focus-mode", current === "exam" || current === "result" || current === "sign");
+    if (current !== "exam") document.body.classList.remove("exam-sheet-open");
     if (current === "home") return renderHome();
     if (current === "welcome") return renderWelcome();
     if (current === "practice") return practice ? renderPractice() : renderPracticePicker();
@@ -2433,48 +2580,35 @@
     ];
     document.querySelector(".tabbar")?.classList.add("hide");
     document.querySelector(".sidebar")?.classList.add("hide");
-    if (welcomeStep >= steps.length) {
-      view.innerHTML = `
-        <div class="welcome">
-          <div class="w-ico">${ico("user", "ico")}</div>
-          <h1>${esc(t("welcomeRoleTitle"))}</h1>
-          <p>${esc(t("welcomeRoleBody"))}</p>
-          <div class="stack" style="width:100%;max-width:420px;gap:10px">
-            <button class="card" data-act="welcome-role" data-role="learner" style="text-align:left;padding:14px">
-              <b>${esc(t("welcomeRoleLearner"))}</b>
-              <div class="tiny muted" style="margin-top:3px">${esc(t("welcomeRoleLearnerSub"))}</div>
-            </button>
-            <button class="card" data-act="welcome-role" data-role="staff" style="text-align:left;padding:14px">
-              <b>${esc(t("welcomeRoleStaff"))}</b>
-              <div class="tiny muted" style="margin-top:3px">${esc(t("welcomeRoleStaffSub"))}</div>
-            </button>
-          </div>
-          <div class="tiny muted" style="margin-top:12px">${esc(t("welcomeRoleNote"))}</div>
-        </div>`;
-      return;
-    }
-    const s = steps[welcomeStep] || steps[0];
+    welcomeStep = Math.max(0, Math.min(welcomeStep, steps.length - 1));
+    const s = steps[welcomeStep];
     const last = welcomeStep === steps.length - 1;
     view.innerHTML = `
-      <div class="welcome">
-        <div class="w-ico">${ico(s.icon, "ico")}</div>
-        <h1>${esc(t(s.t))}</h1>
-        <p>${esc(t(s.b))}</p>
-        <div class="w-dots">${steps.map((_, i) => `<i class="${i === welcomeStep ? "on" : ""}"></i>`).join("")}<i class="${welcomeStep >= steps.length ? "on" : ""}"></i></div>
-        <div class="w-actions">
+      <div class="onboard">
+        <div class="onboard-progress">
+          <div class="bar"><i style="width:${Math.round(((welcomeStep + 1) / steps.length) * 100)}%"></i></div>
+          <span class="onboard-count">${welcomeStep + 1} / ${steps.length}</span>
+        </div>
+        <div class="onboard-hero">
+          <div class="onboard-icon">${ico(s.icon, "ico")}</div>
+          <h1 class="onboard-title">${esc(t(s.t))}</h1>
+          <p class="onboard-body">${esc(t(s.b))}</p>
+        </div>
+        <div class="onboard-actions">
           <button class="btn btn-primary" data-act="welcome-next">${esc(last ? t("welcomeStart") : t("welcomeNext"))}</button>
           ${last ? "" : `<button class="btn btn-ghost" data-act="welcome-skip">${esc(t("welcomeSkip"))}</button>`}
+          <button class="link onboard-signin" data-act="welcome-signin">${esc(t("signIn"))}</button>
         </div>
       </div>`;
   }
 
-  function finishWelcome() {
+  function finishWelcome(next) {
     state.onboarded = true;
     save();
     document.querySelector(".tabbar")?.classList.remove("hide");
     document.querySelector(".sidebar")?.classList.remove("hide");
     welcomeStep = 0;
-    nav("home");
+    nav(next || "home");
   }
 
   function renderHome() {
@@ -2484,39 +2618,86 @@
     const u = authUser();
     const name = (u && (u.name || "").split(" ")[0]) || "";
     const hasData = state.exams.length > 0 || state.answered > 0;
-    const circumference = 2 * Math.PI * 46;
-    const dash = (r / 100) * circumference;
 
     // One action, chosen from what the learner actually needs next.
     const nextLesson = LESSONS.filter((l, i) => !lessonLocked(i) && !lessonRead(l.id))[0] || null;
-    let next = { key: "nextFirst", act: "go-mocks", icon: "clipboard-check" };
-    if (state.exams.length) {
-      if (r >= 70) next = { key: "nextReady", act: "go-mocks", icon: "trophy" };
-      else if (weak.length && weak[0].pct < 0.7) next = { key: "nextWeak", act: "go-weak", icon: "target", sub: topicName(weak[0].key) };
-      else next = { key: "nextMock", act: "go-mocks", icon: "clipboard-check" };
-    } else if (nextLesson) {
-      next = { key: "nextFirst", act: "lesson-next", icon: "graduation-cap" };
-    }
-
     const read = LESSONS.filter((l) => lessonRead(l.id)).length;
     const pathPct = Math.round((read / LESSONS.length) * 100);
+    const avgMock = state.exams.length
+      ? Math.round((state.exams.reduce((a, e) => a + (e.total ? e.score / e.total : 0), 0) / state.exams.length) * 100)
+      : null;
+
+    const lessonTitle = (l) => (l && (l.title[state.lang] || l.title.rw)) || "";
+    const lessonLede = (l) => (l && (l.lede[state.lang] || l.lede.rw)) || "";
+
+    // The single learning focus at the top of Home.
+    let focus;
+    if (!state.exams.length && nextLesson) {
+      focus = {
+        title: lessonTitle(nextLesson),
+        sub: lessonLede(nextLesson),
+        pct: pathPct,
+        act: "lesson-next",
+        cta: read ? t("continueLearning") : t("startLearning"),
+        icon: "graduation-cap"
+      };
+    } else if (state.exams.length && weak.length && weak[0].pct < 0.7) {
+      focus = {
+        title: topicName(weak[0].key),
+        sub: t("weakSub"),
+        pct: Math.round((weak[0].pct || 0) * 100),
+        act: "go-weak",
+        cta: t("continueLearning"),
+        icon: "target"
+      };
+    } else if (state.exams.length && r >= 70) {
+      focus = { title: t("ready"), sub: t("passMsg"), pct: r, act: "go-mocks", cta: t("nextMock"), icon: "trophy" };
+    } else if (state.exams.length) {
+      focus = { title: t("mocksTitle"), sub: t("mocksSub"), pct: r, act: "go-mocks", cta: t("nextMock"), icon: "clipboard-check" };
+    } else {
+      focus = { title: t("startLearning"), sub: t("firstDataHint"), pct: pathPct, act: "go-lessons", cta: t("startLearning"), icon: "book-open" };
+    }
+
+    // A practice recommendation drawn from real data.
+    const recTopicKey = (weak.length && weak[0].key) || (nextLesson && nextLesson.topic) || null;
+    const recTopic = recTopicKey ? topicName(recTopicKey) : null;
+
+    // Recent activity — only what the app actually records (no invented times).
+    const recent = [];
+    if (last) {
+      recent.push(lrow({
+        icon: "clipboard-check", plain: true, tone: "var(--brand)",
+        title: t("lastMock"), sub: schoolDate(last.date),
+        meta: `<span style="color:${last.pass ? "var(--ok)" : "var(--bad)"}">${last.score}/${last.total}</span>`,
+        attrs: `data-act="go-mocks"`
+      }));
+    }
+    if (read) {
+      recent.push(lrow({
+        icon: "book-open", plain: true, tone: "var(--brand)",
+        title: t("lastLesson"), sub: `${read}/${LESSONS.length} ${t("lessonsProgress")}`,
+        attrs: `data-act="go-lessons"`
+      }));
+    }
+    if (state.answered) {
+      recent.push(lrow({
+        icon: "check", plain: true, tone: "var(--ok)",
+        title: t("drillTab"), sub: `${state.answered} ${t("answered")}`,
+        attrs: `data-act="go-practice"`
+      }));
+    }
+
+    const pct = Math.max(0, Math.min(100, focus.pct || 0));
 
     view.innerHTML = `
       <div class="home">
-        <section class="band greet">
-          <div class="greet-top">
-            <div>
-              <div class="greet-hi">${esc(t("greeting"))}${name ? ", " + esc(name) : ""}</div>
-              <div class="greet-name">${esc(t("heroTitle"))}</div>
-            </div>
-            <span class="streak-chip" title="${esc(t("streak"))}">${ico("flame", "ico")}<b>${state.streak || 0}</b></span>
+        <header class="home-head">
+          <div class="home-headmain">
+            <div class="home-hello">${esc(t("greeting"))}${name ? ", " + esc(name) : ""}</div>
+            <h1 class="home-title">${esc(t("heroTitle"))}</h1>
           </div>
-          <div class="greet-bar">
-            <div class="gbar"><i style="width:${pathPct}%"></i></div>
-            <div class="gmeta"><span>${read}/${LESSONS.length} ${esc(t("lessonsProgress"))}</span><span>${pathPct}%</span></div>
-          </div>
-          <button class="btn btn-accent" data-act="${esc(next.act)}">${ico(next.icon, "ico")} ${esc(t(next.key))}${next.sub ? " · " + esc(next.sub) : ""}</button>
-        </section>
+          <span class="streak-chip" title="${esc(t("streak"))}">${ico("flame", "ico")}<b>${state.streak || 0}</b></span>
+        </header>
 
         ${(() => {
           const expMs = planExpiryMs();
@@ -2537,77 +2718,59 @@
           ${ico("chevron-right", "ico")}
         </button>` : ""}
 
-        ${hasData ? statStrip([
-          statTile("target", r + "%", t("readiness"), "accent"),
-          statTile("book-open", read + "/" + LESSONS.length, t("lessonsRead")),
-          statTile("trophy", last ? last.score + "/" + last.total : "—", t("best")),
-          statTile("check", String(state.answered || 0), t("answered"), "ok")
-        ]) : ""}
-
-        <div class="home-cols">
-          <div class="home-main">
-            <section class="section">
-              ${sectionHead(t("practice"))}
-              <div class="tile-grid">
-                <button class="tile" data-act="go-practice"><span class="tico">${ico("pencil", "ico")}</span><b>${esc(t("practice"))}</b></button>
-                <button class="tile" data-act="go-mocks"><span class="tico" style="--tc:#7a3ea8">${ico("clipboard-check", "ico")}</span><b>${esc(t("mocksTitle"))}</b></button>
-                <button class="tile" data-act="go-signs"><span class="tico" style="--tc:#0f8a7a">${ico("map", "ico")}</span><b>${esc(t("signsTitle"))}</b></button>
-                <button class="tile" data-act="go-stats"><span class="tico" style="--tc:#c8102e">${ico("bar-chart-3", "ico")}</span><b>${esc(t("navStats"))}</b></button>
-              </div>
-            </section>
-
-            <section class="section">
-              ${sectionHead(t("pathTitle"), `<span class="tiny muted">${read}/${LESSONS.length}</span>`)}
-              <div class="section-group">
-                ${LESSONS.slice(0, 4).map((l, i) => lrow({
-                  icon: lessonRead(l.id) ? "check" : (lessonLocked(i) ? "lock" : "book-open"),
-                  plain: true, tone: TOPIC_ACCENT[l.topic] || "var(--brand)",
-                  title: l.title[state.lang] || l.title.rw,
-                  sub: (l.lede[state.lang] || l.lede.rw),
-                  attrs: `data-lesson="${esc(l.id)}"`
-                })).join("")}
-                <button class="lrow" data-act="go-lessons"><span class="lico plain">${ico("layers", "ico")}</span><span class="lmain"><b>${esc(t("lessons"))}</b><small>${read}/${LESSONS.length} ${esc(t("lessonsProgress"))}</small></span>${ico("chevron-right", "ico")}</button>
-              </div>
-            </section>
+        <section class="focus" aria-label="${esc(t("continueLearning"))}">
+          <div class="focus-top">
+            <span class="focus-eyebrow">${esc(t("continueLearning"))}</span>
+            ${hasData ? `<span class="focus-ready">${ico("target", "ico")} ${esc(t("readiness"))} ${r}%</span>` : ""}
           </div>
+          <h2 class="focus-title">${esc(focus.title)}</h2>
+          ${focus.sub ? `<p class="focus-sub">${esc(focus.sub)}</p>` : ""}
+          <div class="focus-progress">
+            <div class="gbar"><i style="width:${pct}%"></i></div>
+            <span>${pct}%</span>
+          </div>
+          <button class="btn btn-accent" data-act="${esc(focus.act)}">${ico(focus.icon, "ico")} ${esc(focus.cta)}</button>
+        </section>
 
-          <aside class="home-rail">
-            ${hasData ? `<div class="panel">
-              <div class="readiness">
-                <div class="ring" role="img" aria-label="${esc(t("readiness"))}: ${r}%">
-                  <svg viewBox="0 0 100 100">
-                    <circle class="track" cx="50" cy="50" r="46" fill="none" stroke-width="9"/>
-                    <circle class="bar" cx="50" cy="50" r="46" fill="none" stroke-width="9"
-                      stroke-dasharray="${circumference.toFixed(1)}"
-                      stroke-dashoffset="${(circumference - dash).toFixed(1)}"/>
-                  </svg>
-                  <div class="val"><strong>${r}%</strong><small>${esc(readinessLabel(r))}</small></div>
-                </div>
-                <div class="grow">
-                  <div class="eyebrow">${esc(t("readiness"))}</div>
-                  <div class="lead">${last ? last.score + "/" + last.total : esc(t("noExam"))}</div>
-                  <div class="small muted" style="margin-top:2px">${esc(t("answered"))}: ${state.answered || 0} · ${esc(t("best"))}: ${state.exams.length ? Math.max.apply(null, state.exams.map((e) => e.score)) : "—"}</div>
-                </div>
-              </div>
-            </div>` : uiState("target", t("readiness"), t("firstDataHint"),
-              `<button class="btn btn-primary btn-sm" data-act="go-lessons">${esc(t("startLearning"))}</button>`)}
+        ${hasData ? `<div class="metric-strip">
+          <div class="metric"><b>${read}/${LESSONS.length}</b><span>${esc(t("lessonsDone"))}</span></div>
+          <div class="metric"><b>${state.answered || 0}</b><span>${esc(t("questionsPracticed"))}</span></div>
+          <div class="metric"><b>${avgMock == null ? "—" : avgMock + "%"}</b><span>${esc(t("avgMock"))}</span></div>
+        </div>` : ""}
 
-            ${isFull()
-              ? `<div class="panel">
-                  <div class="bold">✓ ${esc(accessLabel())}</div>
-                  <div class="tiny muted" style="margin-top:4px">${paidExpiry() ? esc(t("payDaysLeft")) + ": " + daysLeft(paidExpiry()) : ""}</div>
-                  <button class="btn btn-ghost btn-sm" style="margin-top:12px;width:auto" data-act="go-pay">${esc(t("payRenew"))}</button>
-                </div>`
-              : `<button class="pay-cta" data-act="go-pay">
-                  <span class="grow"><strong>${esc(t("payUnlock"))}</strong><span class="tiny">${esc(t("paySub"))}</span></span>
-                  <span class="pcta">${money(planById("month").amount)} Frw</span>
-                </button>`}
+        <section class="section">
+          ${sectionHead(t("whatNext"))}
+          <div class="section-group">
+            ${recTopic
+              ? lrow({ icon: "pencil", plain: true, title: t("drillTitle"), sub: recTopic, attrs: `data-act="go-practice"` })
+              : lrow({ icon: "book-open", plain: true, title: t("startLearning"), sub: t("startLearningSub"), attrs: `data-act="go-lessons"` })}
+            ${recTopic
+              ? lrow({ icon: "layers", plain: true, title: t("lessons"), sub: `${read}/${LESSONS.length} ${t("lessonsProgress")}`, attrs: `data-act="go-lessons"` })
+              : ""}
+          </div>
+        </section>
 
-            <div class="banner">
-              ${ico("info", "bico")}
-              <div>${esc(t("pilotNote"))}</div>
-            </div>
-          </aside>
+        <section class="section">
+          ${sectionHead(t("recentActivity"))}
+          ${recent.length
+            ? `<div class="section-group">${recent.join("")}</div>`
+            : uiState("clock", t("recentActivity"), t("noRecent"), `<button class="btn btn-primary btn-sm" data-act="go-lessons">${esc(t("startLearning"))}</button>`)}
+        </section>
+
+        ${isFull()
+          ? `<div class="panel">
+              <div class="bold">✓ ${esc(accessLabel())}</div>
+              <div class="tiny muted" style="margin-top:4px">${paidExpiry() ? esc(t("payDaysLeft")) + ": " + daysLeft(paidExpiry()) : ""}</div>
+              <button class="btn btn-ghost btn-sm" style="margin-top:12px;width:auto" data-act="go-pay">${esc(t("payRenew"))}</button>
+            </div>`
+          : `<button class="pay-cta" data-act="go-pay">
+              <span class="grow"><strong>${esc(t("payUnlock"))}</strong><span class="tiny">${esc(t("paySub"))}</span></span>
+              <span class="pcta">${money(planById("month").amount)} Frw</span>
+            </button>`}
+
+        <div class="banner">
+          ${ico("info", "bico")}
+          <div>${esc(t("pilotNote"))}</div>
         </div>
       </div>`;
   }
@@ -2665,6 +2828,14 @@
     openExamIntro();
   }
 
+  // Mock 01 is the free sample. Every other mock is labelled by its access
+  // state only — "Locked" or "Unlocked", never "Free/Ubuntu".
+  function mockAccessChip(n) {
+    if (n <= FREE_MOCKS) return `<span class="pchip ok">${esc(t("mockFree"))}</span>`;
+    if (!mockUnlocked(n)) return `<span class="pchip no">${ico("lock", "ico")} ${esc(t("mockLocked"))}</span>`;
+    return `<span class="pchip ok">${ico("unlock", "ico")} ${esc(t("mockUnlocked"))}</span>`;
+  }
+
   function renderMocks() {
     const items = mockItems();
     const done = items.filter((m) => mockRecord(m.n)).length;
@@ -2674,18 +2845,22 @@
     const pad = (n) => String(n).padStart(2, "0");
 
     view.innerHTML = `
-      <div class="stack">
-        ${pgHead({ eyebrow: t("navMocks"), title: t("mocksTitle"), sub: t("mocksSub") })}
+      <div class="stack mocks">
+        ${pgHead({ title: t("mocksTitle"), sub: t("mocksSub") })}
 
-        ${next ? `<button class="lrow primary" data-mock="${next.n}">
-          <span class="lico">${ico("clipboard-check", "ico")}</span>
-          <span class="lmain"><b>${esc(t("mockLabel"))} ${pad(next.n)}</b><small>${next.ids.length} ${esc(t("mockQuestions"))} · ${esc(t("mockStart"))}</small></span>
+        ${next ? `<button class="mock-next" data-mock="${next.n}">
+          <span class="mock-next-ico">${ico("clipboard-check", "ico")}</span>
+          <span class="mock-next-main">
+            <span class="mock-next-eyebrow">${esc(t("mockNext"))}</span>
+            <span class="mock-next-title"><b>${esc(t("mockLabel"))} ${pad(next.n)}</b>${mockAccessChip(next.n)}</span>
+            <small>${next.ids.length} ${esc(t("mockQuestions"))} · ${esc(t("mockStart"))}</small>
+          </span>
           ${ico("chevron-right", "ico")}
         </button>` : ""}
 
         <div>
           <div class="section-head">
-            <h2>${esc(t("mockAttempts"))}</h2>
+            <h2>${esc(t("mockList"))}</h2>
             <span class="tiny muted">${done}/${items.length}</span>
           </div>
           <div class="mock-grid">
@@ -2693,16 +2868,16 @@
               const rec = mockRecord(m.n);
               const locked = !mockUnlocked(m.n);
               return `
-              <button class="mock-card${locked ? " locked" : ""}${rec ? " done" : ""}" data-mock="${m.n}">
+              <button class="mock-card${locked ? " locked" : ""}${rec ? " done" : ""}${m.n <= FREE_MOCKS ? " free" : ""}" data-mock="${m.n}">
                 <span class="mock-head">
                   <span class="mock-n">${pad(m.n)}</span>
-                  <span class="pchip ${locked ? "no" : "ok"}">${locked ? ico("lock", "ico") : esc(t("mockFree"))}</span>
+                  ${mockAccessChip(m.n)}
                 </span>
                 <span class="mock-count">${m.ids.length} ${esc(t("mockQuestions"))}</span>
                 <span class="mock-foot">
                   ${rec
-                    ? `<b>${rec.best}/${m.ids.length}</b><span>${esc(t("mockBest"))}</span>`
-                    : `<span>${esc(locked ? t("mockLocked") : t("mockStart"))}</span>`}
+                    ? `<span class="mock-score"><b>${rec.best}/${m.ids.length}</b><span>${esc(t("mockBest"))}</span></span>`
+                    : locked ? "" : `<span class="mock-start">${esc(t("mockStart"))}</span>`}
                   ${ico(locked ? "lock" : "arrow-right", "mock-go")}
                 </span>
               </button>`;
@@ -2729,18 +2904,18 @@
     const n = pendingMock || 1;
     const total = mockQuestions(n).length || EXAM_SIZE;
     view.innerHTML = `
-      <div class="stack">
-        ${pgHead({ back: t("navMocks"), backAct: "go-mocks", eyebrow: t("navMocks"), title: t("mockLabel") + " " + String(n).padStart(2, "0"), sub: t("examIntro") })}
-        ${statStrip([
-          statTile("list-checks", String(total), t("questionCount")),
-          statTile("clock", EXAM_MINUTES + ":00", t("timeLeft"), "warn"),
-          statTile("target", PASS_MARK + "/" + total, t("passMark"), "accent")
-        ], "three")}
+      <div class="exam-intro">
+        ${pgHead({ back: t("navMocks"), backAct: "go-mocks", title: t("mockLabel") + " " + String(n).padStart(2, "0"), sub: t("examIntro"), aside: mockAccessChip(n) })}
+        <div class="exam-facts">
+          <div class="exam-fact"><b>${total}</b><span>${esc(t("examFactQuestions"))}</span></div>
+          <div class="exam-fact"><b>${EXAM_MINUTES}:00</b><span>${esc(t("examFactTime"))}</span></div>
+          <div class="exam-fact"><b>${PASS_MARK}/${total}</b><span>${esc(t("examFactPass"))}</span></div>
+        </div>
         <div class="banner">
           ${ico("info", "bico")}
-          <div>${esc(state.lang === "rw" ? "Igihe gitangira guhita ukanda 'Tangira'. Nta bisobanuro bizagaragara kugeza ikizamini kirangiye." : state.lang === "fr" ? "Le chrono démarre dès que vous appuyez sur Commencer. Aucune correction avant la fin." : "The timer starts the moment you tap Start. No feedback until you submit.")}</div>
+          <div>${esc(t("examIntroTimer"))}</div>
         </div>
-        <button class="btn btn-primary" data-act="begin-exam">${esc(t("startNow"))}</button>
+        <button class="btn btn-primary exam-intro-start" data-act="begin-exam">${ico("play", "ico")} ${esc(t("startNow"))}</button>
         <button class="btn btn-ghost" data-act="go-home">${esc(t("cancel"))}</button>
       </div>`;
   }
@@ -2778,7 +2953,9 @@
       const left = exam.endsAt - Date.now();
       const el = $("#timer");
       if (el) {
-        el.textContent = fmtTime(left);
+        const txt = el.querySelector(".timer-text");
+        if (txt) txt.textContent = fmtTime(left);
+        else el.textContent = fmtTime(left);
         el.classList.toggle("low", left < 2 * 60 * 1000);
       }
       if (left <= 0) {
@@ -2801,50 +2978,76 @@
     const pct = ((exam.idx + 1) / exam.questions.length) * 100;
     const left = exam.endsAt - Date.now();
 
+    const total = exam.questions.length;
+    const last = exam.idx === total - 1;
+    const mockNo = "#" + String(exam.mock || 1).padStart(2, "0");
+
     view.innerHTML = `
-      <div class="exam-bar">
-        <div>
-          <div class="qcount">${esc(t("question"))} ${exam.idx + 1} ${esc(t("of"))} ${exam.questions.length}</div>
-          <div class="tiny muted">${esc(t("answeredCount"))}: ${answered}/${exam.questions.length}</div>
+      <div class="exam">
+        <header class="exam-head">
+          <div class="exam-head-inner">
+            <div class="exam-head-title">${esc(t("examTitle"))} <span class="exam-no">${mockNo}</span></div>
+            <div class="exam-pos">${exam.idx + 1}/${total}</div>
+            <div class="exam-head-right">
+              <span class="timer${left < 120000 ? " low" : ""}" id="timer" role="timer" aria-label="${esc(t("timeLeft"))}">
+                ${ico("clock", "ico")}<span class="timer-text">${fmtTime(left)}</span>
+              </span>
+              <button class="icon-btn exam-quit" data-act="quit-exam" aria-label="${esc(t("quit"))}" title="${esc(t("quit"))}">${ico("x", "ico")}</button>
+            </div>
+          </div>
+        </header>
+
+        <div class="progress exam-progress"><i style="width:${pct}%"></i></div>
+
+        <div class="exam-inner">
+          <button type="button" class="exam-nav-trigger" data-act="exam-nav" id="examNavBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="examSheet">
+            ${ico("list-checks", "ico")}
+            <span>${esc(t("allQuestions"))} <b data-answered-short>${answered}/${total}</b></span>
+            ${ico("chevron-right", "ico chev")}
+          </button>
+
+          <div class="qtext">${esc(q.q)}</div>
+          ${q.img ? `<div class="qimg"><img src="${esc(imgSrc(q.img))}" alt="" loading="lazy"></div>` : ""}
+
+          <div class="options" id="options">
+            ${q.options.map((o, i) => `
+              <button class="option ${picked === i ? "selected" : ""}" data-opt="${i}" aria-pressed="${picked === i}">
+                <span class="letter">${"abcd"[i]}</span>
+                <span>${esc(o.text)}</span>
+              </button>`).join("")}
+          </div>
         </div>
-        <div class="row" style="gap:10px">
-          <span class="timer ${left < 120000 ? "low" : ""}" id="timer">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 11h-5v-2h3V6h2z" fill="currentColor"/></svg>
-            ${fmtTime(left)}
-          </span>
-          <button class="btn btn-sm btn-ghost" data-act="quit-exam" aria-label="${esc(t("quit"))}">✕</button>
+
+        <div class="exam-foot">
+          <div class="exam-foot-inner">
+            <div class="exam-foot-row">
+              <button class="btn btn-ghost" data-act="prev-q" ${exam.idx === 0 ? "disabled" : ""}>${esc(t("back"))}</button>
+              <button class="btn btn-primary" data-act="next-q" ${picked === null ? "disabled" : ""}>${last ? esc(t("submit")) : esc(t("next"))}</button>
+            </div>
+            <button type="button" class="link exam-finish" data-act="submit-exam">${esc(t("finishExam"))}</button>
+          </div>
         </div>
-      </div>
 
-      <div class="progress" style="margin-bottom:18px"><i style="width:${pct}%"></i></div>
-
-      <div class="qnav" aria-label="${esc(t("navigator"))}">
-        <div class="qnav-head"><span>${esc(t("navigator"))}</span><span class="tiny muted">${esc(t("answeredCount"))}: ${answered}/${exam.questions.length}</span></div>
-        <div class="qnav-grid">
-          ${exam.questions.map((_, i) => {
-            const isCur = i === exam.idx;
-            const isAns = exam.answers[i] !== null;
-            return `<button type="button" class="qnav-btn${isAns ? " answered" : ""}${isCur ? " current" : ""}" data-q="${i}" aria-label="${esc(t("question"))} ${i + 1}" aria-current="${isCur ? "true" : "false"}">${i + 1}</button>`;
-          }).join("")}
+        <div class="exam-sheet" id="examSheet">
+          <div class="exam-sheet-veil" data-act="exam-nav-close"></div>
+          <div class="exam-sheet-panel" role="dialog" aria-modal="true" aria-label="${esc(t("allQuestions"))}">
+            <div class="exam-sheet-grab" aria-hidden="true"></div>
+            <div class="exam-sheet-head">
+              <div>
+                <strong>${esc(t("allQuestions"))}</strong>
+                <div class="tiny muted" data-answered>${esc(t("answeredCount"))}: ${answered}/${total}</div>
+              </div>
+              <button type="button" class="icon-btn" data-act="exam-nav-close" aria-label="${esc(t("cancel"))}">${ico("x", "ico")}</button>
+            </div>
+            <div class="qnav-grid" aria-label="${esc(t("navigator"))}">
+              ${exam.questions.map((_, i) => {
+                const isCur = i === exam.idx;
+                const isAns = exam.answers[i] !== null;
+                return `<button type="button" class="qnav-btn${isAns ? " answered" : ""}${isCur ? " current" : ""}" data-q="${i}" aria-label="${esc(t("question"))} ${i + 1}" aria-current="${isCur ? "true" : "false"}">${i + 1}</button>`;
+              }).join("")}
+            </div>
+          </div>
         </div>
-      </div>
-
-      <div class="qtext">${esc(q.q)}</div>
-      ${q.img ? `<div class="qimg"><img src="${esc(imgSrc(q.img))}" alt="" loading="lazy"></div>` : ""}
-
-      <div class="options" id="options">
-        ${q.options.map((o, i) => `
-          <button class="option ${picked === i ? "selected" : ""}" data-opt="${i}" aria-pressed="${picked === i}">
-            <span class="letter">${"abcd"[i]}</span>
-            <span>${esc(o.text)}</span>
-          </button>`).join("")}
-      </div>
-
-      <div class="exam-actions">
-        ${exam.idx > 0 ? `<button class="btn btn-ghost" data-act="prev-q">${esc(t("back"))}</button>` : ""}
-        <button class="btn btn-primary grow" data-act="next-q" ${picked === null ? "disabled" : ""}>
-          ${exam.idx === exam.questions.length - 1 ? esc(t("submit")) : esc(t("next"))}
-        </button>
       </div>`;
   }
 
@@ -2858,22 +3061,47 @@
     });
     const next = $('[data-act="next-q"]');
     if (next) next.disabled = false;
-    const qb = document.querySelector(`.qnav-btn[data-q="${exam.idx}"]`);
-    if (qb) qb.classList.add("answered");
+    document.querySelectorAll(`.qnav-btn[data-q="${exam.idx}"]`).forEach((b) => b.classList.add("answered"));
+    const total = exam.questions.length;
+    const answered = exam.answers.filter((a) => a !== null).length;
+    document.querySelectorAll("[data-answered-short]").forEach((el) => { el.textContent = `${answered}/${total}`; });
+    document.querySelectorAll("[data-answered]").forEach((el) => { el.textContent = `${t("answeredCount")}: ${answered}/${total}`; });
   }
 
   function nextQuestion() {
     if (!exam) return;
     if (exam.answers[exam.idx] === null) return;
-    if (exam.idx === exam.questions.length - 1) {
-      confirmDialog({
-        title: t("submit"), message: t("confirmSubmit"),
-        confirmText: t("submit"), cancelText: t("cancel")
-      }).then((ok) => { if (ok) finishExam(); });
-      return;
-    }
+    if (exam.idx === exam.questions.length - 1) { submitExamPrompt(); return; }
     exam.idx++;
     render();
+  }
+
+  function submitExamPrompt() {
+    if (!exam) return;
+    const total = exam.questions.length;
+    const unanswered = exam.answers.filter((a) => a === null).length;
+    const message = unanswered
+      ? `${t("unansweredCount")}: ${unanswered}/${total}. ${t("confirmSubmit")}`
+      : t("confirmSubmit");
+    confirmDialog({
+      title: t("submit"), message,
+      confirmText: t("submit"), cancelText: t("cancel")
+    }).then((ok) => { if (ok) finishExam(); });
+  }
+
+  function setExamNav(open) {
+    const sheet = $("#examSheet");
+    const btn = $("#examNavBtn");
+    if (!sheet) return;
+    sheet.classList.toggle("open", open);
+    if (btn) btn.setAttribute("aria-expanded", String(open));
+    document.body.classList.toggle("exam-sheet-open", open);
+    if (open) {
+      const cur = sheet.querySelector(".qnav-btn.current");
+      if (cur) cur.focus({ preventScroll: true });
+    } else if (btn) {
+      btn.focus({ preventScroll: true });
+    }
   }
 
   function finishExam() {
@@ -2959,6 +3187,8 @@
       }).catch(() => {});
     }
     save();
+    resultReviewOpen = true;
+    resultOpenRow = -1;
     current = "result";
     render();
     window.scrollTo({ top: 0 });
@@ -2968,7 +3198,6 @@
   function renderResult() {
     if (!exam || !exam.result) return nav("home");
     const r = exam.result;
-    const pct = Math.round((r.score / r.total) * 100);
     // Only a fresh, genuine pass gets the celebration; re-renders do not replay it.
     const celebrating = r.pass && pendingCelebration === r;
     const topics = Object.keys(r.byTopic).map((k) => ({
@@ -2977,73 +3206,85 @@
       pct: Math.round((r.byTopic[k].correct / r.byTopic[k].total) * 100)
     })).sort((a, b) => a.pct - b.pct);
 
+    const weakest = topics[0] || null;
+    const weakName = weakest ? topicName(weakest.key) : "";
+    const wrong = r.total - r.score;
+    const interp = r.pass
+      ? (weakest && weakest.pct < 60
+        ? `${t("interpPassWeak")} ${weakName}.`
+        : t("interpPass"))
+      : `${t("interpFail")} ${weakName}.`;
+
     view.innerHTML = `
-      <div class="stack">
-        <section class="band result-dark${celebrating ? " celebrate" : ""}">
-          ${r.pass ? `<div class="celebrate-badge" aria-hidden="true"><svg class="celebrate-check" viewBox="0 0 52 52"><circle class="cc-circle" cx="26" cy="26" r="24"/><path class="cc-mark" d="M14 27l8 8 16-17"/></svg></div>` : ""}
-          ${r.mock ? `<div class="r-kicker">${ico("clipboard-check", "ico")} ${esc(t("mockLabel"))} ${String(r.mock).padStart(2, "0")}</div>` : ""}
-          <div class="score-ring ${r.pass ? "pass" : "fail"}">
-            <strong>${r.score}<span>/${r.total}</span></strong>
-            <span class="sc-pct">${pct}%</span>
+      <div class="result">
+        <header class="result-head">
+          <div class="result-head-inner">
+            <button class="icon-btn" data-act="go-mocks" aria-label="${esc(t("navMocks"))}" title="${esc(t("navMocks"))}">${ico("x", "ico")}</button>
+            <h1>${esc(t("resultTitle"))}</h1>
+            <span class="result-head-gap" aria-hidden="true"></span>
           </div>
-          <div style="text-align:center">
-            <h2>${esc(r.pass ? (celebrating ? t("celebrate") : t("pass")) : t("fail"))}</h2>
-            <p>${esc(r.pass ? (celebrating ? t("celebrateSub") : t("passMsg")) : t("failMsg"))}</p>
-          </div>
-        </section>
+        </header>
 
-        <section class="section">
-          ${sectionHead(t("breakdown"))}
-          <div class="bars">
-            ${topics.map((x) => `
-              <div class="bar-row">
-                <div class="bar-top"><span>${esc(topicName(x.key))}</span><span>${x.correct}/${x.total} · ${x.pct}%</span></div>
-                <div class="bar-track"><i class="${x.pct >= 60 ? "ok" : "bad"}" style="width:${x.pct}%"></i></div>
-              </div>`).join("")}
-          </div>
-        </section>
-
-        ${(() => {
-          const weakest = topics[0];
-          const weakLesson = weakest ? lessonForTopic(weakest.key) : null;
-          const label = r.pass ? t("nextReady") : (weakest ? t("nextWeak") + ": " + topicName(weakest.key) : t("nextMock"));
-          return `<section class="section">
-            ${sectionHead(t("nextStep"))}
-            <div class="lrow primary">
-              <span class="lico">${ico(r.pass ? "trophy" : "target", "ico")}</span>
-              <span class="lmain"><b>${esc(label)}</b></span>
-              ${!r.pass && weakLesson ? `<span class="btn btn-sm btn-primary" style="width:auto" data-lesson="${esc(weakLesson.id)}">${esc(t("readThis"))}</span>` : ""}
+        <div class="result-body">
+          <section class="result-hero ${r.pass ? "pass" : "fail"}${celebrating ? " celebrate" : ""}">
+            ${r.mock ? `<div class="result-kicker">${ico("clipboard-check", "ico")} ${esc(t("mockLabel"))} ${String(r.mock).padStart(2, "0")}</div>` : ""}
+            <span class="result-chip">${esc(r.pass ? t("statusPass") : t("statusFail"))}</span>
+            <div class="result-scoreline">
+              <strong class="result-score"><span class="rs-num">${r.score}</span><span class="rs-total">/${r.total}</span></strong>
+              <span class="result-req">${PASS_MARK}/${r.total} ${esc(t("toPass"))}</span>
             </div>
-          </section>`;
-        })()}
+            <div class="result-counts">
+              <span class="rc ok">${ico("circle-check", "ico")} ${r.score} ${esc(t("answersCorrect"))}</span>
+              <span class="rc-sep" aria-hidden="true"></span>
+              <span class="rc bad">${ico("circle-x", "ico")} ${wrong} ${esc(t("answersWrong"))}</span>
+            </div>
+            <p class="result-interp">${esc(interp)}</p>
+          </section>
 
-        <div class="btn-row">
-          <button class="btn btn-primary" data-act="${r.mock ? "retry-mock" : "go-mocks"}">${esc(t("retry"))}</button>
-          <button class="btn btn-ghost" data-act="go-mocks">${esc(t("navMocks"))}</button>
+          ${weakest ? `<section class="result-weak">
+            <div class="eyebrow">${esc(t("focusArea"))}</div>
+            <div class="weak-row">
+              <strong>${esc(weakName)}</strong>
+              <button class="link weak-action" data-topic="${esc(weakest.key)}">${esc(t("practiceAction"))} ${ico("arrow-right", "ico")}</button>
+            </div>
+          </section>` : ""}
+
+          <section class="result-review">
+            <button type="button" class="review-head" data-act="toggle-review" aria-expanded="${resultReviewOpen}">
+              <span>${esc(t("reviewTitle"))} (${r.total})</span>
+              ${ico("chevron-right", "ico rev-chev")}
+            </button>
+            ${resultReviewOpen ? `<div class="review-rows">
+              ${exam.review.map((item, i) => {
+                const chosen = item.chosen;
+                const ok = chosen !== null && chosen === item.correctIndex;
+                const open = resultOpenRow === i;
+                const hit = ok ? null : ruleBlock(ruleFor({ id: item.id, q: item.q }));
+                return `
+                  <div class="review-row${open ? " open" : ""}">
+                    <button type="button" class="review-row-head" data-act="toggle-row" data-i="${i}" aria-expanded="${open}">
+                      <span class="rr-no">${String(i + 1).padStart(2, "0")}</span>
+                      <span class="rr-topic">${esc(topicName(item.topic))}</span>
+                      <span class="rr-status ${ok ? "ok" : "bad"}">${ico(ok ? "circle-check" : "circle-x", "ico")} ${esc(ok ? t("correctShort") : t("wrongShort"))}</span>
+                    </button>
+                    ${open ? `<div class="review-row-body">
+                      <p class="rr-q">${esc(item.q)}</p>
+                      ${item.img ? `<div class="qimg small"><img src="${esc(imgSrc(item.img))}" alt="" loading="lazy"></div>` : ""}
+                      <div class="rr-ans"><span>${esc(t("correctAnswer"))}</span><b>${esc(item.options[item.correctIndex].text)}</b></div>
+                      ${ok ? "" : `<div class="rr-ans yours"><span>${esc(t("yourAnswer"))}</span><b>${chosen === null ? "—" : esc(item.options[chosen].text)}</b></div>`}
+                      ${hit ? `<button class="btn btn-sm btn-soft" style="margin-top:4px;width:auto" data-lesson="${esc(hit.lesson.id)}"${hit.block ? ` data-anchor="${esc(hit.block.id)}"` : ""}>${esc(hit.block ? t("readThis") : t("readLesson"))}${hit.block ? ": " + esc(hit.block.t) : ""}</button>` : ""}
+                    </div>` : ""}
+                  </div>`;
+              }).join("")}
+            </div>` : ""}
+          </section>
+
+          <div class="result-actions">
+            <button class="btn btn-primary" data-act="${r.mock ? "retry-mock" : "go-mocks"}">${esc(t("retryAnswers"))}</button>
+            <button class="link" data-act="go-mocks">${esc(t("backToMocks"))}</button>
+          </div>
+          <p class="result-note">${esc(t("practiceOnly"))}</p>
         </div>
-
-        <section class="section">
-          <div class="section-head"><h2>${esc(t("review"))}</h2><span class="tiny muted">${r.score}/${r.total}</span></div>
-          ${exam.review.map((item, i) => {
-            const chosen = item.chosen;
-            const ok = chosen !== null && chosen === item.correctIndex;
-            const hit = ok ? null : ruleBlock(ruleFor({ id: item.id, q: item.q }));
-            return `
-              <div class="review-item">
-                <div class="row-between">
-                  <span class="tiny muted bold">${i + 1}. ${esc(topicName(item.topic))}</span>
-                  <span class="tiny bold" style="color:${ok ? "var(--ok)" : "var(--bad)"}">${ok ? "✓" : "✗"}</span>
-                </div>
-                <div class="rq">${esc(item.q)}</div>
-                ${item.img ? `<div class="qimg small"><img src="${esc(imgSrc(item.img))}" alt="" loading="lazy"></div>` : ""}
-                <div class="ra">
-                  <div><b>✓ ${esc(item.options[item.correctIndex].text)}</b></div>
-                  ${ok ? "" : `<div class="yours" style="margin-top:4px">✗ ${chosen === null ? "—" : esc(item.options[chosen].text)}</div>`}
-                </div>
-                ${hit ? `<button class="btn btn-sm btn-soft" style="margin-top:8px;width:auto" data-lesson="${esc(hit.lesson.id)}"${hit.block ? ` data-anchor="${esc(hit.block.id)}"` : ""}>${esc(hit.block ? t("readThis") : t("readLesson"))}${hit.block ? ": " + esc(hit.block.t) : ""}</button>` : ""}
-              </div>`;
-          }).join("")}
-        </section>
       </div>`;
 
     if (celebrating) {
@@ -3055,13 +3296,11 @@
   // One-shot pass flourish: haptic, animated check (CSS), count-up score and a
   // lightweight confetti burst. All motion is skipped under reduced-motion.
   function runPassCelebration(record) {
-    const band = view.querySelector(".band.result-dark.celebrate");
+    const band = view.querySelector(".result-hero.pass.celebrate");
     if (window.__inziraHaptic) { try { window.__inziraHaptic("success"); } catch (e) {} }
     if (!band || reduceMotion()) return;
-    const scoreEl = band.querySelector(".score-ring strong");
-    const pctEl = band.querySelector(".sc-pct");
+    const scoreEl = band.querySelector(".result-score .rs-num");
     countUp(scoreEl, record.score, record.total);
-    countUpText(pctEl, Math.round((record.score / record.total) * 100), "%");
     confettiBurst();
   }
 
@@ -3156,100 +3395,152 @@
   }
 
   /* -------------------------------------------------------------- practice */
-  function learnTabs() {
-    return `<div class="seg seg-tabs" role="tablist" aria-label="${esc(t("drillTab"))}">
-      <button class="seg-btn ${learnTab === "questions" ? "active" : ""}" data-learn="questions" role="tab" aria-selected="${learnTab === "questions"}">${esc(t("drillTab"))}</button>
-      <button class="seg-btn ${learnTab === "lessons" ? "active" : ""}" data-learn="lessons" role="tab" aria-selected="${learnTab === "lessons"}">${esc(t("lessons"))} · ${LESSONS.length}</button>
-    </div>`;
-  }
-
+  // One learning hub: continue-learning band, lessons, topic practice, saved.
+  // Lesson and practice detail screens stay separate.
   function renderPracticePicker() {
-    if (learnTab === "lessons") return renderLessons();
     const keys = Object.keys(TOPICS);
     const weak = weakTopics();
     const recommended = weak.length ? weak[0].key : null;
     const pool = practicePool();
     const poolCount = (k) => pool.filter((q) => q.t === k).length;
     const picCount = pool.filter((q) => q.img).length;
+    const pad = (n) => String(n).padStart(2, "0");
+    const readCount = LESSONS.filter((l) => lessonRead(l.id)).length;
+    const pathPct = LESSONS.length ? Math.round((readCount / LESSONS.length) * 100) : 0;
+    const nextIdx = LESSONS.findIndex((l, i) => !lessonLocked(i) && !lessonRead(l.id));
+    const nextLesson = nextIdx >= 0 ? LESSONS[nextIdx] : null;
+    const lessonTitle = (l) => (l.title[state.lang] || l.title.rw);
+    const savedN = savedIds().length;
+
+    // The band changes with real activity: next unread lesson first, then the
+    // weakest topic once enough evidence exists, then general practice.
+    let focus;
+    if (nextLesson) {
+      focus = {
+        eyebrow: t("nextLesson"),
+        title: t("lesson") + " " + pad(nextLesson.n) + " — " + lessonTitle(nextLesson),
+        pct: pathPct,
+        act: "lesson-next",
+        topic: null,
+        cta: readCount ? t("continueLearning") : t("startLearning")
+      };
+    } else if (recommended) {
+      focus = {
+        eyebrow: t("weak"),
+        title: topicName(recommended),
+        pct: Math.round((weak[0].pct || 0) * 100),
+        act: null,
+        topic: recommended,
+        cta: t("practiceAction")
+      };
+    } else {
+      focus = {
+        eyebrow: t("drillTab"),
+        title: t("drillTitle"),
+        pct: state.answered ? Math.round((state.correct / state.answered) * 100) : 0,
+        act: null,
+        topic: "all",
+        cta: t("startDrill")
+      };
+    }
+    const fPct = Math.max(0, Math.min(100, focus.pct || 0));
 
     view.innerHTML = `
-      ${learnTabs()}
-      ${pgHead({ eyebrow: t("drillTab"), title: t("drillTitle"), sub: t("drillSub") })}
+      <div class="hub">
+        <header class="hub-head">
+          <h1>${esc(t("practice"))}</h1>
+          <p>${esc(t("hubSub"))}</p>
+        </header>
 
-      <button class="btn btn-primary" style="margin-bottom:16px" data-topic="all">${ico("play", "ico")} ${esc(t("startDrill"))} · ${DRILL_SIZE}</button>
+        <section class="focus hub-focus" aria-label="${esc(t("continueLearning"))}">
+          <div class="focus-top">
+            <span class="focus-eyebrow">${esc(focus.eyebrow)}</span>
+            <span class="hub-focus-pct">${fPct}%</span>
+          </div>
+          <h2 class="focus-title">${esc(focus.title)}</h2>
+          <div class="focus-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${fPct}" aria-label="${esc(focus.eyebrow)}">
+            <div class="gbar"><i style="width:${fPct}%"></i></div>
+          </div>
+          ${focus.topic
+            ? `<button class="btn btn-accent" data-topic="${esc(focus.topic)}">${ico("play", "ico")} ${esc(focus.cta)}</button>`
+            : `<button class="btn btn-accent" data-act="${esc(focus.act)}">${ico("play", "ico")} ${esc(focus.cta)}</button>`}
+        </section>
 
-      ${recommended ? `<div class="lrow primary" style="margin-bottom:16px">
-        <span class="lico">${ico("target", "ico")}</span>
-        <span class="lmain"><b>${esc(t("weak"))}</b><small>${esc(topicName(recommended))}</small></span>
-        <button class="btn btn-sm btn-primary" style="width:auto" data-topic="${recommended}">${esc(t("startNow"))}</button>
-      </div>` : ""}
+        <section class="hub-sec" id="hub-lessons">
+          ${sectionHead(t("lessons"))}
+          <div class="hub-list hub-lessons">
+            ${LESSONS.map((l, i) => {
+              const read = lessonRead(l.id);
+              const locked = lessonLocked(i);
+              const isNext = !!nextLesson && i === nextIdx;
+              const stateHtml = locked
+                ? `<span class="hub-lstate locked" aria-hidden="true">${ico("lock", "ico")}</span>`
+                : read
+                  ? `<span class="hub-lstate done" aria-hidden="true">${ico("circle-check", "ico")}</span>`
+                  : isNext
+                    ? `<span class="hub-lstate go">${esc(t("continue"))} ${ico("chevron-right", "ico")}</span>`
+                    : `<span class="hub-lstate" aria-hidden="true">${ico("chevron-right", "ico")}</span>`;
+              return `
+              <button class="hub-lesson${read ? " read" : ""}${locked ? " locked" : ""}${isNext ? " next" : ""}" data-lesson="${esc(l.id)}"${locked ? ` title="${esc(t("lockedLesson"))}"` : ""}>
+                <span class="hub-lnum">${pad(l.n)}</span>
+                <span class="hub-ltitle">${esc(lessonTitle(l))}</span>
+                ${stateHtml}
+              </button>`;
+            }).join("")}
+          </div>
+        </section>
 
-      <div class="section-group">
-        ${keys.map((k) => {
-          const s = state.topics[k] || { seen: 0, correct: 0 };
-          const pct = s.seen ? Math.round((s.correct / s.seen) * 100) : 0;
-          return lrow({
-            icon: TOPIC_ICON[k] || "book-open",
-            tone: TOPIC_ACCENT[k] || "var(--brand)",
-            title: topicName(k),
-            sub: poolCount(k) + " " + (state.lang === "rw" ? "ibibazo" : "questions") + (s.seen ? " · " + pct + "%" : ""),
-            bar: pct,
-            attrs: `data-topic="${k}"`
-          });
-        }).join("")}
-        ${lrow({ icon: "image", tone: "#7a3ea8", title: t("imageDrill"), sub: picCount + " " + (state.lang === "rw" ? "ibibazo" : "questions"), attrs: `data-topic="__img"` })}
-        ${lrow({ icon: "list-checks", tone: "var(--brand)", title: t("allTopics"), sub: pool.length + " " + (state.lang === "rw" ? "ibibazo" : "questions"), attrs: `data-topic="all"` })}
-      </div>
+        <section class="hub-sec" id="hub-practice">
+          ${sectionHead(t("hubTopics"))}
+          ${recommended ? `<button class="hub-weak" data-topic="${esc(recommended)}">
+            <span class="hub-weak-ico">${ico("target", "ico")}</span>
+            <span class="hub-weak-main"><span class="hub-weak-label">${esc(t("weak"))}</span><b>${esc(topicName(recommended))}</b></span>
+            <span class="hub-weak-act">${esc(t("practiceAction"))} ${ico("chevron-right", "ico")}</span>
+          </button>` : ""}
+          <div class="hub-list hub-topics">
+            ${keys.map((k) => {
+              const s = state.topics[k] || { seen: 0, correct: 0 };
+              const pct = s.seen ? Math.round((s.correct / s.seen) * 100) : 0;
+              const meta = poolCount(k) + " " + t("mockQuestions") + (s.seen ? " · " + pct + "%" : "");
+              return `<button class="hub-trow" data-topic="${esc(k)}">
+                <span class="hub-tmain"><b>${esc(topicName(k))}</b><small>${esc(meta)}</small></span>
+                <span class="hub-tact">${esc(t("hubStart"))} ${ico("chevron-right", "ico")}</span>
+              </button>`;
+            }).join("")}
+            <button class="hub-trow" data-topic="__img">
+              <span class="hub-tmain"><b>${esc(t("imageDrill"))}</b><small>${esc(picCount + " " + t("mockQuestions"))}</small></span>
+              <span class="hub-tact">${esc(t("hubStart"))} ${ico("chevron-right", "ico")}</span>
+            </button>
+            <button class="hub-trow" data-topic="all">
+              <span class="hub-tmain"><b>${esc(t("allTopics"))}</b><small>${esc(pool.length + " " + t("mockQuestions"))}</small></span>
+              <span class="hub-tact">${esc(t("hubStart"))} ${ico("chevron-right", "ico")}</span>
+            </button>
+          </div>
+        </section>
 
-      <button class="btn btn-ghost" style="margin-top:12px" data-act="go-saved">
-        ${ico("bookmark-check", "ico")} ${esc(t("savedQuestions"))}${savedIds().length ? " (" + savedIds().length + ")" : ""}
-      </button>
+        <button class="hub-saved" data-act="go-saved">
+          <span class="hub-saved-ico">${ico("bookmark", "ico")}</span>
+          <span class="hub-saved-title">${esc(t("savedQuestions"))}</span>
+          <span class="hub-saved-count">${savedN}</span>
+          ${ico("chevron-right", "ico")}
+        </button>
 
-      ${isFull() ? "" : `<div class="locked-note">
-        ${ico("lock", "ico")}
-        <span class="grow">${esc(t("paywallBank"))}</span>
-        <button class="btn btn-sm btn-primary" style="width:auto" data-act="go-pay">${esc(t("unlockMore"))}</button>
-      </div>`}`;
+        ${isFull() ? "" : `<div class="locked-note">
+          ${ico("lock", "ico")}
+          <span class="grow">${esc(t("paywallBank"))}</span>
+          <button class="btn btn-sm btn-primary" style="width:auto" data-act="go-pay">${esc(t("unlockMore"))}</button>
+        </div>`}
+      </div>`;
   }
 
   function lessonRead(id) {
     return !!(state.lessons && state.lessons[id]);
   }
 
+  // Lessons now live inside the learning hub; kept as a named entry for any
+  // caller that still routes here.
   function renderLessons() {
-    const readCount = LESSONS.filter((l) => lessonRead(l.id)).length;
-    const pct = LESSONS.length ? Math.round((readCount / LESSONS.length) * 100) : 0;
-
-    view.innerHTML = `
-      ${learnTabs()}
-      ${pgHead({ eyebrow: t("lessonsRead"), title: t("lessons"), sub: t("lessonsSub"), aside: `<span class="pchip ok">${readCount}/${LESSONS.length}</span>` })}
-
-      <div class="progress" style="margin-bottom:16px"><i style="width:${pct}%"></i></div>
-
-      <div class="lesson-list">
-        ${LESSONS.map((l, i) => {
-          const locked = lessonLocked(i);
-          return `
-          <button class="lesson-item${lessonRead(l.id) ? " read" : ""}${locked ? " locked" : ""}" data-lesson="${esc(l.id)}" style="--tc:${TOPIC_ACCENT[l.topic] || "var(--brand)"}">
-            <span class="lnum">${locked ? ico("lock", "ico") : lessonRead(l.id) ? "✓" : l.n}</span>
-            <span class="lbody">
-              <strong>${esc(l.title[state.lang] || l.title.rw)}</strong>
-              <span class="small muted">${esc(l.lede[state.lang] || l.lede.rw)}</span>
-              <span class="lesson-meta">
-                <span class="lmeta">${ico("clock", "ico")} ~${lessonMinutes(l)} ${esc(t("minutesLabel"))}</span>
-                <span class="lmeta">${ico("layers", "ico")} ${l.blocks.length} ${esc(t("blocksLabel"))}</span>
-                <span class="lmeta">${ico("book-open", "ico")} ${l.articles.join(", ")}</span>
-              </span>
-            </span>
-            <span class="lgo">${ico("chevron-right", "ico")}</span>
-          </button>`;
-        }).join("")}
-      </div>
-
-      ${isFull() ? "" : `<div class="locked-note">
-        ${ico("lock", "ico")} <span class="grow">${esc(t("lockedLesson"))}</span>
-        <button class="btn btn-sm btn-primary" style="width:auto" data-act="go-pay">${esc(t("unlockMore"))}</button>
-      </div>`}`;
+    return renderPracticePicker();
   }
 
   function openLesson(id, anchor) {
@@ -3369,6 +3660,7 @@
       pool: shuffle(pool).slice(0, target),
       idx: 0,
       answered: false,
+      selected: null,
       correctCount: 0
     };
     metric("drill_start", { topic });
@@ -3385,77 +3677,84 @@
     const prepared = practice.current && practice.current.id === q.id ? practice.current : (practice.current = prep(q));
     const picked = practice.picked;
     const total = practice.pool.length;
-    const pct = ((practice.idx + (practice.answered ? 1 : 0)) / total) * 100;
+    const pct = ((practice.idx + 1) / total) * 100;
     const last = practice.idx === total - 1;
 
     view.innerHTML = `
-      <div class="exam-bar" style="top:62px">
-        <div>
-          <div class="qcount">${esc(t("question"))} ${practice.idx + 1} ${esc(t("of"))} ${total}</div>
-          <div class="tiny muted">${esc(topicName(q.t))}</div>
-        </div>
-        <div class="row" style="gap:8px">
+      <div class="practice">
+        <header class="practice-head">
+          <button class="icon-btn" data-act="exit-practice" aria-label="${esc(t("back"))}" title="${esc(t("back"))}">${ico("arrow-left", "ico")}</button>
+          <div class="practice-meta">
+            <div class="practice-topic">${esc(topicName(q.t))}</div>
+            <div class="practice-count">${esc(t("question"))} ${practice.idx + 1}/${total}</div>
+          </div>
           <button class="icon-btn save-btn${isSaved(q.id) ? " on" : ""}" data-save="${esc(q.id)}" aria-label="${esc(isSaved(q.id) ? t("savedMark") : t("saveQuestion"))}" title="${esc(isSaved(q.id) ? t("savedMark") : t("saveQuestion"))}">
             ${ico(isSaved(q.id) ? "bookmark-check" : "bookmark", "ico")}
           </button>
-          <button class="btn btn-sm btn-ghost" data-act="exit-practice">${esc(t("back"))}</button>
+        </header>
+
+        <div class="progress"><i style="width:${pct}%"></i></div>
+
+        <div class="qtext">${esc(prepared.q)}</div>
+        ${prepared.img ? `<div class="qimg"><img src="${esc(imgSrc(prepared.img))}" alt="" loading="lazy"></div>` : ""}
+
+        <div class="options" id="options">
+          ${prepared.options.map((o, i) => {
+            let cls = "";
+            if (practice.answered) {
+              if (o.correct) cls = "correct";
+              else if (picked === i) cls = "wrong";
+            } else if (practice.selected === i) {
+              cls = "selected";
+            }
+            return `
+              <button class="option ${cls}" data-popt="${i}" ${practice.answered ? "disabled" : ""} aria-pressed="${!practice.answered && practice.selected === i}">
+                <span class="letter">${"abcd"[i]}</span>
+                <span>${esc(o.text)}</span>
+              </button>`;
+          }).join("")}
         </div>
-      </div>
 
-      <div class="progress" style="margin-bottom:18px"><i style="width:${pct}%"></i></div>
-
-      <div class="qtext">${esc(prepared.q)}</div>
-      ${prepared.img ? `<div class="qimg"><img src="${esc(imgSrc(prepared.img))}" alt="" loading="lazy"></div>` : ""}
-
-      <div class="options" id="options">
-        ${prepared.options.map((o, i) => {
-          let cls = "";
-          if (practice.answered) {
-            if (o.correct) cls = "correct";
-            else if (picked === i) cls = "wrong";
-          }
+        ${practice.answered ? (() => {
+          const ok = picked !== null && prepared.options[picked].correct;
+          const right = prepared.options.filter((o) => o.correct)[0];
+          // Only an administrator-approved association; nothing heuristic, and
+          // nothing at all while the global materials switch is OFF.
+          const rule = ruleFor(q);
+          const hit = rule ? ruleBlock(rule) : null;
+          const block = hit ? hit.block : null;
+          const lesson = hit ? hit.lesson : null;
+          const article = block ? (rule.a || hit.article) : (hit ? hit.article : "");
+          const explainText = block ? block.law : (lesson ? (lesson.lede[state.lang] || lesson.lede.rw) : "");
+          const label = block ? t("lawSays") : (lesson ? t("lessonCovers") : "");
+          const blockTitle = block ? block.t : "";
+          const signKey = (hit && q.img) ? signForQuestion(q.id) : null;
+          const hasMaterial = !!(block || lesson || explainText);
           return `
-            <button class="option ${cls}" data-popt="${i}" ${practice.answered ? "disabled" : ""}>
-              <span class="letter">${"abcd"[i]}</span>
-              <span>${esc(o.text)}</span>
-            </button>`;
-        }).join("")}
-      </div>
-
-      ${practice.answered ? (() => {
-        const ok = picked !== null && prepared.options[picked].correct;
-        const right = prepared.options.filter((o) => o.correct)[0];
-        // Only an administrator-approved association; nothing heuristic, and
-        // nothing at all while the global materials switch is OFF.
-        const rule = ruleFor(q);
-        const hit = rule ? ruleBlock(rule) : null;
-        const block = hit ? hit.block : null;
-        const lesson = hit ? hit.lesson : null;
-        const article = block ? (rule.a || hit.article) : (hit ? hit.article : "");
-        const explainText = block ? block.law : (lesson ? (lesson.lede[state.lang] || lesson.lede.rw) : "");
-        const label = block ? t("lawSays") : (lesson ? t("lessonCovers") : "");
-        const blockTitle = block ? block.t : "";
-        const signKey = (hit && q.img) ? signForQuestion(q.id) : null;
-        const hasMaterial = !!(block || lesson || explainText);
-        return `
-        <div class="explain">
-          <strong>${ok ? "✓ " + esc(t("correct")) : "✗ " + esc(t("wrong"))}</strong>
-          ${ok ? "" : `<div class="ansline">
-            <span class="tiny muted bold">${esc(t("correctAnswer"))}</span>
-            <div class="bold">${esc(right ? right.text : "—")}</div>
-          </div>`}
-          ${hasMaterial ? `
-            <div class="whytitle">${esc(label)}</div>
-            <p>${esc(explainText)}</p>
-            ${block ? `<div class="whydo">${esc(t("whatYouDo"))}: ${esc(block.do)}</div>` : ""}
-            ${article ? `<div class="src">${esc(t("articles"))}: ${esc(article)}</div>` : ""}
-            ${lesson || signKey ? `<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">
+          <div class="answer-box">
+            <div class="answer-status ${ok ? "ok" : "bad"}">
+              ${ico(ok ? "circle-check" : "x", "ico")}
+              <span>${esc(ok ? t("correct") : t("wrong"))}</span>
+            </div>
+            ${!ok && right ? `<div class="answer-correct">
+              <span>${esc(t("correctAnswer"))}</span>
+              <b>${esc(right.text)}</b>
+            </div>` : ""}
+            ${hasMaterial ? `
+              <div class="answer-why">
+                <div class="lbl">${esc(label)}</div>
+                <p>${esc(explainText)}</p>
+                ${block ? `<p class="answer-do"><b>${esc(t("whatYouDo"))}:</b> ${esc(block.do)}</p>` : ""}
+                ${article ? `<div class="answer-src">${esc(t("articles"))}: ${esc(article)}</div>` : ""}
+              </div>` : ""}
+            ${lesson || signKey ? `<div class="answer-links">
               ${lesson ? `<button class="btn btn-sm btn-soft" data-lesson="${esc(lesson.id)}"${block ? ` data-anchor="${esc(block.id)}"` : ""}>${esc(block ? t("readThis") : t("readLesson"))}${blockTitle ? ": " + esc(blockTitle) : ""}</button>` : ""}
               ${signKey ? `<button class="btn btn-sm btn-ghost" data-sign="${esc(signKey)}">${esc(t("signsTitle"))}</button>` : ""}
-            </div>` : ""}` : ""}
-        </div>
-        <button class="btn btn-primary" style="margin-top:14px" data-act="next-practice">${esc(last ? t("seeScore") : t("nextQ"))}</button>`;
-      })() : ""}`;
+            </div>` : ""}
+          </div>
+          <button class="btn btn-primary practice-next" data-act="next-practice">${esc(last ? t("seeScore") : t("nextQ"))}</button>`;
+        })() : `<button class="btn btn-primary practice-check" data-act="check-answer" ${practice.selected == null ? "disabled" : ""}>${esc(t("checkAnswer"))}</button>`}
+      </div>`;
   }
 
   function renderPracticeSummary() {
@@ -3552,6 +3851,7 @@
   function answerPractice(i) {
     if (!practice || practice.answered) return;
     practice.picked = i;
+    practice.selected = i;
     practice.answered = true;
     const q = practice.current;
     const ok = q.options[i].correct;
@@ -3571,6 +3871,7 @@
     if (!practice) return;
     practice.idx++;
     practice.answered = false;
+    practice.selected = null;
     practice.picked = null;
     practice.current = null;
     render();
@@ -3579,15 +3880,78 @@
 
   /* ----------------------------------------------------------------- signs */
   let signQuery = "";
+  let signSeq = [];             // visible sign keys, for prev/next on the detail page
   const SIGN_FAMILIES = {
     all:         { rw: "Byose", en: "All", fr: "Tous" },
-    warning:     { rw: "Iburira", en: "Warning", fr: "Danger" },
-    prohibition: { rw: "Kubuza", en: "Prohibition", fr: "Interdiction" },
-    mandatory:   { rw: "Gutegeka", en: "Mandatory", fr: "Obligation" },
-    priority:    { rw: "Uburenganzira", en: "Priority", fr: "Priorité" },
-    information: { rw: "Iyobora", en: "Information", fr: "Information" },
+    warning:     { rw: "Ibyapa biburira", en: "Warning signs", fr: "Panneaux de danger" },
+    prohibition: { rw: "Ibyapa bibuza", en: "Prohibition signs", fr: "Panneaux d'interdiction" },
+    mandatory:   { rw: "Ibyapa bitegeka", en: "Mandatory signs", fr: "Panneaux d'obligation" },
+    priority:    { rw: "Ibyapa by'uburenganzira", en: "Priority signs", fr: "Panneaux de priorité" },
+    information: { rw: "Ibyapa biyobora", en: "Information signs", fr: "Panneaux d'information" },
     lights:      { rw: "Amatara", en: "Lights", fr: "Feux" }
   };
+  // Detail-page chip wording (display only; derived from the sign's family).
+  const SIGN_CHIP = {
+    warning:     { rw: "Icyapa kiburira", en: "Warning sign", fr: "Panneau de danger" },
+    prohibition: { rw: "Icyapa kibuza", en: "Prohibition sign", fr: "Panneau d'interdiction" },
+    mandatory:   { rw: "Icyapa gitegeka", en: "Mandatory sign", fr: "Panneau d'obligation" },
+    priority:    { rw: "Icyapa cy'uburenganzira", en: "Priority sign", fr: "Panneau de priorité" },
+    information: { rw: "Icyapa kiyobora", en: "Information sign", fr: "Panneau d'information" },
+    lights:      { rw: "Amatara", en: "Lights", fr: "Feux" }
+  };
+  // Existing verified lesson for each sign family (opened through the normal
+  // lesson flow, so paywall rules still apply).
+  const SIGN_LESSON = {
+    warning: "ibyapa-iburira",
+    prohibition: "ibyapa-bibuza",
+    mandatory: "ibyapa-bibuza",
+    priority: "ibyapa-amoko",
+    information: "ibyapa-iyobora",
+    lights: "amatara"
+  };
+
+  // Curated cards carry no `family`; derive one from their own type label.
+  function signFamilyOf(key) {
+    const s = SIGNS[key];
+    if (!s) return "information";
+    if (s.family) return s.family;
+    if (key === "trafficlight") return "lights";
+    const tr = (s.type && s.type.rw) || "";
+    if (/Kubuza/.test(tr)) return "prohibition";
+    if (/Iburira/.test(tr)) return "warning";
+    if (/Itegeko|Gutegeka/.test(tr)) return "mandatory";
+    if (/Uburenganzira/.test(tr)) return "priority";
+    return "information";
+  }
+  function signTypeText(s) {
+    return (s.type && (s.type[state.lang] || s.type.rw)) || "";
+  }
+  function signChipLabel(s, key) {
+    const tr = (s.type && s.type.rw) || "";
+    // Road markings and signals keep their own names; they are not "signs".
+    if (/^Ikimenyetso/.test(tr)) return signTypeText(s);
+    const c = SIGN_CHIP[signFamilyOf(key)];
+    return c ? (c[state.lang] || c.rw) : signTypeText(s);
+  }
+  function signText(v) {
+    if (!v) return "";
+    if (typeof v === "string") return v;
+    return v[state.lang] || v.rw || "";
+  }
+  function signNeighbors() {
+    let seq = signSeq;
+    if (!seq.includes(activeSign)) {
+      const groups = signKeys();
+      seq = SIGNS[activeSign] && SIGNS[activeSign].bank
+        ? (isFull() ? groups.exam : [])
+        : groups.cards.slice(0, isFull() ? groups.cards.length : FREE_SIGNS);
+    }
+    const i = seq.indexOf(activeSign);
+    return {
+      prev: i > 0 ? seq[i - 1] : null,
+      next: i >= 0 && i < seq.length - 1 ? seq[i + 1] : null
+    };
+  }
 
   function signKeys() {
     const all = Object.keys(SIGNS);
@@ -3599,34 +3963,31 @@
 
   function renderSigns() {
     const groups = signKeys();
-    const examLocked = !isFull();
-    const cards = groups.cards.slice(0, isFull() ? groups.cards.length : FREE_SIGNS);
-    const keys = signTab === "exam"
-      ? groups.exam.filter((k) => signFamily === "all" || SIGNS[k].family === signFamily)
-      : cards;
+    const full = isFull();
+    const examLocked = !full;
+    const cards = groups.cards.slice(0, full ? groups.cards.length : FREE_SIGNS);
+    const base = signTab === "exam" ? groups.exam : cards;
+    const available = ["all"].concat(Array.from(new Set(base.map((k) => signFamilyOf(k)))));
+    const activeFamily = available.includes(signFamily) ? signFamily : "all";
+    signFamily = activeFamily;
+    const keys = base.filter((k) => activeFamily === "all" || signFamilyOf(k) === activeFamily);
+    signSeq = keys;
+    const showSearch = !(signTab === "exam" && examLocked);
 
     view.innerHTML = `
+      <header class="signs-head">${ico("book-open", "ico")}<h1>${esc(t("signsHeading"))}</h1></header>
+
       <div class="seg seg-tabs" role="tablist" aria-label="${esc(t("signsTitle"))}">
-        <button class="seg-btn ${signTab === "cards" ? "active" : ""}" data-sign-tab="cards" role="tab" aria-selected="${signTab === "cards"}">${esc(t("signsCurated"))} · ${cards.length}</button>
-        <button class="seg-btn ${signTab === "exam" ? "active" : ""}" data-sign-tab="exam" role="tab" aria-selected="${signTab === "exam"}">${esc(t("signsExam"))} · ${examLocked ? ico("lock", "ico") : groups.exam.length}</button>
+        <button class="seg-btn ${signTab === "cards" ? "active" : ""}" data-sign-tab="cards" role="tab" aria-selected="${signTab === "cards"}" aria-label="${esc(t("signsCurated"))} (${cards.length})">${esc(t("signsTabCards"))} · ${cards.length}</button>
+        <button class="seg-btn ${signTab === "exam" ? "active" : ""}" data-sign-tab="exam" role="tab" aria-selected="${signTab === "exam"}" aria-label="${esc(t("signsExam"))}${examLocked ? " 🔒" : " (" + groups.exam.length + ")"}">${esc(t("signsTabExam"))}${examLocked ? ` · ${ico("lock", "ico")}` : ` · ${groups.exam.length}`}</button>
       </div>
 
-      ${pgHead({ eyebrow: t("signsTitle"), title: t("signsHeading"), sub: t("signsHeadingSub") })}
-
-      ${signTab === "exam" && !examLocked ? `<div class="chips" style="margin-bottom:14px">
-        ${Object.keys(SIGN_FAMILIES).map((f) => `<button class="chip ${signFamily === f ? "on" : ""}" data-family="${f}">${esc(SIGN_FAMILIES[f][state.lang] || SIGN_FAMILIES[f].rw)}</button>`).join("")}
-      </div>` : ""}
-
-      ${signTab === "exam" && !examLocked ? `<div class="sign-tools">
-        <div class="input-affix" style="max-width:420px">
-          <input id="sign_search" type="search" placeholder="${esc(t("signSearch"))}" value="${esc(signQuery)}" autocomplete="off" aria-label="${esc(t("signSearch"))}">
-        </div>
-      </div>` : ""}
-
-      ${signTab === "cards" ? `<div class="sign-tools">
-        <div class="input-affix" style="max-width:420px">
-          <input id="sign_search" type="search" placeholder="${esc(t("signSearch"))}" value="${esc(signQuery)}" autocomplete="off" aria-label="${esc(t("signSearch"))}">
-        </div>
+      ${showSearch ? `<div class="sign-search">
+        ${ico("search", "search-ico")}
+        <input id="sign_search" type="search" placeholder="${esc(t("signSearch"))}" value="${esc(signQuery)}" autocomplete="off" aria-label="${esc(t("signSearch"))}">
+      </div>
+      <div class="sign-chips" role="tablist" aria-label="${esc(t("signsHeading"))}">
+        ${available.map((f) => `<button class="sign-chip-btn ${activeFamily === f ? "on" : ""}" data-family="${f}" role="tab" aria-selected="${activeFamily === f}">${esc(SIGN_FAMILIES[f][state.lang] || SIGN_FAMILIES[f].rw)}</button>`).join("")}
       </div>` : ""}
 
       ${signTab === "exam" && examLocked ? `<div class="card center locked-panel">
@@ -3637,26 +3998,28 @@
         <div class="sign-grid" id="sign_grid">
           ${keys.map((k) => {
             const s = SIGNS[k];
-            const dn = ((s.name.rw || "") + " " + (s.name.en || "") + " " + (s.name.fr || "") + " " + (s.type.rw || "")).toLowerCase();
+            const name = s.name[state.lang] || s.name.rw;
+            const dn = [s.name.rw, s.name.en, s.name.fr, s.type.rw, s.type.en, s.type.fr].filter(Boolean).join(" ").toLowerCase();
             return `
               <button class="sign-card" data-sign="${k}" data-name="${esc(dn)}">
                 <span class="sig">${s.svg}</span>
-                <strong>${esc(s.name[state.lang] || s.name.rw)}</strong>
-                <span>${esc(s.type[state.lang] || s.type.rw)}</span>
+                <span class="sign-meta">
+                  <strong>${esc(name)}</strong>
+                  <span>${esc(signTypeText(s))}</span>
+                </span>
               </button>`;
           }).join("")}
         </div>
         <div class="ui-state" id="sign_empty" hidden>${ico("search", "ui-state-ico")}<strong>${esc(t("signNoResults"))}</strong></div>`
         : uiState("search", t("signNoResults")))}
 
-      ${signTab === "cards" && !isFull() ? `<div class="locked-note" style="margin-top:14px">
+      ${signTab === "cards" && !full ? `<div class="locked-note" style="margin-top:14px">
         ${ico("lock", "ico")} <span class="grow">${groups.cards.length - cards.length} ${esc(t("signsCurated")).toLowerCase()}</span>
         <button class="btn btn-sm btn-primary" style="width:auto" data-act="go-pay">${esc(t("unlockMore"))}</button>
       </div>` : ""}`;
 
     const si = document.getElementById("sign_search");
-    if (si) si.oninput = () => {
-      signQuery = si.value;
+    const applyFilter = () => {
       const q = signQuery.trim().toLowerCase();
       let visible = 0;
       document.querySelectorAll("#sign_grid .sign-card").forEach((c) => {
@@ -3664,9 +4027,13 @@
         c.hidden = !match;
         if (match) visible++;
       });
+      const grid = document.getElementById("sign_grid");
       const em = document.getElementById("sign_empty");
+      if (grid) grid.hidden = visible === 0;
       if (em) em.hidden = visible > 0;
     };
+    if (si) si.oninput = () => { signQuery = si.value; applyFilter(); };
+    if (si) applyFilter();
   }
 
   let activeSign = null;
@@ -3675,15 +4042,50 @@
     const s = SIGNS[activeSign];
     if (!s) return nav("signs");
     const backTab = s.bank ? "exam" : "cards";
+    const lessonId = SIGN_LESSON[signFamilyOf(activeSign)];
+    const lesson = lessonId ? LESSONS.filter((l) => l.id === lessonId)[0] : null;
+    const { prev, next } = signNeighbors();
+    // Optional fields: rendered only when the sign record actually carries
+    // approved content for them. Nothing is invented on the client.
+    const doItems = (Array.isArray(s.do) ? s.do : (s.do ? [s.do] : [])).map(signText).filter(Boolean);
+    const example = signText(s.example);
+    const src = [s.article ? t("articles") + ": " + s.article : "", s.ref || ""].filter(Boolean).join(" · ");
     view.innerHTML = `
-      <div class="stack">
-        ${pgHead({ back: t("back"), backAct: "go-signs", backTab, eyebrow: s.bank ? t("signsExam") : t("signsCurated"), title: s.name[state.lang] || s.name.rw, sub: s.type[state.lang] || s.type.rw })}
-        <div class="sign-detail">
-          <div class="big">${s.svg}</div>
-          <p class="prose" style="margin:0">${esc(s.meaning[state.lang] || s.meaning.rw)}</p>
-          ${s.article ? `<div class="tiny muted" style="margin-top:12px">${esc(t("articles"))}: ${esc(s.article)}</div>` : ""}
-          ${s.ref ? `<div class="tiny muted" style="margin-top:6px">${esc(s.ref)}</div>` : ""}
+      <div class="sign-detail-v4">
+        <div class="sign-top">
+          <button class="icon-btn" data-act="go-signs" data-tab="${backTab}" aria-label="${esc(t("back"))}" title="${esc(t("back"))}">${ico("arrow-left", "ico")}</button>
+          <span class="sign-type-chip">${esc(signChipLabel(s, activeSign))}</span>
         </div>
+
+        <div class="sign-hero">
+          <div class="sign-big">${s.svg}</div>
+          <h1>${esc(s.name[state.lang] || s.name.rw)}</h1>
+        </div>
+
+        <section class="sign-sec">
+          <h2>${esc(t("signMeaning"))}</h2>
+          <p>${esc(signText(s.meaning))}</p>
+          ${src ? `<div class="sign-src">${esc(src)}</div>` : ""}
+        </section>
+
+        ${doItems.length ? `<section class="sign-sec">
+          <h2>${esc(t("signWhatToDo"))}</h2>
+          <ul class="sign-do">${doItems.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        </section>` : ""}
+
+        ${example ? `<section class="sign-sec sign-example">
+          <h2>${esc(t("signExample"))}</h2>
+          <p>${esc(example)}</p>
+        </section>` : ""}
+
+        ${lesson ? `<section class="sign-sec">
+          <button class="btn btn-soft sign-lesson" data-lesson="${esc(lesson.id)}">${ico("book-open", "ico")} <span>${esc(t("readLesson"))}: ${esc(lesson.title[state.lang] || lesson.title.rw)}</span></button>
+        </section>` : ""}
+
+        ${(prev || next) ? `<nav class="sign-nav" aria-label="${esc(t("signsTitle"))}">
+          ${prev ? `<button class="sign-nav-btn" data-sign-nav="prev">${ico("arrow-left", "ico")} <span>${esc(t("signPrev"))}</span></button>` : "<span></span>"}
+          ${next ? `<button class="sign-nav-btn next" data-sign-nav="next"><span>${esc(t("signNext"))}</span> ${ico("arrow-right", "ico")}</button>` : "<span></span>"}
+        </nav>` : ""}
       </div>`;
   }
 
@@ -4346,137 +4748,105 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
   function renderStats() {
     const exams = state.exams;
     const avg = exams.length ? (exams.reduce((s, e) => s + e.score, 0) / exams.length) : 0;
-    const best = exams.length ? Math.max.apply(null, exams.map((e) => e.score)) : 0;
     const acc = state.answered ? Math.round((state.correct / state.answered) * 100) : 0;
-    const weak = weakTopics();
     const hasData = exams.length > 0 || state.answered > 0;
     const r = readiness();
-    const circ = 2 * Math.PI * 46;
-    const dash = (r / 100) * circ;
-    // Real score history — the last up to 7 recorded exams, oldest first.
-    const hist = exams.slice(-7).map((e) => ({
-      pct: Math.round((e.score / e.total) * 100),
-      label: String(new Date(e.date).getDate())
-    }));
+    const totalQ = (exams.length && exams[exams.length - 1].total) || EXAM_SIZE;
     const passRate = exams.length ? Math.round((exams.filter((e) => e.pass).length / exams.length) * 100) : 0;
-    let exCorrect = 0, exIncorrect = 0, hasAnswerData = false;
-    exams.forEach((e) => {
-      if (Array.isArray(e.answers) && e.answers.length) {
-        hasAnswerData = true;
-        e.answers.forEach((a) => { if (a.ok) exCorrect++; else exIncorrect++; });
-      }
-    });
-    const rated = Object.keys(state.topics)
-      .filter((k) => (state.topics[k] || {}).seen >= 3)
-      .map((k) => ({ key: k, pct: state.topics[k].correct / state.topics[k].seen }))
-      .sort((a, b) => b.pct - a.pct);
-    const strongest = rated[0] || null;
-    const weakest1 = rated.length ? rated[rated.length - 1] : null;
+
+    // Topic strength across practice and mocks, strongest first; unseen last.
+    const topicRows = Object.keys(TOPICS).map((k) => {
+      const s = state.topics[k] || { seen: 0, correct: 0 };
+      return { key: k, seen: s.seen, pct: s.seen ? Math.round((s.correct / s.seen) * 100) : 0 };
+    }).sort((a, b) => (b.seen ? b.pct : -1) - (a.seen ? a.pct : -1));
+
+    // Prefer a topic with enough evidence; fall back to any seen topic.
+    const rated = topicRows.filter((x) => x.seen >= 3);
+    const weakest = (rated.length ? rated : topicRows.filter((x) => x.seen > 0))
+      .slice().sort((a, b) => a.pct - b.pct)[0] || null;
+
+    const hist = exams.map((e, i) => ({ e, i })).reverse();
+    const shown = statsHistoryAll ? hist : hist.slice(0, 4);
+    const dayLabel = (value) => {
+      const ms = typeof value === "number" ? value : Date.parse(value);
+      if (!ms) return shortDate(value);
+      const d = new Date(ms);
+      const now = new Date();
+      const start = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+      const diff = Math.round((start(now) - start(d)) / 86400000);
+      if (diff === 0) return t("today");
+      if (diff === 1) return t("yesterday");
+      return shortDate(value);
+    };
 
     view.innerHTML = `
-      ${pgHead({ eyebrow: t("navStats"), title: t("statsTitle"), sub: hasData ? readinessLabel(r) + " · " + r + "%" : t("noData") })}
+      ${pgHead({ title: t("statsTitle"), sub: t("statsSub") })}
 
       ${!hasData ? uiState("bar-chart-3", t("noData"), t("statsFirstHint"),
         `<div class="btn-row"><button class="btn btn-primary" data-act="go-lessons">${esc(t("startLearning"))}</button><button class="btn btn-ghost" data-act="go-practice">${esc(t("goPractice"))}</button></div>`) : ""}
 
       ${hasData ? `
-      ${statStrip([
-        statTile("clipboard-check", String(exams.length), t("attempts")),
-        statTile("target", exams.length ? avg.toFixed(1) + "/20" : "—", t("average"), "accent"),
-        statTile("trophy", exams.length ? passRate + "%" : "—", t("statPassRate"), "ok"),
-        statTile("check", acc + "%", t("accuracy"))
-      ])}
+      <section class="ready-band" aria-label="${esc(t("readinessTitle"))}">
+        <div class="ready-top">
+          <span class="ready-label">${esc(t("readinessTitle"))}</span>
+          <strong class="ready-pct">${r}%</strong>
+        </div>
+        <div class="ready-bar" role="img" aria-label="${esc(t("readinessTitle"))}: ${r}%"><i style="width:${r}%"></i></div>
+        <p class="ready-note">${esc(t("readinessNote"))}</p>
+        <p class="ready-how">${esc(t("readinessHow"))}</p>
+      </section>
 
-      ${hasAnswerData ? statStrip([
-        statTile("check", String(exCorrect), t("statCorrect"), "ok"),
-        statTile("x", String(exIncorrect), t("statIncorrect"), "warn")
-      ]) : ""}
+      <div class="stats-strip">
+        <div class="ss-cell"><strong>${exams.length ? avg.toFixed(1) + "/" + totalQ : "—"}</strong><span>${esc(t("average"))}</span></div>
+        <div class="ss-cell"><strong>${exams.length ? passRate + "%" : "—"}</strong><span>${esc(t("statPassRate"))}</span></div>
+        <div class="ss-cell"><strong>${state.answered}</strong><span>${esc(t("statQuestions"))}</span></div>
+      </div>
+      <div class="stats-practice">
+        <span>${esc(t("practiceAccuracy"))}: <b>${state.answered ? acc + "%" : "—"}</b></span>
+        <span aria-hidden="true">·</span>
+        <span>${esc(t("streak"))}: <b>${state.streak || 0}</b></span>
+      </div>
 
-      <section class="section">
-        ${sectionHead(t("readiness"), `<span class="pchip ${r >= 70 ? "ok" : "wait"}">${r}%</span>`)}
-        <div class="panel">
-          <div class="readiness">
-            <div class="ring" role="img" aria-label="${esc(t("readiness"))}: ${r}%">
-              <svg viewBox="0 0 100 100">
-                <circle class="track" cx="50" cy="50" r="46" fill="none" stroke-width="9"/>
-                <circle class="bar" cx="50" cy="50" r="46" fill="none" stroke-width="9"
-                  stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${(circ - dash).toFixed(1)}"/>
-              </svg>
-              <div class="val"><strong>${r}%</strong><small>${esc(readinessLabel(r))}</small></div>
-            </div>
-            <div class="grow">
-              <div class="lead">${esc(readinessLabel(r))}</div>
-              <div class="small muted" style="margin-top:2px">${exams.length} ${esc(t("attempts"))} · ${esc(t("streak"))} ${state.streak || 0}</div>
-              <div class="small muted" style="margin-top:2px">${esc(t("accuracy"))}: ${acc}%</div>
-            </div>
-          </div>
-          ${hist.length ? `<div class="chart" style="margin-top:18px"><div class="chart-bars">
-            ${hist.map((h) => `<div class="chart-col"><span class="cval">${h.pct}%</span><div class="cbar ${h.pct >= 70 ? "ok" : ""}" style="height:${Math.round(Math.max(8, h.pct) * 0.9)}px"></div><span class="clabel">${esc(h.label)}</span></div>`).join("")}
-          </div></div>` : ""}
+      <section class="stats-sec">
+        <h2 class="stats-h2">${esc(t("topicsStand"))}</h2>
+        <div class="stats-topics">
+          ${topicRows.map((x) => `
+            <div class="stats-topic">
+              <div class="stats-topic-top"><span>${esc(topicName(x.key))}</span><span>${x.seen ? x.pct + "%" : "—"}</span></div>
+              <div class="stats-topic-track"><i class="${x.pct >= 60 ? "blue" : "yellow"}" style="width:${x.seen ? x.pct : 0}%"></i></div>
+            </div>`).join("")}
         </div>
       </section>
 
-      <section class="section">
-        ${sectionHead(t("breakdown"))}
-        <div class="bars">
-          ${Object.keys(TOPICS).map((k) => {
-            const s = state.topics[k] || { seen: 0, correct: 0 };
-            const pct = s.seen ? Math.round((s.correct / s.seen) * 100) : 0;
-            return `
-              <div class="bar-row">
-                <div class="bar-top"><span>${esc(topicName(k))}</span><span>${s.seen ? pct + "%" : "—"}</span></div>
-                <div class="bar-track"><i class="${pct >= 70 ? "ok" : ""}" style="width:${pct}%"></i></div>
-              </div>`;
-          }).join("")}
-        </div>
+      ${weakest ? `<section class="stats-sec stats-weak">
+        <h2 class="stats-h2">${esc(t("weakArea"))}</h2>
+        <div class="weak-name">${esc(topicName(weakest.key))} <span>(${weakest.pct}%)</span></div>
+        <p class="weak-hint">${esc(t("weakHint"))}</p>
+        <button class="btn btn-primary stats-weak-btn" data-topic="${esc(weakest.key)}">${esc(t("practiceAction"))}</button>
       </section>` : ""}
 
-      ${(strongest || weakest1) ? `
-        <section class="section">
-          ${sectionHead(t("statStrongest") + " · " + t("statWeakest"))}
-          <div class="section-group">
-            ${strongest ? lrow({ icon: "trophy", plain: true, title: topicName(strongest.key), sub: Math.round(strongest.pct * 100) + "%", meta: `<span class="pchip ok">${esc(t("statStrongest"))}</span>`, chevron: false }) : ""}
-            ${weakest1 && (!strongest || weakest1.key !== strongest.key) ? lrow({ icon: "target", plain: true, title: topicName(weakest1.key), sub: Math.round(weakest1.pct * 100) + "%", meta: `<span class="pchip no">${esc(t("statWeakest"))}</span>`, chevron: false }) : ""}
-          </div>
-        </section>` : ""}
+      ${exams.length ? `<section class="stats-sec">
+        <h2 class="stats-h2">${esc(t("recentExams"))}</h2>
+        <div class="hist-list">
+          ${shown.map(({ e, i }) => `
+            <button class="hist-row" data-exam="${i}">
+              <span class="hist-main">
+                <strong>${esc(e.mock ? t("examTitle") + " #" + String(e.mock).padStart(2, "0") : t("examTitle"))}</strong>
+                <small>${esc(dayLabel(e.date))}</small>
+              </span>
+              <span class="hist-side">
+                <strong>${e.score}/${e.total}</strong>
+                <small class="${e.pass ? "ok" : "bad"}">${esc(e.pass ? t("histPass") : t("histFail"))}</small>
+              </span>
+            </button>`).join("")}
+        </div>
+        ${hist.length > 4 ? `<button class="link hist-toggle" data-act="toggle-stats-history">${esc(statsHistoryAll ? t("showLess") : t("showAll") + " (" + hist.length + ")")}</button>` : ""}
+      </section>` : ""}
 
-      ${weak.length ? `
-        <section class="section">
-          ${sectionHead(t("weakTopics"))}
-          <div class="section-group">
-            ${weak.map((w) => lrow({
-              icon: "target", plain: true,
-              title: topicName(w.key),
-              sub: Math.round(w.pct * 100) + "%",
-              meta: esc(t("practice")),
-              attrs: `data-topic="${w.key}"`
-            })).join("")}
-          </div>
-        </section>` : ""}
-
-      ${exams.length ? `
-        <section class="section">
-          ${sectionHead(t("examHistory"), `<span class="tiny muted">${exams.length}</span>`)}
-          <div class="section-group">
-            ${exams.map((e, i) => ({ e, i })).reverse().map(({ e, i }) => {
-              const epct = e.total ? Math.round((e.score / e.total) * 100) : 0;
-              return lrow({
-                icon: e.pass ? "check" : "target",
-                plain: true,
-                title: shortDate(e.date),
-                sub: (e.mock ? t("mockLabel") + " " + String(e.mock).padStart(2, "0") + " · " : "") + e.score + "/" + e.total,
-                bar: epct,
-                meta: e.pass ? `<span class="pchip ok">${esc(t("pass"))}</span>` : `<span class="pchip no">${esc(t("fail"))}</span>`,
-                attrs: `data-exam="${i}"`
-              });
-            }).join("")}
-          </div>
-        </section>` : ""}
-
-      ${exams.length < 3 ? `<div class="banner" style="margin-top:14px">
+      ${exams.length < 3 ? `<div class="banner" style="margin-top:16px">
         ${ico("info", "bico")}
         <div>${esc(t("needMore"))}</div>
-      </div>` : ""}`;
+      </div>` : ""}` : ""}`;
   }
 
   // A single stored attempt. Only fields the record actually contains are shown:
@@ -4528,6 +4898,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
   /* -------------------------------------------------------------- accounts */
   let authTab = "signin";   // "signin" | "register"
   let authBusy = false;
+  let profileEditing = false;   // inline edit form on the profile screen
 
   function renderAuth() {
     const u = authUser();
@@ -4566,6 +4937,15 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
           <button class="btn btn-ghost" data-act="auth-google">${ico("user", "ico")} ${esc(t("googleSignIn"))}</button>` : ""}
         ${!isRegister && authMode() === "cloud" ? `<button class="link" data-act="auth-forgot" style="margin-top:10px">${esc(t("forgotPassword"))}</button>` : ""}
         <div class="tiny muted" style="margin-top:10px">${esc(authMode() === "cloud" ? "Cloud accounts (Supabase)" : "Local accounts (this device only)")}</div>
+      </div>
+
+      <div class="staff-note">
+        <span class="staff-note-ico">${ico("graduation-cap", "ico")}</span>
+        <div class="staff-note-main">
+          <strong>${esc(t("staffNoteTitle"))}</strong>
+          <p>${esc(t("welcomeRoleStaffSub"))}</p>
+          <p class="tiny muted">${esc(t("welcomeRoleNote"))}</p>
+        </div>
       </div>`;
 
     document.querySelectorAll("[data-atab]").forEach((b) => {
@@ -4629,48 +5009,103 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
 
   function renderProfile() {
     const u = authUser();
+    if (!u) return;
     const full = isFull();
-    const initial = String(u.name || u.email || "?").trim().charAt(0).toUpperCase();
-    const read = LESSONS.filter((l) => lessonRead(l.id)).length;
+    const active = entitlementActive();
+    const name = String(u.name || "").trim();
+    const email = String(u.email || "").trim();
+    const phone = String(u.phone || "").trim();
+    const display = name || email || phone || t("account");
+    const parts = name.split(/\s+/).filter(Boolean);
+    const initials = (parts.length > 1 ? parts[0].charAt(0) + parts[parts.length - 1].charAt(0) : display.slice(0, 2)).toUpperCase();
+    const unread = Number(notifUnread) || 0;
+
+    // Plan block: driven only by the verified entitlement (never by local flags).
+    let planTag = t("planFree");
+    let planTitle = t("profFreeTitle");
+    let planSub = t("profFreeSub");
+    let planCta = t("payUnlock");
+    let planIcon = "unlock";
+    if (active) {
+      planIcon = "refresh-cw";
+      planCta = t("profRenew");
+      if (entitlement.source === "school") {
+        planTag = t("profPlanSchool");
+        planTitle = entitlement.schoolName || t("planFull");
+        planSub = entitlement.schoolExpires ? t("profExpires") + ": " + fmtDate(entitlement.schoolExpires) : t("planFull");
+      } else {
+        planTag = t("profPlanPremium");
+        const pid = entitlement.plan === "day" ? "planTitleDay" : entitlement.plan === "week" ? "planTitleWeek" : "planTitleMonth";
+        planTitle = t(pid);
+        planSub = paidExpiry() ? t("profExpires") + ": " + fmtDate(paidExpiry()) : "";
+      }
+      if (!full) planSub = t("premiumNeedOnline");
+    }
+
     view.innerHTML = `
-      <div class="stack">
-        <section class="band">
-          <div class="row" style="gap:14px;align-items:center">
-            <span style="width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,var(--accent),var(--accent-2));color:#2a2100;font-weight:850;font-size:26px">${esc(initial)}</span>
-            <div class="grow">
-              <div class="band-eyebrow">${esc(full ? t("planFull") : t("planFree"))}</div>
-              <h2 style="margin:2px 0 0">${esc(u.name || u.email || u.phone || t("account"))}</h2>
-              <p>${esc(u.email || u.phone || "")}</p>
+      <div class="prof">
+        <div class="prof-top">
+          <header class="prof-head">
+            ${ico("book-open", "ico")}<h1>${esc(t("profTitle"))}</h1>
+            <button class="prof-edit-btn" data-act="profile-edit" aria-label="${esc(t("profEdit"))}" title="${esc(t("profEdit"))}" aria-expanded="${profileEditing ? "true" : "false"}">${ico("pencil", "ico")}</button>
+          </header>
+
+          <section class="prof-id">
+            <span class="prof-avatar" aria-hidden="true">${esc(initials)}</span>
+            <div class="prof-id-main">
+              <div class="prof-name-row">
+                <strong>${esc(display)}</strong>
+                <span class="prof-chip">${ico("circle-check", "ico")} ${esc(t("profActive"))}</span>
+              </div>
+              ${phone ? `<span class="prof-contact">${esc(phone)}</span>` : ""}
+              ${email ? `<span class="prof-contact">${esc(email)}</span>` : ""}
+            </div>
+          </section>
+
+          ${profileEditing ? `<section class="prof-edit">
+            <div class="field-col"><label for="p_name">${esc(t("name"))}</label><input id="p_name" autocomplete="name" value="${esc(name)}"></div>
+            <div class="field-col"><label for="p_email">${esc(t("email"))}</label><input id="p_email" type="email" autocomplete="email" value="${esc(email)}"></div>
+            <div class="field-col"><label for="p_phone">${esc(t("phone"))}</label><input id="p_phone" type="tel" autocomplete="tel" value="${esc(phone)}"></div>
+            <div class="prof-edit-actions">
+              <button class="btn btn-primary" data-act="save-profile">${esc(t("saveProfile"))}</button>
+              <button class="btn btn-ghost" data-act="profile-cancel">${esc(t("profCancel"))}</button>
+            </div>
+          </section>` : ""}
+
+          <section class="prof-plan">
+            <div class="prof-label-row">
+              <span class="prof-label">${esc(t("profPlanEyebrow"))}</span>
+              <span class="prof-plan-tag">${esc(planTag)}</span>
+            </div>
+            <h2 class="prof-plan-title">${esc(planTitle)}</h2>
+            ${planSub ? `<p class="prof-plan-sub">${esc(planSub)}</p>` : ""}
+            <button class="btn btn-primary prof-plan-cta" data-act="go-pay">${ico(planIcon, "ico")} ${esc(planCta)}</button>
+            ${active && !full ? `<button class="link prof-refresh" data-act="refresh-access">${esc(t("refreshAccess"))}</button>` : ""}
+          </section>
+        </div>
+
+        <div class="prof-band-label">${esc(t("profDocs"))}</div>
+        <div class="prof-group">
+          <button class="prof-row" data-act="go-certificates">${ico("trophy", "pico")}<span class="prof-row-t">${esc(t("profCerts"))}</span>${ico("chevron-right", "chev")}</button>
+          <button class="prof-row" data-act="go-receipts">${ico("credit-card", "pico")}<span class="prof-row-t">${esc(t("profReceipts"))}</span>${ico("chevron-right", "chev")}</button>
+        </div>
+
+        <div class="prof-band-label">${esc(t("profPrefs"))}</div>
+        <div class="prof-group">
+          <div class="prof-lang">
+            <div class="prof-row prof-row-static">${ico("flag", "pico")}<span class="prof-row-t">${esc(t("language"))}</span></div>
+            <div class="prof-chips" role="group" aria-label="${esc(t("language"))}">
+              ${[["rw", "Kinyarwanda"], ["en", "English"], ["fr", "Français"]].map(([code, label]) => `<button class="prof-chip-btn ${state.lang === code ? "on" : ""}" data-lang="${code}" lang="${code}" aria-pressed="${state.lang === code}">${esc(label)}</button>`).join("")}
             </div>
           </div>
-        </section>
+          <button class="prof-row" data-act="go-notifications">${ico("bell", "pico")}<span class="prof-row-t">${esc(t("profNotif"))}</span>${unread ? `<span class="prof-count" title="${unread} ${esc(t("profNewNotif"))}">${unread}</span>` : ""}${ico("chevron-right", "chev")}</button>
+          <button class="prof-row" data-act="go-settings">${ico("settings", "pico")}<span class="prof-row-t">${esc(t("settings"))}</span>${ico("chevron-right", "chev")}</button>
+          <button class="prof-row" data-act="go-help">${ico("message-circle", "pico")}<span class="prof-row-t">${esc(t("helpTitle"))}</span>${ico("chevron-right", "chev")}</button>
+        </div>
 
-        ${statStrip([
-          statTile("book-open", read + "/" + LESSONS.length, t("lessonsRead")),
-          statTile("trophy", state.exams.length ? Math.max.apply(null, state.exams.map((e) => e.score)) + "/20" : "—", t("best"), "ok"),
-          statTile("flame", String(state.streak || 0), t("streak"), "warn"),
-          statTile("check", String(state.answered || 0), t("answered"), "accent")
-        ])}
-
-        <section class="section">
-          ${sectionHead(t("account"))}
-          <div class="panel">
-            <div class="field-col"><label>${esc(t("name"))}</label><input id="p_name" value="${esc(u.name)}"></div>
-            <div class="field-col"><label>${esc(t("email"))}</label><input id="p_email" type="email" value="${esc(u.email)}"></div>
-            <div class="field-col"><label>${esc(t("phone"))}</label><input id="p_phone" type="tel" value="${esc(u.phone)}"></div>
-            <button class="btn btn-primary" data-act="save-profile" style="margin-top:6px">${esc(t("saveProfile"))}</button>
-          </div>
-        </section>
-
-        ${full ? "" : `<section class="section">
-          <div class="lrow primary">
-            <span class="lico">${ico("unlock", "ico")}</span>
-            <span class="lmain"><b>${esc(t("upgrade"))}</b><small>${esc(t("paywallBank"))}</small></span>
-            <button class="btn btn-accent btn-sm" style="width:auto" data-act="go-settings">${esc(t("upgrade"))}</button>
-          </div>
-        </section>`}
-
-        <button class="btn btn-ghost" data-act="sign-out">${esc(t("signOut"))}</button>
+        <div class="prof-out">
+          <button class="prof-signout" data-act="sign-out">${ico("arrow-right", "pico")} ${esc(t("profSignOut"))}</button>
+        </div>
       </div>`;
   }
 
@@ -4725,7 +5160,9 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       if (cloudReady()) {
         try { await window.INZIRA_SYNC.updateProfile({ name, phone }); } catch (e) { /* offline */ }
       }
+      profileEditing = false;
       toast.success(t("profileSaved"));
+      if (current === "account") render();
     }
   }
 
@@ -4742,6 +5179,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     setPendingSchool(null);
     resetAdminCache();
     adminTab = "overview";
+    profileEditing = false;
     toast.success(t("signOut"));
     current = "home";
     render();
@@ -5314,6 +5752,16 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     const pendingValue = pending.reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
     return { rows, pending, approved, rejected, monthSum, approvedSum, profiles, paid, free, schools, pendingValue };
   }
+  function adminSchoolPendingTotal() {
+    return (adminSchools || []).reduce((n, s) => n + (Number(s.pendingPayments) || 0), 0);
+  }
+  function adminSupportOpenCount() {
+    return (adminSupportData || []).filter((c) => c.status !== "resolved").length;
+  }
+  function adminQuestionPendingCount() {
+    return ((adminQuestionData && adminQuestionData.corrections) || [])
+      .filter((c) => c.status === "pending" || c.status === "under_review").length;
+  }
   function learnerById() {
     const map = {};
     (adminProfiles || []).forEach((p) => { map[p.id] = p; });
@@ -5385,19 +5833,19 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
   }
 
   function adminTabs(stats) {
-    const schoolPending = (adminSchools || []).reduce((n, s) => n + (Number(s.pendingPayments) || 0), 0);
+    // Pending queues first, then reference/tools tabs.
     const tabs = [
       ["overview", "adminOverview", "layers", 0],
-      ["insights", "adminInsights", "bar-chart-3", 0],
-      ["notifications", "adminNotifications", "bell", 0],
       ["payments", "adminPayments", "credit-card", stats.pending.length],
-      ["learners", "adminLearners", "user", 0],
-      ["schools", "adminSchools", "map", schoolPending],
+      ["schools", "adminSchools", "map", adminSchoolPendingTotal()],
+      ["support", "adminSupport", "message-circle", adminSupportOpenCount()],
+      ["questions", "adminQuestionsTab", "clipboard-check", adminQuestionPendingCount()],
       ["content", "adminContent", "book-open", 0],
-      ["questions", "adminQuestionsTab", "clipboard-check", 0],
-      ["help", "adminHelp", "book-marked", 0],
-      ["support", "adminSupport", "message-circle", 0],
+      ["learners", "adminLearners", "user", 0],
       ["certificates", "adminCertificates", "trophy", 0],
+      ["notifications", "adminNotifications", "bell", 0],
+      ["insights", "adminInsights", "bar-chart-3", 0],
+      ["help", "adminHelp", "book-marked", 0],
       ["system", "adminSystem", "settings", 0]
     ];
     return `<nav class="admin-tabs" role="tablist" aria-label="${esc(t("adminConsole"))}">${tabs.map(([id, label, icon, badge]) => `
@@ -5442,28 +5890,67 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     }
     if (adminRows === null || adminProfiles === null) return adminLoadingCard();
     const stats = adminStats();
-    const attention = [];
-    if (stats.pending.length) {
-      attention.push({ icon: "credit-card", tab: "payments", label: t("adminKpiPending"), sub: t("adminPaymentsSub"), count: stats.pending.length, tone: "warn" });
+    const byId = learnerById();
+    const schoolPending = adminSchoolPendingTotal();
+    const supportOpen = adminSupportOpenCount();
+    const questionPending = adminQuestionPendingCount();
+    const pendingPayments = stats.pending;
+
+    // Work queue: pending actions first, each with a direct route (or the
+    // approve/reject buttons for learner payments).
+    const queue = [];
+    if (schoolPending) {
+      queue.push({ icon: "map", tab: "schools", label: t("adminKpiSchoolPending"), sub: t("adminWorkSchoolsSub"), count: schoolPending, tone: "warn" });
+    }
+    if (supportOpen) {
+      queue.push({ icon: "message-circle", tab: "support", label: t("adminSupport"), sub: t("adminWorkSupportSub"), count: supportOpen, tone: "warn" });
+    }
+    if (questionPending) {
+      queue.push({ icon: "clipboard-check", tab: "questions", label: t("adminQuestionsTab"), sub: t("adminWorkQuestionsSub"), count: questionPending, tone: "warn" });
     }
     if (cov.unlinked) {
-      attention.push({ icon: "book-open", tab: "content", label: t("adminUnlinked"), sub: cov.unlinked + " / " + cov.total, count: cov.unlinked, tone: "accent" });
-    }
-    if (stats.free.length) {
-      attention.push({ icon: "user", tab: "learners", label: t("adminFreeLearners"), sub: stats.free.length + " / " + stats.profiles.length, count: stats.free.length, tone: "" });
+      queue.push({ icon: "book-open", tab: "content", label: t("adminLinkCoverage"), sub: cov.unlinked + " / " + cov.total, count: cov.unlinked, tone: "accent" });
     }
     if (adminProfilesError) {
-      attention.push({ icon: "lock", tab: "learners", label: t("adminDirectoryLocked"), count: "!", tone: "warn" });
+      queue.push({ icon: "lock", tab: "learners", label: t("adminDirectoryLocked"), count: "!", tone: "warn" });
     }
-    const attentionHtml = attention.length ? attention.map((a) => `
+    const queueHtml = queue.length ? queue.map((a) => `
       <button class="admin-attention-item" data-admin-tab="${a.tab}">
         <span class="aai-ico ${a.tone}">${ico(a.icon, "ico")}</span>
         <span class="aai-text"><b>${esc(a.label)}</b>${a.sub ? `<small>${esc(a.sub)}</small>` : ""}</span>
         <span class="aai-count">${esc(String(a.count))}</span>
         ${ico("chevron-right", "ico")}
-      </button>`).join("") : `<div class="admin-clear">${ico("circle-check", "ico")}${esc(t("adminAllClear"))}</div>`;
+      </button>`).join("") : "";
 
-    const byId = learnerById();
+    const payQueue = pendingPayments.slice(0, 4).map((p) => {
+      const l = byId[p.user_id];
+      const name = l ? (l.name || l.phone || "—") : (p.phone || "—");
+      const plan = planById(p.plan).label[state.lang] || planById(p.plan).label.rw;
+      return `<div class="admin-qpay">
+        <span class="aai-ico small warn">${ico("credit-card", "ico")}</span>
+        <span class="aai-text"><b>${esc(name)} · ${money(p.amount)} Frw</b><small>${esc(plan)} · ${esc(shortDate(p.created_at))}${p.txn ? " · FT " + esc(p.txn) : ""}</small></span>
+        <span class="admin-qpay-acts">
+          <button class="btn btn-primary btn-sm" data-approve="${esc(p.id)}" ${adminBusy ? "disabled" : ""}>${esc(t("adminApprove"))}</button>
+          <button class="btn btn-danger btn-sm" data-reject="${esc(p.id)}" ${adminBusy ? "disabled" : ""}>${esc(t("adminRejectShort"))}</button>
+        </span>
+      </div>`;
+    }).join("");
+    const payMore = pendingPayments.length > 4
+      ? `<button class="admin-attention-item admin-qmore" data-admin-tab="payments">
+          <span class="aai-ico small warn">${ico("credit-card", "ico")}</span>
+          <span class="aai-text"><b>${esc(t("adminKpiPending"))}</b><small>${esc(t("adminMorePending"))}</small></span>
+          <span class="aai-count">+${pendingPayments.length - 4}</span>
+          ${ico("chevron-right", "ico")}
+        </button>`
+      : "";
+    const payQueueHtml = pendingPayments.length ? `
+      <div class="admin-qsec">
+        <div class="admin-qsec-head"><span>${esc(t("adminKpiPending"))}</span><b>${pendingPayments.length}</b></div>
+        ${payQueue}
+        ${payMore}
+      </div>` : "";
+    const hasQueue = pendingPayments.length > 0 || queue.length > 0;
+
     const recent = stats.rows.slice(0, 6);
     const recentHtml = recent.length ? recent.map((p) => {
       const l = byId[p.user_id];
@@ -5477,24 +5964,28 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     }).join("") : adminEmptyState("credit-card", t("adminNoPending"));
 
     return `<div class="admin-stack">
+      <div class="admin-block admin-queue">
+        <div class="admin-block-head">
+          <h2>${esc(t("adminWorkQueue"))}</h2>
+          ${pendingPayments.length ? `<button class="link" data-admin-tab="payments">${esc(t("adminOpen"))} · ${pendingPayments.length} ${ico("chevron-right", "ico")}</button>` : ""}
+        </div>
+        ${hasQueue ? `${payQueueHtml}${queueHtml ? `<div class="admin-attention-list">${queueHtml}</div>` : ""}`
+          : `<div class="admin-clear">${ico("circle-check", "ico")}${esc(t("adminAllClear"))}</div>`}
+      </div>
+
       <div class="admin-kpis">
         ${kpiCard("credit-card", stats.pending.length, t("adminKpiPending"), money(stats.pendingValue) + " Frw", stats.pending.length ? "warn" : "")}
         ${kpiCard("trophy", money(stats.approvedSum) + " Frw", t("adminKpiRevenue"), money(stats.monthSum) + " Frw " + t("adminThisMonth"), "ok")}
         ${kpiCard("user", stats.profiles.length, t("adminKpiLearners"), stats.paid.length + " " + t("adminPaidShort"), "brand")}
         ${kpiCard("target", cov.pct + "%", t("adminKpiCoverage"), cov.linked + " / " + cov.total, "accent")}
       </div>
-      <div class="admin-split">
-        <div class="admin-block">
-          <div class="admin-block-head"><h2>${esc(t("adminNeedsAttention"))}</h2></div>
-          <div class="admin-attention-list">${attentionHtml}</div>
+
+      <div class="admin-block">
+        <div class="admin-block-head">
+          <h2>${esc(t("adminRecent"))}</h2>
+          <button class="link" data-admin-tab="payments">${esc(t("adminOpen"))}</button>
         </div>
-        <div class="admin-block">
-          <div class="admin-block-head">
-            <h2>${esc(t("adminRecent"))}</h2>
-            <button class="link" data-admin-tab="payments">${esc(t("adminOpen"))}</button>
-          </div>
-          ${recentHtml}
-        </div>
+        ${recentHtml}
       </div>
     </div>`;
   }
@@ -6136,21 +6627,27 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     if (!cloudReady()) return adminNote(t("adminOfflineNote"), true);
     if (adminSchools === null) return adminLoadingCard();
     if (adminSchoolsError) return adminNote(t("adminDirectoryLocked"), true);
-    const list = adminSchools || [];
+    // Work queue first: schools waiting for payment approval come to the top.
+    const list = (adminSchools || []).slice().sort((a, b) =>
+      (Number(b.pendingPayments) || 0) - (Number(a.pendingPayments) || 0) ||
+      String(a.name || "").localeCompare(String(b.name || "")));
     const pending = list.reduce((n, s) => n + (Number(s.pendingPayments) || 0), 0);
     const active = list.filter((s) => s.status === "active").length;
     const seats = list.reduce((n, s) => n + (Number(s.seats) || 0), 0);
-    const rows = list.length ? list.map((s) => `
-      <div class="admin-trow school" data-admin-school-open="${esc(s.id)}" data-search="${esc([s.code, s.name, s.status, s.contactName, s.contactPhone].join(" ").toLowerCase())}">
+    const rows = list.length ? list.map((s) => {
+      const sp = Number(s.pendingPayments) || 0;
+      return `
+      <div class="admin-trow school${sp ? " has-pending" : ""}" data-admin-school-open="${esc(s.id)}" data-search="${esc([s.code, s.name, s.status, s.contactName, s.contactPhone].join(" ").toLowerCase())}">
         <div class="acell" data-l="${esc(t("adminName"))}"><b>${esc(s.name || "—")}</b><small>${esc(s.code || "")}</small></div>
         <div class="acell" data-l="${esc(t("adminStatus"))}">${schoolStatusChip(s.status)}</div>
         <div class="acell" data-l="${esc(t("adminSchoolSeats"))}"><b>${Number(s.seats) || 0}</b></div>
         <div class="acell" data-l="${esc(t("adminSchoolMembers"))}"><b>${Number(s.staff) || 0}</b></div>
-        <div class="acell" data-l="${esc(t("adminPayments"))}"><b>${Number(s.pendingPayments) || 0}</b></div>
+        <div class="acell" data-l="${esc(t("adminPayments"))}">${sp ? `<span class="pchip wait">${ico("credit-card", "ico")} ${sp}</span>` : `<span class="tiny muted">0</span>`}</div>
         <div class="acell" data-l="${esc(t("adminReviewCreate"))}"><b>${Number(s.reviews) || 0}</b></div>
         <div class="acell" data-l="${esc(t("adminExpires"))}">${esc(schoolDate(s.expiresAt))}</div>
         <div class="acell aacts">${ico("chevron-right", "ico")}</div>
-      </div>`).join("") : adminEmptyState("map", t("adminSchoolNoData"));
+      </div>`;
+    }).join("") : adminEmptyState("map", t("adminSchoolNoData"));
 
     return `<div class="admin-stack">
       <div class="admin-kpis">
@@ -6255,23 +6752,6 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       </div>
 
       <div class="admin-block">
-        <div class="admin-block-head"><h2>${esc(t("adminSchoolMembers"))}</h2><span class="tiny muted">${esc(t("adminMemberOnlyStaff"))}</span></div>
-        <div class="admin-table">
-          <div class="admin-thead members">
-            <span>${esc(t("adminName"))}</span><span>${esc(t("adminMemberRole"))}</span><span>${esc(t("adminStatus"))}</span><span></span>
-          </div>
-          ${memberRows}
-        </div>
-        <div class="admin-toolbar" style="margin-top:12px">
-          <label class="field-col" style="flex:2;min-width:180px"><span>${esc(t("adminMemberChoose"))}</span><select id="m_user">${userOptions(null)}</select></label>
-          <label class="field-col" style="flex:1;min-width:120px"><span>${esc(t("adminMemberRole"))}</span><select id="m_role">${memberRoleOptions("instructor")}</select></label>
-          <label class="field-col" style="flex:1;min-width:110px"><span>${esc(t("adminStatus"))}</span><select id="m_status"><option value="active" selected>${esc(t("adminStatusActive"))}</option><option value="revoked">${esc(t("adminMemberRevoke"))}</option></select></label>
-          <label class="field-col" style="flex:1;min-width:90px"><span>${esc(t("adminMemberSeat"))}</span><input id="m_seat" type="number" min="0"></label>
-          <button class="btn btn-primary btn-sm" data-admin-member-save="${esc(s.id)}" ${adminSchoolBusy ? "disabled" : ""}>${ico("check", "ico")} ${esc(t("adminMemberAdd"))}</button>
-        </div>
-      </div>
-
-      <div class="admin-block">
         <div class="admin-block-head"><h2>${esc(t("adminSchoolPayments"))}</h2><button class="btn btn-ghost btn-sm" data-act="admin-export-school-payments">${ico("arrow-right", "ico")} ${esc(t("adminExportSchoolPayments"))}</button></div>
         <div class="admin-table">
           <div class="admin-thead payments">
@@ -6291,6 +6771,23 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
           <label class="field-col" style="flex:1;min-width:140px"><span>${esc(t("adminExpires"))}</span><input id="pay_expires" type="date"></label>
           <label class="field-col" style="flex:2;min-width:180px"><span>${esc(t("adminSchoolNotes"))}</span><input id="pay_note" type="text"></label>
           <button class="btn btn-primary btn-sm" data-admin-pay-create="${esc(s.id)}" ${adminSchoolBusy ? "disabled" : ""}>${ico("credit-card", "ico")} ${esc(t("adminPayCreate"))}</button>
+        </div>
+      </div>
+
+      <div class="admin-block">
+        <div class="admin-block-head"><h2>${esc(t("adminSchoolMembers"))}</h2><span class="tiny muted">${esc(t("adminMemberOnlyStaff"))}</span></div>
+        <div class="admin-table">
+          <div class="admin-thead members">
+            <span>${esc(t("adminName"))}</span><span>${esc(t("adminMemberRole"))}</span><span>${esc(t("adminStatus"))}</span><span></span>
+          </div>
+          ${memberRows}
+        </div>
+        <div class="admin-toolbar" style="margin-top:12px">
+          <label class="field-col" style="flex:2;min-width:180px"><span>${esc(t("adminMemberChoose"))}</span><select id="m_user">${userOptions(null)}</select></label>
+          <label class="field-col" style="flex:1;min-width:120px"><span>${esc(t("adminMemberRole"))}</span><select id="m_role">${memberRoleOptions("instructor")}</select></label>
+          <label class="field-col" style="flex:1;min-width:110px"><span>${esc(t("adminStatus"))}</span><select id="m_status"><option value="active" selected>${esc(t("adminStatusActive"))}</option><option value="revoked">${esc(t("adminMemberRevoke"))}</option></select></label>
+          <label class="field-col" style="flex:1;min-width:90px"><span>${esc(t("adminMemberSeat"))}</span><input id="m_seat" type="number" min="0"></label>
+          <button class="btn btn-primary btn-sm" data-admin-member-save="${esc(s.id)}" ${adminSchoolBusy ? "disabled" : ""}>${ico("check", "ico")} ${esc(t("adminMemberAdd"))}</button>
         </div>
       </div>
 
@@ -6499,23 +6996,57 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       rows.map((r) => [r.created_at ? String(r.created_at).slice(0, 10) : "", r.rating || "", r.body || "", r.publish_name ? "yes" : "no", r.status || "", r.review_period || ""]));
   }
 
-  function schoolTabs() {
-    const tabs = [["overview", "adminOverview", "layers"]];
-    tabs.push(["roster", "schoolRoster", "users"]);
-    if (schoolContext && schoolContext.role === "owner") {
-      tabs.push(["requests", "schoolRequests", "user-plus"]);
-      tabs.push(["payments", "adminSchoolPayments", "credit-card"]);
-      tabs.push(["review", "adminSchoolReviews", "trophy"]);
+  function schoolPendingBadge(o) {
+    const n = Number(o && o.pendingPayments) || 0;
+    if (n >= 5) return n;
+    return n > 0 ? "•" : 0;
+  }
+  function schoolTabs(o) {
+    const oo = o || schoolOverviewData || {};
+    const role = oo.role || (schoolContext && schoolContext.role);
+    const reqN = Array.isArray(schoolRequestsData) ? schoolRequestsData.length : 0;
+    const tabs = [["overview", "adminOverview", "layers", 0], ["roster", "schoolRoster", "users", 0]];
+    if (role === "owner") {
+      tabs.push(["requests", "schoolRequests", "user-plus", reqN]);
+      tabs.push(["payments", "adminSchoolPayments", "credit-card", schoolPendingBadge(oo)]);
+      tabs.push(["review", "adminSchoolReviews", "trophy", 0]);
     }
-    return `<nav class="seg" role="tablist">${tabs.map(([id, label, icon]) => `
-      <button class="${schoolTab === id ? "active" : ""}" data-school-tab="${id}" role="tab" aria-selected="${schoolTab === id}">
-        ${ico(icon, "ico")} ${esc(t(label))}
+    return `<nav class="admin-tabs school-tabs" role="tablist" aria-label="${esc(t("schoolTitle"))}">${tabs.map(([id, label, icon, badge]) => `
+      <button class="admin-tab ${schoolTab === id ? "active" : ""}" data-school-tab="${id}" role="tab" aria-selected="${schoolTab === id}">
+        ${ico(icon, "ico")}<span>${esc(t(label))}</span>${badge ? `<b class="admin-badge">${esc(String(badge))}</b>` : ""}
       </button>`).join("")}</nav>`;
+  }
+  function renderSchoolQueue(o) {
+    const reqCount = Array.isArray(schoolRequestsData) ? schoolRequestsData.length : null;
+    const pendingPay = Number(o.pendingPayments) || 0;
+    const items = [];
+    if (reqCount > 0) {
+      items.push({ icon: "user-plus", tab: "requests", label: t("schoolRequests"), sub: t("schoolWorkRequestsSub"), count: reqCount, tone: "warn" });
+    }
+    if (pendingPay > 0) {
+      items.push({ icon: "credit-card", tab: "payments", label: t("adminKpiSchoolPending"), sub: t("schoolWorkPaymentsSub"), count: pendingPay >= 5 ? pendingPay : t("schoolFewerThan5"), tone: "warn" });
+    }
+    if (!o.review) {
+      items.push({ icon: "trophy", tab: "review", label: t("adminSchoolReviews"), sub: t("schoolWorkReviewSub"), count: "+", tone: "accent" });
+    }
+    const loading = reqCount === null;
+    return `<div class="admin-block admin-queue">
+      <div class="admin-block-head"><h2>${esc(t("adminWorkQueue"))}</h2></div>
+      ${items.length ? `<div class="admin-attention-list">${items.map((a) => `
+        <button class="admin-attention-item" data-school-tab="${a.tab}">
+          <span class="aai-ico ${a.tone}">${ico(a.icon, "ico")}</span>
+          <span class="aai-text"><b>${esc(a.label)}</b><small>${esc(a.sub)}</small></span>
+          <span class="aai-count">${esc(String(a.count))}</span>
+          ${ico("chevron-right", "ico")}
+        </button>`).join("")}</div>`
+        : loading ? `<div class="admin-loading" style="padding:8px 0;justify-content:flex-start"><span class="spinner"></span><span>${esc(t("adminRefresh"))}…</span></div>`
+        : `<div class="admin-clear">${ico("circle-check", "ico")}${esc(t("adminAllClear"))}</div>`}
+    </div>`;
   }
   function schoolRoleChip(role) {
     return `<span class="pchip ${role === "owner" ? "ok" : "wait"}">${esc(role === "owner" ? t("adminRoleOwner") : t("adminRoleInstructor"))}</span>`;
   }
-  function renderSchoolOverview() {
+  function renderSchoolOverview(queueHtml) {
     const o = schoolOverviewData;
     const s = o.school || {};
     const review = o.review;
@@ -6523,6 +7054,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       ? `<div class="small muted">${esc(t("adminReviewPeriod"))}: ${esc(review.period || o.period)} · ${esc(t(review.status === "published" ? "adminReviewPublished" : review.status === "hidden" ? "adminReviewHidden" : "adminReviewPending"))}</div>`
       : "";
     return `<div class="admin-stack">
+      ${queueHtml || ""}
       <div class="admin-kpis">
         ${kpiCard("target", Number(s.seats) || 0, t("adminSchoolSeats"), null, "brand")}
         ${kpiCard("users", schoolCountText(o.verifiedLearners), t("schoolVerifiedLearners"), null, "brand")}
@@ -6605,12 +7137,16 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     }
     const o = schoolOverviewData;
     const s = o.school || {};
+    const isOwner = o.role === "owner";
+    if (isOwner && schoolTab === "overview" && schoolRequestsData === null && !schoolLoading) {
+      loadSchoolRequests().then(() => { if (current === "school" && schoolTab === "overview") render(); });
+    }
     let body;
-    if (schoolTab === "payments" && o.role === "owner") body = renderSchoolPayments();
-    else if (schoolTab === "review" && o.role === "owner") body = renderSchoolReview();
+    if (schoolTab === "payments" && isOwner) body = renderSchoolPayments();
+    else if (schoolTab === "review" && isOwner) body = renderSchoolReview();
     else if (schoolTab === "roster") body = renderSchoolRoster();
-    else if (schoolTab === "requests" && o.role === "owner") body = renderSchoolRequests();
-    else body = renderSchoolOverview();
+    else if (schoolTab === "requests" && isOwner) body = renderSchoolRequests();
+    else body = renderSchoolOverview(isOwner ? renderSchoolQueue(o) : "");
     view.innerHTML = `<div class="stack">
       <div class="screen-head">
         <div class="row-between">
@@ -6621,7 +7157,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
           </div>
         </div>
       </div>
-      ${schoolTabs()}
+      ${schoolTabs(o)}
       ${body}
     </div>`;
     if (schoolTab === "roster") {
@@ -7171,8 +7707,8 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     if (cloudReady() && adminTab === "notifications" && adminNotifData === null && !adminNotifLoading) {
       loadAdminNotifications().then(() => { if (current === "admin" && adminTab === "notifications") renderAdmin(); });
     }
-    if (cloudReady() && adminTab === "support" && adminSupportData === null && !adminSupportLoading) {
-      loadAdminSupport().then(() => { if (current === "admin" && adminTab === "support") renderAdmin(); });
+    if (cloudReady() && (adminTab === "overview" || adminTab === "support") && adminSupportData === null && !adminSupportLoading) {
+      loadAdminSupport().then(() => { if (current === "admin" && (adminTab === "overview" || adminTab === "support")) renderAdmin(); });
     }
     if (cloudReady() && adminTab === "support" && adminSupportThreadId && adminSupportThreadData === null && !adminSupportThreadLoading) {
       loadAdminSupportThread(adminSupportThreadId).then(() => { if (current === "admin" && adminTab === "support") renderAdmin(); });
@@ -7355,6 +7891,15 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     closeDrawer();
   });
 
+  // Language cycle, shared by the (desktop) topbar button and the drawer row.
+  document.addEventListener("click", (e) => {
+    const lb = e.target.closest("[data-lang-cycle]");
+    if (!lb) return;
+    const order = ["rw", "en", "fr"];
+    setLang(order[(order.indexOf(state.lang) + 1) % order.length]);
+    document.querySelectorAll("[data-lang-label]").forEach((el) => { el.textContent = state.lang.toUpperCase(); });
+  });
+
   /* --------------------------------------------------------------- drawer */
   const drawerEl = document.getElementById("drawer");
   const drawerScrim = document.getElementById("drawerScrim");
@@ -7395,7 +7940,15 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
   if (menuBtn) menuBtn.addEventListener("click", openDrawer);
   document.getElementById("drawerClose")?.addEventListener("click", closeDrawer);
   if (drawerScrim) drawerScrim.addEventListener("click", closeDrawer);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    setExamNav(false); closeDrawer();
+    if (current === "sign") {
+      const s = SIGNS[activeSign];
+      signTab = s && s.bank ? "exam" : "cards";
+      nav("signs");
+    }
+  });
 
   $("#langBtn").addEventListener("click", () => {
     const order = ["rw", "en", "fr"];
@@ -7410,7 +7963,12 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     if (qnav) {
       if (exam) {
         const q = Number(qnav.dataset.q);
-        if (q >= 0 && q < exam.questions.length) { exam.idx = q; render(); window.scrollTo({ top: 0 }); }
+        if (q >= 0 && q < exam.questions.length) {
+          exam.idx = q;
+          document.body.classList.remove("exam-sheet-open");
+          render();
+          window.scrollTo({ top: 0 });
+        }
       }
       return;
     }
@@ -7425,7 +7983,21 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     }
 
     const popt = e.target.closest("[data-popt]");
-    if (popt) { answerPractice(Number(popt.dataset.popt)); return; }
+    if (popt) {
+      if (practice && !practice.answered) {
+        practice.selected = Number(popt.dataset.popt);
+        renderPractice();
+      }
+      return;
+    }
+
+    const snav = e.target.closest("[data-sign-nav]");
+    if (snav) {
+      const nb = signNeighbors();
+      const target = snav.dataset.signNav === "prev" ? nb.prev : nb.next;
+      if (target) { activeSign = target; render(); window.scrollTo({ top: 0 }); }
+      return;
+    }
 
     const sign = e.target.closest("[data-sign]");
     if (sign) { activeSign = sign.dataset.sign; current = "sign"; render(); window.scrollTo({ top: 0 }); return; }
@@ -7438,9 +8010,6 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
 
     const sup = e.target.closest("[data-support]");
     if (sup) { openSupportThread(sup.dataset.support); return; }
-
-    const learn = e.target.closest("[data-learn]");
-    if (learn) { learnTab = learn.dataset.learn; render(); return; }
 
     const lesson = e.target.closest("[data-lesson]");
     if (lesson) { openLesson(lesson.dataset.lesson, lesson.dataset.anchor || null); return; }
@@ -7547,18 +8116,19 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       case "begin-exam": startExam(); break;
       case "welcome-next":
         if (welcomeStep < 2) { welcomeStep++; renderWelcome(); }
-        else { welcomeStep = 3; renderWelcome(); }
+        else { finishWelcome(); }
         break;
       case "welcome-skip": finishWelcome(); break;
-      case "welcome-role":
-        state.onboardRole = act.dataset.role || "learner";
-        save();
-        if (state.onboardRole === "staff") toast.info(t("welcomeStaffToast"));
-        finishWelcome();
-        break;
+      case "welcome-signin": finishWelcome("account"); break;
       case "go-practice": nav("practice"); break;
       case "go-stats": nav("stats"); break;
-      case "go-lessons": learnTab = "lessons"; nav("practice"); break;
+      case "go-lessons":
+        nav("practice");
+        setTimeout(() => {
+          const el = document.getElementById("hub-lessons");
+          if (el && current === "practice") el.scrollIntoView({ block: "start", behavior: "smooth" });
+        }, 60);
+        break;
       case "lesson-next": {
         const idx = LESSONS.findIndex((l, i) => !lessonLocked(i) && !lessonRead(l.id));
         if (idx >= 0) openLesson(LESSONS[idx].id);
@@ -7651,7 +8221,20 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       case "school-approve": schoolApproveLearner(act.dataset.id); break;
       case "school-revoke": schoolRevokeLearner(act.dataset.id); break;
       case "next-q": nextQuestion(); break;
-      case "prev-q": if (exam && exam.idx > 0) { exam.idx--; render(); } break;
+      case "prev-q": if (exam && exam.idx > 0) { exam.idx--; render(); window.scrollTo({ top: 0 }); } break;
+      case "exam-nav": setExamNav(!$("#examSheet")?.classList.contains("open")); break;
+      case "exam-nav-close": setExamNav(false); break;
+      case "submit-exam": submitExamPrompt(); break;
+      case "toggle-review": resultReviewOpen = !resultReviewOpen; { const y = window.scrollY; render(); window.scrollTo({ top: y }); } break;
+      case "toggle-stats-history": statsHistoryAll = !statsHistoryAll; { const y = window.scrollY; render(); window.scrollTo({ top: y }); } break;
+      case "toggle-row": {
+        const i = Number(act.dataset.i);
+        resultOpenRow = resultOpenRow === i ? -1 : i;
+        const y = window.scrollY;
+        render();
+        window.scrollTo({ top: y });
+        break;
+      }
       case "quit-exam":
         confirmDialog({
           title: t("quit"), message: t("quitConfirm"),
@@ -7659,6 +8242,9 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
         }).then((ok) => { if (ok) { stopTimer(); exam = null; nav("home"); } });
         break;
       case "next-practice": nextPractice(); break;
+      case "check-answer":
+        if (practice && !practice.answered && practice.selected != null) answerPractice(practice.selected);
+        break;
       case "exit-practice": practice = null; nav("practice"); break;
       case "unlock": unlock(); break;
       case "unlock-reviewer": unlockReviewer(); break;
@@ -7671,6 +8257,13 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       case "recover-cancel": cancelRecovery(); break;
       case "toggle-pass": togglePassword(); break;
       case "save-profile": saveProfile(); break;
+      case "profile-edit":
+        profileEditing = true;
+        render();
+        { const el = document.getElementById("p_name"); if (el) { el.focus(); el.select(); } }
+        break;
+      case "profile-cancel": profileEditing = false; render(); break;
+      case "go-notifications": nav("notifications"); break;
       case "sign-out": signOut(); break;
       case "reset":
         confirmDialog({
