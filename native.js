@@ -149,10 +149,16 @@
 
   /* ------------------------------------------------------------- share */
   function shareResult() {
-    var screen = (document.getElementById("view") || {}).dataset;
+    var score = document.querySelector(".result-score");
     var grade = document.querySelector(".score-hero .grade strong");
     var text = "I'm preparing for my Rwandan driving test with Inzira 🚗";
-    if (grade) text = "I scored " + grade.textContent.trim() + " on an Inzira driving-test mock 🚗. Try it:";
+    if (score) {
+      var num = ((score.querySelector(".rs-num") || {}).textContent || "").trim();
+      var tot = ((score.querySelector(".rs-total") || {}).textContent || "").trim();
+      if (num) text = "I scored " + num + tot + " on an Inzira driving-test mock 🚗. Try it:";
+    } else if (grade) {
+      text = "I scored " + grade.textContent.trim() + " on an Inzira driving-test mock 🚗. Try it:";
+    }
     var url = "https://menyamategeko.vercel.app";
     if (isNative && P.Share) {
       try { P.Share.share({ title: "Inzira", text: text, url: url, dialogTitle: "Share Inzira" }); return; } catch (e) {}
@@ -160,10 +166,58 @@
     if (navigator.share) { try { navigator.share({ title: "Inzira", text: text, url: url }); } catch (e) {} }
   }
 
+  /* ------------------------------------------------- export/save files */
+  // Blob downloads (receipts, certificates, CSV exports) do not work in an
+  // Android WebView. When running natively we write the file to the app cache
+  // and open the system share sheet, so the learner can save or send it.
+  function blobToBase64(blob) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () {
+        var res = String(reader.result || "");
+        var comma = res.indexOf(",");
+        resolve(comma >= 0 ? res.slice(comma + 1) : res);
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  }
+  window.__inziraSaveBlob = function (blob, name) {
+    if (!isNative || !P.Filesystem || !P.Share) return Promise.resolve(false);
+    return blobToBase64(blob)
+      .then(function (b64) {
+        return P.Filesystem.writeFile({ path: name, data: b64, directory: "CACHE", recursive: true });
+      })
+      .then(function (res) {
+        var opts = { title: name, dialogTitle: name };
+        if (res && res.uri) opts.files = [res.uri];
+        return P.Share.share(opts).then(function () { return true; });
+      })
+      .catch(function () { return false; });
+  };
+
+  // Catch blob downloads generically. app.js uses <a download> with blob: URLs
+  // for receipts, certificates and CSV exports; a WebView cannot save those,
+  // so intercept the click and hand the file to the share sheet instead.
+  document.addEventListener("click", function (ev) {
+    var el = ev.target;
+    while (el && el !== document && !(el.tagName === "A" && el.hasAttribute("download"))) el = el.parentNode;
+    if (!el || el === document) return;
+    var href = el.getAttribute("href") || "";
+    if (href.indexOf("blob:") !== 0) return;
+    if (!isNative || !P.Filesystem || !P.Share) return;
+    ev.preventDefault();
+    var name = el.getAttribute("download") || "inzira-file";
+    fetch(href)
+      .then(function (r) { return r.blob(); })
+      .then(function (b) { return window.__inziraSaveBlob(b, name); })
+      .catch(function () {});
+  }, true);
+
   function injectResultShare() {
     var view = document.getElementById("view");
     if (!view || view.dataset.screen !== "result") return;
-    var hero = view.querySelector(".score-hero");
+    var hero = view.querySelector(".result-hero") || view.querySelector(".score-hero");
     if (!hero || hero.parentNode.querySelector(".iz-share-row")) return;
     var row = document.createElement("div");
     row.className = "iz-share-row";
