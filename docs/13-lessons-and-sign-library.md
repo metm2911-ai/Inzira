@@ -15,6 +15,10 @@ Everything in `data/lessons.js` is drawn from:
 > **LIVRE DU MAÎTRE — CODE DE LA ROUTE**, Igazeti ya Leta ya Repubulika
 > y'u Rwanda (Official Gazette), 106 pages.
 
+> Update: `data/lessons.js` now holds **24 lessons** — the original 16 (corrected
+> against the gazette, see `docs/30-gazette-lesson-verification.md`) plus the
+> 8-lesson **Exam Pack** (17–24, see `docs/31-exam-pack-plan.md`).
+
 The file holds 16 lessons, each with a `articles` array. Those numbers are the
 `Ingingo` (article) the text paraphrases. Nothing in a lesson is invented; where
 the gazette is silent the lesson stays silent rather than filling the gap.

@@ -30,8 +30,10 @@ and tells a learner whether they look ready.
 - **Mock exam** in the real shape: 20 questions, 20 minutes, 12/20 to pass, no
   feedback until submission.
 - **Practice** by topic, plus a picture drill for the 124 image questions.
-- **16 lessons** written from the gazette, each citing its article, broken into
-  blocks: what the law says, what you do, an example.
+- **24 lessons** written from the gazette, each citing its article, broken into
+  blocks: what the law says, what you do, an example (lessons 17–24 are the
+  Exam Pack covering signs, lights, equipment, dimensions/loads, documents,
+  accidents, other road users and road markings).
 - **69 sign cards**, filterable by family (warning, prohibition, mandatory,
   priority, information, lights).
 - **Readiness score**, weak-topic drills, streaks and per-topic accuracy.
@@ -40,7 +42,7 @@ and tells a learner whether they look ready.
 
 ## Free and paid
 
-Free: 10 questions (6 with pictures), 2 of the 16 lessons, 10 of the 69 sign
+Free: 10 questions (6 with pictures), 2 of the 24 lessons, 10 of the 69 sign
 cards, and one mock exam.
 
 Paid: all 394 questions, the full picture drill, every lesson and sign, and
@@ -90,7 +92,7 @@ data/
   rulemap.js          generated question -> lesson map (do not edit)
   signs.js            20 hand-drawn teaching cards
   signs.bank.js       generated 49-card exam catalogue (do not edit)
-  lessons.js          16 lessons, article-cited
+  lessons.js          24 lessons, article-cited
   schools.js          school registry (name, seats, expiry, active)
   cloud.config.js     Supabase URL + anon key (public by design)
   overrides.json      human edits: patch / hide / add questions

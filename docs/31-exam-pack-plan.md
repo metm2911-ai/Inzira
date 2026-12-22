@@ -1,6 +1,8 @@
 # Exam-pack lesson plan — what the 16 lessons do not yet cover
 
-Status: **proposal** (not written into `data/lessons.js` yet).
+Status: **built** — lessons 17–24 are in `data/lessons.js` (24 lessons, 96 blocks);
+`data/free.js` and `data/premium.enc` rebuilt; service-worker cache `inzira-v72`.
+(The free bundle still contains only lessons 1–2.)
 
 ## 1. Are the 16 lessons enough on their own?
 

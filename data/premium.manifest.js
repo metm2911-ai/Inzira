@@ -2,6 +2,6 @@
 window.INZIRA_PREMIUM = {
   bundle: "bundle-0.27.0-pilot",
   keyId: "content-bundle-0.27.0-pilot",
-  iv: "Qqt0FlUnMikrs8rK",
+  iv: "WhKJ2ujmV/vs4XC7",
   url: "data/premium.enc"
 };
