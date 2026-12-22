@@ -100,9 +100,25 @@
     try { data = text ? JSON.parse(text) : null; } catch (e) { data = { raw: text }; }
     if (!res.ok) {
       const msg = (data && (data.error_description || data.msg || data.message || data.error)) || ("HTTP " + res.status);
-      throw new Error(msg);
+      const err = new Error(msg);
+      err.code = (data && (data.error_code || data.code)) || null;
+      err.status = res.status;
+      throw err;
     }
     return data;
+  }
+  // Turn a transport or GoTrue failure into a stable code the UI can translate,
+  // so an unreachable server never masquerades as "wrong password".
+  function authErr(e) {
+    const code = (e && e.code) || "";
+    if (code === "email_not_confirmed") return "email_not_confirmed";
+    if (code === "invalid_credentials") return "invalid_credentials";
+    if (code === "user_already_exists" || code === "email_exists") return "exists";
+    if (code === "weak_password") return "weak_password";
+    if (code === "over_request_rate_limit" || code === "over_email_send_rate_limit") return "rate_limit";
+    const msg = String((e && e.message) || e || "");
+    if (/failed to fetch|networkerror|network request failed|load failed|fetch failed|err_/i.test(msg)) return "network";
+    return "server:" + msg;
   }
   async function cloudProfile(accessToken, user) {
     const meta = (user && user.user_metadata) || {};
@@ -150,7 +166,7 @@
           return { ok: true, user: current() };
         }
         return { ok: true, user: null, pending: true };
-      } catch (e) { return { ok: false, error: String(e.message || e) }; }
+      } catch (e) { return { ok: false, error: authErr(e) }; }
     }
 
     // local
@@ -186,7 +202,7 @@
         writeSession({ accessToken: data.access_token, refreshToken: data.refresh_token, user });
         emit();
         return { ok: true, user: publicUser(user) };
-      } catch (e) { return { ok: false, error: String(e.message || e) }; }
+      } catch (e) { return { ok: false, error: authErr(e) }; }
     }
 
     // local
@@ -235,7 +251,7 @@
         method: "POST", headers: cloudHeaders(false), body: JSON.stringify({ email })
       });
       return { ok: true };
-    } catch (e) { return { ok: false, error: String(e.message || e) }; }
+    } catch (e) { return { ok: false, error: authErr(e) }; }
   }
 
   async function updatePassword(password) {
@@ -253,7 +269,7 @@
       recoveryMode = false;
       emit();
       return { ok: true, user: publicUser(prof) };
-    } catch (e) { return { ok: false, error: String(e.message || e) }; }
+    } catch (e) { return { ok: false, error: authErr(e) }; }
   }
 
   function recoveryPending() { return recoveryMode; }

@@ -183,6 +183,10 @@
       startLearning: "Tangira kwiga",
       statsFirstHint: "Nta manota arahari — tangira isomo cyangwa imyitozo.",
       needIdentity: "Shyiramo imeyili cyangwa telefone.", checkEmail: "Reba imeyili yawe wemeze konti.",
+      authNetwork: "Nta murandasi cyangwa seriveri ntibashoboye kugerwaho. Ongera ugerageze.",
+      emailNotConfirmed: "Konti yawe ntiyemejwe. Reba imeyili yawe ukande umurongo wo kwemeza.",
+      authRateLimit: "Imyitozo myinshi. Tegereza akanya gato hanyuma wongere ugerageze.",
+      authFailed: "Habaye ikibazo. Ongera ugerageze.",
       unlock: "Fungura", unlocked: "Byafunguwe", schoolWelcome: "Wafunguriwe n'ishuri", reset: "Siba amakuru yose",
       resetConfirm: "Siba amanota n'amakuru yose? Ntibishobora gusubizwa.",
       about: "Ibyerekeye Inzira",
@@ -593,6 +597,10 @@
       startLearning: "Start learning",
       statsFirstHint: "No scores yet — start a lesson or a drill.",
       needIdentity: "Add an email or a phone number.", checkEmail: "Check your email to confirm the account.",
+      authNetwork: "No internet or the server can't be reached. Please try again.",
+      emailNotConfirmed: "Your account isn't confirmed yet. Check your email and tap the confirmation link.",
+      authRateLimit: "Too many attempts. Wait a moment and try again.",
+      authFailed: "Something went wrong. Please try again.",
       unlock: "Unlock", unlocked: "Unlocked", schoolWelcome: "Unlocked by your school", reset: "Erase all data",
       resetConfirm: "Erase all scores and data? This cannot be undone.",
       about: "About Inzira",
@@ -1003,6 +1011,10 @@
       startLearning: "Commencer",
       statsFirstHint: "Pas encore de scores — commencez une leçon ou un exercice.",
       needIdentity: "Ajoutez un e-mail ou un téléphone.", checkEmail: "Vérifiez votre e-mail pour confirmer le compte.",
+      authNetwork: "Pas d'internet ou serveur injoignable. Réessayez.",
+      emailNotConfirmed: "Votre compte n'est pas encore confirmé. Vérifiez votre e-mail et cliquez sur le lien de confirmation.",
+      authRateLimit: "Trop de tentatives. Patientez un instant puis réessayez.",
+      authFailed: "Une erreur est survenue. Réessayez.",
       unlock: "Débloquer", unlocked: "Débloqué", schoolWelcome: "Débloqué par votre école", reset: "Effacer toutes les données",
       resetConfirm: "Effacer tous les scores et données ? Action irréversible.",
       about: "À propos d'Inzira",
@@ -2539,6 +2551,12 @@
 
   function render() {
     view.dataset.screen = current;
+    // Photo-backed surfaces (welcome, sign-in) are keyed on the body so the
+    // fixed backdrop can sit behind the whole app shell.
+    const A = window.INZIRA_AUTH;
+    const recovery = !!(A && A.recoveryPending && A.recoveryPending());
+    const screenKey = current === "account" && !authUser() && !recovery ? "auth" : current;
+    document.body.dataset.screen = screenKey;
     document.body.classList.toggle("focus-mode", current === "exam" || current === "result" || current === "sign");
     if (current !== "exam") document.body.classList.remove("exam-sheet-open");
     if (current === "home") return renderHome();
@@ -2905,7 +2923,16 @@
     const total = mockQuestions(n).length || EXAM_SIZE;
     view.innerHTML = `
       <div class="exam-intro">
-        ${pgHead({ back: t("navMocks"), backAct: "go-mocks", title: t("mockLabel") + " " + String(n).padStart(2, "0"), sub: t("examIntro"), aside: mockAccessChip(n) })}
+        <section class="exam-hero">
+          <div class="exam-hero-top">
+            <button class="exam-back" data-act="go-mocks">${ico("arrow-left", "ico")} ${esc(t("navMocks"))}</button>
+            ${mockAccessChip(n)}
+          </div>
+          <div class="exam-hero-main">
+            <h1>${esc(t("mockLabel"))} ${String(n).padStart(2, "0")}</h1>
+            <p>${esc(t("examIntro"))}</p>
+          </div>
+        </section>
         <div class="exam-facts">
           <div class="exam-fact"><b>${total}</b><span>${esc(t("examFactQuestions"))}</span></div>
           <div class="exam-fact"><b>${EXAM_MINUTES}:00</b><span>${esc(t("examFactTime"))}</span></div>
@@ -4969,7 +4996,8 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     const email = ($("#a_email") && $("#a_email").value || "").trim();
     if (!email) { toast.warning(t("resetNeedEmail")); return; }
     const res = await A.requestPasswordReset(email);
-    if (res.ok) toast.success(t("resetSent")); else toast.error(t("payErr"));
+    if (res.ok) toast.success(t("resetSent"));
+    else toast.error(t(res.error === "network" ? "authNetwork" : res.error === "rate_limit" ? "authRateLimit" : "authFailed"));
   }
 
   async function saveRecoveredPassword() {
@@ -4977,7 +5005,11 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     if (!A || !A.updatePassword) return;
     const pass = ($("#r_pass") && $("#r_pass").value) || "";
     const res = await A.updatePassword(pass);
-    if (!res.ok) { if (res.error === "weak_password") toast.warning(t("weakPassword")); else toast.error(t("payErr")); return; }
+    if (!res.ok) {
+      if (res.error === "weak_password") toast.warning(t("weakPassword"));
+      else toast.error(t(res.error === "network" ? "authNetwork" : "authFailed"));
+      return;
+    }
     toast.success(t("recoverDone"));
     current = "account";
     render();
@@ -5125,8 +5157,12 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     if (!res.ok) {
       const map = { exists: "acctExists", weak_password: "weakPassword", no_identity: "needIdentity",
                     need_email: "needEmail", bad_email: "badEmail", use_email: "useEmail",
-                    no_user: "wrongCreds", bad_password: "wrongCreds", missing: "wrongCreds" };
-      toast.error(t(map[res.error] || "wrongCreds"));
+                    no_user: "wrongCreds", bad_password: "wrongCreds", missing: "wrongCreds",
+                    invalid_credentials: "wrongCreds", email_not_confirmed: "emailNotConfirmed",
+                    rate_limit: "authRateLimit", network: "authNetwork" };
+      const err = String(res.error || "");
+      const key = map[err] || (err.indexOf("server:") === 0 ? "authFailed" : "wrongCreds");
+      toast.error(t(key));
       return;
     }
     metric(authTab === "register" ? "signup" : "login", { method: email ? "email" : "phone" });

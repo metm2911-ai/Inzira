@@ -148,20 +148,47 @@
   }
 
   /* ------------------------------------------------------------- share */
+  var SHARE_I18N = {
+    rw: {
+      btn: "Sangiza amanota",
+      intro: "Nitegura ikizamini cyo gutwara mu Rwanda nkoresheje Inzira 🚗",
+      scored: "Nabonye {s} ku kizamini cy'imyitozo cya Inzira 🚗. Gerageza nawe:",
+      dialog: "Sangiza Inzira"
+    },
+    en: {
+      btn: "Share my score",
+      intro: "I'm preparing for my Rwandan driving test with Inzira 🚗",
+      scored: "I scored {s} on an Inzira driving-test mock 🚗. Try it:",
+      dialog: "Share Inzira"
+    },
+    fr: {
+      btn: "Partager mon score",
+      intro: "Je prépare mon examen de conduite rwandais avec Inzira 🚗",
+      scored: "J'ai obtenu {s} à un examen blanc Inzira 🚗. Essayez :",
+      dialog: "Partager Inzira"
+    }
+  };
+  function shareLang() {
+    try {
+      var l = String(JSON.parse(localStorage.getItem("inzira.v1") || "{}").lang || "rw").slice(0, 2);
+      return SHARE_I18N[l] ? l : "rw";
+    } catch (e) { return "rw"; }
+  }
   function shareResult() {
+    var L = SHARE_I18N[shareLang()];
     var score = document.querySelector(".result-score");
     var grade = document.querySelector(".score-hero .grade strong");
-    var text = "I'm preparing for my Rwandan driving test with Inzira 🚗";
+    var text = L.intro;
     if (score) {
       var num = ((score.querySelector(".rs-num") || {}).textContent || "").trim();
       var tot = ((score.querySelector(".rs-total") || {}).textContent || "").trim();
-      if (num) text = "I scored " + num + tot + " on an Inzira driving-test mock 🚗. Try it:";
+      if (num) text = L.scored.replace("{s}", num + tot);
     } else if (grade) {
-      text = "I scored " + grade.textContent.trim() + " on an Inzira driving-test mock 🚗. Try it:";
+      text = L.scored.replace("{s}", grade.textContent.trim());
     }
     var url = "https://menyamategeko.vercel.app";
     if (isNative && P.Share) {
-      try { P.Share.share({ title: "Inzira", text: text, url: url, dialogTitle: "Share Inzira" }); return; } catch (e) {}
+      try { P.Share.share({ title: "Inzira", text: text, url: url, dialogTitle: L.dialog }); return; } catch (e) {}
     }
     if (navigator.share) { try { navigator.share({ title: "Inzira", text: text, url: url }); } catch (e) {} }
   }
@@ -224,7 +251,7 @@
     var btn = document.createElement("button");
     btn.className = "btn btn-soft";
     btn.type = "button";
-    btn.innerHTML = "Share my score";
+    btn.textContent = SHARE_I18N[shareLang()].btn;
     btn.addEventListener("click", shareResult);
     row.appendChild(btn);
     hero.parentNode.insertBefore(row, hero.nextSibling);
