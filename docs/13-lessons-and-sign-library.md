@@ -107,6 +107,16 @@ disappears from the bank the script prints `SKIPPED` with the reason.
 
 ## 3. Conflicts between the bank and the gazette (instructor review)
 
+> **Correction (see `docs/30-gazette-lesson-verification.md`):** the speed limits
+> below were re-checked against the Official Gazette n° 01 of 01/01/2003
+> (Presidential Decree n° 85/01). Speed limits are **Article 29** (not 28):
+> outside built-up areas **100 km/h** (cars ≤ 3,500 kg), **75 km/h** (taxis),
+> 60 km/h (3,500–12,500 kg and public passenger transport), 50 km/h (over
+> 12,500 kg and mopeds), 25 km/h (agricultural and special vehicles); inside
+> built-up areas **60 km/h** (person-carrying cars, ≤ 1 t) and **40 km/h**
+> (all other vehicles). The lessons in `data/lessons.js` were corrected on
+> 2026-12-22; the table below is kept only as the original review note.
+
 These are **not** silently changed. Each needs a human decision.
 
 | Question | Bank key | Gazette | Action |

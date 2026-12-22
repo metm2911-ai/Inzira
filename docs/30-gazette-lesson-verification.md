@@ -1,6 +1,8 @@
 # Lesson verification against the Official Gazette (Decree n° 85/01)
 
-Status: review report — **not yet applied** to `data/lessons.js`.
+Status: **applied** to `data/lessons.js` on 2026-12-22 (all section 2–4 fixes and
+section 5 wording). Bundles `data/free.js` and `data/premium.enc` were rebuilt
+with `tools/build_phase05_bundles.py` after the edit.
 
 Source checked: `C:\Users\User\Desktop\Bank question\Official Gazette.pdf`
 - *Official Gazette n° 01 of 01/01/2003* — **Presidential Decree n° 85/01 of 02/09/2002 regulating general traffic police and road traffic**, 235 pages, Kinyarwanda / English / French.
@@ -15,7 +17,7 @@ Source checked: `C:\Users\User\Desktop\Bank question\Official Gazette.pdf`
 
 ## 1. Result in one page
 
-- **16 lessons, 55 blocks + 16 key lists** checked.
+- **16 lessons, 58 blocks + 16 key lists** checked.
 - **Most of the teaching is faithful** to the gazette: stopping distance, priority to the right,
   overtaking on the left, 1 m / 5 km/h near pedestrians, inspections, seat/age basics, lights,
   signs families, placement heights, etc.

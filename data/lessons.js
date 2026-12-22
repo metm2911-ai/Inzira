@@ -1,8 +1,10 @@
 /* Inzira — Amasomo y'amategeko y'umuhanda.
  *
- * Source: "LIVRE DU MAITRE — CODE DE LA ROUTE", Igazeti ya Leta ya Repubulika
- * y'u Rwanda (Official Gazette). Every lesson cites the Ingingo (article) it
- * comes from. Nothing here is invented.
+ * Source: Official Gazette n° 01 of 01/01/2003 — Iteka rya Perezida n° 85/01
+ * ryo ku wa 02/09/2002 rishyiraho amabwiriza rusange agenga imihanda n'uburyo
+ * bwo kuyigendamo. Every lesson cites the Ingingo (article) it comes from.
+ * Verified against the gazette text (docs/30-gazette-lesson-verification.md).
+ * Nothing here is invented.
  *
  * Structure: each lesson is a short path of blocks. A block teaches one idea in
  * three steps — what the law says, what you do, one example — so a learner can
@@ -63,7 +65,7 @@ window.INZIRA_LESSONS = [
     id: "umuyobozi",
     n: 2,
     topic: "safety",
-    articles: [10, 11, 13, 26],
+    articles: [10, 11, 13, 26, 33],
     title: { rw: "Umuyobozi n'inshingano ze", en: "The driver's duties", fr: "Les devoirs du conducteur" },
     lede: {
       rw: "Imyaka y'ifatizo, kugenga ikinyabiziga, no kutarengera ahantu hagenewe abandi.",
@@ -74,7 +76,7 @@ window.INZIRA_LESSONS = [
       {
         id: "age",
         t: "Imyaka y'ifatizo",
-        law: "Ingingo ya 11: imyaka 18 ku nzego A na B, imyaka 20 ku nzego C, D, E na F.",
+        law: "Ingingo ya 11: imyaka 18 ku nzego A na B, imyaka 20 ku nzego C, D, E na F. Amapikipiki: imyaka 15 ari wenyine, 17 iyo atwaye undi; inyamaswa zikurura: 14; umushumba w'amatungo: 12.",
         do: "Ntutware ikinyabiziga kirenze uruhushya rwawe n'imyaka yawe.",
         ex: "Ufite uruhushya B ntutwara imodoka y'abagenzi yo mu nzego D."
       },
@@ -88,8 +90,8 @@ window.INZIRA_LESSONS = [
       {
         id: "pedestrians",
         t: "Ntukarengere abanyamaguru",
-        law: "Ingingo ya 13: ntibyemewe kunyura mu nzira y'abanyamaguru, ku bwikinge cyangwa mu duhanda tw'amagare.",
-        do: "Hagarara aho babagenewe; ntuhagarare ku mwambuko.",
+        law: "Ingingo ya 13: ntibyemewe kurengera inzira y'abanyamaguru, ubwikinge, inkombe z'umuhanda cyangwa uduhanda tw'amagare n'igice cyose cy'ikinyabiziga cyangwa ibyo cyikoreye. Ubuhagarike ntiburenze m 4. Ingingo ya 33: ntuhagarare ku mwambuko w'abanyamaguru cyangwa mu m 5 mbere yawo.",
+        do: "Guma mu gisate cyawe; ntuhagarare ku mwambuko w'abanyamaguru cyangwa aho utabona neza.",
         ex: "Kubika ku mwambuko w'abanyamaguru bibuza abandi kubona abambuka."
       },
       {
@@ -97,11 +99,11 @@ window.INZIRA_LESSONS = [
         t: "Kwitonda n'umuvuduko",
         law: "Ingingo ya 26: umuvuduko ugomba guhura n'aho hameze, uko ubona, imimerere y'umuhanda n'ikirere.",
         do: "Gabanya umuvuduko mu mvura, mu gihu no nijoro.",
-        ex: "Nijoro ku muhanda utarambaraye, 80 km/h ni byinshi n'iyo ari wo murongo."
+        ex: "Nijoro ku muhanda utarambaraye, 100 km/h ni ntarengwa ariko birashobora kuba byinshi."
       }
     ],
     key: [
-      "Imyaka 18 ku A na B; 20 ku C–F.",
+      "Imyaka 18 ku A na B; 20 ku C–F; amapikipiki 15/17.",
       "Kugenga ikinyabiziga ni inshingano, atari uburenganzira.",
       "Ntukinjire mu nzira y'abanyamaguru cyangwa ku bwikinge."
     ]
@@ -110,7 +112,7 @@ window.INZIRA_LESSONS = [
     id: "ibyapa-amoko",
     n: 3,
     topic: "signs",
-    articles: [91, 92, 93],
+    articles: [5, 91, 92, 93, 97],
     title: { rw: "Ibyapa: amoko n'ububasha", en: "Signs: families and authority", fr: "Panneaux : familles et autorité" },
     lede: {
       rw: "Amoko atatu, urutonde rw'ububasha, n'aho bagishyira.",
@@ -121,14 +123,14 @@ window.INZIRA_LESSONS = [
       {
         id: "families",
         t: "Amoko atatu",
-        law: "Ingingo ya 91: ibimenyetso bigabanyijwe mu byapa, ibimenyetso bimurika n'ibimenyetso byo mu muhanda.",
+        law: "Ingingo ya 91: ibimenyetso bigabanyijwe mu byapa, ibimenyetso bimurika n'ibimenyetso byo mu muhanda. Ingingo ya 97: uruziga rutukura (ubuso bwera) ni ukubuza; uruziga rw'ubururu ni ugutegeka.",
         do: "Menya icyapa ku ishusho yacyo mbere yo gusoma ibyanditse.",
         ex: "Uruziga rutukura ni ubuza; mpandeshatu itukura ni iburira; uruziga rw'ubururu ni itegeko."
       },
       {
         id: "order",
         t: "Icyubahiro cy'ibimenyetso",
-        law: "Ibitegekwa n'amatara n'ibimurika birenga ibyapa; ibyapa birenga ibimenyetso byo mu muhanda.",
+        law: "Ingingo ya 91: ibitegekwa n'amatara n'ibimurika birenga ibyapa; ibyapa bigenga ibimenyetso byo mu muhanda. Ingingo ya 5: umugenzi akurikiza ako kanya ibitegekwa n'umukozi ubifitiye ububasha.",
         do: "Iyo umukozi wa polisi ahagaritse itara, umukurikiza we, atari itara.",
         ex: "Itara ry'icyatsi ariko umupolisi akuvuze ukuboko: uhagarara."
       },
@@ -142,7 +144,7 @@ window.INZIRA_LESSONS = [
     ],
     key: [
       "Amatara n'ibimurika > ibyapa > ibimenyetso byo mu muhanda.",
-      "Ibyapa bitatu: A iburira, B bibuza cyangwa bitegeka, C iyobora.",
+      "Ibyapa: A iburira n'ibyapa by'uburenganzira, B bibuza cyangwa bitegeka, C iyobora.",
       "Icyapa kigomba kugaragara kandi kigashyirwa ahantu haboneye."
     ]
   },
@@ -177,7 +179,7 @@ window.INZIRA_LESSONS = [
         t: "Icyo ukora",
         law: "Icyapa kiburira kikutegeka kwitonda, atari guhagarara burundu.",
         do: "Gabanya umuvuduko, reba imbere, witegure guhagarara niba ari ngombwa.",
-        ex: "Icyapa cy'abana hafi y'ishuri: 30 km/h cyangwa nke."
+        ex: "Icyapa cy'abana hafi y'ishuri: gabanya umuvuduko kandi witegure guhagarara."
       }
     ],
     key: [
@@ -201,21 +203,21 @@ window.INZIRA_LESSONS = [
       {
         id: "shape",
         t: "Uruziga rutukura n'ubururu",
-        law: "Ingingo ya 97: icyapa kibuza gifite uruziga rutukura n'ubuso bwera; icyapa gitegeka gifite uruziga rw'ubururu.",
+        law: "Ingingo ya 97: icyapa kibuza gifite uruziga rutukura n'ubuso bwera (keretse icyapa cyo guhagarara cyangwa kubika, gifite ubuso bw'ubururu); icyapa gitegeka gifite uruziga rw'ubururu.",
         do: "Nturenze icyapa kibuza; kurikiza icyapa gitegeka nta kubaza.",
         ex: "Uruziga rutukura rufite imodoka ebyiri = nta kunyura."
       },
       {
         id: "range",
         t: "Aho kikugera",
-        law: "Ingingo ya 98: ikubaho guhera aho kishinze kugeza ku nkomane ikurikiye.",
+        law: "Ingingo ya 98: ikubaho guhera aho kishinze kugeza ku nkomane ikurikiye, ku ruhande rw'umuhanda ishyizweho.",
         do: "Ntukirengagize n'iyo nta wundi ubona ku muhanda.",
         ex: "Icyapa cy'umuvuduko 50 kiguma kubaho kugeza ku isangano."
       },
       {
         id: "parking",
         t: "Kubika n'uguhagarara",
-        law: "Ingingo ya 99: C20a na C20b bishyirwa kuri buri ruhande; nta ntera irenze m 100 hagati yabyo.",
+        law: "Ingingo ya 99: C20a (kubika mu gihe runaka bisimburana) na C20b (guhagarara no kubika mu gihe runaka bisimburana) bishyirwa kuri buri ruhande; nta ntera irenze m 100 hagati yabyo.",
         do: "Reba impande zombi z'umuhanda mbere yo kubika.",
         ex: "Kubika ibumoso bwa C20b ni ukurenga itegeko."
       },
@@ -255,7 +257,7 @@ window.INZIRA_LESSONS = [
       {
         id: "lines",
         t: "Imirongo yo mu muhanda",
-        law: "Umurongo wera udacagaguye ntuwurenga; ucagaguye wurenga gusa kunyura, gukata cyangwa guhindura icyerekezo.",
+        law: "Ingingo ya 110: umurongo wera udacagaguye ntuwurenga; ucagaguye wurenga gusa kunyura, gukata ibumoso, guhindukiza cyangwa guhindura umurongo.",
         do: "Reba umurongo uri hafi iyo ibiri bibangikanye.",
         ex: "Umurongo ukomeye ibumoso, ucagaguye iburyo: urenga gusa ugiye kunyura."
       },
@@ -269,7 +271,7 @@ window.INZIRA_LESSONS = [
     ],
     key: [
       "Umurongo ukomeye ntuwurenga.",
-      "Ucagaguye: wurenga gusa kunyura cyangwa guhindura icyerekezo.",
+      "Ucagaguye: wurenga gusa kunyura, gukata, guhindukiza cyangwa guhindura umurongo.",
       "Reba umurongo uri hafi iyo ibiri bibangikanye."
     ]
   },
@@ -277,7 +279,7 @@ window.INZIRA_LESSONS = [
     id: "amatara",
     n: 7,
     topic: "lights",
-    articles: [105, 106, 107],
+    articles: [104, 105, 106, 107],
     title: { rw: "Amatara y'ibimenyetso", en: "Traffic lights", fr: "Feux de circulation" },
     lede: {
       rw: "Itukura, umuhondo, icyatsi — n'icyo umuhondo umyatsa ushaka kukubwira.",
@@ -288,21 +290,21 @@ window.INZIRA_LESSONS = [
       {
         id: "colors",
         t: "Amabara",
-        law: "Itukura: birabujijwe kurenga; umuhondo: tambuka umurongo wo guhagarara keretse udashobora; icyatsi: uburenganzira bwo kurenga.",
+        law: "Ingingo ya 104: itukura: birabujijwe kurenga; umuhondo: nturenge umurongo wo guhagarara keretse uri hafi cyane ku buryo utakwihagarika mu mutekano; icyatsi: uburenganzira bwo kurenga.",
         do: "Ntwinjire mu isangano ku cyatsi niba utashobora guhagarara imbere y'indi modoka.",
         ex: "Icyatsi ntigutuma urenga abanyamaguru ku mwambuko."
       },
       {
         id: "sequence",
         t: "Urutonde rw'amatara",
-        law: "Ingingo ya 105: icyatsi, hanyuma umuhondo, hanyuma itukura, hanyuma icyatsi; ku matara abiri, itukura n'icyatsi byaka bikurikiranye.",
+        law: "Ingingo ya 105: icyatsi kibisi, hanyuma umuhondo, hanyuma itukura, hanyuma icyatsi kibisi. Ku matara abiri, itukura n'icyatsi bibanza gukana rimwe, hanyuma bikazimira mu kanya.",
         do: "Ntutangire ku muhondo usigaye: witegure guhagarara.",
         ex: "Umuhondo ufite amasegonda abiri: ureke kwihuta."
       },
       {
         id: "flashing",
         t: "Umuhondo umyatsa",
-        law: "Ingingo ya 107: umuhondo umyatsa usobanura kwitonda; ntuhindura amategeko y'ugutambuka mbere.",
+        law: "Ingingo ya 107: umuhondo umyatsa werekana ahantu habi cyane: wemerera gutambuka uciye ubwitonzi; ntihindura amategeko agenga uguhita mbere.",
         do: "Ntuwuteke nk'icyatsi; reba iburyo n'ibumoso mbere yo kurenga.",
         ex: "Ku isangano rifite umuhondo umyatsa, uburenganzira bukurikiza ibyapa."
       }
@@ -342,9 +344,9 @@ window.INZIRA_LESSONS = [
       {
         id: "hills",
         t: "Mu misozi",
-        law: "Ingingo ya 20: iyo kubisikana bigoye, umanuka agomba gushyira ku ruhande ikinyabiziga cye kugira ngo kizamuka kihite.",
+        law: "Ingingo ya 20: iyo kubisikana bigoye, umanuka agomba gushyira ku ruhande ikinyabiziga cye kugira ngo kizamuka kihite. Gusubira inyuma ni inshingano y'ikinyabiziga kimwe mbere y'ibikomatanye, ikito mbere y'ikiremereye, ikitwara imizigo mbere y'ikitwara abantu; mu byiciro kimwe, ni umanuka.",
         do: "Shyira ku ruhande uhagarare niba ari ngombwa; ntukomeze ku mupando utabona.",
-        ex: "Ku mupando muto, umanuka asubira inyuma ahereye."
+        ex: "Ku mupando muto, umanuka ni we ubanza gusubira inyuma."
       }
     ],
     key: [
@@ -382,7 +384,7 @@ window.INZIRA_LESSONS = [
       {
         id: "never",
         t: "Aho utanyura",
-        law: "Ingingo ya 22: nta kunyura ku nkomane, ku iteme, ku mupando, aho abanyamaguru bambukira, mu gihu, cyangwa ku muhanda mubi cyane.",
+        law: "Ingingo ya 22: ntukanyure ibumoso iyo utabona neza imbere (igihu, imvura, ikoni, impinga y'umupando), iyo ugiye kunyurwaho yerekanye ko agiye gukata ibumoso, ku cyapa C13a, hafi y'iteme rifunganye, ku muhanda mubi, hafi y'aho abanyamaguru banyura, no mu masangano (uretse amagenzurwa n'umukozi cyangwa amatara, inzira y'uburenganzira, cyangwa unyura iburyo umuyobozi ushaka gukata ibumoso).",
         do: "Tegereza aho ubona neza imbere; ntunyure ku mpuhwe.",
         ex: "Iyo utabona imbere, ntunyura n'iyo umuhanda ubishaka."
       },
@@ -396,8 +398,8 @@ window.INZIRA_LESSONS = [
     ],
     key: [
       "Kunyura ibumoso; iburyo gusa iyo uwo unyuraho agiye gukata ibumoso.",
-      "Usiga cm 50 (m 1 ku banyamaguru n'inyamaswa).",
-      "Ntukanyure ku nkomane, mu gihu cyangwa ku mupando.",
+      "Usiga cm 50 ku kinyabiziga gikurura inyamaswa; m 1 ku banyamaguru, amagare n'inyamaswa zigenderwaho.",
+      "Ntukanyure aho utabona neza cyangwa hafi y'aho abanyamaguru banyura.",
       "Iyo undi ashaka kukunyura: jya iburyo, ntukongere umuvuduko."
     ]
   },
@@ -405,7 +407,7 @@ window.INZIRA_LESSONS = [
     id: "inkomane",
     n: 10,
     topic: "priority",
-    articles: [15, 16, 27],
+    articles: [15, 16],
     title: { rw: "Inkomane n'uburenganzira", en: "Junctions and priority", fr: "Intersections et priorité" },
     lede: {
       rw: "Nta cyapa, nta tara: tanga inzira iburyo. Ariko hari inzira zihariye zihindura ibi.",
@@ -430,7 +432,7 @@ window.INZIRA_LESSONS = [
       {
         id: "special",
         t: "Inzira zihariye",
-        law: "Uva mu kayira, mu nzira y'igitaka cyangwa ahantu hahana imbibi n'inzira nyabagendwa, utanga inzira; mu kizenguruka, tanga inzira abamaze kwinjiramo.",
+        law: "Ingingo ya 15: utanga inzira iyo uva mu kayira, mu nzira y'igitaka, ahantu hahana imbibi, mu nzira idakozwe na kaburimbo ujya ku yindi, cyangwa mu muhanda w'icyerekezo kimwe ujya mu w'ibyerekezo byombi. Ingingo ya 16(2): mu kizenguruka, tanga inzira abamaze kwinjiramo.",
         do: "Hagarara mbere yo kwinjira mu nzira nyabagendwa.",
         ex: "Uva ku nzira y'igitaka: utegereza umuhanda ube ubusa."
       }
@@ -445,7 +447,7 @@ window.INZIRA_LESSONS = [
     id: "icyerekezo",
     n: 11,
     topic: "safety",
-    articles: [17, 25, 44, 45],
+    articles: [17, 25, 44, 45, 46],
     title: { rw: "Guhindura icyerekezo", en: "Turning and changing direction", fr: "Tourner et changer de direction" },
     lede: {
       rw: "Reba, erekena, gabanya umuvuduko — hanyuma uhindure. Kandi reka abandi bahite.",
@@ -456,8 +458,8 @@ window.INZIRA_LESSONS = [
       {
         id: "signal",
         t: "Erekana mbere",
-        law: "Ingingo ya 17 na 44: mbere yo guhindura icyerekezo, hindura umuvuduko, reba mu ndorerwamo, werekane hakiri kare kandi ufashe umwanya ukwiye.",
-        do: "Erekana nibura m 30 mbere y'aho uhindukira.",
+        law: "Ingingo ya 17 na 44: mbere yo guhindura icyerekezo, hindura umuvuduko, reba mu ndorerwamo, werekane hakiri kare (nibura m 50 mbere y'aho uhindukira) kandi ufashe umwanya ukwiye.",
+        do: "Erekana nibura m 50 mbere y'aho uhindukira.",
         ex: "Guhindura nta kimenyetso ni ukuvuga nabi ku bandi."
       },
       {
@@ -470,7 +472,7 @@ window.INZIRA_LESSONS = [
       {
         id: "yield",
         t: "Reka abandi bahite",
-        law: "Ingingo ya 45 na 46: ikimenyetso kiguma kugaragara kugeza uko uhinduye icyerekezo birangiye; abanyamaguru n'abagenda mu muhanda uvuyemo bahita.",
+        law: "Ingingo ya 17(2) na 25(3): ikimenyetso kiguma kugaragara kugeza uko uhinduye icyerekezo birangiye; abanyamaguru n'abagenda mu muhanda uvuyemo bahita. Ingingo ya 46: kwerekana ntibikuraho inshingano zo kwita ku bandi.",
         do: "Reka abanyamaguru n'abandi bagenda bahite mbere yo guhindura.",
         ex: "Uhinduye iburyo: abanyamaguru bambuka babanza."
       }
@@ -485,7 +487,7 @@ window.INZIRA_LESSONS = [
     id: "umuvuduko",
     n: 12,
     topic: "speed",
-    articles: [26, 28, 31],
+    articles: [26, 29, 31],
     title: { rw: "Umuvuduko n'intera y'umutekano", en: "Speed and safe distance", fr: "Vitesse et distance de sécurité" },
     lede: {
       rw: "Imivuduko ntarengwa, n'impamvu ituma umuvuduko wemewe na wo ushobora kuba mubi.",
@@ -496,14 +498,14 @@ window.INZIRA_LESSONS = [
       {
         id: "outside",
         t: "Hanze y'umujyi",
-        law: "Ingingo ya 28: 80 km/h ku mapikipiki n'imodoka ≤ 3500 kg; 70 ku mavatiri na tagisi ≤ 3500 kg; 60 ku 3500–12500 kg n'ibinyabiziga bitwara abantu; 50 ku biremereye > 12500 kg na velomoteri; 25 ku buhinzi n'ibindi byihariye.",
+        law: "Ingingo ya 29: hanze y'umujyi — amapikipiki n'imodoka ≤ 3500 kg (bitari tagisi cyangwa ibinyabiziga bitwara abantu): 100 km/h; tagisi ≤ 3500 kg: 75 km/h; 3500–12500 kg n'ibinyabiziga bitwara abantu: 60 km/h; > 12500 kg na velomoteri: 50 km/h; ubuhinzi n'ibindi byihariye: 25 km/h.",
         do: "Menya icyiciro cy'ikinyabiziga cyawe mbere yo kuvuga umuvuduko.",
-        ex: "Tagisi ≤ 3500 kg: 70 km/h, atari 80."
+        ex: "Tagisi ≤ 3500 kg: 75 km/h, atari 100."
       },
       {
         id: "town",
         t: "Mu nsisiro",
-        law: "Mu nsisiro: 50 km/h ku modoka zigenewe gutwara abantu gusa, 40 km/h ku bindi binyabiziga byose.",
+        law: "Ingingo ya 29(3): mu nsisiro — imodoka zigenewe gutwara abantu gusa (bitari izitwara abantu benshi) n'izidashobora kwikorera ibirenze toni imwe: 60 km/h; ibindi binyabiziga byose: 40 km/h.",
         do: "Mu mujyi witegereza abanyamaguru n'inkingo kuruta umubare ku mbaho.",
         ex: "Imodoka itwara ibintu mu mujyi: 40 km/h."
       },
@@ -518,13 +520,13 @@ window.INZIRA_LESSONS = [
         id: "gap",
         t: "Intera y'umutekano",
         law: "Ingingo ya 31: siga intera ihagije kugira ngo uhagarare nta gukoma iyo ikinyabiziga kiri imbere gihagaze gitunguranye.",
-        do: "Kurikira intera y'amasegonda abiri nibura; yongere mu mvura.",
+        do: "Inama: kurikira intera y'amasegonda abiri nibura; yongere mu mvura.",
         ex: "Mu mvura, intera y'amasegonda abiri ntihagije."
       }
     ],
     key: [
-      "80 hanze y'umujyi; 50 mu nsisiro ku modoka z'abantu.",
-      "Tagisi 70, ibiremereye 60, velomoteri 50, ubuhinzi 25.",
+      "100 hanze y'umujyi (tagisi 75); mu nsisiro 60 ku modoka z'abantu, 40 ku bindi.",
+      "60 ku biremereye 3500–12500 kg; 50 ku > 12500 kg na velomoteri; 25 ku buhinzi.",
       "Umuvuduko ugomba guhura n'ibihe, atari umubare gusa.",
       "Siga intera ihagije yo guhagarara."
     ]
@@ -533,7 +535,7 @@ window.INZIRA_LESSONS = [
     id: "guhagarara",
     n: 13,
     topic: "safety",
-    articles: [32, 34, 42, 77],
+    articles: [32, 33, 34, 35, 42, 43, 78],
     title: { rw: "Guhagarara, kubika n'amatara", en: "Stopping, parking and lights", fr: "Arrêt, stationnement et feux" },
     lede: {
       rw: "Aho wemera guhagarara, n'uko umurika iyo bwije.",
@@ -544,14 +546,14 @@ window.INZIRA_LESSONS = [
       {
         id: "where",
         t: "Aho guhagarara",
-        law: "Ingingo ya 32: ikinyabiziga cyose cyangwa inyamaswa ihagaze igomba kuba mu kuboko kw'iburyo; ntuhagarare ku mwambuko w'abanyamaguru cyangwa hafi y'umurongo ugabanya umuhanda.",
+        law: "Ingingo ya 32: guhagarara cyangwa kubika bigomba kuba ku ruhande rw'iburyo (uretse ku muhanda w'icyerekezo kimwe), hafi y'akayira (ntarengwa cm 50), kure y'umurongo ugabanya umuhanda; ku kayira k'abanyamaguru siga nibura m 1. Ingingo ya 33: ntuhagarare ku mwambuko w'abanyamaguru cyangwa mu m 5 mbere yawo, ku kiraro, hafi y'isangano (m 10), mu ikoni cyangwa hafi y'umupando.",
         do: "Reba ibyapa C20 mbere yo kubika.",
         ex: "Kubika ku mwambuko bibuza abanyamaguru kubona imodoka."
       },
       {
         id: "parking",
         t: "Aho kubika bibujijwe",
-        law: "Ingingo ya 34 na 35: C20 na C20b bibuza guhagarara; umukozi ubifitiye ububasha ashobora gukura ikinyabiziga.",
+        law: "Ingingo ya 34 na 35: C20a (kubika mu gihe runaka bisimburana) na C20b (guhagarara no kubika mu gihe runaka bisimburana) bibuza kubika ahari izo nyapara; umukozi ubifitiye ububasha ashobora gukura ikinyabiziga.",
         do: "Ntubicishe aho bibujijwe n'ubwo wihutira.",
         ex: "Imodoka ihagaze aho ibujijwe ishobora gukurwa."
       },
@@ -565,23 +567,23 @@ window.INZIRA_LESSONS = [
       {
         id: "beams",
         t: "Amaremare n'amagufi",
-        law: "Ingingo ya 77 na 78: amaremare akoreshwa aho ijuru rikeye kandi nta wundi uri imbere; mu gihu cyangwa mvura nyinshi, koresha amagufi.",
+        law: "Ingingo ya 43: amatara maremare azimwa iyo umuhanda umurikiwe bihagije, iyo ugiye kubisikana n'undi, no iyo ukurikiye undi ku ntera itarengeje m 50; amatara magufi n'ay'urugendo acanwa iyo utabona muri m 100; amatara kamenabihu iyo utabona muri m 100. Ingingo ya 78: amaremare amurika nibura m 100, amagufi nibura m 40.",
         do: "Hindura amagufi iyo uhuye n'undi.",
         ex: "Amaremare ku modoka iri imbere bitera iparike."
       }
     ],
     key: [
-      "Hagarara iburyo, utarengere umwambuko w'abanyamaguru.",
-      "C20/C20b = ntuhagarara.",
-      "Nijoro: urumuri rwera imbere, rutukura inyuma.",
-      "Amaremare gusa aho utabangamira abandi."
+      "Hagarara iburyo; ntuhagarare ku mwambuko w'abanyamaguru cyangwa hafi y'isangano.",
+      "C20a = kubika bisimburana; C20b = guhagarara no kubika bisimburana.",
+      "Nijoro: urumuri rwera imbere, rutukura inyuma; tara kamenabihu iyo utabona muri m 100.",
+      "Amaremare m 100, amagufi m 40; azimwa iyo uhuye n'undi cyangwa ukurikiye undi ku m 50."
     ]
   },
   {
     id: "abanyamaguru",
     n: 14,
     topic: "safety",
-    articles: [14, 27, 36, 38],
+    articles: [14, 27, 36, 37, 38],
     title: { rw: "Abanyamaguru n'ubutabazi", en: "Pedestrians and emergency vehicles", fr: "Piétons et véhicules d'urgence" },
     lede: {
       rw: "M 1 ku banyamaguru, 5 km/h iyo bidashoboka, n'uburyo bwo gutanga inzira ku butabazi.",
@@ -599,9 +601,9 @@ window.INZIRA_LESSONS = [
       {
         id: "crossing",
         t: "Ku mwambuko",
-        law: "Ingingo ya 27: ku mwambuko w'abanyamaguru, gabanya umuvuduko kandi ureke umunyamaguru ahite.",
+        law: "Ingingo ya 27: ku mwambuko w'abanyamaguru utagenzurwa n'umukozi ubifitiye ububasha cyangwa amatara, gabanya umuvuduko kandi ureke umunyamaguru ahite; niba ari ngombwa hagarara.",
         do: "Hagarara niba ari ngombwa.",
-        ex: "N'iyo ufite icyatsi, umunyamaguru uri ku mwambuko abanza."
+        ex: "Ku mwambuko utagenzurwa n'amatara cyangwa umupolisi, umunyamaguru uri ku mwambuko abanza."
       },
       {
         id: "emergency",
@@ -620,7 +622,7 @@ window.INZIRA_LESSONS = [
     ],
     key: [
       "Siga m 1 ku banyamaguru; 5 km/h iyo bidashoboka.",
-      "Ku mwambuko, umunyamaguru abanza.",
+      "Ku mwambuko utagenzurwa n'amatara cyangwa umupolisi, umunyamaguru abanza.",
       "Ibinyabiziga by'ubutabazi: bigenze, hagarara niba ari ngombwa.",
       "Ntukinjire mu mirongo y'abanyeshuri n'abasirikare."
     ]
@@ -629,7 +631,7 @@ window.INZIRA_LESSONS = [
     id: "inyandiko",
     n: 15,
     topic: "docs",
-    articles: [11, 121, 141, 142],
+    articles: [6, 11, 121, 122, 141, 142],
     title: { rw: "Inyandiko, uruhushya n'isuzuma", en: "Documents, licence and inspection", fr: "Documents, permis et visite technique" },
     lede: {
       rw: "Uruhushya, iyandikwa ry'ikinyabiziga, n'isuzuma — ibyo ugeza ku kizamini.",
@@ -640,14 +642,14 @@ window.INZIRA_LESSONS = [
       {
         id: "licence",
         t: "Uruhushya rwo gutwara",
-        law: "Ingingo ya 11: uruhushya rutangwa ku nzego A–F; imyaka 18 ku A na B, 20 ku C–F.",
+        law: "Ingingo ya 6(2): uruhushya rutangwa ku nzego A–F (A amapikipiki, B imodoka ≤ ibyicaro 8 n'ibintu ≤ 5 t, C ibintu > 5 t, D abagenzi > 8, E ibikomatanye, F ibimashini byihariye). Ingingo ya 11: imyaka 18 ku A na B, 20 ku C–F; amapikipiki 15/17; inyamaswa 14; amatungo 12.",
         do: "Twaya uruhushya rukora gusa, kandi ruhuye n'icyiciro cy'ikinyabiziga.",
         ex: "Uruhushya rwarangiye ntirukora."
       },
       {
         id: "registration",
         t: "Iyandikwa ry'ikinyabiziga",
-        law: "Ingingo ya 121 na 122: ikinyabiziga ntikigenda kitabanje kwandikwa mu gitabo cy'amashakiro, kandi kigomba kuba gifite ikarita.",
+        law: "Ingingo ya 121 na 122: ikinyabiziga ntikigenda mu nzira nyabagendwa kitabanje kwandikwa mu gitabo cy'amashakiro; iyandikwa ritanga ikarita iranga ikinyabiziga (ingingo ya 124) igomba kuba mu kinyabiziga.",
         do: "Tunga ikarita y'ikinyabiziga mu modoka.",
         ex: "Ikarita itari mu modoka ni ikosa."
       },
@@ -661,7 +663,7 @@ window.INZIRA_LESSONS = [
       {
         id: "exam",
         t: "Ibyo ugeza ku kizamini",
-        law: "Uruhushya rutangwa n'ubuyobozi bubifitiye ububasha, atari ikigo cyigisha.",
+        law: "Ingingo ya 6: uruhushya rutangwa na Polisi y'Igihugu nyuma yo gutsinda ikizamini cy'amasomo n'ikizamini cyo gutwara; ikigo cyigisha nticyitanga uruhushya.",
         do: "Zana indangamuntu n'ibyangombwa bisabwa.",
         ex: "Inzira ntitanga uruhushya: ikwigisha gusa."
       }
@@ -677,7 +679,7 @@ window.INZIRA_LESSONS = [
     id: "amatara-yikinyabiziga",
     n: 16,
     topic: "lights",
-    articles: [42, 76, 77, 78, 79],
+    articles: [42, 43, 75, 76, 77, 78, 79, 80],
     title: { rw: "Amatara y'ikinyabiziga", en: "Vehicle lights", fr: "Feux du véhicule" },
     lede: {
       rw: "Kumurika ngo ubone kandi uboneke: amatara maremare, amagufi, indangacyerekezo n'itara ryo guhagarara.",
@@ -695,21 +697,21 @@ window.INZIRA_LESSONS = [
       {
         id: "beams",
         t: "Amatara maremare n'amagufi",
-        law: "Ingingo ya 78: amatara maremare yera cyangwa y'umuhondo amurika nibura muri m 100 imbere y'ikinyabiziga.",
+        law: "Ingingo ya 78: amatara maremare yera cyangwa y'umuhondo amurika nibura muri m 100 imbere y'ikinyabiziga (m 75 ku binyabiziga bifite moteri ≤ cm³ 125); amagufi amurika nibura m 40. Ingingo ya 43: amaremare azimwa iyo uhuye n'undi cyangwa ukurikiye undi ku ntera itarengeje m 50, no ku muhanda umurikiwe bihagije.",
         do: "Koresha amaremare aho nta wundi uri imbere; uhuye n'undi cyangwa ukurikiye undi, hindukira ku magufi.",
         ex: "Amaremare aho hari abandi arahumisha: koresha amagufi."
       },
       {
         id: "signals",
         t: "Indangacyerekezo n'amatara y'inyuma",
-        law: "Ingingo ya 76 na 77: ikinyabiziga kigomba kugira amatara ndangacyerekezo imbere n'inyuma, amatara ndanganyuma atukura n'utugarurarumuri.",
+        law: "Ingingo ya 76 na 77: ikinyabiziga kigomba kugira amatara ndanga imbere n'inyuma n'utugarurarumuri. Ingingo ya 80: amatara ndangacyerekezo agomba kuba imbere (yera cyangwa y'umuhondo) n'inyuma (atukura cyangwa icunga rihishije), agaragara nijoro muri m 150 no ku manywa muri m 20.",
         do: "Erekana mbere yo guhindura icyerekezo cyangwa gukata; reba ko amatara yose akora.",
         ex: "Guhindura icyerekezo nta kimenyetso ni ryo ryica abantu ku muhanda."
       },
       {
         id: "layout",
         t: "Umubare, ibara n'aho bishyirwa",
-        law: "Ingingo ya 76 na 77: amatara abiri y'ubwoko bumwe agomba kugira ibara rimwe n'ingufu zingana, kandi ateganyijwe ku buryo buringaniye ku mpande z'ikinyabiziga; amatara ndangaburumbarare ashyirwa ku binyabiziga bigari.",
+        law: "Ingingo ya 75: ntibyemewe kurenza amatara abiri y'ubwoko bumwe; iyo ari abiri cyangwa menshi agomba kugira ibara rimwe n'ingufu zingana kandi yashyizwe ku buryo buteganye. Ingingo ya 76: amatara ndangaburumbarare ashyirwa ku binyabiziga bifite ubugari burenga m 2,10.",
         do: "Ntuhindure ibara cyangwa umubare w'amatara; uko byatanzwe ni ko bikwiye kuguma.",
         ex: "Itara ryera n'irindi ry'umuhondo ku ruhande rumwe ntibyemewe."
       },
@@ -723,7 +725,7 @@ window.INZIRA_LESSONS = [
     ],
     key: [
       "Bwije cyangwa utabona m 200: imbere umweru cyangwa umuhondo, inyuma umutuku.",
-      "Amaremare m 100; uhuye n'undi cyangwa ukurikiye undi, koresha amagufi.",
+      "Amaremare m 100, amagufi m 40; uhuye n'undi cyangwa ukurikiye undi ku m 50, koresha amagufi.",
       "Indangacyerekezo mbere yo guhindura; itara ryo guhagarara rikora.",
       "Amabara n'umubare w'amatara ntibihindurwa."
     ]
