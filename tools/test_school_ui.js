@@ -107,7 +107,7 @@ check("licence-inactive UI wired for learner and staff",
   has(app, "const licenceOff = d.licenceActive === false;") && has(app, 't("schoolLicenceInactiveLearner")') && has(app, "o.licenceActive === false") && has(app, 'adminNote(t("schoolLicenceInactiveStaff"), true)'));
 
 // 8. Updated copy + cache bump.
-check("pilot note updated", has(app, "The free plan is limited. Join your school with its code, or choose a plan.") && !has(app, "A school code unlocks everything"));
+check("pilot note updated", has(app, "The free plan is limited. Request a school seat with your school's code, or choose a plan.") && !has(app, "Join your school with its code") && !has(app, "A school code unlocks everything"));
 check("roster/period copy updated for seat model", has(app, "Results cover activity from after the seat was approved") && has(app, "Reporting period: since the seat was approved"));
 check("SW cache bumped past v77", /const CACHE = "inzira-v7[8-9]"/.test(sw) || /const CACHE = "inzira-v[89]/.test(sw));
 

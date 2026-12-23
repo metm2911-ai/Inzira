@@ -151,19 +151,19 @@
   var SHARE_I18N = {
     rw: {
       btn: "Sangiza amanota",
-      intro: "Nitegura ikizamini cyo gutwara mu Rwanda nkoresheje Inzira 🚗",
+      intro: "Nitegura ikizamini cya provisoire mu Rwanda nkoresheje Inzira 🚗",
       scored: "Nabonye {s} ku kizamini cy'imyitozo cya Inzira 🚗. Gerageza nawe:",
       dialog: "Sangiza Inzira"
     },
     en: {
       btn: "Share my score",
-      intro: "I'm preparing for my Rwandan driving test with Inzira 🚗",
-      scored: "I scored {s} on an Inzira driving-test mock 🚗. Try it:",
+      intro: "I'm preparing for Rwanda's driving theory exam with Inzira 🚗",
+      scored: "I scored {s} on an Inzira mock exam 🚗. Try it:",
       dialog: "Share Inzira"
     },
     fr: {
       btn: "Partager mon score",
-      intro: "Je prépare mon examen de conduite rwandais avec Inzira 🚗",
+      intro: "Je prépare l'examen théorique du permis de conduire provisoire au Rwanda avec Inzira 🚗",
       scored: "J'ai obtenu {s} à un examen blanc Inzira 🚗. Essayez :",
       dialog: "Partager Inzira"
     }

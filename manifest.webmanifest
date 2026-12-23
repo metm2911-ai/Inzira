@@ -1,7 +1,7 @@
 {
   "name": "Inzira — Amategeko y'umuhanda",
   "short_name": "Inzira",
-  "description": "Wige amategeko y'umuhanda, ukore ikizamini, utsinde. Ikoresha nta internet.",
+  "description": "Wige amategeko y'umuhanda n'ibyapa, ukore ibibazo by'imyitozo n'ibizamini by'imyitozo byo kwitegura ikizamini cya provisoire. Ikora nta murongo.",
   "lang": "rw",
   "dir": "ltr",
   "start_url": "./",
