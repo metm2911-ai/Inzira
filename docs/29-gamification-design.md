@@ -1,5 +1,13 @@
 # Phase 5/6 — gamification design (learner layer + school layer)
 
+> **Historical proposal - superseded for consent (2026-12-23):** the optional
+> "consented learners" / opt-in scope described below was never built and does
+> not reflect the current model. Under Phase 7e, approved school-seat learners
+> are visible to their school's owner and instructors while the seat is active;
+> there is no learner consent toggle. See
+> [`33-school-seat-visibility.md`](33-school-seat-visibility.md). Gamification
+> itself remains unbuilt.
+
 Date: 2026-12-04 · Status: **proposal, nothing built.**
 
 This follows the owner's spec: **points, badges, leaderboards, streaks, levels

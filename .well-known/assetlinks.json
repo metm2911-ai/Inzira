@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "rw.inzira.app",
+      "sha256_cert_fingerprints": [
+        "1A:A1:85:C5:74:0E:21:2E:23:58:7B:BD:1C:13:A1:78:40:55:AD:51:2B:16:BF:E2:06:CE:BC:FD:5A:46:AC:B"
+      ]
+    }
+  }
+]

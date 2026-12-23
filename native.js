@@ -101,6 +101,28 @@
     });
   }
 
+  /* ------------------------------------------- Google OAuth deep-link return */
+  function handleOAuthUrl(url) {
+    if (!url || !window.INZIRA_AUTH || typeof window.INZIRA_AUTH.consumeOAuth !== "function") return;
+    var s = String(url);
+    if (s.indexOf("code=") < 0 && s.indexOf("error=") < 0) return;
+    window.INZIRA_AUTH.consumeOAuth(s).then(function (r) {
+      if (!r) return;
+      if (r.ok && P.Browser && P.Browser.close) { try { P.Browser.close(); } catch (e) {} }
+      try {
+        if (window.__inzira && typeof window.__inzira.oauthResult === "function") window.__inzira.oauthResult(r);
+      } catch (e) {}
+    }).catch(function () {});
+  }
+  if (isNative && P.App) {
+    if (P.App.addListener) {
+      P.App.addListener("appUrlOpen", function (ev) { handleOAuthUrl(ev && ev.url); });
+    }
+    if (P.App.getLaunchUrl) {
+      P.App.getLaunchUrl().then(function (ev) { if (ev && ev.url) handleOAuthUrl(ev.url); }).catch(function () {});
+    }
+  }
+
   /* ------------------------------------------------------- offline banner */
   function makeBanner() {
     var el = document.getElementById("iz-offline");

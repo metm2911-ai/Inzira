@@ -27,6 +27,7 @@
   const PASS_MARK = 12;
   const WHATSAPP_URL = "https://chat.whatsapp.com/LMIk2OfYeE4Cyi2oNIpFKm";
   const ANDROID_PAGE_URL = "https://menyamategeko.vercel.app/download";
+  const PRIVACY_URL = "https://menyamategeko.vercel.app/privacy/";
 
   /* ------------------------------------------------------------------ i18n */
   const I18N = {
@@ -205,8 +206,8 @@
       keyPoints: "Ibyo wibuka", practiceTopic: "Kora ibibazo kuri iyi ngingo",
       nextLesson: "Isomo rikurikira", prevLesson: "Isomo ribanza",
       contentRw: "Ibisobanuro biri mu Kinyarwanda.",
-      signsCurated: "Amasomo y'ibyapa", signsExam: "Ibyapa by'ikizamini",
-      signsTabCards: "Amasomo", signsTabExam: "Ibizamini",
+      signsCurated: "Amasomo y'ibyapa", signsExam: "Ibyapa mu bibazo by'imyitozo",
+      signsTabCards: "Amasomo", signsTabExam: "Ibyapa mu bibazo",
       correctAnswer: "Igisubizo cy'ukuri", readLesson: "Soma isomo",
       lessonsProgress: "wasomye", backLessons: "Amasomo",
       theme: "Isura", themeAuto: "Nk'uko telefone iri", themeLight: "Umucyo", themeDark: "Umwijima",
@@ -323,7 +324,7 @@
       adminSchoolCode: "Kode y'ishuri", adminCancel: "Reka",
       adminMemberAdd: "Ongeraho umukozi", adminMemberRole: "Uruhare",
       adminMemberSeat: "Nomero y'umwanya", adminMemberRevoke: "Kuraho",
-      adminMemberSaved: "Umukozi yabitswe.", adminMemberOnlyStaff: "Phase 1: owner na instructor gusa.",
+      adminMemberSaved: "Umukozi yabitswe.", adminMemberOnlyStaff: "Abakozi b'ishuri: nyir'ishuri cyangwa umwarimu gusa.",
       adminMemberChoose: "Hitamo umukoresha",
       adminRoleOwner: "Nyir'ishuri", adminRoleInstructor: "Umwarimu",
       adminPayCreate: "Andika ubwishyu", adminPaySeats: "Imyanya yaguzwe",
@@ -466,6 +467,7 @@
       schoolLearnerPeriod: "Igihe: guhera ku kwemezwa kw'umwanya. Bishingiye ku bizamini byanditswe.",
       schoolLearnerSupport: "Koresha aya makuru gufasha umunyeshuri, ntabwo kubarankanya.",
       helpTitle: "Ubufasha", helpSub: "Ibibazo bikunze kubazwa n'ibisubizo.", helpOpen: "Fungura ubufasha",
+      privacyTitle: "Politiki y'ibanga", privacySub: "Uko amakuru yawe abikwa, arebwa n'uko asibwa.",
       communityTitle: "Umuryango n'porogaramu",
       waHomeTitle: "Injira mu muryango wa Inzira",
       waHomeSub: "Baza ibibazo, sanganira inama n'abandi biga.",
@@ -705,8 +707,8 @@
       keyPoints: "Key points", practiceTopic: "Practise this topic",
       nextLesson: "Next lesson", prevLesson: "Previous lesson",
       contentRw: "Lesson text is in Kinyarwanda.",
-      signsCurated: "Teaching cards", signsExam: "Exam signs",
-      signsTabCards: "Cards", signsTabExam: "Exam signs",
+      signsCurated: "Teaching cards", signsExam: "Signs in practice questions",
+      signsTabCards: "Cards", signsTabExam: "Sign questions",
       correctAnswer: "Correct answer", readLesson: "Read the lesson",
       lessonsProgress: "read", backLessons: "Lessons",
       theme: "Appearance", themeAuto: "Follow device", themeLight: "Light", themeDark: "Dark",
@@ -823,7 +825,7 @@
       adminSchoolCode: "School code", adminCancel: "Cancel",
       adminMemberAdd: "Add staff", adminMemberRole: "Role",
       adminMemberSeat: "Seat no.", adminMemberRevoke: "Revoke",
-      adminMemberSaved: "Staff saved.", adminMemberOnlyStaff: "Phase 1: owner and instructor only.",
+      adminMemberSaved: "Staff saved.", adminMemberOnlyStaff: "School staff roles: owner or instructor only.",
       adminMemberChoose: "Choose a user",
       adminRoleOwner: "Owner", adminRoleInstructor: "Instructor",
       adminPayCreate: "Record payment", adminPaySeats: "Seats",
@@ -966,6 +968,7 @@
       schoolLearnerPeriod: "Reporting period: since the seat was approved. Based on recorded mocks.",
       schoolLearnerSupport: "Use this to support the learner, not to rank them.",
       helpTitle: "Help", helpSub: "Frequently asked questions and answers.", helpOpen: "Open help",
+      privacyTitle: "Privacy notice", privacySub: "What data is stored, who sees it and how to delete it.",
       communityTitle: "Community & app",
       waHomeTitle: "Join the Inzira community",
       waHomeSub: "Ask questions and share tips with other learners.",
@@ -1205,8 +1208,8 @@
       keyPoints: "À retenir", practiceTopic: "S'entraîner sur ce thème",
       nextLesson: "Leçon suivante", prevLesson: "Leçon précédente",
       contentRw: "Le texte de la leçon est en kinyarwanda.",
-      signsCurated: "Fiches", signsExam: "Panneaux de l'examen",
-      signsTabCards: "Fiches", signsTabExam: "Examen",
+      signsCurated: "Fiches", signsExam: "Panneaux dans les questions",
+      signsTabCards: "Fiches", signsTabExam: "Panneaux (questions)",
       correctAnswer: "Bonne réponse", readLesson: "Lire la leçon",
       lessonsProgress: "lues", backLessons: "Leçons",
       theme: "Apparence", themeAuto: "Suivre l'appareil", themeLight: "Clair", themeDark: "Sombre",
@@ -1322,7 +1325,7 @@
       adminSchoolCode: "Code école", adminCancel: "Annuler",
       adminMemberAdd: "Ajouter un membre", adminMemberRole: "Rôle",
       adminMemberSeat: "N° de place", adminMemberRevoke: "Révoquer",
-      adminMemberSaved: "Membre enregistré.", adminMemberOnlyStaff: "Phase 1 : propriétaire et moniteur uniquement.",
+      adminMemberSaved: "Membre enregistré.", adminMemberOnlyStaff: "Rôles du personnel scolaire : propriétaire ou moniteur uniquement.",
       adminMemberChoose: "Choisir un utilisateur",
       adminRoleOwner: "Propriétaire", adminRoleInstructor: "Moniteur",
       adminPayCreate: "Enregistrer un paiement", adminPaySeats: "Places",
@@ -1465,6 +1468,7 @@
       schoolLearnerPeriod: "Période : depuis l'approbation de la place. D'après les examens enregistrés.",
       schoolLearnerSupport: "À utiliser pour aider l'apprenant, pas pour le classer.",
       helpTitle: "Aide", helpSub: "Questions fréquentes et réponses.", helpOpen: "Ouvrir l'aide",
+      privacyTitle: "Politique de confidentialité", privacySub: "Données stockées, qui peut les voir et comment les supprimer.",
       communityTitle: "Communauté et application",
       waHomeTitle: "Rejoignez la communauté Inzira",
       waHomeSub: "Posez vos questions et partagez des conseils avec d'autres apprenants.",
@@ -6127,6 +6131,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
         <div class="section-group">
           ${lrow({ icon: "play", plain: true, title: t("tourReplayTitle"), sub: t("tourReplaySub"), attrs: 'data-act="open-tour"' })}
           ${lrow({ icon: "book-open", plain: true, title: t("helpOpen"), sub: t("helpSub"), attrs: 'data-act="go-help"' })}
+          ${lrow({ icon: "lock", plain: true, title: t("privacyTitle"), sub: t("privacySub"), href: PRIVACY_URL, attrs: 'target="_blank" rel="noopener noreferrer"', meta: ico("external-link", "ico") })}
           ${lrow({ icon: "credit-card", plain: true, title: t("receiptsOpen"), sub: t("receiptsSub"), attrs: 'data-act="go-receipts"' })}
           ${lrow({ icon: "refresh-cw", plain: true, title: t("renewalOpen"), sub: t("renewalSub"), attrs: 'data-act="go-renewal"' })}
           ${lrow({ icon: "trophy", plain: true, title: t("certOpen"), sub: t("certSub"), attrs: 'data-act="go-certificates"' })}
@@ -9392,6 +9397,12 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
         return true;
       } catch (e) { return false; }
     },
-    refresh() { try { render(); } catch (e) {} }
+    refresh() { try { render(); } catch (e) {} },
+    oauthResult(r) {
+      try {
+        if (r && r.error) { toast.error(t("googleError")); render(); }
+        else if (r && r.ok) { render(); updateAccountBtn(); }
+      } catch (e) {}
+    }
   };
 })();

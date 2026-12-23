@@ -94,7 +94,6 @@ data/
   signs.js            20 hand-drawn teaching cards
   signs.bank.js       generated 49-card exam catalogue (do not edit)
   lessons.js          24 lessons, article-cited
-  schools.js          school registry (name, seats, expiry, active)
   cloud.config.js     Supabase URL + anon key (public by design)
   overrides.json      human edits: patch / hide / add questions
   questions.rw.json   full parsed bank with review status

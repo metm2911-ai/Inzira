@@ -1,5 +1,12 @@
 # Phase 2 — school staff experience (school-level only)
 
+> **Historical design record (superseded 2026-12-23):** the optional-consent
+> model described below was replaced by Phase 7e - approved school-seat
+> learners are automatically visible to their school while the seat is active,
+> and there is no learner consent toggle. See
+> [`33-school-seat-visibility.md`](33-school-seat-visibility.md). The consent
+> wording in this document is kept only as Phase 2 history.
+
 Date: 2026-12-04 · Content `0.27.0-pilot` · SW `v44`
 
 **Status:** implemented locally and verified; **not applied to production and

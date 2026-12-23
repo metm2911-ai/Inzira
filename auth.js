@@ -293,34 +293,65 @@
     return b64url(new Uint8Array(digest));
   }
 
+  function isNativePlatform() {
+    try { return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); }
+    catch (e) { return false; }
+  }
+  // Native Android uses a hosted HTTPS return page that hands the PKCE code
+  // back to the app via an Android App Link (or the rw.inzira.app:// fallback
+  // handled by native-auth.html). Supabase must allow this redirect URL.
+  const NATIVE_OAUTH_RETURN = "https://menyamategeko.vercel.app/native-auth.html";
+
   async function signInWithGoogle() {
     if (!cloudOn) return { ok: false, error: "cloud_only" };
     try {
+      oauthHandled = false;
       const verifier = newVerifier();
       try { localStorage.setItem("inzira.oauth.verifier", verifier); } catch (e) {}
       const challenge = await challengeFor(verifier);
-      const redirect = location.origin + location.pathname;
+      const native = isNativePlatform();
+      const redirect = native ? NATIVE_OAUTH_RETURN : location.origin + location.pathname;
       const url = cfg.url.replace(/\/$/, "") + "/auth/v1/authorize?provider=google" +
         "&redirect_to=" + encodeURIComponent(redirect) +
         "&code_challenge=" + encodeURIComponent(challenge) +
         "&code_challenge_method=s256";
+      const browser = native && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Browser;
+      if (browser && browser.open) {
+        // Google refuses OAuth inside embedded WebViews; use the system browser.
+        await browser.open({ url });
+        return { ok: true, redirecting: true };
+      }
+      if (native) {
+        // Fallback if the Browser plugin is unavailable: external window.
+        const w = window.open(url, "_system");
+        if (w) return { ok: true, redirecting: true };
+      }
       location.assign(url);
       return { ok: true, redirecting: true };
     } catch (e) { return { ok: false, error: String(e.message || e) }; }
   }
 
   let oauthHandled = false;
-  // Completes the PKCE exchange when the browser returns from Google.
-  async function consumeOAuth() {
+  // Completes the PKCE exchange when the browser (or Android deep link)
+  // returns from Google. `urlOverride` is used by native appUrlOpen handling.
+  async function consumeOAuth(urlOverride) {
     if (!cloudOn || oauthHandled) return null;
     let params;
-    try { params = new URLSearchParams(location.search); } catch (e) { return null; }
+    try {
+      if (urlOverride) params = new URL(String(urlOverride)).searchParams;
+      else params = new URLSearchParams(location.search);
+    } catch (e) { return null; }
     const code = params.get("code");
     const error = params.get("error") || params.get("error_description");
     if (!code && !error) return null;
     oauthHandled = true;
-    try { history.replaceState(null, "", location.pathname); } catch (e) {}
-    if (error) return { error: "cancelled_or_failed" };
+    if (!urlOverride) {
+      try { history.replaceState(null, "", location.pathname); } catch (e) {}
+    }
+    if (error) {
+      try { localStorage.removeItem("inzira.oauth.verifier"); } catch (e) {}
+      return { error: "cancelled_or_failed" };
+    }
     let verifier = null;
     try { verifier = localStorage.getItem("inzira.oauth.verifier"); } catch (e) {}
     if (!verifier) return { error: "missing_verifier" };
@@ -334,7 +365,10 @@
       try { localStorage.removeItem("inzira.oauth.verifier"); } catch (e) {}
       emit();
       return { ok: true, user: publicUser(user) };
-    } catch (e) { return { error: String(e.message || e) }; }
+    } catch (e) {
+      oauthHandled = false;
+      return { error: String(e.message || e) };
+    }
   }
 
   window.INZIRA_AUTH = { mode, current, signUp, signIn, signOut, update, onChange, session,
