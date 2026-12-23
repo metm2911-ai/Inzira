@@ -73,10 +73,12 @@ tour with an offline note when replayed manually.
 
 ## Verification (local, not deployed)
 
-- `tools/test_onboarding.js`: 25 passed, 0 failed.
+- `tools/test_onboarding.js`: 26 passed, 0 failed.
 - `tools/test_school_ui.js`: 36 passed, 0 failed.
 - `tools/test_mock_shuffle.js`: 4 passed, 0 failed.
 - `tools/test_option_shuffle.js`: 201,623 checks passed.
 - `node --check app.js`: passed.
 - Local browser smoke check: welcome RW/EN/FR buttons switch text; Settings → Guided tour opens learner tour (1/7), Back/Next work, tour language switch updates title, Skip returns to Settings; no console errors.
+- Language row layout fix: welcome language buttons are full-width equal thirds (114px at 600px viewport) and tour language buttons size to their label (94/60/66px); measured `scrollWidth <= clientWidth` for all six buttons, so “Kinyarwanda” is no longer clipped.
+- Live demo against the current backend (temporary school + learner/owner/instructor/admin accounts, deleted afterward): learner with an active seat got the active-seat step (6/7); owner got the owner tour with “Show learner basics”; instructor got the instructor tour; admin got the admin tour; Help → Guided tour replayed the admin tour and returned to Help on Skip. No test school, profiles or auth users remain.
 - `docs/34`, `docs/35` unchanged; tour completion uses no database/analytics.

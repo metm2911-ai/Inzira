@@ -52,6 +52,7 @@ check("replay entry in Help and Settings", (app.match(/data-act="open-tour"/g) |
 check("welcome language buttons", has(app, 'class="seg onboard-lang"') && has(app, 'data-lang="${code}"'));
 check("tour language buttons", has(app, 'class="seg tour-lang"') && has(app, 'data-lang="${code}"'));
 check("welcome/tour CSS present", has(css, ".onboard-lang") && has(css, ".tour-lang") && has(css, ".tour-foot"));
+check("language rows avoid clipped labels", has(css, ".onboard-lang { width: 100%;") && has(css, ".tour-lang button { flex: 0 0 auto;"));
 
 // 5. Every tour string exists in RW/EN/FR.
 const keys = new Set();
