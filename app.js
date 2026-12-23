@@ -377,73 +377,75 @@
       schoolLicenceInactiveTitle: "Uruhushya rw'ishuri ntirukora",
       schoolLicenceInactiveLearner: "Uruhushya rw'ishuri rwawe rwahagaritswe cyangwa rwarangiye. Uburenganzira bwawe bwo kwiga nka ishuri burahagarikwa, kandi ishuri ntiribona amakuru yawe kugeza ubwo uruhushya rukora.",
       schoolLicenceInactiveStaff: "Uruhushya rw'ishuri rwahagaritswe cyangwa rwarangiye. Urutonde rw'abiga, abasaba kwinjira n'amakuru yabo birahishwe kugeza ubwo uruhushya rukora.",
-      tourReplayTitle: "Urugero rw'urugendo",
-      tourReplaySub: "Reba uko amapaji ya Inzira akoreshwa ku konti yawe.",
+      tourReplayTitle: "Urugendo mu Inzira",
+      tourReplaySub: "Reba aho ibintu biri muri Inzira ku konti yawe.",
       tourSkip: "Simbuka",
       tourBack: "Subira inyuma",
       tourNext: "Komeza",
-      tourFinish: "Rangiza",
-      tourOpen: "Fungura paji",
-      tourReplayHint: "Ushobora kongera kubona uru rugendo igihe cyose muri Ubufasha cyangwa Igenamiterere.",
-      tourOfflineNote: "Ntabwo twashoboye kumenya uruhare rw'ishuri uri offline; turakwereka urugendo rusanzwe rw'umwiga.",
-      tourRoleNote: "Uru rugendo rwahiswemo hakurikijwe uburenganzira bwa konti yawe, ntabwo ari amahitamo wahindura.",
+      tourDone: "Rangiza",
+      tourStart: "Nyereka uko bikora",
+      tourOfflineNote: "Ntabwo twashoboye kumenya uruhare rw'ishuri uri offline; iyi ni urugendo rusanzwe rw'umwiga.",
+      tourOpenHelp: "Fungura Ubufasha",
       tourOptionalLearner: "Reba amasomo y'ibanze y'umwiga",
       tourRoleAdmin: "Ubuyobozi bw'Inzira",
       tourRoleOwner: "Nyir'ishuri",
       tourRoleInstructor: "Umwarimu w'ishuri",
       tourRoleLearner: "Umunyeshuri",
-      tourLearner1T: "Murakaza neza kuri Inzira",
-      tourLearner1B: "Inzira ikugirira akamaro mu kwitegura ikizamini cyo gutwara mu Rwanda, ntabwo ari ikizamini nyakuri. Amasomo, imyitozo, ibizamini by'igerageza n'ibyapa ubibona ku buntu cyangwa ubifungura ukoresheje ifatabuguzi cyangwa umwanya w'ishuri.",
-      tourLearner2T: "Soma amasomo",
-      tourLearner2B: "Fungura Kwiga, uhitemo isomo ku rutonde. Buri somo rigufasha kumva itegeko n'ingero zaryo.",
-      tourLearner3T: "Kora imyitozo y'ibibazo",
-      tourLearner3B: "Muri Kwiga, hitamo ikiganiro cyangwa ukoreshe 'Kora imyitozo' ku isomo; usubiza ibibazo ubona igisubizo ako kanya.",
-      tourLearner4T: "Gerageza ikizamini",
-      tourLearner4B: "Fungura Ibizamini, hitamo ikizamini, hanyuma ukande Tangira. Ikizamini gifite ibibazo 20 n'iminota 20; 12/20 ni byo bisabwa. Urutonde rw'ibibazo n'ibisubizo birahinduka buri gerageza.",
-      tourLearner5T: "Reba ibisubizo byawe",
-      tourLearner5B: "Bumaze gusubmita, ureba amanota, ingingo zigikeneye imbaraga n'ibisubizo byiza. Ushobora kandi kureba ibyapa muri Ibyapa n'iterambere ryawe muri Amanota.",
-      tourLearner6T: "Injira mu ishuri ryawe",
-      tourLearner6B: "Fungura Ishuri, andika kode wahawe n'ishuri, hanyuma wohereze ubusabe. Utegereza ko nyir'ishuri yemeza; kugeza icyo gihe ntacyo ishuri ribona kuri konti yawe. Nyuma yo kwemezwa ubona 'Ibyo ishuri ribona' kandi ushobora kuva ku mwanya.",
-      tourLearnerSeatPendingT: "Ubusabe bw'umwanya w'ishuri burategereje",
-      tourLearnerSeatPendingB: "Ubusabe bwawe bwoherejwe, ariko ntiburacyemezwa. Kugeza ubwo nyir'ishuri yemeza, ntufite uburenganzira bw'ishuri kandi nta makuru yawe ishuri abona.",
-      tourLearnerSeatActiveT: "Umwanya w'ishuri urakora",
-      tourLearnerSeatActiveB: "Kuri Ishuri ureba 'Ibyo ishuri ribona' n'umwanya wawe. Ishuri ribona izina ryawe, amanota y'ibizamini, ingingo nkeya n'ibikorwa bya vuba guhera ku kwemezwa; ntibibona telefone cyangwa imeyili. Ushobora kuva ku mwanya igihe icyo ari cyo cyose.",
-      tourLearner7T: "Ukeneye ubufasha?",
-      tourLearner7B: "Ushobora kongera kubona uru rugendo cyangwa ugasaba ubufasha muri Igenamiterere → Ubufasha. Niba wari witeze paji y'abakozi b'ishuri, konti yawe ntiyahuijwe n'ishuri n'ubuyobozi bwa Inzira; saba ishuri cyangwa ukoreshe Ubufasha/Support.",
-      tourOwner1T: "Fungura 'Ishuri ryanjye'",
-      tourOwner1B: "Ishuri ryanjye ni ahantu h'ishuri ryawe, hatandukanye n'amapaji y'umwiga. Uzarigeraho ukoresheje ikarita iri ku Ahabanza cyangwa menu (Ishuri).",
-      tourOwner2T: "Reba Incamake",
-      tourOwner2B: "Incamake igaragaza imyanya y'ishuri, abiga bemewe n'imirimo itegereje. Igihe uruhushya rwahagaritswe cyangwa rwarangiye, amakuru y'abiga arabisibwa kugeza rukomeje.",
-      tourOwner3T: "Emeza cyangwa unange abasaba",
-      tourOwner3B: "Muri Abasaba kwinjira, Emeza iha umunyeshuri umwanya kandi itangira kumugaragaza ku ishuri guhera uwo munsi; Anga ntibiha umwanya. Ni wowe n'abadutegetse gusa bashobora gukora ibi.",
-      tourOwner4T: "Koresha urutonde rw'abiga",
-      tourOwner4B: "Urutonde rw'abiga rukubiyemo abiga bemewe gusa. Kanda ku munyeshuri urebe amanota y'ibizamini, ingingo nkeya, uko yiteguye n'ibikorwa bya vuba, ubashishe gufasha; nta nimero za telefone cyangwa imeyili bigaragara.",
-      tourOwner5T: "Amafaranga n'ibitekerezo",
-      tourOwner5B: "Amafaranga y'ishuri agaragara gusa (kwemeza bikorwa mu buyobozi bwa Inzira); buri kwezi ushobora gusaba ibitekerezo. Abarimu babona Incamake n'Urutonde gusa.",
-      tourOwner6T: "Nta paji ubona?",
-      tourOwner6B: "Niba 'Ishuri ryanjye' itagaragara cyangwa igaragaza ifishi y'umwiga, konti yawe ntiyahuijwe n'ishuri. Saba ubuyobozi bwa Inzira kubihuza ukoresheje Igenamiterere → Ubufasha → Support. Ubuyobozi (Admin console) ni ubwa Inzira gusa.",
-      tourInstructor1T: "Fungura 'Ishuri ryanjye'",
-      tourInstructor1B: "Ishuri ryanjye ni ahantu h'ishuri ryawe; abarimu babona Incamake n'Urutonde rw'abiga. Uzarigeraho ku ikarita y'Ahabanza cyangwa menu (Ishuri).",
-      tourInstructor2T: "Reba Incamake n'urutonde",
-      tourInstructor2B: "Incamake igaragaza imyanya n'abiga bemewe; Urutonde rw'abiga rukubiyemo abiga bemewe gusa ku ishuri ryanyu.",
-      tourInstructor3T: "Fasha abanyeshuri",
-      tourInstructor3B: "Kanda ku munyeshuri urebe amanota y'ibizamini, ingingo nkeya, uko yiteguye n'ibikorwa bya vuba. Koresha aya makuru mu kwigisha; nta nimero za telefone cyangwa imeyili bigaragara.",
-      tourInstructor4T: "Ibikorwa bya nyir'ishuri gusa",
-      tourInstructor4B: "Gusaba cyangwa kwanga abasaba, gukuraho umunyeshuri, amafaranga y'ishuri n'ibitekerezo ni ibya nyir'ishuri gusa; ntibizagaragara kuri konte yawe.",
-      tourInstructor5T: "Nta 'Ishuri ryanjye' ubona?",
-      tourInstructor5B: "Niba itagaragara, konti yawe ntiyahuijwe n'ishuri; saba ubuyobozi bwa Inzira kubihuza ukoresheje Igenamiterere → Ubufasha → Support. Ubuyobozi (Admin console) ni ubwa Inzira gusa.",
-      tourAdmin1T: "Ubuyobozi bwa Inzira",
-      tourAdmin1B: "Ubuyobozi ni ubw'abayobozi ba Inzira gusa, ntabwo ni ubw'ishuri cyangwa abarimu. Buzishikira ukoresheje Ubuyobozi ku ruhande cyangwa akamenyetso k'ingabo hejuru.",
-      tourAdmin2T: "Amashuri",
-      tourAdmin2B: "Aha urema kandi uhindura amashuri, imyanya, uruhushya, abakozi b'ishuri, amafaranga y'ishuri n'ibitekerezo.",
-      tourAdmin3T: "Abiga n'ubwishyu",
-      tourAdmin3B: "Amafaranga y'abiga n'ubwishyu bya buri muntu bikemezwa muri Payments; Learners ikubiyemo konti z'abakoresha.",
-      tourAdmin4T: "Ibibazo n'ububiko",
-      tourAdmin4B: "Questions ikubiyemo banki y'ibibazo n'igenzura ryabyo; Library/Content ikubiyemo amasomo, ibyapa n'ibisubizo by'ubufasha (FAQ).",
-      tourAdmin5T: "Ibindi bikoresho",
-      tourAdmin5B: "Support, Certificates, Notifications, Insights, Help na System bituma ukomeza gukurikirana no gucunga porogaramu.",
-      tourAdmin6T: "Nta Buyobozi ubona?",
-      tourAdmin6B: "Konti yawe ntabwo ifite uburenganzira bwa admin ya Inzira. Saba ubuyobozi bwa Inzira ukoresheje Igenamiterere → Ubufasha → Support. Niba kandi ari umuyobozi w'ishuri, 'Ishuri ryanjye' ni ahantu hatandukanye.",
+      tourAllSetTitle: "Byose byiteguye",
+      tourAllSetLearnerB: "Tangira ku somo ryawe rikurikira cyangwa ikizamini cy'igerageza. Ushobora kongera kubona uru rugendo igihe cyose muri <b>Ubufasha</b> cyangwa <b>Igenamiterere</b>. Niba wari witeze paji y'abakozi b'ishuri, umuyobozi wa Inzira agomba guhuza konti yawe n'ishuri — koresha <b>Ubufasha → Support</b>.",
+      tourAllSetStaffB: "Ushobora kongera kubona uru rugendo igihe cyose muri <b>Ubufasha</b> cyangwa <b>Igenamiterere</b>. Niba <b>Ishuri ryanjye</b> itagaragara cyangwa igaragaza ifishi yo kwinjira, konti yawe ntiyahuijwe n'ishuri: saba umuyobozi wa Inzira kubihuza ukoresheje <b>Igenamiterere → Ubufasha → Support</b>. Ubuyobozi ni ubw'abakozi ba Inzira gusa.",
+      tourAllSetAdminB: "Ushobora kongera kubona uru rugendo igihe cyose muri <b>Ubufasha</b> cyangwa <b>Igenamiterere</b>. Niba Ubuyobozi butagaragara, konti yawe nta burenganzira bwa admin wa Inzira ifite — koresha <b>Ubufasha → Support</b>. Niba kandi uhujwe n'ishuri, <b>Ishuri ryanjye</b> ni ahantu hatandukanye.",
+      tourLearnWelcomeT: "Murakaza neza kuri Inzira",
+      tourLearnWelcomeB: "Urugendo rugufi kugira ngo utangire kwitegura ikizamini cyo gutwara mu Rwanda. <b>Inzira si ikizamini nyakuri.</b>",
+      tourLearnNavT: "Hindura amapaji",
+      tourLearnNavB: "Koresha iyi menu kugira ngo ufungure <b>Kwiga</b>, <b>Ibizamini</b>, <b>Ibyapa</b> na <b>Amanota</b>. <b>Ishuri ryanjye</b> na <b>Ubuyobozi</b> bigaragara gusa iyo konti yawe ibifitiye uburenganzira.",
+      tourLearnHomeT: "Icyo ukora ibikurikira",
+      tourLearnHomeB: "Iyi karita iguhitiriza icyo kwiga cyangwa kwimenyereza ibikurikira. Kanda buto y'umuhondo kugira ngo utangire ako kanya.",
+      tourLearnPracticeT: "Amasomo n'imyitozo",
+      tourLearnPracticeB: "Fungura isomo usome itegeko n'ingero, cyangwa uhitemo ikiganiro hepfo. Ibisubizo by'imyitozo byemezwa ako kanya.",
+      tourLearnMocksT: "Ibizamini by'igerageza",
+      tourLearnMocksB: "Tangira kuri <b>Ikizamini 01</b>, kugerageza ni ubuntu. Buri kizamini gifite <b>ibibazo 20 mu minota 20</b>; <b>12/20 ni byo bisabwa</b>. Ibibazo n'ibisubizo birahinduka buri gerageza.",
+      tourLearnStatsT: "Kurikirana iterambere ryawe",
+      tourLearnStatsB: "Ubushobozi bwawe, amanota, ingingo zigikeneye imbaraga n'ibizamini bya vuba bigaragara hano nyuma yo kwimenyereza no gukora ibizamini by'igerageza.",
+      tourOfflineSchoolT: "Ishuri rikenera interineti",
+      tourOfflineSchoolB: "Uhuze interineti winjire mu konti kugira ngo winjire mu ishuri cyangwa urebe umwanya wawe. Amasomo, imyitozo n'ibizamini bikomeza gukora nta internet.",
+      tourLearnJoinT: "Injira mu ishuri ryawe",
+      tourLearnJoinB: "Ufite kode y'ishuri? Yandike hano usabe umwanya. Ishuri ryawe <b>ntacyo ribona</b> kugeza nyir'ishuri yemeje; nyuma yo kwemezwa ureba ibyo ribona kandi ushobora kuva igihe icyo ari cyo cyose.",
+      tourLearnPendingT: "Ubusabe bw'umwanya burategereje",
+      tourLearnPendingB: "Ubusabe bwawe bwoherejwe ariko ntiburicyemezwa. Kugeza nyir'ishuri yemeje, nta burenganzira bw'ishuri ufite kandi ishuri <b>nta makuru</b> abona kuri wewe.",
+      tourLearnActiveT: "Umwanya w'ishuri urakora",
+      tourLearnActiveB: "Ishuri ryawe ribona izina ryawe, amanota y'ibizamini, ingingo nkeya n'ibikorwa bya vuba guhera ku kwemezwa — <b>ntibona telefone cyangwa imeyili yawe</b>. Ushobora kuva ku mwanya igihe icyo ari cyo cyose uri hano.",
+      tourLearnPausedT: "Umwanya urakora, ariko ishuri ntiribona",
+      tourLearnPausedB: "Uruhushya rw'ishuri rwahagaritswe cyangwa rwarangiye, ni yo mpamvu ishuri <b>ntiribona makuru y'abiga</b> ubu. Iyo uruhushya rugiye gukora, uguhuza bikomeza byikora.",
+      tourOwnerWelcomeT: "Murakaza neza mu ishuri ryawe",
+      tourOwnerWelcomeB: "Urugendo rugufi mu <b>Ishuri ryanjye</b>: abiga, abasaba, urutonde n'ibitekerezo.",
+      tourOwnerTabsT: "Ahantu h'ishuri ryawe",
+      tourOwnerTabsB: "Hindura hagati ya <b>Incamake</b>, <b>Urutonde rw'abiga</b>, <b>Abasaba kwinjira</b>, <b>Ubwishyu bw'ishuri</b> n'<b>Ibitekerezo</b> hano. Nyir'ishuri gusa ni we wemera abasaba, ukuraho abiga, ureba amafaranga cyangwa yohereza ibitekerezo.",
+      tourOwnerOverviewT: "Imyanya n'abiga bemewe",
+      tourOwnerOverviewB: "Iyi mibare ikomoka ku myanya ikora y'ishuri ryawe. Iyo uruhushya rwahagaritswe cyangwa rwarangiye, amakuru y'abiga abisibwa kugeza rukomeje.",
+      tourOwnerRequestsT: "Emeza cyangwa unange abasaba",
+      tourOwnerRequestsB: "Fungura <b>Abasaba kwinjira</b> wemere cyangwa unange abiga. Kwemera biha umwanya kandi bitangira kugaragaza ibikorwa byabo guhera uwo munsi; kugeza icyo gihe ishuri ntacyo ribona.",
+      tourOwnerPaymentsT: "Amafaranga n'ibitekerezo",
+      tourOwnerPaymentsB: "Amafaranga y'ishuri agaragara gusa hano; umuyobozi wa Inzira ni we ayemeza. Ushobora kohereza ikitekerezo kimwe ku kwezi muri <b>Ibitekerezo</b>.",
+      tourRosterT: "Urutonde rw'abiga",
+      tourRosterB: "Urutonde rukubiyemo abiga bemewe gusa. Fungura umunyeshuri urebe amanota y'ibizamini, ingingo nkeya n'ibikorwa bya vuba kugira ngo ufashe kwigisha — <b>nta telefone cyangwa imeyili</b>.",
+      tourInstWelcomeT: "Murakaza neza mu ishuri ryawe",
+      tourInstWelcomeB: "Urugendo rugufi rw'ibyo abarimu babona kandi bashobora gukora.",
+      tourInstTabsT: "Amafishi y'ishuri",
+      tourInstTabsB: "Abarimu babona <b>Incamake</b> na <b>Urutonde rw'abiga</b> gusa. Abasaba, amafaranga n'ibitekerezo ni ibya nyir'ishuri gusa, ntibigaragara.",
+      tourInstOverviewT: "Incamake",
+      tourInstOverviewB: "Imyanya n'abiga bemewe by'ishuri ryanyu. Amakuru y'abiga abisibwa iyo uruhushya rw'ishuri rwahagaritswe cyangwa rwarangiye.",
+      tourAdminWelcomeT: "Murakaza neza mu buyobozi",
+      tourAdminWelcomeB: "Urugendo rugufi mu bikoresho by'ubuyobozi bwa Inzira. Ubu buyobozi ni <b>ubw'abakozi ba Inzira gusa</b>.",
+      tourAdminTabsT: "Ibikoresho by'ubuyobozi",
+      tourAdminTabsB: "Hindura hagati ya <b>Incamake</b>, <b>Ubwishyu</b>, <b>Amashuri</b>, <b>Support</b>, <b>Ibibazo</b>, <b>Ibiri mu bubiko</b>, <b>Abiga</b> n'ibindi muri iyi menu.",
+      tourAdminSchoolsT: "Amashuri",
+      tourAdminSchoolsB: "Kora kandi ucunge amashuri, imyanya, uruhushya, abakozi b'ishuri, amafaranga y'ishuri n'ibitekerezo hano.",
+      tourAdminPaymentsT: "Ubwishyu",
+      tourAdminPaymentsB: "Ubwishyu bw'abiga butegereza kwemezwa hano. <b>Abiga</b> ikubiyemo konti z'abakoresha.",
+      tourAdminQuestionsT: "Ibibazo n'ibiri mu bubiko",
+      tourAdminQuestionsB: "<b>Ibibazo</b> bicunga banki y'ibibazo n'ikosora; <b>Ibiri mu bubiko</b> bicunga amasomo, ibyapa n'ubufasha.",
+
       schoolBand: "Uko yiteguye", schoolBandNoData: "Nta makuru", schoolBandAtRisk: "Mu kaga",
       schoolBandInsufficient: "Amakuru atuzuye", schoolBandBorderline: "Hafi", schoolBandReady: "Yiteguye",
       schoolWeakTopics: "Insanganyamatsiko nkeya", schoolNone: "Nta na imwe",
@@ -876,72 +878,74 @@
       schoolLicenceInactiveLearner: "Your school's licence is suspended or expired. Your school-seat access is paused and the school cannot see your learning results until the licence is active again.",
       schoolLicenceInactiveStaff: "The school licence is suspended or expired. The learner roster, join requests and results are hidden until the licence is active again.",
       tourReplayTitle: "Guided tour",
-      tourReplaySub: "See how Inzira's screens work for your account.",
+      tourReplaySub: "See where things are in Inzira for your account.",
       tourSkip: "Skip",
       tourBack: "Back",
       tourNext: "Next",
-      tourFinish: "Finish",
-      tourOpen: "Open screen",
-      tourReplayHint: "You can replay this tour anytime from Help or Settings.",
-      tourOfflineNote: "We could not confirm a school role while offline, so this shows the learner basics.",
-      tourRoleNote: "This tour is chosen from your account permissions; it does not change your access.",
+      tourDone: "Done",
+      tourStart: "Show me around",
+      tourOfflineNote: "We could not confirm a school role while offline, so this is the learner tour.",
+      tourOpenHelp: "Open Help",
       tourOptionalLearner: "Show learner basics",
       tourRoleAdmin: "Inzira admin",
       tourRoleOwner: "School owner",
       tourRoleInstructor: "Instructor",
       tourRoleLearner: "Learner",
-      tourLearner1T: "Welcome to Inzira",
-      tourLearner1B: "Inzira helps you prepare for Rwanda's driving-theory exam; it is not the official exam. Lessons, practice, mocks and signs are free to try, with more unlocked by a paid plan or a school seat.",
-      tourLearner2T: "Study lessons",
-      tourLearner2B: "Open Learn and choose a lesson from the list. Each lesson explains the rule and gives examples.",
-      tourLearner3T: "Practise questions",
-      tourLearner3B: "In Learn, pick a topic or use 'Practise this topic' inside a lesson; practice answers show feedback immediately.",
-      tourLearner4T: "Take a mock exam",
-      tourLearner4B: "Open Mocks, choose an exam and tap Start. A mock has 20 questions and 20 minutes; 12/20 passes. Question order and option order change each attempt.",
-      tourLearner5T: "Review your results",
-      tourLearner5B: "After submitting you see your score, weak topics and the correct answers. You can also review road signs in Signs and your progress in Stats.",
-      tourLearner6T: "Join your school",
-      tourLearner6B: "Open My school, enter the code from your school and send a request. Wait for the owner to approve; until then the school sees no info on your account. After approval you see 'What your school sees' and can leave the seat.",
-      tourLearnerSeatPendingT: "Your school seat request is pending",
-      tourLearnerSeatPendingB: "Your request was sent, but it is not approved yet. Until the owner approves, you have no school access and the school sees no info about you.",
-      tourLearnerSeatActiveT: "Your school seat is active",
-      tourLearnerSeatActiveB: "In My school you see 'What your school sees' and your seat. The school sees your name, mock scores, weak topics and recent activity from approval onward; it never sees your phone or email. You can leave the seat at any time.",
-      tourLearner7T: "Need help?",
-      tourLearner7B: "You can replay this tour or get help from Settings → Help. If you expected a school staff screen, an Inzira admin must link your account to a school; contact your school or use Help → Support.",
-      tourOwner1T: "Open 'My school'",
-      tourOwner1B: "My school is your school workspace, separate from learner screens. Open it from the Home card or the menu (My school).",
-      tourOwner2T: "Check Overview",
-      tourOwner2B: "Overview shows school seats, verified learners and pending work. When the licence is suspended or expired, learner data is hidden until it is active again.",
-      tourOwner3T: "Approve or decline requests",
-      tourOwner3B: "In Join requests, Approve gives a seat and starts showing the learner to the school from that day; Decline gives no seat. Only owners can approve or decline.",
-      tourOwner4T: "Use the learner roster",
-      tourOwner4B: "The roster lists verified learners only. Open a learner to see mock scores, weak topics, readiness and recent activity to support teaching; no phone or email is shown.",
-      tourOwner5T: "Payments and reviews",
-      tourOwner5B: "School payments are read-only (approval happens in the Inzira admin console); once a month you can submit a school review. Instructors see Overview and Roster only.",
-      tourOwner6T: "Missing a screen?",
-      tourOwner6B: "If My school is missing or shows the student join form, your account is not linked to a school. Ask an Inzira admin to link it via Settings → Help → Support. The Admin console is for Inzira staff only.",
-      tourInstructor1T: "Open 'My school'",
-      tourInstructor1B: "My school is your school workspace; instructors see Overview and Learner roster. Open it from the Home card or the menu (My school).",
-      tourInstructor2T: "Check Overview and roster",
-      tourInstructor2B: "Overview shows seats and verified learners; Learner roster lists verified learners for your school only.",
-      tourInstructor3T: "Support students",
-      tourInstructor3B: "Open a learner to see mock scores, weak topics, readiness and recent activity. Use this to support teaching; no phone or email is shown.",
-      tourInstructor4T: "Owner-only actions",
-      tourInstructor4B: "Approving or declining requests, removing learners, school payments and reviews are owner-only; they are not shown on your account.",
-      tourInstructor5T: "My school missing?",
-      tourInstructor5B: "If My school is missing, your account is not linked to a school; ask an Inzira admin to link it via Settings → Help → Support. The Admin console is for Inzira staff only.",
-      tourAdmin1T: "Inzira admin console",
-      tourAdmin1B: "The admin console is for Inzira staff only, not schools or instructors. Open it from Ubuyobozi/Admin console in the sidebar or the shield icon at the top.",
-      tourAdmin2T: "Schools",
-      tourAdmin2B: "Here you create and edit schools, seats, licence status, school staff, school payments and reviews.",
-      tourAdmin3T: "Learners and payments",
-      tourAdmin3B: "Individual learner payments are handled in Payments; Learners lists user accounts.",
-      tourAdmin4T: "Questions and content",
-      tourAdmin4B: "Questions manages the question bank and review/corrections; Library/Content manages lessons, signs and help/FAQ content.",
-      tourAdmin5T: "Other tools",
-      tourAdmin5B: "Support, Certificates, Notifications, Insights, Help and System let you monitor and manage the app.",
-      tourAdmin6T: "Admin console missing?",
-      tourAdmin6B: "Your account lacks the Inzira admin permission. Contact Inzira via Settings → Help → Support. If you are also linked to a school, My school is a separate workspace.",
+      tourAllSetTitle: "You're all set",
+      tourAllSetLearnerB: "Start with your next lesson or a mock exam. Replay this tour anytime from <b>Help</b> or <b>Settings</b>. If you expected a school staff screen, an Inzira admin must link your account to a school — use <b>Help → Support</b>.",
+      tourAllSetStaffB: "Replay this tour anytime from <b>Help</b> or <b>Settings</b>. If <b>My school</b> is missing or shows the join form, your account is not linked to a school yet: ask an Inzira admin to link it via <b>Settings → Help → Support</b>. The Admin console is for Inzira staff only.",
+      tourAllSetAdminB: "Replay this tour anytime from <b>Help</b> or <b>Settings</b>. If the Admin console is missing, your account lacks Inzira admin permission — use <b>Help → Support</b>. If you are also linked to a school, <b>My school</b> is a separate workspace.",
+      tourLearnWelcomeT: "Welcome to Inzira",
+      tourLearnWelcomeB: "A quick tour so you can start practising for Rwanda's driving-theory exam. <b>Inzira is not the official exam.</b>",
+      tourLearnNavT: "Move around",
+      tourLearnNavB: "Use this menu to open <b>Learn</b>, <b>Mocks</b>, <b>Signs</b> and <b>Stats</b>. <b>My school</b> and <b>Admin</b> appear only when your account has access.",
+      tourLearnHomeT: "Your next step",
+      tourLearnHomeB: "This card picks what to study or practise next. Tap the yellow button to jump straight in.",
+      tourLearnPracticeT: "Lessons and practice",
+      tourLearnPracticeB: "Open a lesson to read the rule with examples, or pick a topic below. Practice answers are marked straight away.",
+      tourLearnMocksT: "Mock exams",
+      tourLearnMocksB: "Start with <b>Mock 01</b>, free to try. Each mock has <b>20 questions in 20 minutes</b>; <b>12/20 passes</b>. Questions and answers shuffle every attempt.",
+      tourLearnStatsT: "Track your progress",
+      tourLearnStatsB: "Your readiness, scores, weak topics and recent attempts appear here after you practise and take mocks.",
+      tourOfflineSchoolT: "School needs internet",
+      tourOfflineSchoolB: "Connect to the internet and sign in to join a school or see your seat. Lessons, practice and mocks still work offline.",
+      tourLearnJoinT: "Join your school",
+      tourLearnJoinB: "Have a school code? Enter it here to request a seat. Your school sees <b>nothing</b> until the owner approves; after approval you can see what it sees and leave anytime.",
+      tourLearnPendingT: "Your seat request is pending",
+      tourLearnPendingB: "Your request was sent but is not approved yet. Until the owner approves, you have no school access and the school sees <b>no info</b> about you.",
+      tourLearnActiveT: "Your school seat is active",
+      tourLearnActiveB: "Your school sees your name, mock scores, weak topics and recent activity from approval onward — <b>never your phone or email</b>. You can leave the seat anytime from here.",
+      tourLearnPausedT: "Seat active, school visibility paused",
+      tourLearnPausedB: "Your school's licence is paused or expired, so the school sees <b>no learner data</b> right now. When the licence is active again, visibility resumes automatically.",
+      tourOwnerWelcomeT: "Welcome to your school workspace",
+      tourOwnerWelcomeB: "A quick tour of <b>My school</b>: learners, requests, roster and reviews.",
+      tourOwnerTabsT: "Your school workspace",
+      tourOwnerTabsB: "Move between <b>Overview</b>, <b>Learner roster</b>, <b>Join requests</b>, <b>School payments</b> and <b>Reviews</b> here. Only owners can approve requests, remove learners, see payments or send reviews.",
+      tourOwnerOverviewT: "Seats and verified learners",
+      tourOwnerOverviewB: "These numbers come from your school's active seats. If the licence is paused or expired, learner details stay hidden until it is active again.",
+      tourOwnerRequestsT: "Approve or decline requests",
+      tourOwnerRequestsB: "Open <b>Join requests</b> to approve or decline learners. Approval gives a seat and starts showing their activity from that day; until then the school sees nothing.",
+      tourOwnerPaymentsT: "Payments and reviews",
+      tourOwnerPaymentsB: "School payments are read-only here; an Inzira admin confirms them. You can submit one school review each month from <b>Reviews</b>.",
+      tourRosterT: "Learner roster",
+      tourRosterB: "Roster lists verified learners only. Open one to see mock scores, weak topics and recent activity to support teaching — <b>never phone or email</b>.",
+      tourInstWelcomeT: "Welcome to your school workspace",
+      tourInstWelcomeB: "A quick tour of what instructors can see and do.",
+      tourInstTabsT: "Your school tabs",
+      tourInstTabsB: "Instructors see <b>Overview</b> and <b>Learner roster</b> only. Requests, payments and reviews are owner-only and stay hidden.",
+      tourInstOverviewT: "Overview",
+      tourInstOverviewB: "Seats and verified learners for your school. Learner details stay hidden if the school's licence is paused or expired.",
+      tourAdminWelcomeT: "Welcome to the admin console",
+      tourAdminWelcomeB: "A quick tour of the Inzira admin tools. This console is for <b>Inzira staff only</b>.",
+      tourAdminTabsT: "Admin tools",
+      tourAdminTabsB: "Switch between <b>Overview</b>, <b>Payments</b>, <b>Schools</b>, <b>Support</b>, <b>Questions</b>, <b>Library</b>, <b>Learners</b> and more from this bar.",
+      tourAdminSchoolsT: "Schools",
+      tourAdminSchoolsB: "Create and manage schools, seats, licences, school staff, school payments and reviews here.",
+      tourAdminPaymentsT: "Payments",
+      tourAdminPaymentsB: "Learner payments wait here for approval. <b>Learners</b> lists user accounts.",
+      tourAdminQuestionsT: "Questions and library",
+      tourAdminQuestionsB: "<b>Questions</b> manages the question bank and corrections; <b>Library</b> manages lessons, signs and help content.",
+
       schoolBand: "Readiness", schoolBandNoData: "No data", schoolBandAtRisk: "At risk",
       schoolBandInsufficient: "Insufficient evidence", schoolBandBorderline: "Borderline", schoolBandReady: "Ready",
       schoolWeakTopics: "Weak topics", schoolNone: "None",
@@ -1373,72 +1377,74 @@
       schoolLicenceInactiveLearner: "La licence de votre école est suspendue ou expirée. Votre accès via l'école est en pause et l'école ne peut plus voir vos résultats jusqu'à ce que la licence soit active.",
       schoolLicenceInactiveStaff: "La licence de l'école est suspendue ou expirée. La liste des apprenants, les demandes d'adhésion et les résultats sont masqués jusqu'à ce que la licence soit active.",
       tourReplayTitle: "Visite guidée",
-      tourReplaySub: "Découvrez comment utiliser les écrans d'Inzira selon votre compte.",
+      tourReplaySub: "Découvrez où se trouvent les choses dans Inzira pour votre compte.",
       tourSkip: "Passer",
       tourBack: "Retour",
       tourNext: "Suivant",
-      tourFinish: "Terminer",
-      tourOpen: "Ouvrir l'écran",
-      tourReplayHint: "Vous pouvez revoir cette visite à tout moment depuis Aide ou Réglages.",
-      tourOfflineNote: "Impossible de confirmer un rôle d'école hors ligne ; voici les bases de l'apprenant.",
-      tourRoleNote: "Cette visite est choisie selon les autorisations de votre compte ; elle ne modifie pas vos accès.",
+      tourDone: "Terminer",
+      tourStart: "Montrez-moi",
+      tourOfflineNote: "Impossible de confirmer un rôle d'école hors ligne ; voici la visite de l'apprenant.",
+      tourOpenHelp: "Ouvrir Aide",
       tourOptionalLearner: "Voir les bases de l'apprenant",
       tourRoleAdmin: "Administration Inzira",
       tourRoleOwner: "Propriétaire d'école",
       tourRoleInstructor: "Moniteur",
       tourRoleLearner: "Apprenant",
-      tourLearner1T: "Bienvenue sur Inzira",
-      tourLearner1B: "Inzira vous aide à préparer l'examen théorique rwandais ; ce n'est pas l'examen officiel. Leçons, entraînement, examens blancs et panneaux sont gratuits à essayer, avec plus de contenu via une formule payante ou une place scolaire.",
-      tourLearner2T: "Étudier les leçons",
-      tourLearner2B: "Ouvrez Apprendre et choisissez une leçon dans la liste. Chaque leçon explique la règle et donne des exemples.",
-      tourLearner3T: "S'entraîner avec des questions",
-      tourLearner3B: "Dans Apprendre, choisissez un thème ou utilisez « S'entraîner sur ce thème » dans une leçon ; les réponses sont corrigées immédiatement.",
-      tourLearner4T: "Faire un examen blanc",
-      tourLearner4B: "Ouvrez Examens, choisissez un examen et appuyez sur Commencer. Un examen blanc comporte 20 questions et 20 minutes ; 12/20 pour réussir. L'ordre des questions et des réponses change à chaque essai.",
-      tourLearner5T: "Revoir vos résultats",
-      tourLearner5B: "Après l'envoi, vous voyez votre score, les thèmes faibles et les bonnes réponses. Vous pouvez aussi revoir les panneaux dans Panneaux et votre progression dans Stats.",
-      tourLearner6T: "Rejoindre votre école",
-      tourLearner6B: "Ouvrez Mon école, saisissez le code de votre école et envoyez une demande. Attendez l'approbation du propriétaire ; d'ici là l'école ne voit rien sur votre compte. Après approbation, vous voyez « Ce que votre école voit » et pouvez quitter la place.",
-      tourLearnerSeatPendingT: "Votre demande de place est en attente",
-      tourLearnerSeatPendingB: "Votre demande est envoyée mais pas encore approuvée. Jusqu'à l'approbation, vous n'avez pas d'accès école et l'école ne voit aucune information sur vous.",
-      tourLearnerSeatActiveT: "Votre place scolaire est active",
-      tourLearnerSeatActiveB: "Dans Mon école, vous voyez « Ce que votre école voit » et votre place. L'école voit votre nom, vos scores d'examens blancs, vos thèmes faibles et votre activité récente à partir de l'approbation ; elle ne voit jamais votre téléphone ni votre e-mail. Vous pouvez quitter la place à tout moment.",
-      tourLearner7T: "Besoin d'aide ?",
-      tourLearner7B: "Vous pouvez revoir cette visite ou obtenir de l'aide dans Réglages → Aide. Si vous attendiez un écran de personnel scolaire, un admin Inzira doit lier votre compte à une école ; contactez votre école ou utilisez Aide → Support.",
-      tourOwner1T: "Ouvrir « Mon école »",
-      tourOwner1B: "Mon école est l'espace de votre école, distinct des écrans d'apprenant. Ouvrez-le depuis la carte Accueil ou le menu (Mon école).",
-      tourOwner2T: "Voir la vue d'ensemble",
-      tourOwner2B: "La vue d'ensemble montre les places, les apprenants vérifiés et les tâches en attente. Si la licence est suspendue ou expirée, les données des apprenants sont masquées jusqu'à sa réactivation.",
-      tourOwner3T: "Approuver ou refuser les demandes",
-      tourOwner3B: "Dans Demandes d'adhésion, Approuver attribue une place et rend l'apprenant visible par l'école à partir de ce jour ; Refuser n'attribue pas de place. Seuls les propriétaires peuvent approuver ou refuser.",
-      tourOwner4T: "Utiliser la liste des apprenants",
-      tourOwner4B: "La liste ne contient que les apprenants vérifiés. Ouvrez un apprenant pour voir ses scores d'examens blancs, ses thèmes faibles, sa préparation et son activité récente afin de l'aider ; aucun téléphone ni e-mail n'est affiché.",
-      tourOwner5T: "Paiements et avis",
-      tourOwner5B: "Les paiements de l'école sont en lecture seule (l'approbation se fait dans la console admin Inzira) ; une fois par mois vous pouvez envoyer un avis. Les moniteurs ne voient que Vue d'ensemble et Liste.",
-      tourOwner6T: "Un écran manque ?",
-      tourOwner6B: "Si Mon école manque ou affiche le formulaire d'adhésion apprenant, votre compte n'est pas lié à une école. Demandez à un admin Inzira de le lier via Réglages → Aide → Support. La console admin est réservée au personnel Inzira.",
-      tourInstructor1T: "Ouvrir « Mon école »",
-      tourInstructor1B: "Mon école est l'espace de votre école ; les moniteurs voient Vue d'ensemble et Liste des apprenants. Ouvrez-le depuis la carte Accueil ou le menu (Mon école).",
-      tourInstructor2T: "Voir la vue d'ensemble et la liste",
-      tourInstructor2B: "La vue d'ensemble montre les places et les apprenants vérifiés ; la Liste ne contient que les apprenants vérifiés de votre école.",
-      tourInstructor3T: "Aider les apprenants",
-      tourInstructor3B: "Ouvrez un apprenant pour voir ses scores, ses thèmes faibles, sa préparation et son activité récente. Utilisez ces informations pour l'accompagner ; aucun téléphone ni e-mail n'est affiché.",
-      tourInstructor4T: "Actions réservées au propriétaire",
-      tourInstructor4B: "Approuver ou refuser les demandes, retirer un apprenant, les paiements et les avis sont réservés au propriétaire ; ils n'apparaissent pas sur votre compte.",
-      tourInstructor5T: "Mon école manque ?",
-      tourInstructor5B: "Si Mon école manque, votre compte n'est pas lié à une école ; demandez à un admin Inzira de le lier via Réglages → Aide → Support. La console admin est réservée au personnel Inzira.",
-      tourAdmin1T: "Console admin Inzira",
-      tourAdmin1B: "La console admin est réservée au personnel Inzira, pas aux écoles ni aux moniteurs. Ouvrez-la depuis Administration dans la barre latérale ou l'icône bouclier en haut.",
-      tourAdmin2T: "Écoles",
-      tourAdmin2B: "Ici vous créez et modifiez les écoles, places, licence, personnel scolaire, paiements et avis.",
-      tourAdmin3T: "Apprenants et paiements",
-      tourAdmin3B: "Les paiements individuels se gèrent dans Paiements ; Apprenants liste les comptes utilisateurs.",
-      tourAdmin4T: "Questions et contenu",
-      tourAdmin4B: "Questions gère la banque de questions et les corrections ; Bibliothèque/Contenu gère les leçons, panneaux et l'aide/FAQ.",
-      tourAdmin5T: "Autres outils",
-      tourAdmin5B: "Support, Certificats, Notifications, Insights, Aide et Système permettent de suivre et gérer l'application.",
-      tourAdmin6T: "Console admin manquante ?",
-      tourAdmin6B: "Votre compte n'a pas l'autorisation admin Inzira. Contactez Inzira via Réglages → Aide → Support. Si vous êtes aussi lié à une école, Mon école est un espace distinct.",
+      tourAllSetTitle: "Tout est prêt",
+      tourAllSetLearnerB: "Commencez par votre prochaine leçon ou un examen blanc. Rejouez cette visite à tout moment depuis <b>Aide</b> ou <b>Réglages</b>. Si vous attendiez un écran de personnel scolaire, un admin Inzira doit lier votre compte à une école — utilisez <b>Aide → Support</b>.",
+      tourAllSetStaffB: "Rejouez cette visite à tout moment depuis <b>Aide</b> ou <b>Réglages</b>. Si <b>Mon école</b> manque ou affiche le formulaire d'adhésion, votre compte n'est pas encore lié à une école : demandez à un admin Inzira de le lier via <b>Réglages → Aide → Support</b>. La console admin est réservée au personnel Inzira.",
+      tourAllSetAdminB: "Rejouez cette visite à tout moment depuis <b>Aide</b> ou <b>Réglages</b>. Si la console admin manque, votre compte n'a pas l'autorisation admin Inzira — utilisez <b>Aide → Support</b>. Si vous êtes aussi lié à une école, <b>Mon école</b> est un espace distinct.",
+      tourLearnWelcomeT: "Bienvenue sur Inzira",
+      tourLearnWelcomeB: "Une visite rapide pour commencer à préparer l'examen théorique rwandais. <b>Inzira n'est pas l'examen officiel.</b>",
+      tourLearnNavT: "Naviguer",
+      tourLearnNavB: "Utilisez ce menu pour ouvrir <b>Apprendre</b>, <b>Examens</b>, <b>Panneaux</b> et <b>Stats</b>. <b>Mon école</b> et <b>Administration</b> n'apparaissent que si votre compte y a accès.",
+      tourLearnHomeT: "Votre prochaine étape",
+      tourLearnHomeB: "Cette carte choisit ce qu'il faut étudier ou pratiquer ensuite. Appuyez sur le bouton jaune pour commencer directement.",
+      tourLearnPracticeT: "Leçons et entraînement",
+      tourLearnPracticeB: "Ouvrez une leçon pour lire la règle avec des exemples, ou choisissez un thème ci-dessous. Les réponses d'entraînement sont corrigées immédiatement.",
+      tourLearnMocksT: "Examens blancs",
+      tourLearnMocksB: "Commencez par l'<b>examen 01</b>, gratuit à essayer. Chaque examen comporte <b>20 questions en 20 minutes</b> ; <b>12/20 pour réussir</b>. Les questions et les réponses changent à chaque essai.",
+      tourLearnStatsT: "Suivre vos progrès",
+      tourLearnStatsB: "Votre préparation, vos scores, vos thèmes faibles et vos derniers essais apparaissent ici après vos entraînements et examens blancs.",
+      tourOfflineSchoolT: "L'école nécessite Internet",
+      tourOfflineSchoolB: "Connectez-vous à Internet et identifiez-vous pour rejoindre une école ou voir votre place. Les leçons, entraînements et examens blancs fonctionnent hors ligne.",
+      tourLearnJoinT: "Rejoindre votre école",
+      tourLearnJoinB: "Vous avez un code d'école ? Saisissez-le ici pour demander une place. Votre école ne voit <b>rien</b> avant l'approbation du propriétaire ; après approbation, vous voyez ce qu'elle voit et pouvez partir à tout moment.",
+      tourLearnPendingT: "Votre demande de place est en attente",
+      tourLearnPendingB: "Votre demande est envoyée mais pas encore approuvée. Jusqu'à l'approbation du propriétaire, vous n'avez pas d'accès école et l'école ne voit <b>aucune information</b> sur vous.",
+      tourLearnActiveT: "Votre place scolaire est active",
+      tourLearnActiveB: "Votre école voit votre nom, vos scores d'examens blancs, vos thèmes faibles et votre activité récente à partir de l'approbation — <b>jamais votre téléphone ni votre e-mail</b>. Vous pouvez quitter la place à tout moment depuis ici.",
+      tourLearnPausedT: "Place active, visibilité de l'école en pause",
+      tourLearnPausedB: "La licence de votre école est suspendue ou expirée, l'école ne voit donc <b>aucune donnée d'apprenant</b> pour le moment. Dès que la licence est active, la visibilité reprend automatiquement.",
+      tourOwnerWelcomeT: "Bienvenue dans l'espace de votre école",
+      tourOwnerWelcomeB: "Une visite rapide de <b>Mon école</b> : apprenants, demandes, liste et avis.",
+      tourOwnerTabsT: "L'espace de votre école",
+      tourOwnerTabsB: "Passez entre <b>Vue d'ensemble</b>, <b>Liste des apprenants</b>, <b>Demandes d'adhésion</b>, <b>Paiements de l'école</b> et <b>Avis</b> ici. Seul le propriétaire peut approuver les demandes, retirer des apprenants, voir les paiements ou envoyer des avis.",
+      tourOwnerOverviewT: "Places et apprenants vérifiés",
+      tourOwnerOverviewB: "Ces chiffres viennent des places actives de votre école. Si la licence est suspendue ou expirée, les données des apprenants restent masquées jusqu'à sa réactivation.",
+      tourOwnerRequestsT: "Approuver ou refuser les demandes",
+      tourOwnerRequestsB: "Ouvrez <b>Demandes d'adhésion</b> pour approuver ou refuser des apprenants. L'approbation attribue une place et rend leur activité visible à partir de ce jour ; avant cela, l'école ne voit rien.",
+      tourOwnerPaymentsT: "Paiements et avis",
+      tourOwnerPaymentsB: "Les paiements de l'école sont en lecture seule ici ; un admin Inzira les confirme. Vous pouvez envoyer un avis d'école par mois depuis <b>Avis</b>.",
+      tourRosterT: "Liste des apprenants",
+      tourRosterB: "La liste ne contient que les apprenants vérifiés. Ouvrez-en un pour voir ses scores d'examens blancs, ses thèmes faibles et son activité récente afin d'aider l'enseignement — <b>jamais de téléphone ni d'e-mail</b>.",
+      tourInstWelcomeT: "Bienvenue dans l'espace de votre école",
+      tourInstWelcomeB: "Une visite rapide de ce que les moniteurs voient et peuvent faire.",
+      tourInstTabsT: "Les onglets de l'école",
+      tourInstTabsB: "Les moniteurs voient seulement <b>Vue d'ensemble</b> et <b>Liste des apprenants</b>. Les demandes, paiements et avis sont réservés au propriétaire et restent masqués.",
+      tourInstOverviewT: "Vue d'ensemble",
+      tourInstOverviewB: "Places et apprenants vérifiés de votre école. Les données des apprenants restent masquées si la licence de l'école est suspendue ou expirée.",
+      tourAdminWelcomeT: "Bienvenue dans la console admin",
+      tourAdminWelcomeB: "Une visite rapide des outils d'administration Inzira. Cette console est réservée au <b>personnel Inzira</b>.",
+      tourAdminTabsT: "Outils d'administration",
+      tourAdminTabsB: "Passez entre <b>Vue d'ensemble</b>, <b>Paiements</b>, <b>Écoles</b>, <b>Support</b>, <b>Questions</b>, <b>Bibliothèque</b>, <b>Apprenants</b> et plus depuis cette barre.",
+      tourAdminSchoolsT: "Écoles",
+      tourAdminSchoolsB: "Créez et gérez ici les écoles, places, licences, personnel scolaire, paiements et avis.",
+      tourAdminPaymentsT: "Paiements",
+      tourAdminPaymentsB: "Les paiements des apprenants attendent validation ici. <b>Apprenants</b> liste les comptes utilisateurs.",
+      tourAdminQuestionsT: "Questions et bibliothèque",
+      tourAdminQuestionsB: "<b>Questions</b> gère la banque de questions et les corrections ; <b>Bibliothèque</b> gère les leçons, panneaux et l'aide.",
+
       schoolBand: "Préparation", schoolBandNoData: "Pas de données", schoolBandAtRisk: "À risque",
       schoolBandInsufficient: "Preuves insuffisantes", schoolBandBorderline: "Limite", schoolBandReady: "Prêt",
       schoolWeakTopics: "Sujets faibles", schoolNone: "Aucun",
@@ -2834,7 +2840,6 @@
     if (current !== "exam") document.body.classList.remove("exam-sheet-open");
     if (current === "home") return renderHome();
     if (current === "welcome") return renderWelcome();
-    if (current === "tour") return renderTour();
     if (current === "practice") return practice ? renderPractice() : renderPracticePicker();
     if (current === "saved") return renderSaved();
     if (current === "signs") return renderSigns();
@@ -2907,45 +2912,107 @@
   }
 
   /* ----------------------------------------------------- guided role tour */
-  const TOUR_VERSION = 1;
+  // Coach-mark overlay (spotlight on the real control + card beside it).
+  // The screen underneath is the live app, not a separate tour screen. Steps
+  // only follow existing permissions; they never change roles or access.
+  // Version 2 so the new coach-mark tour still shows once even on a device that
+  // saw the earlier draft slide tour (draft stored 1 under the same key).
+  const TOUR_VERSION = 2;
   let tourRole = null;
+  let tourSteps = [];
   let tourStep = 0;
   let tourReturn = "home";
   let tourUncertain = false;
+  let tourOverlay = null;
+  let tourCard = null;
+  let tourSpot = null;
+  let tourOpen = false;
+  let tourStepSeq = 0;
+  let tourSavedTabs = null;
+  let tourRaf = 0;
   let schoolContextSynced = false;
 
-  const TOUR_STEPS = {
-    learner: [
-      { icon: "graduation-cap", t: "tourLearner1T", b: "tourLearner1B" },
-      { icon: "book-open", t: "tourLearner2T", b: "tourLearner2B", action: "practice", actionLabel: "navPractice" },
-      { icon: "target", t: "tourLearner3T", b: "tourLearner3B", action: "practice", actionLabel: "navPractice" },
-      { icon: "clipboard-check", t: "tourLearner4T", b: "tourLearner4B", action: "mocks", actionLabel: "navMocks" },
-      { icon: "bar-chart-3", t: "tourLearner5T", b: "tourLearner5B", action: "stats", actionLabel: "navStats" }
-    ],
-    owner: [
-      { icon: "graduation-cap", t: "tourOwner1T", b: "tourOwner1B", action: "school", actionLabel: "schoolTitle" },
-      { icon: "layers", t: "tourOwner2T", b: "tourOwner2B" },
-      { icon: "user-plus", t: "tourOwner3T", b: "tourOwner3B" },
-      { icon: "users", t: "tourOwner4T", b: "tourOwner4B" },
-      { icon: "credit-card", t: "tourOwner5T", b: "tourOwner5B" },
-      { icon: "message-circle", t: "tourOwner6T", b: "tourOwner6B", action: "help", actionLabel: "helpTitle" }
-    ],
-    instructor: [
-      { icon: "graduation-cap", t: "tourInstructor1T", b: "tourInstructor1B", action: "school", actionLabel: "schoolTitle" },
-      { icon: "layers", t: "tourInstructor2T", b: "tourInstructor2B" },
-      { icon: "users", t: "tourInstructor3T", b: "tourInstructor3B" },
-      { icon: "lock", t: "tourInstructor4T", b: "tourInstructor4B" },
-      { icon: "message-circle", t: "tourInstructor5T", b: "tourInstructor5B", action: "help", actionLabel: "helpTitle" }
-    ],
-    admin: [
-      { icon: "shield-check", t: "tourAdmin1T", b: "tourAdmin1B", action: "admin", actionLabel: "adminTitle" },
-      { icon: "map", t: "tourAdmin2T", b: "tourAdmin2B" },
-      { icon: "credit-card", t: "tourAdmin3T", b: "tourAdmin3B" },
-      { icon: "book-open", t: "tourAdmin4T", b: "tourAdmin4B" },
-      { icon: "settings", t: "tourAdmin5T", b: "tourAdmin5B" },
-      { icon: "message-circle", t: "tourAdmin6T", b: "tourAdmin6B", action: "help", actionLabel: "helpTitle" }
-    ]
-  };
+  function tourWait(ms) { return new Promise((resolve) => setTimeout(resolve, ms)); }
+
+  function tourLearnerSchoolStep() {
+    const d = learnerSchoolData;
+    if (!cloudReady()) {
+      return {
+        screen: "school",
+        target: [".card.admin-denied", "#view .ui-state"],
+        pos: "bottom", icon: "wifi-off", t: "tourOfflineSchoolT", b: "tourOfflineSchoolB"
+      };
+    }
+    if (d && d.status === "pending") {
+      return {
+        screen: "school",
+        target: ['[data-tour="school-pending"] .admin-note', '[data-tour="school-pending"]', ".school-tabs, .school-join-sees"],
+        pos: "bottom", icon: "clock", t: "tourLearnPendingT", b: "tourLearnPendingB"
+      };
+    }
+    if (d && d.status === "active" && d.licenceActive === false) {
+      return {
+        screen: "school",
+        target: ['[data-tour="school-paused"] .admin-block-head', '[data-tour="school-paused"]'],
+        pos: "bottom", icon: "lock", t: "tourLearnPausedT", b: "tourLearnPausedB"
+      };
+    }
+    if (d && d.status === "active" && d.verified) {
+      return {
+        screen: "school",
+        target: ['[data-tour="school-sees"] .admin-block-head', '[data-tour="school-sees"]'],
+        pos: "bottom", icon: "eye", t: "tourLearnActiveT", b: "tourLearnActiveB"
+      };
+    }
+    return {
+      screen: "school",
+      target: [".school-join-sees", '[data-tour="school-join"]'],
+      pos: "auto", icon: "graduation-cap", t: "tourLearnJoinT", b: "tourLearnJoinB"
+    };
+  }
+
+  function tourStepsFor(role) {
+    if (role === "owner") {
+      return [
+        { icon: "graduation-cap", t: "tourOwnerWelcomeT", b: "tourOwnerWelcomeB" },
+        { icon: "layers", t: "tourOwnerTabsT", b: "tourOwnerTabsB", screen: "school", tab: "overview", target: [".school-tabs"], pos: "bottom" },
+        { icon: "gauge", t: "tourOwnerOverviewT", b: "tourOwnerOverviewB", screen: "school", tab: "overview", target: [".admin-kpis", ".admin-block"], pos: "bottom" },
+        { icon: "user-plus", t: "tourOwnerRequestsT", b: "tourOwnerRequestsB", screen: "school", tab: "requests", target: ['.school-tabs [data-school-tab="requests"]'], pos: "bottom" },
+        { icon: "users", t: "tourRosterT", b: "tourRosterB", screen: "school", tab: "roster", target: ['.school-tabs [data-school-tab="roster"]'], pos: "bottom" },
+        { icon: "credit-card", t: "tourOwnerPaymentsT", b: "tourOwnerPaymentsB", screen: "school", tab: "payments", target: ['.school-tabs [data-school-tab="payments"]'], pos: "bottom" },
+        { icon: "circle-check", t: "tourAllSetTitle", b: "tourAllSetStaffB" }
+      ];
+    }
+    if (role === "instructor") {
+      return [
+        { icon: "graduation-cap", t: "tourInstWelcomeT", b: "tourInstWelcomeB" },
+        { icon: "layers", t: "tourInstTabsT", b: "tourInstTabsB", screen: "school", tab: "overview", target: [".school-tabs"], pos: "bottom" },
+        { icon: "gauge", t: "tourInstOverviewT", b: "tourInstOverviewB", screen: "school", tab: "overview", target: [".admin-kpis", ".admin-block"], pos: "bottom" },
+        { icon: "users", t: "tourRosterT", b: "tourRosterB", screen: "school", tab: "roster", target: ['.school-tabs [data-school-tab="roster"]'], pos: "bottom" },
+        { icon: "circle-check", t: "tourAllSetTitle", b: "tourAllSetStaffB" }
+      ];
+    }
+    if (role === "admin") {
+      return [
+        { icon: "shield-check", t: "tourAdminWelcomeT", b: "tourAdminWelcomeB" },
+        { icon: "layers", t: "tourAdminTabsT", b: "tourAdminTabsB", screen: "admin", tab: "overview", target: [".admin-tabs"], pos: "bottom" },
+        { icon: "map", t: "tourAdminSchoolsT", b: "tourAdminSchoolsB", screen: "admin", tab: "schools", target: ['.admin-tabs [data-admin-tab="schools"]'], pos: "bottom" },
+        { icon: "credit-card", t: "tourAdminPaymentsT", b: "tourAdminPaymentsB", screen: "admin", tab: "payments", target: ['.admin-tabs [data-admin-tab="payments"]'], pos: "bottom" },
+        { icon: "book-open", t: "tourAdminQuestionsT", b: "tourAdminQuestionsB", screen: "admin", tab: "questions", target: ['.admin-tabs [data-admin-tab="questions"]'], pos: "bottom" },
+        { icon: "circle-check", t: "tourAllSetTitle", b: "tourAllSetAdminB" }
+      ];
+    }
+    return [
+      { icon: "graduation-cap", t: "tourLearnWelcomeT", b: "tourLearnWelcomeB" },
+      { icon: "list-checks", t: "tourLearnNavT", b: "tourLearnNavB", target: [".tabbar", ".sidebar .side-nav"], pos: "auto" },
+      { icon: "target", t: "tourLearnHomeT", b: "tourLearnHomeB", screen: "home", target: [".home .focus .btn-accent", ".home .focus .btn", ".home .focus"], pos: "bottom" },
+      { icon: "book-open", t: "tourLearnPracticeT", b: "tourLearnPracticeB", screen: "practice", target: ["#hub-lessons .hub-lesson.next", "#hub-lessons .hub-lesson:not(.locked)", ".hub-focus .btn-accent", ".hub-focus"], pos: "bottom" },
+      { icon: "clipboard-check", t: "tourLearnMocksT", b: "tourLearnMocksB", screen: "mocks", target: [".mocks .mock-next", ".mock-card", ".mocks"], pos: "bottom" },
+      { icon: "bar-chart-3", t: "tourLearnStatsT", b: "tourLearnStatsB", screen: "stats", target: [".ready-band", ".stats-strip", "#view .ui-state"], pos: "bottom" },
+      tourLearnerSchoolStep(),
+      { icon: "circle-check", t: "tourAllSetTitle", b: "tourAllSetLearnerB" }
+    ];
+  }
 
   function tourStorageKey() {
     const u = authUser();
@@ -2978,61 +3045,326 @@
     }
     return "learner";
   }
-  function tourStepsFor(role) {
-    const base = (TOUR_STEPS[role] || TOUR_STEPS.learner).slice();
-    if (role !== "learner") return base;
-    let seatStep;
-    if (learnerSchoolData && learnerSchoolData.status === "pending") {
-      seatStep = { icon: "graduation-cap", t: "tourLearnerSeatPendingT", b: "tourLearnerSeatPendingB", action: "school", actionLabel: "schoolTitle" };
-    } else if (learnerSchoolData && learnerSchoolData.status === "active" && learnerSchoolData.verified) {
-      seatStep = { icon: "graduation-cap", t: "tourLearnerSeatActiveT", b: "tourLearnerSeatActiveB", action: "school", actionLabel: "schoolTitle" };
-    } else {
-      seatStep = { icon: "graduation-cap", t: "tourLearner6T", b: "tourLearner6B", action: "school", actionLabel: "schoolTitle" };
+
+  function findVisibleTourTarget(step) {
+    if (!step || !step.target) return null;
+    const selectors = Array.isArray(step.target) ? step.target : [step.target];
+    for (const sel of selectors) {
+      let list;
+      try { list = document.querySelectorAll(sel); } catch (e) { list = []; }
+      for (const el of list) {
+        if (!el || !el.isConnected) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width < 5 || r.height < 5) continue;
+        const cs = window.getComputedStyle(el);
+        if (cs.display === "none" || cs.visibility === "hidden") continue;
+        return el;
+      }
     }
-    const helpStep = { icon: "message-circle", t: "tourLearner7T", b: "tourLearner7B", action: "help", actionLabel: "helpTitle" };
-    return base.concat([seatStep, helpStep]);
+    return null;
   }
-  function renderTour() {
-    const role = tourRole || "learner";
-    const steps = tourStepsFor(role);
-    tourStep = Math.max(0, Math.min(tourStep, steps.length - 1));
-    const s = steps[tourStep];
-    const last = tourStep === steps.length - 1;
-    const roleKey = { admin: "tourRoleAdmin", owner: "tourRoleOwner", instructor: "tourRoleInstructor", learner: "tourRoleLearner" }[role] || "tourRoleLearner";
-    const showOptional = last && role !== "learner";
-    view.innerHTML = `
-      <div class="tour stack">
-        <div class="tour-top">
-          <div class="tour-role">${ico(role === "admin" ? "shield-check" : "graduation-cap", "ico")} ${esc(t(roleKey))}</div>
-          <div class="seg tour-lang" role="group" aria-label="${esc(t("language"))}">
-            ${[["rw", "Kinyarwanda"], ["en", "English"], ["fr", "Français"]].map(([code, label]) => `<button type="button" data-lang="${code}" class="${state.lang === code ? "active" : ""}" lang="${code}">${label}</button>`).join("")}
-          </div>
-        </div>
-        <div class="onboard-progress">
-          <div class="bar"><i style="width:${Math.round(((tourStep + 1) / steps.length) * 100)}%"></i></div>
-          <span class="onboard-count">${tourStep + 1} / ${steps.length}</span>
-        </div>
-        <div class="onboard-hero">
-          <div class="onboard-icon">${ico(s.icon || "graduation-cap", "ico")}</div>
-          <h1 class="onboard-title">${esc(t(s.t))}</h1>
-          <p class="onboard-body">${esc(t(s.b))}</p>
-        </div>
-        ${tourUncertain ? `<div class="admin-note"><div>${esc(t("tourOfflineNote"))}</div></div>` : ""}
-        ${s.action ? `<div class="tour-actions"><button class="btn btn-ghost" data-act="tour-go" data-screen="${esc(s.action)}">${ico("arrow-right", "ico")} ${esc(t("tourOpen"))}: ${esc(t(s.actionLabel || "navHome"))}</button></div>` : ""}
-        <div class="tour-foot">
-          <button class="btn btn-ghost" data-act="tour-prev" ${tourStep === 0 ? "disabled" : ""}>${esc(t("tourBack"))}</button>
-          <button class="btn btn-primary" data-act="tour-next">${esc(t(last ? "tourFinish" : "tourNext"))}</button>
-        </div>
-        <div class="tour-sub">
-          ${showOptional ? `<button class="link" data-act="tour-optional-learner">${esc(t("tourOptionalLearner"))}</button>` : ""}
-          <button class="link" data-act="tour-skip">${esc(t("tourSkip"))}</button>
-        </div>
-        <p class="tiny muted tour-note">${esc(t("tourRoleNote"))} ${esc(t("tourReplayHint"))}</p>
-      </div>`;
-    window.scrollTo({ top: 0 });
+
+  // School is shown directly so the tour can open a specific staff tab without
+  // nav()'s background refresh resetting that tab back to Overview.
+  function tourShowScreen(screen) {
+    if (screen === "school") {
+      document.querySelector(".tabbar")?.classList.remove("hide");
+      document.querySelector(".sidebar")?.classList.remove("hide");
+      current = screen;
+      document.querySelectorAll(".tab, .side-item[data-nav]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.nav === screen);
+      });
+      render();
+      window.scrollTo({ top: 0 });
+      return;
+    }
+    nav(screen);
   }
+
+  function positionTourCenter() {
+    if (!tourOverlay || !tourCard || !tourSpot) return;
+    tourSpot.style.display = "none";
+    tourOverlay.classList.add("dim");
+    tourCard.classList.add("center");
+    tourCard.style.top = "";
+    tourCard.style.left = "";
+  }
+
+  function positionTour(step) {
+    if (!tourOpen || !tourOverlay || !tourCard || !tourSpot) return;
+    const el = findVisibleTourTarget(step);
+    if (!el) { positionTourCenter(); return; }
+    const r = el.getBoundingClientRect();
+    const pad = 6;
+    const spot = {
+      top: r.top - pad, left: r.left - pad,
+      width: r.width + pad * 2, height: r.height + pad * 2
+    };
+    spot.right = spot.left + spot.width;
+    spot.bottom = spot.top + spot.height;
+    tourSpot.style.display = "block";
+    tourSpot.style.top = spot.top + "px";
+    tourSpot.style.left = spot.left + "px";
+    tourSpot.style.width = spot.width + "px";
+    tourSpot.style.height = spot.height + "px";
+    tourOverlay.classList.remove("dim");
+    tourCard.classList.remove("center");
+
+    const cw = tourCard.offsetWidth;
+    const ch = tourCard.offsetHeight;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const gap = 14;
+    const margin = 12;
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(v, hi));
+    const maxLeft = Math.max(margin, vw - cw - margin);
+    const maxTop = Math.max(margin, vh - ch - margin);
+    const cx = clamp(r.left + r.width / 2 - cw / 2, margin, maxLeft);
+    const cy = clamp(r.top + r.height / 2 - ch / 2, margin, maxTop);
+    const place = (pos) => {
+      if (pos === "top") return { top: spot.top - ch - gap, left: cx };
+      if (pos === "right") return { top: cy, left: spot.right + gap };
+      if (pos === "left") return { top: cy, left: spot.left - cw - gap };
+      return { top: spot.bottom + gap, left: cx };
+    };
+    const fits = (p) => p.top >= margin && p.left >= margin && p.top + ch <= vh - margin && p.left + cw <= vw - margin;
+    const overlaps = (p) => !(p.left + cw <= spot.left - 4 || p.left >= spot.right + 4 || p.top + ch <= spot.top - 4 || p.top >= spot.bottom + 4);
+
+    let order;
+    if (step.pos === "top") order = ["top", "bottom", "right", "left"];
+    else if (step.pos === "right") order = ["right", "left", "bottom", "top"];
+    else if (step.pos === "left") order = ["left", "right", "bottom", "top"];
+    else if (step.pos === "bottom") order = ["bottom", "top", "left", "right"];
+    else if (spot.bottom > vh * 0.72) order = ["top", "bottom", "left", "right"];
+    else if (spot.right < vw * 0.32) order = ["right", "bottom", "top", "left"];
+    else if (spot.top < vh * 0.18) order = ["bottom", "top", "left", "right"];
+    else order = ["bottom", "top", "right", "left"];
+
+    let chosen = null;
+    for (const pos of order) {
+      const p = place(pos);
+      if (fits(p) && !overlaps(p)) { chosen = p; break; }
+    }
+    if (!chosen) {
+      for (const pos of order) {
+        const p = place(pos);
+        if (fits(p)) { chosen = p; break; }
+      }
+    }
+    if (!chosen) {
+      const spaces = { top: spot.top, bottom: vh - spot.bottom, left: spot.left, right: vw - spot.right };
+      const best = order.slice().sort((a, b) => spaces[b] - spaces[a])[0];
+      const p = place(best);
+      chosen = { top: clamp(p.top, margin, maxTop), left: clamp(p.left, margin, maxLeft) };
+    }
+    tourCard.style.top = chosen.top + "px";
+    tourCard.style.left = chosen.left + "px";
+  }
+
+  function scheduleTourReposition() {
+    if (!tourOpen || !tourOverlay || tourOverlay.classList.contains("preparing")) return;
+    if (tourRaf) return;
+    tourRaf = requestAnimationFrame(() => {
+      tourRaf = 0;
+      if (!tourOpen) return;
+      const step = tourSteps[tourStep];
+      if (step && step.target) positionTour(step);
+      else positionTourCenter();
+    });
+  }
+
+  function tourRoleMeta(role) {
+    const map = {
+      admin: { key: "tourRoleAdmin", icon: "shield-check" },
+      owner: { key: "tourRoleOwner", icon: "graduation-cap" },
+      instructor: { key: "tourRoleInstructor", icon: "users" },
+      learner: { key: "tourRoleLearner", icon: "graduation-cap" }
+    };
+    return map[role] || map.learner;
+  }
+
+  function updateTourCard() {
+    if (!tourOpen || !tourCard) return;
+    const step = tourSteps[tourStep] || tourSteps[0];
+    const meta = tourRoleMeta(tourRole);
+    const roleEl = tourCard.querySelector("#tourRole");
+    roleEl.innerHTML = `${ico(meta.icon, "ico")} ${esc(t(meta.key))}`;
+    const langEl = tourCard.querySelector("#tourLang");
+    langEl.setAttribute("aria-label", t("language"));
+    langEl.innerHTML = [["rw", "Kinyarwanda"], ["en", "English"], ["fr", "Français"]].map(([code, label]) =>
+      `<button type="button" data-tour-lang="${code}" class="${state.lang === code ? "active" : ""}" aria-pressed="${state.lang === code}" lang="${code}">${label}</button>`
+    ).join("");
+    tourCard.querySelector("#tourIcon").innerHTML = ico(step.icon || "circle-check", "ico");
+    tourCard.querySelector("#tourTitle").textContent = t(step.t);
+    tourCard.querySelector("#tourDesc").innerHTML = t(step.b);
+    const last = tourStep === tourSteps.length - 1;
+    const nextBtn = tourCard.querySelector("#tourNext");
+    nextBtn.textContent = t(last ? "tourDone" : tourStep === 0 ? "tourStart" : "tourNext");
+    tourCard.querySelector("#tourSkip").textContent = t("tourSkip");
+    const backBtn = tourCard.querySelector("#tourBack");
+    backBtn.setAttribute("aria-label", t("tourBack"));
+    backBtn.innerHTML = ico("arrow-left", "ico");
+    backBtn.hidden = tourStep === 0;
+    const dots = tourCard.querySelector("#tourDots");
+    dots.innerHTML = tourSteps.map((_, i) =>
+      `<span class="tour-dot${i === tourStep ? " active" : i < tourStep ? " done" : ""}"></span>`
+    ).join("");
+    let extra = "";
+    if (tourUncertain && tourStep <= 1) extra += `<div class="tour-note">${esc(t("tourOfflineNote"))}</div>`;
+    if (last) {
+      extra += `<div class="tour-extra-links">`;
+      extra += `<button type="button" class="tour-link" data-tour-help>${ico("message-circle", "ico")} ${esc(t("tourOpenHelp"))}</button>`;
+      if (tourRole !== "learner") {
+        extra += `<button type="button" class="tour-link" data-tour-learner>${ico("play", "ico")} ${esc(t("tourOptionalLearner"))}</button>`;
+      }
+      extra += `</div>`;
+    }
+    tourCard.querySelector("#tourExtra").innerHTML = extra;
+  }
+
+  async function tourPrepareStep(step) {
+    const token = ++tourStepSeq;
+    if (!tourOverlay || !tourCard) return;
+    tourOverlay.classList.add("preparing");
+    if (step.screen) {
+      if (step.screen === "admin") {
+        if (step.tab) adminTab = step.tab;
+        if (current !== "admin") nav("admin"); else render();
+      } else if (step.screen === "school") {
+        if (step.tab) { schoolTab = step.tab; schoolLearnerId = null; }
+        if (current !== "school") tourShowScreen("school"); else render();
+      } else {
+        if (current !== step.screen) nav(step.screen); else render();
+      }
+    }
+    let target = null;
+    if (step.target) {
+      for (let i = 0; i < 45; i++) {
+        if (token !== tourStepSeq || !tourOpen) return;
+        target = findVisibleTourTarget(step);
+        if (target) break;
+        await tourWait(80);
+      }
+      if (token !== tourStepSeq || !tourOpen) return;
+      if (target) {
+        try { target.scrollIntoView({ block: "center", inline: "nearest" }); } catch (e) { /* older webview */ }
+        await tourWait(80);
+        if (token !== tourStepSeq || !tourOpen) return;
+      }
+    }
+    positionTour(step);
+    tourOverlay.classList.remove("preparing");
+    tourCard.focus({ preventScroll: true });
+  }
+
+  function goTourStep(index) {
+    if (!tourOpen) return;
+    tourStep = Math.max(0, Math.min(index, tourSteps.length - 1));
+    updateTourCard();
+    tourPrepareStep(tourSteps[tourStep]);
+  }
+
+  function tourUseRole(role) {
+    if (!tourOpen) return;
+    tourStepSeq++;
+    tourRole = role;
+    tourSteps = tourStepsFor(role);
+    tourStep = 0;
+    tourUncertain = false;
+    markTourSeen(role);
+    updateTourCard();
+    tourPrepareStep(tourSteps[tourStep]);
+  }
+
+  function tourOverlayClick(e) {
+    if (!tourOpen) return;
+    const langBtn = e.target.closest("[data-tour-lang]");
+    if (langBtn) {
+      setLang(langBtn.dataset.tourLang);
+      updateTourCard();
+      const step = tourSteps[tourStep];
+      if (step && step.target) positionTour(step); else positionTourCenter();
+      return;
+    }
+    if (e.target.closest("#tourSkip")) { closeTour({ restore: true }); return; }
+    if (e.target.closest("#tourBack")) { if (tourStep > 0) goTourStep(tourStep - 1); return; }
+    if (e.target.closest("#tourNext")) {
+      if (tourStep >= tourSteps.length - 1) closeTour({ restore: true });
+      else goTourStep(tourStep + 1);
+      return;
+    }
+    if (e.target.closest("[data-tour-help]")) {
+      closeTour({ restore: false });
+      nav("help");
+      return;
+    }
+    if (e.target.closest("[data-tour-learner]")) { tourUseRole("learner"); return; }
+  }
+
+  function tourKeyHandler(e) {
+    if (!tourOpen || !tourCard) return;
+    if (e.key === "Escape") {
+      e.preventDefault(); e.stopPropagation();
+      closeTour({ restore: true });
+      return;
+    }
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      if (tourStep < tourSteps.length - 1) goTourStep(tourStep + 1);
+      else closeTour({ restore: true });
+      return;
+    }
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      if (tourStep > 0) goTourStep(tourStep - 1);
+      return;
+    }
+    if (e.key === "Tab") {
+      const focusables = [...tourCard.querySelectorAll("button:not([hidden]):not([disabled])")].filter((el) => el.getClientRects().length > 0);
+      if (!focusables.length) { e.preventDefault(); return; }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (!tourCard.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && (document.activeElement === first || document.activeElement === tourCard)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  }
+
+  function closeTour(opts) {
+    opts = opts || {};
+    const wasOpen = tourOpen || !!tourOverlay;
+    tourOpen = false;
+    tourStepSeq++;
+    if (tourRaf) { cancelAnimationFrame(tourRaf); tourRaf = 0; }
+    document.removeEventListener("keydown", tourKeyHandler, true);
+    window.removeEventListener("resize", scheduleTourReposition);
+    window.removeEventListener("scroll", scheduleTourReposition, true);
+    if (window.visualViewport) window.visualViewport.removeEventListener("resize", scheduleTourReposition);
+    if (tourOverlay) tourOverlay.remove();
+    tourOverlay = null;
+    tourCard = null;
+    tourSpot = null;
+    const appEl = document.querySelector(".app");
+    if (appEl) { appEl.removeAttribute("inert"); appEl.removeAttribute("aria-hidden"); }
+    document.body.classList.remove("tour-active");
+    if (opts.restore !== false && wasOpen) {
+      if (tourSavedTabs) {
+        adminTab = tourSavedTabs.adminTab;
+        schoolTab = tourSavedTabs.schoolTab;
+        schoolLearnerId = tourSavedTabs.schoolLearnerId;
+      }
+      const target = tourReturn || "home";
+      if (!opts.keepSaved) tourSavedTabs = null;
+      nav(target);
+    } else if (!opts.keepSaved) {
+      tourSavedTabs = null;
+    }
+  }
+
   function openTour(role, opts) {
     opts = opts || {};
+    const keepSaved = opts.keepSaved && tourSavedTabs ? tourSavedTabs : null;
+    closeTour({ restore: false, keepSaved: true });
     let r = role;
     let uncertain = false;
     if (!r) {
@@ -3041,24 +3373,56 @@
       else r = detected;
     }
     tourRole = r;
+    tourSteps = tourStepsFor(r);
     tourStep = 0;
     tourUncertain = !!uncertain;
-    if (opts.returnTo) tourReturn = opts.returnTo;
-    else if (current && current !== "tour" && current !== "welcome") tourReturn = current;
-    else if (!tourReturn) tourReturn = "home";
+    tourReturn = opts.returnTo || (current && current !== "welcome" ? current : "home");
+    tourSavedTabs = keepSaved || { adminTab, schoolTab, schoolLearnerId };
+    tourOpen = true;
     markTourSeen(r);
-    nav("tour");
+    tourOverlay = document.createElement("div");
+    tourOverlay.id = "tourOverlay";
+    tourOverlay.innerHTML = `
+      <div id="tourSpot" aria-hidden="true"></div>
+      <section id="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-describedby="tourDesc" tabindex="-1">
+        <div class="tour-card-top">
+          <div class="tour-role" id="tourRole"></div>
+          <div class="tour-lang" id="tourLang" role="group"></div>
+        </div>
+        <div class="tour-card-head">
+          <span class="tour-card-icon" id="tourIcon" aria-hidden="true"></span>
+          <h2 class="tour-card-title" id="tourTitle"></h2>
+        </div>
+        <div class="tour-card-desc" id="tourDesc"></div>
+        <div id="tourDots" class="tour-dots" aria-hidden="true"></div>
+        <div class="tour-card-btns">
+          <button type="button" class="btn btn-ghost" id="tourSkip"></button>
+          <button type="button" class="btn btn-ghost" id="tourBack"></button>
+          <button type="button" class="btn btn-primary" id="tourNext"></button>
+        </div>
+        <div id="tourExtra"></div>
+      </section>`;
+    document.body.appendChild(tourOverlay);
+    tourCard = tourOverlay.querySelector("#tourCard");
+    tourSpot = tourOverlay.querySelector("#tourSpot");
+    tourOverlay.addEventListener("click", tourOverlayClick);
+    document.addEventListener("keydown", tourKeyHandler, true);
+    window.addEventListener("resize", scheduleTourReposition);
+    window.addEventListener("scroll", scheduleTourReposition, true);
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", scheduleTourReposition);
+    const appEl = document.querySelector(".app");
+    if (appEl) { appEl.setAttribute("inert", ""); appEl.setAttribute("aria-hidden", "true"); }
+    document.body.classList.add("tour-active");
+    updateTourCard();
+    tourPrepareStep(tourSteps[tourStep]);
   }
-  function finishTour(dest) {
-    markTourSeen(tourRole);
-    const target = dest || tourReturn || "home";
-    nav(target === "tour" ? "home" : target);
-  }
+
   function maybeAutoTour() {
-    if (!authUser() || current === "tour" || current === "welcome" || current === "exam" || current === "recovery" || current === "exam-intro") return;
+    if (tourOpen) return;
+    if (!authUser() || current === "welcome" || current === "exam" || current === "result" || current === "recovery" || current === "exam-intro") return;
     const role = detectTourRole();
     if (!role || tourSeen(role)) return;
-    openTour(role, { auto: true, returnTo: "home" });
+    openTour(role, { returnTo: "home" });
   }
 
   function renderHome() {
@@ -7731,7 +8095,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     const d = learnerSchoolData;
     let body;
     if (!d || !d.schoolId) {
-      body = `<div class="admin-block">
+      body = `<div class="admin-block" data-tour="school-join">
         <div class="admin-block-head"><h2>${esc(t("schoolJoinTitle"))}</h2></div>
         <p class="small muted">${esc(t("schoolJoinNote"))}</p>
         <div class="admin-toolbar">
@@ -7745,7 +8109,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
         </div>
       </div>`;
     } else if (d.status === "pending") {
-      body = `<div class="admin-block">
+      body = `<div class="admin-block" data-tour="school-pending">
         <div class="admin-block-head"><h2>${esc(d.schoolName || "")}</h2></div>
         <div style="margin-top:4px">${adminNote(t("schoolPendingNote"), true)}</div>
         <button class="btn btn-ghost btn-sm" data-act="school-cancel" style="margin-top:12px" ${schoolLoading ? "disabled" : ""}>${esc(t("schoolCancel"))}</button>
@@ -7759,14 +8123,14 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
           <div class="admin-kv"><div class="admin-kv-row"><span>${esc(t("adminStatus"))}</span><b>${licenceOff ? `<span class="pchip wait">${esc(t("schoolLicenceInactiveTitle"))}</span>` : d.verified ? `<span class="pchip ok">${esc(t("schoolVerified"))}</span>` : `<span class="pchip wait">${esc(t("schoolUnverifiedShort"))}</span>`}</b></div></div>
         </div>
         ${licenceOff
-          ? `<div class="admin-block">
+          ? `<div class="admin-block" data-tour="school-paused">
           <div class="admin-block-head"><h2>${esc(t("schoolLicenceInactiveTitle"))}</h2></div>
           <p class="small muted">${esc(t("schoolLicenceInactiveLearner"))}</p>
           <div class="admin-actions" style="margin-top:12px">
             <button class="btn btn-danger btn-sm" data-act="school-leave" ${schoolLoading ? "disabled" : ""}>${ico("arrow-right", "ico")} ${esc(t("schoolLeave"))}</button>
           </div>
         </div>`
-          : `<div class="admin-block">
+          : `<div class="admin-block" data-tour="school-sees">
           <div class="admin-block-head"><h2>${esc(t("schoolSeesTitle"))}</h2></div>
           ${see ? `<div class="admin-kv">
             <div class="admin-kv-row"><span>${esc(t("adminName"))}</span><b>${esc(see.name || "")}</b></div>
@@ -8677,25 +9041,6 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
         break;
       case "welcome-skip": finishWelcome(); break;
       case "welcome-signin": finishWelcome("account"); break;
-      case "tour-next": {
-        const steps = tourStepsFor(tourRole || "learner");
-        if (tourStep < steps.length - 1) { tourStep++; render(); }
-        else finishTour();
-        break;
-      }
-      case "tour-prev": if (tourStep > 0) { tourStep--; render(); } break;
-      case "tour-skip": finishTour(); break;
-      case "tour-go": {
-        const screen = act.dataset.screen || "home";
-        markTourSeen(tourRole);
-        nav(screen);
-        break;
-      }
-      case "tour-optional-learner": {
-        const back = tourReturn;
-        openTour("learner", { returnTo: back });
-        break;
-      }
       case "open-tour": {
         const back = current === "help" ? "help" : current === "settings" ? "settings" : "home";
         openTour(null, { returnTo: back });
@@ -8949,6 +9294,8 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
         refreshCorrections();
       } else {
         if (!authUser()) {
+          const hadTour = tourOpen;
+          if (hadTour) closeTour({ restore: false });
           clearEntitlement();
           clearPremiumCache();
           resetCorrections();
@@ -8966,7 +9313,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
           supportThreadData = null;
           updateNotifBadge();
           updateSchoolEntry();
-          if (current === "tour") { tourRole = null; tourStep = 0; nav("home"); }
+          if (hadTour) { current = "home"; render(); }
         }
         if (current === "account" || current === "admin") render();
       }
