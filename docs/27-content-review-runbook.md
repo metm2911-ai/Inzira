@@ -3,6 +3,16 @@
 Date: 2026-12-04 · content `0.27.0-pilot`
 Status: tooling and worklists prepared; **instructor review still owed**.
 
+> Update 2026-12-23: the suggestion data behind the wrong-answer "read this"
+> material was re-checked against the Official Gazette (Decree 85/01) and the
+> 24-lesson set — `data/links.js` (117 targets/article labels), `data/rules.js`
+> (51 keyword rules), `data/rulemap.js` (regenerated with `build_rulemap.py`) and
+> the `GUIDE` topic rules. The learner gate is unchanged: the database switch
+> `learning_materials_enabled` stays **OFF** and no question-material link is
+> approved (`question_reviews.material_status` is empty), so learners still see
+> only the correct answer until an admin approves a material and turns the
+> switch ON.
+
 This is the launch-blocking content pass. It is human work, but the tools and
 the exact lists below are ready. Nothing in this pass changes the shipped
 content budget or the schema.

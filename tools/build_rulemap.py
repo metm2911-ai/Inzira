@@ -70,11 +70,11 @@ def load_signs():
 
 
 FAMILY_BLOCK = {
-    "warning": ("ibyapa-iburira", "shape"),
-    "prohibition": ("ibyapa-bibuza", "shape"),
-    "mandatory": ("ibyapa-bibuza", "shape"),
-    "priority": ("inkomane", "right"),
-    "information": ("ibyapa-iyobora", "info"),
+    "warning": ("ibyapa-ikizamini", "shape"),
+    "prohibition": ("ibyapa-ikizamini", "shape"),
+    "mandatory": ("ibyapa-ikizamini", "shape"),
+    "priority": ("ibyapa-ikizamini", "priority"),
+    "information": ("ibyapa-ikizamini", "info"),
     "lights": ("amatara", "colors"),
 }
 

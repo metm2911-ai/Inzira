@@ -391,7 +391,7 @@ window.INZIRA_LESSONS = [
       {
         id: "overtaken",
         t: "Iyo undi ashaka kukunyura",
-        law: "Ingingo ya 21(4): umuyobozi ubonye ko hari undi umukurikiye ushaka kumunyuraho agomba kwegera iruhande rw'iburyo rw'umuhanda atongeye umuvuduko.",
+        law: "Ingingo ya 21(6): umuyobozi ubonye ko hari undi umukurikiye ushaka kumunyuraho agomba kwegera iruhande rw'iburyo rw'umuhanda atongeye umuvuduko.",
         do: "Komeza umuvuduko wawe, jya iburyo, kandi ntukongere umuvuduko kugeza uwo anyuze.",
         ex: "Ntukongere umuvuduko iyo ugiyweho: bituma kunyura bidashoboka kandi bitera akaga."
       }
@@ -801,8 +801,8 @@ window.INZIRA_LESSONS = [
       {
         id: "rules",
         t: "Amategeko rusange y'amatara",
-        law: "Ingingo ya 75: nta tara ritukura cyangwa akagarurarumuri gatukura kigaragara imbere y'ikinyabiziga; nta tara ryera cyangwa ry'umuhondo kigaragara inyuma (uretse itara ryo gusubira inyuma n'amatara ndangacyerekezo). Ikinyabiziga ntigishobora kugira amatara arenga abiri y'ubwoko bumwe (uretse ndangamubyimba, ndangaburumbarare n'amatara ndangacyerekezo). Amatara abiri cyangwa menshi y'ubwoko bumwe agomba kugira ibara rimwe n'ingufu zingana, kandi yashyizwe ku buryo buteganye ku murongo ugabanya ikinyabiziga mo kabiri.",
-        do: "Urabajwe n'umubare w'amatara: wibuke ko atarenga abiri y'ubwoko bumwe keretse ayo yavuzwe, kandi abiri bagomba kuba amabara amwe n'ingufu zingana.",
+        law: "Ingingo ya 75: nta tara ritukura cyangwa akagarurarumuri gatukura kigaragara imbere y'ikinyabiziga; nta tara ryera cyangwa ry'umuhondo kigaragara inyuma (uretse itara ryo gusubira inyuma n'amatara ndangacyerekezo). Ikinyabiziga ntigishobora kugira amatara arenga abiri y'ubwoko bumwe (uretse ndangamubyimba, ndangaburumbarare n'amatara ndangacyerekezo). Amatara abiri cyangwa menshi y'ubwoko bumwe agomba kugira ibara rimwe n'ingufu zingana, kandi yashyizwe ku buryo buteganye ku murongo ugabanya ikinyabiziga mo kabiri. Utugarurarumuri: imbere twera, inyuma dutukura, ku mbavu tw'umuhondo cyangwa icunga rihishije.",
+        do: "Urabajwe n'umubare w'amatara: wibuke ko atarenga abiri y'ubwoko bumwe keretse ayo yavuzwe, kandi abiri bagomba kuba amabara amwe n'ingufu zingana. Utugarurarumuri: imbere twera, inyuma dutukura, ku mbavu umuhondo.",
         ex: "Itara ryera n'irindi ry'umuhondo ku ruhande rumwe ntibyemewe: amatara y'ubwoko bumwe agomba kuba afite ibara rimwe."
       },
       {

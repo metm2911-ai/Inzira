@@ -1293,13 +1293,14 @@
     lights: "#b7791f", safety: "#15803d", docs: "#475569"
   };
 
-  /* Topic rules quoted from the Official Gazette (Livre du Maître — Code de la
-   * Route). `art` is the article the rule comes from, so the answer panel can
-   * show the source instead of an invented explanation. The bank has no
-   * per-question explanations; this is the honest fallback. */
+  /* Topic rules paraphrased from Official Gazette n° 01 of 01/01/2003
+   * (Presidential Decree n° 85/01 of 02/09/2002). `art` is the article the rule
+   * comes from, so the answer panel can show the source instead of an invented
+   * explanation. The bank has no per-question explanations; this is the honest
+   * fallback. Verified against the gazette (docs/30). */
   const GUIDE = {
     signs: {
-      art: "91–93",
+      art: "91–93, 97, 103",
       rw: "Ibyapa bigira amoko atatu: A iburira (mpandeshatu itukura, ubuso bwera), B ibuza cyangwa itegeka (uruziga rutukura cyangwa rw'ubururu), C iyobora. Icyapa kiburira nticyibuza urugendo: kikumenyesha icyago kandi kikutegeka kwitonda.",
       en: "Signs fall into three families: A warning (red triangle, white face), B prohibition or mandatory (red or blue circle), C information. A warning sign does not forbid the road: it warns and demands care.",
       fr: "Trois familles : A danger (triangle rouge, fond blanc), B interdiction ou obligation (cercle rouge ou bleu), C information. Un panneau de danger n'interdit pas la route : il avertit et impose la prudence."
@@ -1311,13 +1312,13 @@
       fr: "Sans panneaux ni feux, priorité à droite. En sortant d'un chemin de terre, vous cédez. Au rond-point, cédez aux véhicules engagés. Au passage piétons, le piéton passe d'abord."
     },
     speed: {
-      art: "26, 28, 31",
-      rw: "Hanze y'umujyi: 80 km/h ku mapikipiki n'imodoka ≤ 3500 kg; 70 ku mavatiri na tagisi ≤ 3500 kg; 60 ku modoka 3500–12500 kg n'izitwara abantu hamwe; 50 ku biremereye > 12500 kg na velomoteri; 25 ku buhinzi n'ibindi byihariye. Mu nsisiro: 50 ku modoka z'abantu, 40 ku bindi. Umuvuduko ugomba kandi guhura n'ibihe n'aho ubona.",
-      en: "Outside built-up areas: 80 km/h for motorcycles and cars ≤ 3500 kg; 70 for taxis ≤ 3500 kg; 60 for 3500–12500 kg and public transport; 50 for over 12500 kg and mopeds; 25 for agricultural and special vehicles. In built-up areas: 50 for passenger cars, 40 for everything else. The limit is also capped by conditions and visibility.",
-      fr: "Hors agglomération : 80 km/h pour motos et voitures ≤ 3500 kg ; 70 pour taxis ≤ 3500 kg ; 60 pour 3500–12500 kg et transport public ; 50 au-delà de 12500 kg et cyclomoteurs ; 25 pour agricole et spécial. En agglomération : 50 pour voitures de tourisme, 40 pour les autres. La vitesse doit aussi s'adapter aux conditions."
+      art: "26, 29, 31",
+      rw: "Hanze y'umujyi: 100 km/h ku mapikipiki n'imodoka ≤ 3500 kg (bitari tagisi cyangwa ibinyabiziga bitwara abantu); 75 ku tagisi ≤ 3500 kg; 60 ku modoka 3500–12500 kg n'izitwara abantu; 50 ku biremereye > 12500 kg na velomoteri; 25 ku buhinzi n'ibindi byihariye. Mu nsisiro: 60 ku modoka z'abantu (bitari izitwara abantu benshi) n'izidashobora kwikorera ibirenze toni imwe; 40 ku bindi. Umuvuduko ugomba kandi guhura n'ibihe n'aho ubona.",
+      en: "Outside built-up areas: 100 km/h for motorcycles and cars ≤ 3500 kg (except taxis and public passenger vehicles); 75 for taxis ≤ 3500 kg; 60 for 3500–12500 kg and passenger transport; 50 for over 12500 kg and mopeds; 25 for agricultural and special vehicles. In built-up areas: 60 for person-carrying cars (except public transport) and vehicles carrying at most one tonne; 40 for everything else. The limit is also capped by conditions and visibility.",
+      fr: "Hors agglomération : 100 km/h pour motos et voitures ≤ 3500 kg (sauf taxis et transport public de personnes) ; 75 pour taxis ≤ 3500 kg ; 60 pour 3500–12500 kg et transport de personnes ; 50 au-delà de 12500 kg et cyclomoteurs ; 25 pour agricole et spécial. En agglomération : 60 pour voitures de personnes (sauf transport public) et véhicules portant ≤ 1 tonne ; 40 pour les autres. La vitesse doit aussi s'adapter aux conditions."
     },
     lights: {
-      art: "42, 76–79, 104–107",
+      art: "42, 43, 75–80, 104–107",
       rw: "Kuva bwije kugeza bukeye, cyangwa iyo utabona muri m 200, koresha urumuri rwera cyangwa rw'umuhondo imbere n'urutukura inyuma. Mu mujyi no iyo uhuye n'abandi, koresha amagufi; amaremare gusa aho ijuru rikeye kandi nta wundi uri imbere. Ku matara: itukura = hagarara, umuhondo = witegure, icyatsi = komeza. Umuhondo umyatsa ni ukwitonda gusa.",
       en: "From dusk to dawn, or when you cannot see 200 m, show white or yellow light in front and red behind. In town and around other traffic use dipped beams; main beam only when the road is clear. Lights: red = stop, amber = prepare, green = go. Flashing amber only means caution.",
       fr: "Du crépuscule à l'aube, ou si vous ne voyez pas à 200 m : feu blanc ou jaune devant, rouge derrière. En ville et avec du trafic, feux de croisement ; feux de route seulement si la voie est libre. Feux : rouge = arrêt, orange = préparez-vous, vert = passez. Orange clignotant = prudence seulement."
@@ -1329,7 +1330,7 @@
       fr: "Le conducteur doit garder la maîtrise en permanence. Laissez au moins 1 m en croisant des piétons ; sinon, ralentissez à 5 km/h maximum. Au passage piétons, le piéton passe d'abord. Véhicules d'urgence (bleu clignotant + sirène) : serrez et arrêtez-vous si nécessaire."
     },
     docs: {
-      art: "11, 121, 122, 141, 142",
+      art: "6, 11, 121, 122, 141, 142",
       rw: "Uruhushya rutangwa ku nzego A–F: imyaka 18 ku A na B, 20 ku C–F. Ikinyabiziga kigomba kwandikwa mu gitabo cy'amashakiro kandi kigire ikarita. Isuzuma ni itegeko guhera ku myaka ibiri: buri mezi 6 ku bitwara abagenzi, ibiremereye > 3,5 t n'iby'ibigo byigisha gutwara; buri mwaka ku bindi.",
       en: "Licences run from category A to F: 18 years for A and B, 20 for C–F. A vehicle must be registered and carry its card. Inspection is compulsory from two years old: every 6 months for public transport, over 3.5 t and driving schools; yearly for the rest.",
       fr: "Permis des catégories A à F : 18 ans pour A et B, 20 pour C–F. Le véhicule doit être immatriculé et avoir sa carte. Visite technique obligatoire dès 2 ans : tous les 6 mois pour transport public, plus de 3,5 t et auto-écoles ; annuelle sinon."
