@@ -468,6 +468,65 @@
       schoolLearnerSupport: "Koresha aya makuru gufasha umunyeshuri, ntabwo kubarankanya.",
       helpTitle: "Ubufasha", helpSub: "Ibibazo bikunze kubazwa n'ibisubizo.", helpOpen: "Fungura ubufasha",
       privacyTitle: "Politiki y'ibanga", privacySub: "Uko amakuru yawe abikwa, arebwa n'uko asibwa.",
+      iremboEntryTitle: "Kwiyandikisha ikizamini kuri Irembo",
+      iremboEntrySub: "Gufashwa gutegura amakuru yawe; wishyura amafaranga 5,000 kuri Irembo.",
+      iremboTitle: "Gufasha kwiyandikisha ikizamini kuri Irembo",
+      iremboSub: "Inzira igufasha gutegura no kohereza ubusabe bwo kwiyandikisha ikizamini cya provisoire. Admin wa Inzira azakoresha amakuru wanditse hano (harimo nimero y'indangamuntu) kukwandikisha kuri Irembo; Irembo izohereza ubutumwa bwo kwishyura 5,000 Frw kuri telefone yawe. Ntukatubwire ijambo ry'ibanga cyangwa OTP ya Irembo, ifoto y'indangamuntu, cyangwa icyemezo cy'urukingo.",
+      iremboSignIn: "Injira ukoresheje konti yawe kugira ngo usabe ubufasha.",
+      iremboOffline: "Ukeneye interineti kugira ngo wohereze cyangwa urebe ubusabe.",
+      iremboOfficialTitle: "Irembo n'ikiguzi cyemewe",
+      iremboOfficialBody: "Kwiyandikisha kuri Irembo ni amafaranga 5,000 Frw wishyura kuri telefone yawe nyuma yuko admin wa Inzira akwandikishije kuri Irembo. Inzira ifasha mu kwandikisha gusa; ntabwo ari Irembo cyangwa Polisi, kandi ntitwizera umwanya cyangwa gutsinda.",
+      iremboFeeTitle: "Amafaranga y'ubufasha bwa Inzira: 1,000 Frw",
+      iremboFeeBody: "Aya mafaranga ni ay'ubufasha bwa Inzira gusa, ntaho ahuriye n'ikiguzi cya Irembo.",
+      iremboNewTitle: "Saba gufashwa kwiyandikisha",
+      iremboNewSub: "Uzuza amakuru yawe; admin wa Inzira azayakoresha kukwandikisha kuri Irembo. Irembo izohereza ubutumwa bwo kwishyura 5,000 Frw kuri telefone yawe. Ntukatubwire ijambo ry'ibanga cyangwa OTP ya Irembo.",
+      iremboLangLabel: "Ururimi wakoresha mu kizamini",
+      iremboModeLabel: "Uburyo bw'ikizamini",
+      iremboModeComputer: "Kuri mudasobwa",
+      iremboModePaper: "Ku mpapuro",
+      iremboDistrict: "Akarere ukoreramo ikizamini",
+      iremboDistrictPh: "Urugero: Gasabo",
+      iremboCenter: "Ikigo wifuza (si ngombwa)",
+      iremboCenterPh: "Urugero: Busanza",
+      iremboDate: "Itariki wifuza",
+      iremboTime: "Igihe wifuza (si ngombwa)",
+      iremboTimeAny: "Igihe icyo ari cyo cyose",
+      iremboTimeMorning: "Mu gitondo",
+      iremboTimeAfternoon: "Nyuma ya saa sita",
+      iremboAltDate: "Itariki y'indi (si ngombwa)",
+      iremboPhone: "Telefone (igomba kuba ku ndangamuntu kuri Irembo)",
+      iremboEmail: "Imeyili (si ngombwa)",
+      iremboNotes: "Ubutumwa bwongeyeho (si ngombwa)",
+      iremboNationalId: "Nimero y'indangamuntu (16 imibare)",
+      iremboNationalIdHint: "Ikorwa n'abayobozi gusa kukwandikisha kuri Irembo; isibwa nyuma yo kurangiza cyangwa kwanga.",
+      iremboIdCleared: "Yasibwe",
+      iremboPayTitle: "Kwishyura amafaranga y'ubufasha ya 1,000 Frw",
+      iremboAckLabel: "Ndemeza ko Inzira itari Irembo cyangwa Polisi, ko admin wa Inzira azakoresha nimero y'indangamuntu n'amakuru ndi kwandika hano kunkandikisha kuri Irembo, ko nishyura 5,000 Frw kuri Irembo ku telefone yanjye, ko 1,000 Frw ari amafaranga y'ubufasha gusa, kandi ko ntazohereza ijambo ry'ibanga cyangwa OTP ya Irembo, ifoto y'indangamuntu, cyangwa icyemezo cy'urukingo.",
+      iremboSubmit: "Ohereza ubusabe",
+      iremboSending: "Tubika ubusabe...",
+      iremboSent: "Ubusabe bwakiriwe. Admin azagenzura ubwishyu.",
+      iremboRetry: "Ongera ugerageze",
+      iremboErr: "Ntibyashobotse kohereza ubusabe. Raba interineti cyangwa FT Id (ntishobora kuba yarakoreshejwe).",
+      iremboFillAll: "Uzuza amakuru yose asabwa (itariki itari mu gihe gishize, telefone n'FT Id).",
+      iremboRef: "Kode y'ubusabe",
+      iremboStatusPending: "Bitegereje kwemezwa kwishyura",
+      iremboStatusInProgress: "Byemejwe — bigenzurwa",
+      iremboStatusCompleted: "Byarangiye",
+      iremboStatusRejected: "Byanzwe",
+      iremboAdminNote: "Ubutumwa bw'umuyobozi",
+      iremboHistory: "Amateka y'ubusabe",
+      iremboNone: "Nta busabe buhari.",
+      iremboOpenNote: "Ufite ubusabe butarangiye; ntushobora kohereza ubundi. Vugana n'ubufasha niba hari ikibazo.",
+      adminIrembo: "Irembo",
+      adminIremboSub: "Genzura abasaba gufashwa kwiyandikisha ikizamini kuri Irembo.",
+      adminIremboEmpty: "Nta busabe buhari.",
+      adminIremboConfirm: "Emeza ubwishyu",
+      adminIremboComplete: "Rangiza",
+      adminIremboReject: "Anga",
+      adminIremboNotePh: "Ubutumwa ku busabe (si ngombwa; ngombwa igihe unaniwe)",
+      adminIremboNoteRequired: "Andika ubutumwa mbere yo kwanga ubusabe.",
+      adminIremboUpdated: "Ubusabe bwavuguruwe.",
+      adminIremboSafety: "Ntukabaze ifoto y'indangamuntu, ijambo ry'ibanga cyangwa OTP ya Irembo, cyangwa icyemezo cy'urukingo. Koresha nimero y'indangamuntu gusa kukwandikisha kuri Irembo; isibwa byikora nyuma yo kurangiza cyangwa kwanga. Emeza gusa ubwishyu bwa 1,000 Frw bwa Inzira.",
       communityTitle: "Umuryango n'porogaramu",
       waHomeTitle: "Injira mu muryango wa Inzira",
       waHomeSub: "Baza ibibazo, sanganira inama n'abandi biga.",
@@ -969,6 +1028,65 @@
       schoolLearnerSupport: "Use this to support the learner, not to rank them.",
       helpTitle: "Help", helpSub: "Frequently asked questions and answers.", helpOpen: "Open help",
       privacyTitle: "Privacy notice", privacySub: "What data is stored, who sees it and how to delete it.",
+      iremboEntryTitle: "Register for the theory test on Irembo",
+      iremboEntrySub: "Get help preparing your details; you pay the RWF 5,000 fee yourself on Irembo.",
+      iremboTitle: "Irembo test registration help",
+      iremboSub: "Inzira helps you prepare and submit your provisional driving test registration request. An Inzira admin uses the details you enter here (including your National ID number) to register you on Irembo; Irembo then sends a payment prompt for RWF 5,000 to your phone. Never send your Irembo password or OTP, an ID photo, or a vaccination certificate.",
+      iremboSignIn: "Sign in to your account to request help.",
+      iremboOffline: "You need internet to submit or view a request.",
+      iremboOfficialTitle: "Irembo and the official fee",
+      iremboOfficialBody: "Registration on Irembo costs RWF 5,000, paid by you on your phone after an Inzira admin registers you on Irembo. Inzira only helps with registration; it is not Irembo or the Police, and cannot guarantee a slot or pass.",
+      iremboFeeTitle: "Inzira service fee: RWF 1,000",
+      iremboFeeBody: "This fee is for Inzira's manual help only and is separate from Irembo's fee.",
+      iremboNewTitle: "Request registration help",
+      iremboNewSub: "Fill in your details; an Inzira admin will use them to register you on Irembo. Irembo then sends a payment prompt for RWF 5,000 to your phone. Never send your Irembo password or OTP.",
+      iremboLangLabel: "Exam language",
+      iremboModeLabel: "Test mode",
+      iremboModeComputer: "Computer-based",
+      iremboModePaper: "Paper-based",
+      iremboDistrict: "Preferred district",
+      iremboDistrictPh: "e.g. Gasabo",
+      iremboCenter: "Preferred test centre (optional)",
+      iremboCenterPh: "e.g. Busanza",
+      iremboDate: "Preferred date",
+      iremboTime: "Preferred time (optional)",
+      iremboTimeAny: "Any time",
+      iremboTimeMorning: "Morning",
+      iremboTimeAfternoon: "Afternoon",
+      iremboAltDate: "Alternative date (optional)",
+      iremboPhone: "Phone (must be linked to your National ID on Irembo)",
+      iremboEmail: "Email (optional)",
+      iremboNotes: "Notes (optional)",
+      iremboNationalId: "National ID number (16 digits)",
+      iremboNationalIdHint: "Used only by admins to register you on Irembo; cleared when completed or rejected.",
+      iremboIdCleared: "Cleared",
+      iremboPayTitle: "Pay the RWF 1,000 service fee",
+      iremboAckLabel: "I understand Inzira is not Irembo or the Police, that an Inzira admin will use my National ID number and the details entered here to register me on Irembo, that I pay the RWF 5,000 official fee on Irembo from my phone, that RWF 1,000 is only a service fee, and that I will not send my Irembo password or OTP, an ID photo, or a vaccination certificate.",
+      iremboSubmit: "Submit request",
+      iremboSending: "Sending...",
+      iremboSent: "Request received. An admin will verify your payment.",
+      iremboRetry: "Try again",
+      iremboErr: "Could not submit the request. Check your internet or the FT Id (it may already be used).",
+      iremboFillAll: "Fill in all required fields (date not in the past, phone and FT Id).",
+      iremboRef: "Request code",
+      iremboStatusPending: "Payment pending verification",
+      iremboStatusInProgress: "Payment confirmed — in progress",
+      iremboStatusCompleted: "Completed",
+      iremboStatusRejected: "Rejected",
+      iremboAdminNote: "Note from admin",
+      iremboHistory: "Request history",
+      iremboNone: "No requests yet.",
+      iremboOpenNote: "You have an open request, so you cannot submit another yet. Contact support if something is wrong.",
+      adminIrembo: "Irembo",
+      adminIremboSub: "Review requests for Irembo test-registration help.",
+      adminIremboEmpty: "No requests yet.",
+      adminIremboConfirm: "Confirm payment",
+      adminIremboComplete: "Mark completed",
+      adminIremboReject: "Reject",
+      adminIremboNotePh: "Note to learner (optional; required when rejecting)",
+      adminIremboNoteRequired: "Write a note before rejecting a request.",
+      adminIremboUpdated: "Request updated.",
+      adminIremboSafety: "Never ask for an ID photo, Irembo password or OTP, or vaccination certificate. Use the National ID number only to register the learner on Irembo; it is cleared automatically when you complete or reject the request. Confirm only the RWF 1,000 Inzira fee.",
       communityTitle: "Community & app",
       waHomeTitle: "Join the Inzira community",
       waHomeSub: "Ask questions and share tips with other learners.",
@@ -1469,6 +1587,65 @@
       schoolLearnerSupport: "À utiliser pour aider l'apprenant, pas pour le classer.",
       helpTitle: "Aide", helpSub: "Questions fréquentes et réponses.", helpOpen: "Ouvrir l'aide",
       privacyTitle: "Politique de confidentialité", privacySub: "Données stockées, qui peut les voir et comment les supprimer.",
+      iremboEntryTitle: "S'inscrire à l'examen théorique sur Irembo",
+      iremboEntrySub: "Aide pour préparer vos informations ; vous payez vous-même les 5 000 RWF sur Irembo.",
+      iremboTitle: "Aide à l'inscription à l'examen sur Irembo",
+      iremboSub: "Inzira vous aide à préparer et envoyer votre demande d'inscription à l'examen théorique provisoire. Un admin Inzira utilise les informations saisies ici (y compris votre numéro de carte d'identité) pour vous inscrire sur Irembo ; Irembo envoie ensuite une invite de paiement de 5 000 RWF sur votre téléphone. N'envoyez jamais votre mot de passe ou OTP Irembo, une photo de carte d'identité ou un certificat de vaccination.",
+      iremboSignIn: "Connectez-vous à votre compte pour demander de l'aide.",
+      iremboOffline: "Vous avez besoin d'internet pour envoyer ou consulter une demande.",
+      iremboOfficialTitle: "Irembo et les frais officiels",
+      iremboOfficialBody: "L'inscription sur Irembo coûte 5 000 RWF, payés par vous sur votre téléphone après qu'un admin Inzira vous a inscrit sur Irembo. Inzira aide seulement à l'inscription ; elle n'est ni Irembo ni la Police et ne garantit ni place ni réussite.",
+      iremboFeeTitle: "Frais de service Inzira : 1 000 RWF",
+      iremboFeeBody: "Ces frais couvrent uniquement l'aide manuelle d'Inzira et sont distincts des frais Irembo.",
+      iremboNewTitle: "Demander de l'aide pour l'inscription",
+      iremboNewSub: "Renseignez vos informations ; un admin Inzira les utilisera pour vous inscrire sur Irembo. Irembo envoie ensuite une invite de paiement de 5 000 RWF sur votre téléphone. N'envoyez jamais votre mot de passe ou OTP Irembo.",
+      iremboLangLabel: "Langue de l'examen",
+      iremboModeLabel: "Mode d'examen",
+      iremboModeComputer: "Sur ordinateur",
+      iremboModePaper: "Sur papier",
+      iremboDistrict: "District souhaité",
+      iremboDistrictPh: "ex. Gasabo",
+      iremboCenter: "Centre souhaité (facultatif)",
+      iremboCenterPh: "ex. Busanza",
+      iremboDate: "Date souhaitée",
+      iremboTime: "Moment souhaité (facultatif)",
+      iremboTimeAny: "N'importe quand",
+      iremboTimeMorning: "Matin",
+      iremboTimeAfternoon: "Après-midi",
+      iremboAltDate: "Autre date (facultatif)",
+      iremboPhone: "Téléphone (doit être lié à votre carte d'identité sur Irembo)",
+      iremboEmail: "E-mail (facultatif)",
+      iremboNotes: "Remarques (facultatif)",
+      iremboNationalId: "Numéro de carte d'identité (16 chiffres)",
+      iremboNationalIdHint: "Utilisé uniquement par les admins pour vous inscrire sur Irembo ; effacé une fois terminé ou refusé.",
+      iremboIdCleared: "Effacé",
+      iremboPayTitle: "Payer les 1 000 RWF de frais de service",
+      iremboAckLabel: "Je comprends qu'Inzira n'est ni Irembo ni la Police, qu'un admin Inzira utilisera mon numéro de carte d'identité et les informations saisies ici pour m'inscrire sur Irembo, que je paie les 5 000 RWF officiels sur Irembo depuis mon téléphone, que 1 000 RWF sont uniquement des frais de service, et que je n'enverrai ni mot de passe ou OTP Irembo, ni photo de carte d'identité, ni certificat de vaccination.",
+      iremboSubmit: "Envoyer la demande",
+      iremboSending: "Envoi...",
+      iremboSent: "Demande reçue. Un admin vérifiera votre paiement.",
+      iremboRetry: "Réessayer",
+      iremboErr: "Impossible d'envoyer la demande. Vérifiez internet ou le FT Id (il a peut-être déjà été utilisé).",
+      iremboFillAll: "Remplissez tous les champs obligatoires (date non passée, téléphone et FT Id).",
+      iremboRef: "Code de demande",
+      iremboStatusPending: "Paiement en attente de vérification",
+      iremboStatusInProgress: "Paiement confirmé — en cours",
+      iremboStatusCompleted: "Terminé",
+      iremboStatusRejected: "Refusé",
+      iremboAdminNote: "Message de l'admin",
+      iremboHistory: "Historique des demandes",
+      iremboNone: "Aucune demande.",
+      iremboOpenNote: "Vous avez une demande en cours ; vous ne pouvez pas en envoyer une autre pour l'instant. Contactez l'assistance en cas de problème.",
+      adminIrembo: "Irembo",
+      adminIremboSub: "Examinez les demandes d'aide à l'inscription Irembo.",
+      adminIremboEmpty: "Aucune demande.",
+      adminIremboConfirm: "Confirmer le paiement",
+      adminIremboComplete: "Marquer terminé",
+      adminIremboReject: "Refuser",
+      adminIremboNotePh: "Message à l'apprenant (facultatif ; obligatoire en cas de refus)",
+      adminIremboNoteRequired: "Écrivez un message avant de refuser une demande.",
+      adminIremboUpdated: "Demande mise à jour.",
+      adminIremboSafety: "Ne demandez jamais de photo de carte d'identité, mot de passe ou OTP Irembo, ni certificat de vaccination. Utilisez le numéro de carte d'identité uniquement pour inscrire l'apprenant sur Irembo ; il est effacé automatiquement lorsque vous terminez ou refusez la demande. Confirmez uniquement les 1 000 RWF Inzira.",
       communityTitle: "Communauté et application",
       waHomeTitle: "Rejoignez la communauté Inzira",
       waHomeSub: "Posez vos questions et partagez des conseils avec d'autres apprenants.",
@@ -2707,6 +2884,13 @@
 
   let pay = { plan: "month", txn: "", phone: "", busy: false, error: null };
   let payRows = null;   // null = not loaded yet
+  let iremboRows = null;
+  let iremboBusy = false;
+  let iremboError = false;
+  let adminIremboRows = null;
+  let adminIremboLoading = false;
+  let adminIremboError = false;
+  let adminIremboFilter = "pending";
   let adminRows = null;
   let adminProfiles = null;
   let adminProfilesError = false;
@@ -2864,6 +3048,7 @@
     if (current === "sign") return renderSignDetail();
     if (current === "lesson") return renderLesson();
     if (current === "pay") return renderPay();
+    if (current === "irembo") return renderIrembo();
     if (current === "admin") return renderAdmin();
     if (current === "school") return renderSchool();
     if (current === "account") return renderAuth();
@@ -3565,6 +3750,7 @@
             ${recTopic
               ? lrow({ icon: "layers", plain: true, title: t("lessons"), sub: `${read}/${LESSONS.length} ${t("lessonsProgress")}`, attrs: `data-act="go-lessons"` })
               : ""}
+            ${lrow({ icon: "external-link", plain: true, title: t("iremboEntryTitle"), sub: t("iremboEntrySub"), attrs: `data-act="go-irembo"` })}
           </div>
         </section>
 
@@ -3744,6 +3930,7 @@
           <span class="grow">${esc(t("mockNote"))}</span>
           <button class="btn btn-sm btn-primary" style="width:auto" data-act="go-pay">${esc(t("mockUnlockAll"))}</button>
         </div>`}
+        ${lrow({ icon: "external-link", plain: true, title: t("iremboEntryTitle"), sub: t("iremboEntrySub"), attrs: 'data-act="go-irembo"' })}
       </div>`;
   }
 
@@ -6131,6 +6318,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
         <div class="section-group">
           ${lrow({ icon: "play", plain: true, title: t("tourReplayTitle"), sub: t("tourReplaySub"), attrs: 'data-act="open-tour"' })}
           ${lrow({ icon: "book-open", plain: true, title: t("helpOpen"), sub: t("helpSub"), attrs: 'data-act="go-help"' })}
+          ${lrow({ icon: "external-link", plain: true, title: t("iremboEntryTitle"), sub: t("iremboEntrySub"), attrs: 'data-act="go-irembo"' })}
           ${lrow({ icon: "lock", plain: true, title: t("privacyTitle"), sub: t("privacySub"), href: PRIVACY_URL, attrs: 'target="_blank" rel="noopener noreferrer"', meta: ico("external-link", "ico") })}
           ${lrow({ icon: "credit-card", plain: true, title: t("receiptsOpen"), sub: t("receiptsSub"), attrs: 'data-act="go-receipts"' })}
           ${lrow({ icon: "refresh-cw", plain: true, title: t("renewalOpen"), sub: t("renewalSub"), attrs: 'data-act="go-renewal"' })}
@@ -6241,6 +6429,10 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     adminQuestionId = null;
     adminQuestionBusy = false;
     adminQuestionEvents = [];
+    adminIremboRows = null;
+    adminIremboLoading = false;
+    adminIremboError = false;
+    adminIremboFilter = "pending";
   }
 
   async function loadAdmin(force) {
@@ -6260,11 +6452,27 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       const profiles = (window.INZIRA_SYNC.listProfiles ? window.INZIRA_SYNC.listProfiles(300) : Promise.resolve([]))
         .then((r) => { adminProfiles = r || []; adminProfilesError = false; })
         .catch(() => { adminProfiles = []; adminProfilesError = true; });
-      await Promise.all([payments, profiles]);
+      await Promise.all([payments, profiles, loadAdminIrembo()]);
       adminLastLoaded = Date.now();
     } finally {
       adminLoading = false;
     }
+  }
+
+  async function loadAdminIrembo(force) {
+    if (!cloudReady() || navigator.onLine === false) {
+      adminIremboRows = []; adminIremboLoading = false; adminIremboError = true; return;
+    }
+    if (adminIremboRows && !force) return;
+    if (adminIremboLoading) return;
+    adminIremboLoading = true;
+    adminIremboError = false;
+    try { adminIremboRows = await window.INZIRA_SYNC.listIremboRequests(200) || []; }
+    catch (e) { adminIremboRows = []; adminIremboError = true; }
+    adminIremboLoading = false;
+  }
+  function adminIremboPendingCount() {
+    return (adminIremboRows || []).filter((r) => r.status === "pending").length;
   }
 
   // Cache keys and storage are async; the System tab asks for them once.
@@ -6359,6 +6567,241 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       <div class="grow"><span class="tiny muted bold">${esc(label)}</span><div class="mono">${esc(value)}</div></div>
       <button class="btn btn-ghost btn-sm" style="width:auto" data-copy="${esc(value)}">${esc(t("payCopy"))}</button>
     </div>`;
+  }
+
+  /* ------------------------------------------ Irembo test registration help */
+  const IREMBO_STATUS = {
+    pending: "iremboStatusPending", in_progress: "iremboStatusInProgress",
+    completed: "iremboStatusCompleted", rejected: "iremboStatusRejected"
+  };
+  function iremboStatusChip(s) {
+    const cls = s === "completed" ? "ok" : s === "rejected" ? "no" : "wait";
+    return `<span class="pchip ${cls}">${esc(t(IREMBO_STATUS[s] || "iremboStatusPending"))}</span>`;
+  }
+  function iremboLangName(code) { return code === "en" ? "English" : code === "fr" ? "Français" : "Kinyarwanda"; }
+  function iremboModeName(code) { return code === "paper" ? t("iremboModePaper") : t("iremboModeComputer"); }
+  function iremboTimeName(code) {
+    if (code === "morning") return t("iremboTimeMorning");
+    if (code === "afternoon") return t("iremboTimeAfternoon");
+    return t("iremboTimeAny");
+  }
+  function maskNationalId(id) {
+    const s = String(id || "");
+    if (!s) return "";
+    return s.length > 4 ? "••••••••" + s.slice(-4) : "••••";
+  }
+  function iremboDateStr(v) { return v ? esc(String(v).slice(0, 10)) : "—"; }
+
+  function iremboRequestHtml(r, opts) {
+    opts = opts || {};
+    const admin = !!opts.admin;
+    const idHtml = r.national_id
+      ? `<span class="mono">${esc(admin ? r.national_id : maskNationalId(r.national_id))}</span>`
+      : esc(t("iremboIdCleared"));
+    const rows = [
+      [t("iremboNationalId"), idHtml],
+      [t("iremboLangLabel"), esc(iremboLangName(r.exam_language))],
+      [t("iremboModeLabel"), esc(iremboModeName(r.test_mode))],
+      [t("iremboDistrict"), esc(r.district || "—")],
+      [t("iremboCenter"), esc(r.test_center || "—")],
+      [t("iremboDate"), iremboDateStr(r.preferred_date) + (r.preferred_time ? " · " + esc(iremboTimeName(r.preferred_time)) : "")],
+      [t("iremboAltDate"), iremboDateStr(r.alt_date)],
+      [t("iremboPhone"), esc(r.contact_phone || "—")],
+      [t("iremboEmail"), esc(r.contact_email || "—")],
+      [t("iremboNotes"), esc(r.notes || "—")],
+      [t("adminAmount"), "1 000 Frw"],
+      [t("payTxn"), `<span class="mono">${esc(r.txn || "—")}</span>`],
+      [t("payPhone"), esc(r.pay_phone || "—")]
+    ];
+    const actions = admin && (r.status === "pending" || r.status === "in_progress") ? `
+      <div class="field-col" style="margin-top:12px">
+        <label for="iremboNote-${esc(r.id)}">${esc(t("adminIremboNotePh"))}</label>
+        <input id="iremboNote-${esc(r.id)}" type="text" maxlength="500" autocomplete="off" placeholder="${esc(t("adminIremboNotePh"))}">
+      </div>
+      <div class="btn-row" style="margin-top:4px">
+        ${r.status === "pending"
+          ? `<button class="btn btn-primary btn-sm" data-irembo-action="in_progress" data-irembo-id="${esc(r.id)}" ${adminBusy ? "disabled" : ""}>${esc(t("adminIremboConfirm"))}</button>`
+          : `<button class="btn btn-primary btn-sm" data-irembo-action="completed" data-irembo-id="${esc(r.id)}" ${adminBusy ? "disabled" : ""}>${esc(t("adminIremboComplete"))}</button>`}
+        <button class="btn btn-danger btn-sm" data-irembo-action="rejected" data-irembo-id="${esc(r.id)}" ${adminBusy ? "disabled" : ""}>${esc(t("adminIremboReject"))}</button>
+      </div>` : "";
+    return `<div class="panel" data-irembo-card="${esc(r.id)}">
+      <div class="row-between" style="gap:10px;flex-wrap:wrap">
+        <div>
+          <div class="eyebrow">${esc(t("iremboRef"))}</div>
+          <b class="mono">${esc(r.ref || "—")}</b>
+          <div class="tiny muted" style="margin-top:2px">${esc(shortDate(r.created_at))}${opts.learner ? ` · ${esc(t("adminLearner"))}: <b>${esc(opts.learner)}</b>` : ""}</div>
+        </div>
+        ${iremboStatusChip(r.status)}
+      </div>
+      <div class="admin-kv" style="margin-top:10px">
+        ${rows.map(([k, v]) => `<div class="admin-kv-row"><span>${esc(k)}</span><b>${v}</b></div>`).join("")}
+      </div>
+      ${r.admin_note ? `<div class="admin-note" style="margin-top:10px"><div><b>${esc(t("iremboAdminNote"))}:</b> ${esc(r.admin_note)}</div></div>` : ""}
+      ${actions}
+    </div>`;
+  }
+
+  async function loadIremboRequests(force) {
+    if (!cloudReady() || !authUser() || navigator.onLine === false) {
+      iremboRows = null; iremboError = true; return;
+    }
+    if (iremboRows && !force) return;
+    iremboError = false;
+    try { iremboRows = await window.INZIRA_SYNC.listIremboRequests(30) || []; }
+    catch (e) { iremboRows = null; iremboError = true; }
+  }
+
+  function renderIrembo() {
+    const u = authUser();
+    const online = navigator.onLine !== false;
+    const cloud = cloudReady() && online;
+    if (u && cloud && iremboRows === null && !iremboError) {
+      loadIremboRequests(true).then(() => { if (current === "irembo") render(); });
+    }
+    const rows = iremboRows || [];
+    const active = rows.filter((r) => r.status === "pending" || r.status === "in_progress")[0] || null;
+    const history = active ? rows.filter((r) => r.id !== active.id) : rows;
+    const head = pgHead({ back: t("back"), backAct: "go-home", eyebrow: t("iremboEntryTitle"), title: t("iremboTitle"), sub: t("iremboSub") });
+    const notices = `<div class="admin-note"><div><b>${esc(t("iremboOfficialTitle"))}:</b> ${esc(t("iremboOfficialBody"))}</div></div>
+      <div class="admin-note"><div><b>${esc(t("iremboFeeTitle"))}:</b> ${esc(t("iremboFeeBody"))}</div></div>`;
+
+    if (!u || !cloud || iremboError) {
+      view.innerHTML = `<div class="stack">${head}${notices}
+        <div class="panel">
+          <div class="bold">${esc(!u ? t("iremboSignIn") : t("iremboOffline"))}</div>
+          ${!u
+            ? `<button class="btn btn-primary" style="margin-top:12px" data-act="go-account">${esc(t("signIn"))}</button>`
+            : `<button class="btn btn-primary" style="margin-top:12px" data-act="irembo-retry">${esc(t("iremboRetry"))}</button>`}
+        </div>
+      </div>`;
+      return;
+    }
+    if (iremboRows === null) {
+      view.innerHTML = `<div class="stack">${head}${notices}${adminLoadingCard()}</div>`;
+      return;
+    }
+
+    let body = "";
+    if (active) {
+      body = `${iremboRequestHtml(active)}<div class="tiny muted" style="margin-top:6px">${esc(t("iremboOpenNote"))}</div>`;
+    } else {
+      const now = new Date();
+      const today = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+      const phonePrefill = esc((u.phone || "").trim());
+      body = `<div class="panel">
+        <div class="bold">${esc(t("iremboNewTitle"))}</div>
+        <p class="small muted" style="margin:6px 0 12px">${esc(t("iremboNewSub"))}</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 14px">
+          <div class="field-col"><label for="ir_nid">${esc(t("iremboNationalId"))}</label>
+            <input id="ir_nid" type="text" inputmode="numeric" autocomplete="off" maxlength="16" aria-describedby="ir_nid_hint">
+          </div>
+          <div class="field-col"><label for="ir_lang">${esc(t("iremboLangLabel"))}</label>
+            <select id="ir_lang"><option value="rw">Kinyarwanda</option><option value="en">English</option><option value="fr">Français</option></select>
+          </div>
+          <div class="field-col"><label for="ir_mode">${esc(t("iremboModeLabel"))}</label>
+            <select id="ir_mode"><option value="computer">${esc(t("iremboModeComputer"))}</option><option value="paper">${esc(t("iremboModePaper"))}</option></select>
+          </div>
+          <div class="field-col"><label for="ir_district">${esc(t("iremboDistrict"))}</label>
+            <input id="ir_district" type="text" maxlength="80" autocomplete="off" placeholder="${esc(t("iremboDistrictPh"))}">
+          </div>
+          <div class="field-col"><label for="ir_center">${esc(t("iremboCenter"))}</label>
+            <input id="ir_center" type="text" maxlength="120" autocomplete="off" placeholder="${esc(t("iremboCenterPh"))}">
+          </div>
+          <div class="field-col"><label for="ir_date">${esc(t("iremboDate"))}</label>
+            <input id="ir_date" type="date" min="${today}">
+          </div>
+          <div class="field-col"><label for="ir_time">${esc(t("iremboTime"))}</label>
+            <select id="ir_time"><option value="any">${esc(t("iremboTimeAny"))}</option><option value="morning">${esc(t("iremboTimeMorning"))}</option><option value="afternoon">${esc(t("iremboTimeAfternoon"))}</option></select>
+          </div>
+          <div class="field-col"><label for="ir_alt">${esc(t("iremboAltDate"))}</label>
+            <input id="ir_alt" type="date" min="${today}">
+          </div>
+          <div class="field-col"><label for="ir_phone">${esc(t("iremboPhone"))}</label>
+            <input id="ir_phone" type="tel" inputmode="tel" autocomplete="off" value="${phonePrefill}" placeholder="07xx xxx xxx">
+          </div>
+          <div class="field-col"><label for="ir_email">${esc(t("iremboEmail"))}</label>
+            <input id="ir_email" type="email" autocomplete="off" value="${esc((u.email || "").trim())}">
+          </div>
+          <div class="field-col" style="grid-column:1/-1"><label for="ir_notes">${esc(t("iremboNotes"))}</label>
+            <input id="ir_notes" type="text" maxlength="500" autocomplete="off">
+          </div>
+        </div>
+        <div class="tiny muted" id="ir_nid_hint" style="margin:-6px 0 12px">${esc(t("iremboNationalIdHint"))}</div>
+        <div class="panel paybox" style="margin-top:4px">
+          <div class="bold" style="margin-bottom:8px">${esc(t("iremboPayTitle"))}</div>
+          ${copyRow(t("payNumber"), MOMO.number)}
+          ${copyRow(t("payCode"), MOMO.code)}
+          ${copyRow(t("payName"), MOMO.name)}
+          <div class="copy-row"><div class="grow"><span class="tiny muted bold">${esc(t("adminAmount"))}</span><div class="mono">1 000 Frw</div></div></div>
+          <div class="field-col" style="margin-top:12px"><label for="ir_txn">${esc(t("payTxn"))}</label>
+            <input id="ir_txn" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${esc(t("payTxnPh"))}">
+          </div>
+          <div class="tiny muted" style="margin:-6px 0 12px">${esc(t("payTxnHint"))}</div>
+          <div class="field-col"><label for="ir_payphone">${esc(t("payPhone"))}</label>
+            <input id="ir_payphone" type="tel" inputmode="tel" autocomplete="off" value="${phonePrefill}" placeholder="${esc(t("payPhonePh"))}">
+          </div>
+        </div>
+        <label style="display:flex;align-items:flex-start;gap:9px;margin:4px 0 14px;font-size:13px;line-height:1.5;color:var(--muted)">
+          <input id="ir_ack" type="checkbox" style="width:18px;height:18px;min-height:0;flex:0 0 auto;margin-top:2px">
+          <span>${esc(t("iremboAckLabel"))}</span>
+        </label>
+        <button class="btn btn-primary" data-act="irembo-submit" ${iremboBusy ? "disabled" : ""}>${esc(iremboBusy ? t("iremboSending") : t("iremboSubmit"))}</button>
+      </div>`;
+    }
+
+    view.innerHTML = `<div class="stack">${head}${notices}${body}
+      ${history.length ? `<section class="section">${sectionHead(t("iremboHistory"))}<div class="stack">${history.map((r) => iremboRequestHtml(r)).join("")}</div></section>` : ""}
+    </div>`;
+  }
+
+  async function submitIrembo() {
+    if (iremboBusy) return;
+    const nid = val("ir_nid").replace(/\D/g, "");
+    const lang = val("ir_lang");
+    const mode = val("ir_mode");
+    const district = val("ir_district").trim();
+    const center = val("ir_center").trim();
+    const date = val("ir_date");
+    const time = val("ir_time") || "any";
+    const alt = val("ir_alt");
+    const phone = val("ir_phone").trim();
+    const email = val("ir_email").trim();
+    const notes = val("ir_notes").trim();
+    const txn = normTxn(val("ir_txn"));
+    const payphone = val("ir_payphone").trim();
+    const ack = document.getElementById("ir_ack");
+    const now = new Date();
+    const today = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+    const phoneOk = (x) => x.replace(/\D/g, "").length >= 7;
+    if (!["rw", "en", "fr"].includes(lang) || !["computer", "paper"].includes(mode) ||
+        district.length < 2 || !date || date < today || nid.length !== 16 ||
+        !phoneOk(phone) || !phoneOk(payphone) || txn.length < 6 || !ack || !ack.checked ||
+        (alt && (alt < today || alt < date))) {
+      toast.warning(t("iremboFillAll"));
+      return;
+    }
+    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast.warning(t("badEmail")); return; }
+
+    iremboBusy = true;
+    const btn = document.querySelector('[data-act="irembo-submit"]');
+    if (btn) { btn.disabled = true; btn.textContent = t("iremboSending"); }
+    try {
+      await window.INZIRA_SYNC.submitIremboRequest({
+        ref: newRef(), exam_language: lang, test_mode: mode, district,
+        test_center: center || null, preferred_date: date, preferred_time: time,
+        alt_date: alt || null, national_id: nid, contact_phone: phone,
+        contact_email: email || null, notes: notes || null, txn, pay_phone: payphone
+      });
+      iremboBusy = false;
+      iremboRows = null;
+      await loadIremboRequests(true);
+      toast.success(t("iremboSent"));
+      if (current === "irembo") render();
+    } catch (e) {
+      iremboBusy = false;
+      if (btn) { btn.disabled = false; btn.textContent = t("iremboSubmit"); }
+      toast.error(t("iremboErr"));
+    }
   }
 
   function renderPay() {
@@ -6710,6 +7153,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     const tabs = [
       ["overview", "adminOverview", "layers", 0],
       ["payments", "adminPayments", "credit-card", stats.pending.length],
+      ["irembo", "adminIrembo", "list-checks", adminIremboPendingCount()],
       ["schools", "adminSchools", "map", adminSchoolPendingTotal()],
       ["support", "adminSupport", "message-circle", adminSupportOpenCount()],
       ["questions", "adminQuestionsTab", "clipboard-check", adminQuestionPendingCount()],
@@ -6924,6 +7368,38 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
           ${rowsHtml}
           <div class="admin-no-match hide" id="adminPayNoMatch">${esc(t("adminNoMatch"))}</div>
         </div>
+      </div>
+    </div>`;
+  }
+
+  function renderAdminIrembo() {
+    if (!cloudReady() || adminIremboError) return adminNote(t("adminOfflineNote"), true);
+    if (adminIremboRows === null) return adminLoadingCard();
+    const rows = adminIremboRows || [];
+    const counts = { pending: 0, in_progress: 0, completed: 0, rejected: 0 };
+    rows.forEach((r) => { if (counts[r.status] != null) counts[r.status]++; });
+    const filters = [
+      ["pending", t("iremboStatusPending"), counts.pending],
+      ["in_progress", t("iremboStatusInProgress"), counts.in_progress],
+      ["completed", t("iremboStatusCompleted"), counts.completed],
+      ["rejected", t("iremboStatusRejected"), counts.rejected],
+      ["all", t("adminAll"), rows.length]
+    ];
+    const filter = adminIremboFilter;
+    const list = filter === "all" ? rows : rows.filter((r) => r.status === filter);
+    const byId = learnerById();
+    const cards = list.length ? list.map((r) => {
+      const l = byId[r.user_id];
+      const learner = l ? (l.name || l.phone || String(r.user_id).slice(0, 8)) : String(r.user_id || "").slice(0, 8);
+      return iremboRequestHtml(r, { admin: true, learner });
+    }).join("") : adminEmptyState("list-checks", t("adminIremboEmpty"), t("adminNoMatch"));
+    return `<div class="admin-stack">
+      ${adminNote(t("adminIremboSafety"))}
+      <div class="admin-block">
+        <div class="admin-block-head"><h2>${esc(t("adminIrembo"))}</h2><span class="tiny muted">${esc(t("adminIremboSub"))}</span></div>
+        <div class="admin-filters">${filters.map(([id, label, n]) => `
+          <button class="admin-filter ${filter === id ? "active" : ""}" data-irembo-filter="${id}">${esc(label)} <b>${n}</b></button>`).join("")}</div>
+        <div class="stack" style="margin-top:12px">${cards}</div>
       </div>
     </div>`;
   }
@@ -8618,7 +9094,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       </div>`;
       return;
     }
-    if (!["overview", "insights", "notifications", "payments", "learners", "schools", "content", "questions", "help", "support", "certificates", "system"].includes(adminTab)) adminTab = "overview";
+    if (!["overview", "insights", "notifications", "payments", "irembo", "learners", "schools", "content", "questions", "help", "support", "certificates", "system"].includes(adminTab)) adminTab = "overview";
     const stats = adminStats();
     // Never re-render from a load already in flight: the original load's
     // .then will re-render. Without these guards a slow admin request can
@@ -8653,6 +9129,9 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     if (cloudReady() && adminTab === "questions" && adminQuestionData === null && !adminQuestionLoading) {
       loadAdminQuestions().then(() => { if (current === "admin" && adminTab === "questions") renderAdmin(); });
     }
+    if (cloudReady() && adminTab === "irembo" && adminIremboRows === null && !adminIremboLoading) {
+      loadAdminIrembo().then(() => { if (current === "admin" && adminTab === "irembo") renderAdmin(); });
+    }
     let body;
     if (adminTab === "insights") body = renderAdminInsights();
     else if (adminTab === "notifications") body = renderAdminNotifications();
@@ -8660,6 +9139,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     else if (adminTab === "certificates") body = renderAdminCertificates();
     else if (adminTab === "help") body = renderAdminFaq();
     else if (adminTab === "payments") body = renderAdminPayments();
+    else if (adminTab === "irembo") body = renderAdminIrembo();
     else if (adminTab === "learners") body = renderAdminLearners();
     else if (adminTab === "schools") body = adminSchoolId ? renderAdminSchoolDetail() : renderAdminSchools();
     else if (adminTab === "content") body = renderAdminContent();
@@ -8735,6 +9215,22 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     });
     const empty = emptyId ? document.getElementById(emptyId) : null;
     if (empty) empty.classList.toggle("hide", shown > 0 || !rows.length);
+  }
+
+  async function adminIremboDecide(id, status) {
+    if (!id || adminBusy) return;
+    const noteEl = document.getElementById("iremboNote-" + id);
+    const note = noteEl ? noteEl.value.trim() : "";
+    if (status === "rejected" && !note) { toast.warning(t("adminIremboNoteRequired")); return; }
+    adminBusy = true;
+    try {
+      await window.INZIRA_SYNC.adminDecideIremboRequest({ id, status, note });
+      toast.success(t("adminIremboUpdated"));
+      adminIremboRows = null;
+      await loadAdminIrembo(true);
+    } catch (e) { toast.error(t("payErr")); }
+    adminBusy = false;
+    if (current === "admin") renderAdmin();
   }
 
   async function adminDecide(id, ok) {
@@ -8979,6 +9475,12 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     const rStatus = e.target.closest("[data-admin-review-status]");
     if (rStatus) { adminReviewStatus(rStatus.dataset.reviewId, rStatus.dataset.adminReviewStatus); return; }
 
+    const iact = e.target.closest("[data-irembo-action]");
+    if (iact) { adminIremboDecide(iact.dataset.iremboId, iact.dataset.iremboAction); return; }
+
+    const ifilter = e.target.closest("[data-irembo-filter]");
+    if (ifilter) { adminIremboFilter = ifilter.dataset.iremboFilter; renderAdmin(); return; }
+
     const atab = e.target.closest("[data-admin-tab]");
     if (atab) { adminTab = atab.dataset.adminTab; renderAdmin(); return; }
 
@@ -9051,6 +9553,9 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
         openTour(null, { returnTo: back });
         break;
       }
+      case "go-irembo": nav("irembo"); break;
+      case "irembo-submit": submitIrembo(); break;
+      case "irembo-retry": iremboError = false; iremboRows = null; render(); break;
       case "go-practice": nav("practice"); break;
       case "go-stats": nav("stats"); break;
       case "go-lessons":
@@ -9239,6 +9744,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
   });
   window.addEventListener("online", () => {
     if (authUser() && cloudReady()) touchSchoolPresence();
+    if (current === "irembo") { iremboError = false; iremboRows = null; render(); }
   });
 
   /* --------------------------------------------------------------- startup */
@@ -9316,6 +9822,9 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
           supportListData = null;
           supportThreadId = null;
           supportThreadData = null;
+          iremboRows = null;
+          iremboBusy = false;
+          iremboError = false;
           updateNotifBadge();
           updateSchoolEntry();
           if (hadTour) { current = "home"; render(); }
@@ -9392,6 +9901,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
         if (current === "result") { nav("mocks"); return true; }
         if (current === "exam-intro") { nav("mocks"); return true; }
         if (current === "welcome") { finishWelcome(); return true; }
+        if (current === "irembo") { nav("home"); return true; }
         if (current === "home") return false; // let Android close the app
         nav("home");
         return true;

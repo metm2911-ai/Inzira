@@ -13,6 +13,7 @@
   const PROGRESS = cfg.progressTable || "progress";
   const PROFILES = cfg.profilesTable || "profiles";
   const PAYMENTS = cfg.paymentsTable || "payments";
+  const IREMBO = "irembo_requests";
 
   function auth() { return window.INZIRA_AUTH; }
   function available() { return cloudOn && !!(auth() && auth().current()); }
@@ -174,6 +175,57 @@
       method: "POST",
       headers: headers(true),
       body: JSON.stringify({ p_payment: id, p_note: note || null })
+    });
+  }
+
+  /* -------------------------------------------- Irembo test-registration help */
+  // A claim for the RWF 1,000 manual service fee plus the learner's Irembo
+  // registration details. The server only accepts status 'pending', amount
+  // 1000 and no admin fields. national_id is required so an admin can register
+  // the learner on Irembo; it is cleared automatically when the request closes.
+  // Never add an ID photo, Irembo password/OTP or vaccination certificate.
+  async function submitIremboRequest(row) {
+    if (!available()) throw new Error("offline");
+    const id = userId();
+    const body = {
+      user_id: id,
+      ref: row.ref,
+      exam_language: row.exam_language,
+      test_mode: row.test_mode,
+      district: row.district,
+      test_center: row.test_center || null,
+      preferred_date: row.preferred_date,
+      preferred_time: row.preferred_time || "any",
+      alt_date: row.alt_date || null,
+      national_id: row.national_id,
+      contact_phone: row.contact_phone,
+      contact_email: row.contact_email || null,
+      notes: row.notes || null,
+      txn: row.txn,
+      pay_phone: row.pay_phone,
+      amount: 1000,
+      status: "pending"
+    };
+    const rows = await api(`/rest/v1/${IREMBO}?select=*`, {
+      method: "POST",
+      headers: Object.assign(headers(true), { "Prefer": "return=representation" }),
+      body: JSON.stringify(body)
+    });
+    return rows && rows[0] ? rows[0] : null;
+  }
+
+  // RLS scopes this: own rows for a learner, all rows for an admin.
+  async function listIremboRequests(limit) {
+    if (!available()) return [];
+    return (await api(`/rest/v1/${IREMBO}?select=*&order=created_at.desc&limit=${limit || 50}`, { headers: headers(true) })) || [];
+  }
+
+  async function adminDecideIremboRequest(row) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/admin_decide_irembo_request`, {
+      method: "POST",
+      headers: headers(true),
+      body: JSON.stringify({ p_id: row.id, p_status: row.status, p_note: row.note || null })
     });
   }
 
@@ -519,6 +571,7 @@
     available, pull, push, merge, loadProfile, updateProfile,
     entitlement,
     submitPayment, listPayments, approvePayment, rejectPayment, listProfiles,
+    submitIremboRequest, listIremboRequests, adminDecideIremboRequest,
     adminSchools, adminSchoolDetail, adminCreateSchool, adminUpdateSchool,
     adminUpsertSchoolMember, adminRevokeSchoolMember,
     adminCreateSchoolPayment, adminDecideSchoolPayment,

@@ -1,7 +1,8 @@
-# Irembo intake flow — verified selector/fields (research complete)
+# Irembo intake flow — verified selector/fields and implementation
 
-Status: **field list found from public Irembo sources; UI/DB implementation
-still needs a few owner decisions (below).**
+Status: **Phase 1 implemented in the web app (theory/provisional test
+registration only).** Production DB migrations phase 9 and phase 10 are
+applied; web deploy and Android rebuild are pending owner approval.
 
 Sources (checked 2026-12-23):
 
@@ -23,7 +24,7 @@ Sources (checked 2026-12-23):
 ## 1. Selector path and fields: provisional driving test registration
 
 **Irembo path:** Police → Registration for Driving Test → select
-**“Registration for driving test – provisional paper based or computer based”**
+**"Registration for driving test - provisional paper based or computer based"**
 → Apply.
 
 **Service facts (public Irembo API + help article):**
@@ -53,24 +54,23 @@ Sources (checked 2026-12-23):
 5. **Phone number** and/or **email address** — the phone number must be linked
    to the applicant's National ID (dial `*125#` to check). Confirm the
    information with the verification checkbox → Submit.
-6. Billing number (`88…`) generated; pay within 8 hours. After payment, SMS/
+6. Billing number (`88.`) generated; pay within 8 hours. After payment, SMS/
    email confirms test date and centre.
 7. Inzira must **never** ask for the applicant's Irembo password or OTP; an
-   Inzira admin would enter the application manually only with the learner's
+   Inzira admin enters the application manually only with the learner's
    submitted details and consent.
 
 **Flag:** the FAQ (modified Apr 2026) also lists a **valid COVID-19 vaccination
 certificate** among requirements; the How-to article (Oct 2026) does not
-mention it. Confirm whether this is currently enforced before putting it in
-Inzira's intake checklist. Do not upload/store the certificate in Inzira —
-tell the learner to carry it if required.
+mention it. Owner decision (2026-12-24): **not enforced** in Inzira; never ask
+for or store the certificate.
 
 ## 2. Follow-on service: e-Provisional Driving Licence (e-PDL)
 
-**Irembo path:** Police → Application for Driving License → select
-**“Application for Provisional Driving License”**.
+**Not in phase 1.** Kept here for later scoping.
 
-**Service facts:**
+**Irembo path:** Police → Application for Driving License → select
+**"Application for Provisional Driving License"**.
 
 - Application code: `IR2.DLPA` (group `APPLICATION_FOR_DRIVING_LICENSE`).
 - Fee: **RWF 10,000**; processing: **instant** (digital certificate).
@@ -92,57 +92,123 @@ tell the learner to carry it if required.
   5. Check the verification box → Submit; pay RWF 10,000; download the
      e-PDL from the Irembo profile (or receive by email).
 
-## 3. Proposed Inzira manual intake (phase 1: test registration only)
+## 3. Owner decisions (resolved 2026-12-24)
 
-Recommended minimum fields for the intake form:
+1. **Scope:** phase 1 is **provisional driving test registration only**
+   (`IR2.DLT`). Practical test registration and e-PDL (`IR2.DLPA`) are not
+   included yet.
+2. **Division of labour:** the learner submits details in Inzira; an Inzira
+   admin registers the learner on Irembo using those details; Irembo sends the
+   learner a payment prompt on their phone; the learner pays **RWF 5,000**
+   directly to Irembo. Inzira charges a separate **RWF 1,000** service fee by
+   MTN MoMo (FT Id verified by an admin).
+3. **National ID:** approved for collection as a **number only** in the Inzira
+   request, admin-only access, automatically cleared when the request is
+   completed or rejected. No ID photo/copy. Privacy notice and Play Data safety
+   updated (local files; deploy/store update pending approval).
+4. **COVID-19 certificate:** not enforced; never collected.
+5. **Service fee/refunds:** RWF 1,000 manual service fee. An admin can reject
+   a request with a note (for example if the slot is unavailable or payment
+   cannot be verified). There is no automated refund flow; refund/credit
+   handling is manual via the owner/support and must not be promised in-app
+   beyond the published terms.
 
-- Service: **Provisional driving test registration** (one option in phase 1;
-  add e-PDL later if desired).
-- National ID number (required, sensitive — see decisions).
-- Preferred exam language: Kinyarwanda / English / French.
-- Test mode: Computer-based / Paper-based.
-- Preferred district.
-- Preferred test centre (if selectable) / preferred date / preferred time
-  range + fallback date; admin picks the live slot on Irembo.
-- Phone number (required; note it must be linked to the National ID) and email
-  (optional/required per Irembo's final rule).
-- Optional note to admin.
-- Disclaimer acknowledgement checkbox (not the official exam, not an Irembo
-  service, RWF 1,000 Inzira service fee separate from the RWF 5,000 official
-  Irembo fee, no guarantee of slot/date).
-- Never collect: Irembo password, OTP, or vaccination certificate copy.
+## 4. Implemented Inzira flow (phase 1)
 
-Proposed flow: learner submits form → pays **RWF 1,000** Inzira manual service
-fee via MTN MoMo (FT Id) → admin verifies payment → admin books the slot
-manually on Irembo using the learner's details → booking reference/date/centre
-recorded and shown in learner's request status; if the chosen slot is not
-available, admin proposes another slot or refunds/credits per the owner's
-policy.
+Entry points: Home → "What next", Mocks, and Settings → Help. Screen route is
+`irembo` in `app.js`; data wrapper is `sync.js`. Requires sign-in and internet
+(offline fails closed with a retry button; nothing is cached locally).
 
-## 4. Disclaimer copy (proposed)
+Learner form fields:
 
-**Kinyarwanda**
-> Amafaranga ya 1,000 Frw ni amafaranga y'ubufasha bwa Inzira (serivisi yo kugufasha gutegura no gutanga ubusabe), ntabwo ari amafaranga y'ikizamini cyemewe cyangwa y'uruhushya. Amafaranga ya Letta (5,000 Frw ku kizamini cya provisoire, 10,000 Frw ku ruhushya rw'agateganyo) wishyura kuri Irembo ukwako. Inzira ntabwo igurisha kode ya provisoire cyangwa uruhushya, kandi ntitwizera ko ubona umwanya cyangwa uruhushya.
+- National ID number (16 digits, required).
+- Exam language: Kinyarwanda / English / French.
+- Test mode: computer-based / paper-based.
+- Preferred district (required) and preferred test centre (optional).
+- Preferred date (today or later) and time preference (any / morning /
+  afternoon); optional alternative date (on or after preferred date).
+- Contact phone (required; note it must be linked to the National ID on Irembo)
+  and optional email; optional note to admin.
+- RWF 1,000 service-fee MoMo payment details: FT Id (transaction reference) and
+  payment phone.
+- Mandatory acknowledgement checkbox (not Irembo/Police, admin uses National ID
+  and details to register on Irembo, RWF 5,000 paid by learner on Irembo,
+  RWF 1,000 is a service fee only, no password/OTP/ID photo/vaccination
+  certificate).
 
-**English**
-> The RWF 1,000 fee is Inzira's manual application-assistance service fee. It is separate from, and is not, the official RWF 5,000 test-registration fee or RWF 10,000 e-PDL fee, which you pay on Irembo. Inzira does not sell provisional-licence codes or licences, does not guarantee a test slot, pass or licence, and is not Irembo or the Rwanda National Police.
+Never collected: Irembo password, OTP, ID photo/copy, vaccination certificate.
 
-**French**
-> Les 1 000 RWF correspondent à des frais de service d'Inzira pour l'aide manuelle à la préparation et à la soumission de la demande. Ils sont distincts des frais officiels (5 000 RWF pour l'inscription à l'examen théorique, 10 000 RWF pour le permis provisoire), que vous payez sur Irembo. Inzira ne vend ni codes de permis provisoire ni permis, ne garantit ni place d'examen, ni réussite, ni permis, et n'est ni Irembo ni la Police nationale du Rwanda.
+Request statuses:
 
-## 5. Decisions needed before UI/DB implementation
+- `pending` — learner submitted; awaiting admin verification of the RWF 1,000
+  service fee.
+- `in_progress` — admin confirmed the service-fee payment; admin registers the
+  learner on Irembo using the submitted details. Learner sees "Payment
+  confirmed — in progress".
+- `completed` — admin confirms registration is done (learner has paid Irembo
+  and has the test date/centre). **National ID number is cleared
+  automatically.**
+- `rejected` — admin must include a note. **National ID number is cleared
+  automatically.**
 
-1. **Scope:** phase 1 only provisional test registration (`IR2.DLT`), or also
-   e-PDL application (`IR2.DLPA`)?
-2. **Official fee handling:** does the learner pay the RWF 5,000 directly on
-   Irembo (Inzira only fills/prepares the application) or does the Inzira admin
-   pay it and recharge? How are refunds/credits handled if no slot is available
-   or the request is rejected?
-3. **Sensitive data:** storing a National ID / registration code contradicts our
-   current privacy notice ("we do not ask for a national ID"). If approved, we
-   must update the privacy notice and Google Play Data safety, restrict access
-   to admins, and set a retention period. Is that approved?
-4. **COVID-19 vaccination certificate:** confirm whether Irembo currently
-   requires it; we will only show a reminder and never store the document.
-5. **Inzira service fee:** confirm RWF 1,000 stays the manual service fee and
-   how refunds are handled.
+One MoMo FT Id can back only one non-rejected request. A learner with a
+`pending` or `in_progress` request sees its details (National ID masked) and
+cannot submit another until it closes. History is visible below.
+
+Admin console → **Irembo** tab: pending badge, filters by status/all, learner
+name (from profiles), full request details including National ID while the
+request is open, note field, and actions: Confirm payment (`pending` →
+`in_progress`), Mark completed (`in_progress` → `completed`), Reject
+(`pending`/`in_progress` → `rejected`, note required). Safety banner reminds
+admins never to ask for ID photos, Irembo password/OTP or vaccination
+certificate, and to use the National ID only to register the learner on Irembo.
+
+## 5. Database and security
+
+- `supabase/migrations/2026-12-24-phase9-irembo-intake.sql`: creates
+  `public.irembo_requests`, indexes, RLS, `admin_decide_irembo_request`, FAQ
+  article. Rollback file alongside.
+- `supabase/migrations/2026-12-24-phase10-irembo-national-id.sql`: adds
+  `national_id`, format constraint, requires it on insert, updates policy/RPC to
+  clear it on `completed`/`rejected`, and updates the FAQ article text.
+  Rollback file alongside.
+- RLS: learners can insert only their own `pending` request with amount 1000
+  and no admin/review fields, and select only their own rows; admins can select
+  all rows via `public.is_admin()`. No learner update/delete policy or grant.
+  Status changes only through the security-definer admin RPC. Schools have no
+  access to `irembo_requests`.
+- `sync.js` wrappers: `submitIremboRequest`, `listIremboRequests`,
+  `adminDecideIremboRequest`.
+- RPC guards: admin only; valid transitions only; completion requires
+  `in_progress`; rejection requires a non-empty note; closed requests cannot be
+  changed; National ID cleared on any terminal transition.
+- Scratch-DB tests passed for phase 9 and phase 10 (insert constraints, RLS
+  own/admin, role restrictions, transitions, duplicate FT Id, FAQ update).
+- Production phase 9 + phase 10 were applied on 2026-12-24; no rows existed in
+  `irembo_requests` at the time.
+
+## 6. Disclaimer copy (in-app, trilingual)
+
+The live app strings are the source of truth (`iremboOfficialBody`,
+`iremboFeeBody`, `iremboSub`, `iremboAckLabel`, `adminIremboSafety` in
+`app.js`). Core promises:
+
+- Inzira is not Irembo or the Rwanda National Police and does not guarantee a
+  slot, date, pass or licence.
+- Irembo official fee: RWF 5,000, paid by the learner directly on Irembo from
+  the prompt sent to their phone.
+- Inzira service fee: RWF 1,000, separate from Irembo, for manual registration
+  help only.
+- Admin uses the National ID number and submitted details to register the
+  learner on Irembo; National ID is cleared when the request closes.
+- Never send an Irembo password/OTP, ID photo/copy, or vaccination certificate.
+
+## 7. Remaining work
+
+- Owner approval before production web deploy (`inzira-v87`) and before any
+  Android rebuild/release containing the Irembo screens.
+- After deploy: verify live privacy notice and SW cache update.
+- Optional later phases: practical test registration and e-PDL; no UI or schema
+  work started for either.
+- Refund/credit operational policy for rejected requests is still manual and
+  should be documented for support before scale.

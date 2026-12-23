@@ -91,21 +91,40 @@ Inzira est un outil indépendant d'étude. Ce n'est pas l'examen officiel, elle 
 - Data types:
   - Personal info: name, email or phone number. Optional; account required only
     for cloud sync, payments and school seats.
+  - Government ID / National ID number: collected only when a signed-in learner
+    requests Inzira's help registering for the provisional driving test on
+    Irembo (16-digit number only; no photo or copy). Admin-only access inside
+    Inzira; automatically cleared when the request is completed or rejected.
+    Never visible to school staff. Users can also study and pay without using
+    this feature.
   - Financial info: payment amount, MoMo phone number, FT transaction ID and
     status (no card/bank details).
   - App activity: learning progress, mock results, per-question answers,
     certificates, notification reads, product events.
   - App info and performance: app version, platform, anonymous device ID.
   - Device or other IDs: anonymous device ID for product events.
+- Purposes: app functionality (account/sync, study progress, school seat
+  visibility, manual payment verification, Irembo registration help),
+  analytics (first-party product events), and fraud prevention/security.
+- Sharing: Supabase (hosting/auth), Google (only if user chooses Google
+  sign-in), MTN MoMo (manual payment outside the app flow), and Irembo
+  (separate government service) only when the learner requests registration
+  help and an Inzira admin submits their details there. Data is not sold; no
+  advertising/tracking.
 - Data is encrypted in transit (HTTPS).
 - Users can request deletion via Help → Support; in-app local erase is in
   Settings → Erase all data.
-- Data is not sold; no advertising/tracking.
 - School visibility only after seat approval while active (owner/instructors
   see name, seat, mock scores, weak topics, readiness, recent activity).
-- Service providers: Supabase (hosting/auth), Google (only if user chooses
-  Google sign-in), MTN MoMo (manual payment outside the app flow).
+- Irembo help data retention: National ID number cleared automatically when
+  the request is completed or rejected; other request records kept for
+  accounting/fraud/dispute handling and deleted with the account or within 30
+  days after a verified deletion request.
 - Data may be processed outside Rwanda.
+- **Release note:** the Irembo help feature is in the web app only so far. The
+  hosted Android 1.3.9 build does not include it; update the Data safety form
+  only for a build that actually contains the feature, or publish a new
+  Android build that does and then use the answers above.
 
 ## Release notes (1.3.9)
 
