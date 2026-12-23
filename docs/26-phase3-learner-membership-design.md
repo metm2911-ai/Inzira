@@ -275,3 +275,20 @@ Applied to production and deployed.
   join, consent and approve actions round-trip; no console errors; no overflow.
 - Production: 13 Phase 3 functions and the `mock_results` table are present;
   public data unchanged (2 profiles, 1 payment, 2 schools, 0 members).
+
+## 13. Phase 7 revisions (2026-12-23, local — see docs/32)
+
+- Seat approval now locks the school row and only approves pending requests
+  (7a).
+- Owners can decline pending requests; removing a learner clears consent and
+  seat number, frees the seat, and rejoining starts a clean pending row (7b).
+- The Phase 0 school-code bridge (`redeem_school_code` / `school_code_info`) is
+  retired; `?school=CODE` links now prefill the join request; `school_overview`
+  no longer returns legacy attributed/active7 counts (7c).
+- School roster statistics are scoped to mocks taken at/after the current
+  `consent_at`; `last_seen_at` via `touch_last_seen()` is the real activity
+  timestamp, with a clearly labelled last-mock fallback; `my_school_data().schoolSees`
+  matches the roster fields, including `lastActive`/`lastActiveKind` (7d).
+- Decision 1 in §9 (“consent gates reporting, not access”) is still in force in
+  this local change set; a later product proposal to make school-seat visibility
+  mandatory is under review and not implemented.

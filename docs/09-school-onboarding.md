@@ -1,5 +1,12 @@
 # Onboarding a driving school — operator's guide
 
+> **Updated 2026-12-23:** school access is now membership-based. Admins create
+> the school in **Amashuri/Schools** and add staff; learners request a seat with
+> the school code in **Ishuri** (or open a `?school=CODE` link, which prefills
+> the request), the owner approves or declines, and the learner chooses consent.
+> The old `redeem_school_code` / `data/schools.js` unlock flow described below is
+> retired — see `docs/32-school-workflow-fixes.md`.
+
 This is the practical checklist for signing up a driving school and getting its
 students onto Inzira. Everything here is already built into the app.
 

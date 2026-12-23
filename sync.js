@@ -83,15 +83,6 @@
     });
   }
 
-  async function redeemSchoolCode(code) {
-    if (!available()) throw new Error("offline");
-    return api(`/rest/v1/rpc/redeem_school_code`, {
-      method: "POST",
-      headers: headers(true),
-      body: JSON.stringify({ p_code: String(code || "").trim().toUpperCase() })
-    });
-  }
-
   /* ----------------------------------------------------------- progress */
   function merge(local, remote) {
     if (!remote) return local;
@@ -318,6 +309,16 @@
       method: "POST", headers: headers(true), body: JSON.stringify({ p_member_id: memberId })
     });
   }
+  async function schoolDeclineRequest(memberId) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/school_decline_request`, {
+      method: "POST", headers: headers(true), body: JSON.stringify({ p_member_id: memberId })
+    });
+  }
+  async function schoolTouchLastSeen() {
+    if (!available()) return null;
+    return api(`/rest/v1/rpc/touch_last_seen`, { method: "POST", headers: headers(true), body: "{}" });
+  }
   async function recordMockResult(row) {
     if (!available()) return null;
     return api(`/rest/v1/rpc/record_mock_result`, {
@@ -516,7 +517,7 @@
 
   window.INZIRA_SYNC = {
     available, pull, push, merge, loadProfile, updateProfile,
-    entitlement, redeemSchoolCode,
+    entitlement,
     submitPayment, listPayments, approvePayment, rejectPayment, listProfiles,
     adminSchools, adminSchoolDetail, adminCreateSchool, adminUpdateSchool,
     adminUpsertSchoolMember, adminRevokeSchoolMember,
@@ -525,6 +526,7 @@
     schoolMe, schoolOverview, schoolPaymentsMine, schoolSubmitReview,
     schoolMyData, schoolJoin, schoolCancelRequest, schoolSetConsent,
     schoolRoster, schoolRequests, schoolApproveLearner, schoolRevokeLearner,
+    schoolDeclineRequest, schoolTouchLastSeen,
     recordMockResult, recordEvents, adminInsights,
     faqList, adminFaqList, adminFaqSave, adminFaqDelete,
     notificationsList, notificationsUnreadCount, notificationMarkRead,

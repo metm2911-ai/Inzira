@@ -70,7 +70,7 @@
       weak: "Ibyo ugomba gusubiramo", weakSub: "Subiramo ibibazo bikugora",
       streak: "Iminsi ikurikiranye", answered: "Ibibazo byasubijwe", best: "Amanota menshi",
       pilot: "Verisiyo y'igerageza",
-      pilotNote: "Iri gerageza ni ubuntu. Kode y'ishuri ifungura ibintu byose ku konti yawe.",
+      pilotNote: "Gahunda y'ubuntu ifite aho igarukira. Injira mu ishuri ryawe ukoresheje kode yaryo, cyangwa hitamo ifatabuguzi.",
       continue: "Komeza",
       examTitle: "Ikizamini", question: "Ikibazo", of: "kuri", timeLeft: "Igihe gisigaye",
       questionCount: "Umubare w'ibibazo", passMark: "Amanota yo gutsinda",
@@ -321,7 +321,7 @@
       adminSchoolContacts: "Abo guhuza", adminSchoolNotes: "Ibisobanuro",
       adminSchoolSave: "Bika", adminSchoolCreated: "Ishuri ryakozwe.",
       adminSchoolUpdated: "Ishuri ryavuguruwe.", adminSchoolNoData: "Nta mashuri ahari.",
-      adminSchoolBridgeNote: "Guhindura kode hano ntibihindura uburyo bwo kwinjira muri Phase 1; server bridge iracyakoreshwa.",
+      adminSchoolBridgeNote: "Kode y'ishuri ni kode yo kwinjira. Umunyeshuri asaba umwanya akoresheje iyi kode, umuyobozi akemeza; kuyihindura bigira ingaruka ku basaba bashya.",
       adminSchoolCode: "Kode y'ishuri", adminCancel: "Reka",
       adminMemberAdd: "Ongeraho umukozi", adminMemberRole: "Uruhare",
       adminMemberSeat: "Nomero y'umwanya", adminMemberRevoke: "Kuraho",
@@ -351,7 +351,7 @@
       schoolTitle: "Ishuri ryanjye", schoolAttributed: "Abiga bahujwe n'ishuri",
       schoolActive7: "Bakora mu minsi 7", schoolUnverifiedShort: "Ntibigenzuwe",
       schoolUnverifiedNotice: "Iyi mibare ishingiye kuri kode y'ishuri n'amakuru yanditswe n'umwiga; ntabwo ari abanyamuryango bagenzuwe kandi ntigaragaza umwiga ku giti cye.",
-      schoolPhase3Note: "Urutonde rw'abiga n'amarangamutima bizaza nyuma y'igenzura ry'abanyamuryango n'uburenganzira bw'umwiga (Phase 3).",
+      schoolPhase3Note: "Urutonde rw'abiga n'imibare bigaragaza gusa abiga bemewe kandi bemeje ko ishuri ribona amanota yabo. Imibare munsi ya 5 ntigaragazwa.",
       schoolPaymentsReadOnly: "Ubwishyu bugaragara gusa; kwemeza bikorwa mu buyobozi.",
       schoolReviewSubmit: "Ohereza igitekerezo",
       schoolReviewMonthly: "Igitekerezo kimwe ku kwezi; kigomba kwemezwa n'ubuyobozi.",
@@ -362,30 +362,37 @@
       schoolNoLearners: "Nta mwiga wemewe agaragara.", schoolNoRequests: "Nta gusaba kuri ubu.",
       schoolApprove: "Emeza", schoolApproved: "Yemejwe.", schoolRevoke: "Kuraho", schoolRevoked: "Yakuweho.",
       schoolSeat: "Umwanya", schoolLastActive: "Iheruka gukora",
+      schoolLastMock: "Ikizamini cya nyuma",
+      schoolDecline: "Anga",
+      schoolDeclined: "Ubusabe bwanze.",
+      schoolDeclineConfirmTitle: "Anga ubusabe?",
+      schoolDeclineConfirmBody: "Uyu munyeshuri ntazinjira mu ishuri. Azashobora kongera gusaba.",
+      schoolRemoveConfirmTitle: "Kuraho umunyeshuri?",
+      schoolRemoveConfirmBody: "Azavaho mu ishuri, umwanya we uzaboneka, kandi azongera gusaba uruhushya niba yifuza kugaruka.",
       schoolBand: "Uko yiteguye", schoolBandNoData: "Nta makuru", schoolBandAtRisk: "Mu kaga",
       schoolBandInsufficient: "Amakuru atuzuye", schoolBandBorderline: "Hafi", schoolBandReady: "Yiteguye",
       schoolWeakTopics: "Insanganyamatsiko nkeya", schoolNone: "Nta na imwe",
-      schoolReportUnverified: "Ntibigenzuwe (byanditswe n'umwiga)",
-      schoolRosterNote: "Hano hagaragara gusa abiga bemewe kandi batanze uburenganzira. Nta nimero za telefone.",
-      schoolRequestsNote: "Kwemeza biha umwanya; ntibigaragaza amakuru y'umwiga mbere y'uburenganzira.",
+      schoolReportUnverified: "Bishingiye ku bizamini byanditswe (amanota yatanzwe n'umwiga)",
+      schoolRosterNote: "Hano hagaragara gusa abiga bemewe kandi batanze uburenganzira. Imibare ikubiyemo ibizamini byakozwe nyuma y'uburenganzira gusa. Nta nimero za telefone.",
+      schoolRequestsNote: "Kwemeza biha umwanya; amakuru y'umwiga agaragara gusa nyuma y'uko yemera ko ishuri riyabona.",
       schoolWorkRequestsSub: "Abiga basaba kwinjira mu ishuri.",
       schoolWorkPaymentsSub: "Bitegereje ko admin yemeza.",
       schoolWorkReviewSub: "Ntarasohoka ibitekerezo by'iki cyiciro.",
       schoolJoinTitle: "Injira mu ishuri", schoolJoin: "Ohereza ubusabe", schoolCode: "Kode y'ishuri",
       schoolJoinNote: "Andika kode y'ishuri wahawe n'umwarimu cyangwa umuyobozi w'ishuri.",
-      schoolJoinPrivacy: "Nyuma y'uko ishuri rikomeza, ni wowe uhitamo niba ishuri ribona amanota yawe.",
+      schoolJoinPrivacy: "Nyuma y'uko ishuri rikomeza, ni wowe uhitamo niba ishuri ribona amanota yawe. Hakoreshwa gusa ibizamini byakozwe nyuma y'uburenganzira.",
       schoolJoinSent: "Ubusabe bwoherejwe.", schoolJoinErr: "Ntibyashobotse. Reba kode.",
       schoolCancel: "Siba ubusabe", schoolCancelled: "Ubusabe bwasibwe.",
       schoolPendingNote: "Ubusabe bwawe bwoherejwe. Tegereza ko ishuri rirwemeza.",
       schoolConsentTitle: "Uburenganzira ku makuru",
-      schoolConsentBody: "Uhitamo niba ishuri rishobora kubona amanota yawe.",
+      schoolConsentBody: "Uhitamo niba ishuri rishobora kubona amanota yawe. Ishuri ribona gusa ibizamini byakozwe nyuma y'uko wemera.",
       schoolConsentGrant: "Emera ko ishuri ribona amanota", schoolConsentWithdraw: "Kuraho uburenganzira",
       schoolConsentOn: "Wemeye.", schoolConsentOff: "Wanze.",
-      schoolConsentPrivacy: "Iyo ukuyeho uburenganzira, ishuri ntirikubona ako kanya; ariko uguma ukoresha Inzira.",
+      schoolConsentPrivacy: "Iyo ukuyeho uburenganzira, ishuri ntirikubona ako kanya kandi ntikibona ibisubizo bishya; ariko uguma ukoresha Inzira.",
       schoolSeesTitle: "Ibyo ishuri ribona", schoolSeesHidden: "Ishuri ntiribona amakuru yawe kuri ubu.",
       schoolOfflineTitle: "Nta murandasi", schoolOfflineSub: "Ibikorwa by'ishuri bikeneye interineti.",
       schoolSearchLearners: "Shakisha umunyeshuri…", schoolNoMatch: "Nta munyeshuri ubonetse.",
-      schoolLearnerPeriod: "Igihe: byose. Ibi bipimo ntibigenzuwe (byanditswe n'umwiga).",
+      schoolLearnerPeriod: "Igihe: guhera ku burenganzira. Bishingiye ku bizamini byanditswe.",
       schoolLearnerSupport: "Koresha aya makuru gufasha umunyeshuri, ntabwo kubarankanya.",
       helpTitle: "Ubufasha", helpSub: "Ibibazo bikunze kubazwa n'ibisubizo.", helpOpen: "Fungura ubufasha",
       communityTitle: "Umuryango n'porogaramu",
@@ -492,7 +499,7 @@
       weak: "Weak spots", weakSub: "Repeat what trips you up",
       streak: "Day streak", answered: "Questions answered", best: "Best score",
       pilot: "Pilot build",
-      pilotNote: "Free during the pilot. A school code unlocks everything.",
+      pilotNote: "The free plan is limited. Join your school with its code, or choose a plan.",
       continue: "Continue",
       examTitle: "Mock exam", question: "Question", of: "of", timeLeft: "Time left",
       questionCount: "Questions", passMark: "Pass mark",
@@ -743,7 +750,7 @@
       adminSchoolContacts: "Contacts", adminSchoolNotes: "Notes",
       adminSchoolSave: "Save", adminSchoolCreated: "School created.",
       adminSchoolUpdated: "School updated.", adminSchoolNoData: "No schools yet.",
-      adminSchoolBridgeNote: "Changing the code here does not change access in Phase 1; the server bridge still decides.",
+      adminSchoolBridgeNote: "The school code is the join code. Learners request a seat with it and an owner approves; changing it affects new join requests.",
       adminSchoolCode: "School code", adminCancel: "Cancel",
       adminMemberAdd: "Add staff", adminMemberRole: "Role",
       adminMemberSeat: "Seat no.", adminMemberRevoke: "Revoke",
@@ -773,7 +780,7 @@
       schoolTitle: "My school", schoolAttributed: "Learners attributed to the school",
       schoolActive7: "Active in the last 7 days", schoolUnverifiedShort: "Unverified",
       schoolUnverifiedNotice: "These counts come from the school code and learner-synced data. They are unverified, not verified memberships, and never identify an individual learner.",
-      schoolPhase3Note: "The learner roster and progress indicators arrive after verified membership and learner consent (Phase 3).",
+      schoolPhase3Note: "The roster and indicators show only verified learners who allowed the school to see their results. Counts under 5 are hidden.",
       schoolPaymentsReadOnly: "Read-only. Approval happens in the Inzira admin console.",
       schoolReviewSubmit: "Submit review",
       schoolReviewMonthly: "One review per month; it must be approved by Inzira.",
@@ -784,30 +791,37 @@
       schoolNoLearners: "No verified learners yet.", schoolNoRequests: "No pending requests.",
       schoolApprove: "Approve", schoolApproved: "Approved.", schoolRevoke: "Remove", schoolRevoked: "Removed.",
       schoolSeat: "Seat", schoolLastActive: "Last active",
+      schoolLastMock: "Last mock",
+      schoolDecline: "Decline",
+      schoolDeclined: "Request declined.",
+      schoolDeclineConfirmTitle: "Decline request?",
+      schoolDeclineConfirmBody: "This learner will not join the school. They can send a new request later.",
+      schoolRemoveConfirmTitle: "Remove learner?",
+      schoolRemoveConfirmBody: "They will be removed from the school, their seat will be freed, and they will need new approval and consent to rejoin.",
       schoolBand: "Readiness", schoolBandNoData: "No data", schoolBandAtRisk: "At risk",
       schoolBandInsufficient: "Insufficient evidence", schoolBandBorderline: "Borderline", schoolBandReady: "Ready",
       schoolWeakTopics: "Weak topics", schoolNone: "None",
-      schoolReportUnverified: "Unverified (self-reported)",
-      schoolRosterNote: "Only verified learners who have consented appear here. No phone numbers.",
-      schoolRequestsNote: "Approving gives a seat; it does not reveal learner data before consent.",
+      schoolReportUnverified: "Based on recorded mocks (score self-reported)",
+      schoolRosterNote: "Only verified learners who have consented appear here. Results cover mocks taken since consent. No phone numbers.",
+      schoolRequestsNote: "Approving gives a seat; learner results appear only after the learner consents.",
       schoolWorkRequestsSub: "Learners asking to join the school.",
       schoolWorkPaymentsSub: "Waiting for admin approval.",
       schoolWorkReviewSub: "No review for this period yet.",
       schoolJoinTitle: "Join a school", schoolJoin: "Send request", schoolCode: "School code",
       schoolJoinNote: "Enter the school code from your teacher or school office.",
-      schoolJoinPrivacy: "After the school verifies you, you choose whether the school can see your scores.",
+      schoolJoinPrivacy: "After the school verifies you, you choose whether the school can see your scores. Only mocks taken after you allow it are shared.",
       schoolJoinSent: "Request sent.", schoolJoinErr: "Could not send. Check the code.",
       schoolCancel: "Cancel request", schoolCancelled: "Request cancelled.",
       schoolPendingNote: "Your request was sent. Wait for the school to verify it.",
       schoolConsentTitle: "Data permission",
-      schoolConsentBody: "You choose whether your school can see your scores.",
+      schoolConsentBody: "You choose whether your school can see your scores. The school only sees mocks taken after you grant permission.",
       schoolConsentGrant: "Let the school see my scores", schoolConsentWithdraw: "Withdraw permission",
       schoolConsentOn: "Permission granted.", schoolConsentOff: "Permission withdrawn.",
-      schoolConsentPrivacy: "Withdrawing hides you from the school immediately. You keep using Inzira.",
+      schoolConsentPrivacy: "Withdrawing hides your results from the school immediately and stops sharing new results. You keep using Inzira.",
       schoolSeesTitle: "What your school sees", schoolSeesHidden: "Your school cannot see your data right now.",
       schoolOfflineTitle: "No connection", schoolOfflineSub: "School features need network.",
       schoolSearchLearners: "Search learners…", schoolNoMatch: "No learners found.",
-      schoolLearnerPeriod: "Reporting period: all time. Indicators are unverified (self-reported).",
+      schoolLearnerPeriod: "Reporting period: since consent. Based on recorded mocks.",
       schoolLearnerSupport: "Use this to support the learner, not to rank them.",
       helpTitle: "Help", helpSub: "Frequently asked questions and answers.", helpOpen: "Open help",
       communityTitle: "Community & app",
@@ -914,7 +928,7 @@
       weak: "Points faibles", weakSub: "Révisez ce qui vous bloque",
       streak: "Jours d'affilée", answered: "Questions répondues", best: "Meilleur score",
       pilot: "Version pilote",
-      pilotNote: "Gratuit pendant le pilote. Un code école débloque tout.",
+      pilotNote: "L'offre gratuite est limitée. Rejoignez votre école avec son code ou choisissez une formule.",
       continue: "Continuer",
       examTitle: "Examen blanc", question: "Question", of: "sur", timeLeft: "Temps restant",
       questionCount: "Questions", passMark: "Note de réussite",
@@ -1164,7 +1178,7 @@
       adminSchoolContacts: "Contacts", adminSchoolNotes: "Notes",
       adminSchoolSave: "Enregistrer", adminSchoolCreated: "École créée.",
       adminSchoolUpdated: "École mise à jour.", adminSchoolNoData: "Aucune école.",
-      adminSchoolBridgeNote: "Changer le code ici ne change pas l'accès en Phase 1 ; le pont serveur décide encore.",
+      adminSchoolBridgeNote: "Le code école est le code d'adhésion. Les apprenants demandent une place avec ce code et le propriétaire approuve ; le modifier concerne les nouvelles demandes.",
       adminSchoolCode: "Code école", adminCancel: "Annuler",
       adminMemberAdd: "Ajouter un membre", adminMemberRole: "Rôle",
       adminMemberSeat: "N° de place", adminMemberRevoke: "Révoquer",
@@ -1194,7 +1208,7 @@
       schoolTitle: "Mon école", schoolAttributed: "Apprenants rattachés à l'école",
       schoolActive7: "Actifs ces 7 derniers jours", schoolUnverifiedShort: "Non vérifié",
       schoolUnverifiedNotice: "Ces chiffres viennent du code école et des données synchronisées par l'apprenant. Ils ne sont pas des adhésions vérifiées et n'identifient jamais un apprenant.",
-      schoolPhase3Note: "La liste des apprenants et les indicateurs de progression arriveront après vérification des adhésions et consentement (Phase 3).",
+      schoolPhase3Note: "La liste et les indicateurs ne montrent que les apprenants vérifiés ayant autorisé l'école à voir leurs résultats. Les chiffres inférieurs à 5 sont masqués.",
       schoolPaymentsReadOnly: "Lecture seule. La validation se fait dans la console d'administration Inzira.",
       schoolReviewSubmit: "Envoyer l'avis",
       schoolReviewMonthly: "Un avis par mois ; il doit être approuvé par Inzira.",
@@ -1205,30 +1219,37 @@
       schoolNoLearners: "Aucun apprenant vérifié pour l'instant.", schoolNoRequests: "Aucune demande en attente.",
       schoolApprove: "Approuver", schoolApproved: "Approuvé.", schoolRevoke: "Retirer", schoolRevoked: "Retiré.",
       schoolSeat: "Place", schoolLastActive: "Dernière activité",
+      schoolLastMock: "Dernier examen",
+      schoolDecline: "Refuser",
+      schoolDeclined: "Demande refusée.",
+      schoolDeclineConfirmTitle: "Refuser la demande ?",
+      schoolDeclineConfirmBody: "Cet apprenant ne rejoindra pas l'école. Il pourra envoyer une nouvelle demande plus tard.",
+      schoolRemoveConfirmTitle: "Retirer l'apprenant ?",
+      schoolRemoveConfirmBody: "Il sera retiré de l'école, sa place sera libérée et il devra obtenir une nouvelle approbation et un nouveau consentement pour revenir.",
       schoolBand: "Préparation", schoolBandNoData: "Pas de données", schoolBandAtRisk: "À risque",
       schoolBandInsufficient: "Preuves insuffisantes", schoolBandBorderline: "Limite", schoolBandReady: "Prêt",
       schoolWeakTopics: "Sujets faibles", schoolNone: "Aucun",
-      schoolReportUnverified: "Non vérifié (auto-déclaré)",
-      schoolRosterNote: "Seuls les apprenants vérifiés et consentants apparaissent ici. Aucun numéro de téléphone.",
-      schoolRequestsNote: "Approuver attribue une place ; aucune donnée n'est révélée avant le consentement.",
+      schoolReportUnverified: "D'après les examens enregistrés (score auto-déclaré)",
+      schoolRosterNote: "Seuls les apprenants vérifiés et consentants apparaissent ici. Les résultats ne couvrent que les examens passés depuis le consentement. Aucun numéro de téléphone.",
+      schoolRequestsNote: "Approuver attribue une place ; les résultats n'apparaissent qu'après le consentement de l'apprenant.",
       schoolWorkRequestsSub: "Apprenants demandant à rejoindre l'école.",
       schoolWorkPaymentsSub: "En attente d'approbation de l'admin.",
       schoolWorkReviewSub: "Aucun avis pour cette période.",
       schoolJoinTitle: "Rejoindre une école", schoolJoin: "Envoyer la demande", schoolCode: "Code de l'école",
       schoolJoinNote: "Saisissez le code fourni par votre enseignant ou le bureau de l'école.",
-      schoolJoinPrivacy: "Après la vérification, vous choisissez si l'école peut voir vos résultats.",
+      schoolJoinPrivacy: "Après la vérification, vous choisissez si l'école peut voir vos résultats. Seuls les examens passés après votre autorisation sont partagés.",
       schoolJoinSent: "Demande envoyée.", schoolJoinErr: "Échec. Vérifiez le code.",
       schoolCancel: "Annuler la demande", schoolCancelled: "Demande annulée.",
       schoolPendingNote: "Votre demande est envoyée. Attendez la vérification de l'école.",
       schoolConsentTitle: "Autorisation des données",
-      schoolConsentBody: "Vous choisissez si votre école peut voir vos résultats.",
+      schoolConsentBody: "Vous choisissez si votre école peut voir vos résultats. L'école ne voit que les examens passés après votre autorisation.",
       schoolConsentGrant: "Autoriser l'école à voir mes résultats", schoolConsentWithdraw: "Retirer l'autorisation",
       schoolConsentOn: "Autorisation accordée.", schoolConsentOff: "Autorisation retirée.",
-      schoolConsentPrivacy: "Le retrait vous masque immédiatement à l'école. Vous continuez à utiliser Inzira.",
+      schoolConsentPrivacy: "Le retrait masque immédiatement vos résultats à l'école et arrête le partage de nouveaux résultats. Vous continuez à utiliser Inzira.",
       schoolSeesTitle: "Ce que votre école voit", schoolSeesHidden: "Votre école ne peut pas voir vos données actuellement.",
       schoolOfflineTitle: "Pas de connexion", schoolOfflineSub: "Les fonctions scolaires nécessitent le réseau.",
       schoolSearchLearners: "Rechercher des apprenants…", schoolNoMatch: "Aucun apprenant trouvé.",
-      schoolLearnerPeriod: "Période : tout l'historique. Indicateurs non vérifiés (auto-déclarés).",
+      schoolLearnerPeriod: "Période : depuis le consentement. D'après les examens enregistrés.",
       schoolLearnerSupport: "À utiliser pour aider l'apprenant, pas pour le classer.",
       helpTitle: "Aide", helpSub: "Questions fréquentes et réponses.", helpOpen: "Ouvrir l'aide",
       communityTitle: "Communauté et application",
@@ -1499,8 +1520,12 @@
       if (pendingSchoolCode && authUser()) {
         const code = pendingSchoolCode;
         setPendingSchool(null);
-        await redeemSchool(code, true);
+        schoolJoinPrefill = code;
+        touchSchoolPresence();
+        nav("school");
+        return true;
       }
+      touchSchoolPresence();
       const btn = document.getElementById("langBtn");
       if (btn) btn.textContent = state.lang.toUpperCase();
       render();
@@ -1521,6 +1546,8 @@
   }
   let entitlement = blankEntitlement();
   let pendingSchoolCode = null;
+  let schoolJoinPrefill = null;
+  let presenceBusy = false;
   let premiumReady = false;
   let premiumData = null;
   let premiumLoading = null;
@@ -1881,38 +1908,25 @@
       return true;
     } catch (e) { return false; }
   }
-  async function redeemSchool(code, quiet) {
-    const c = String(code || "").trim().toUpperCase();
-    if (!c) { if (!quiet) toast.warning(t("invalidCode")); return false; }
-    if (!authUser()) {
-      setPendingSchool(c);
-      if (!quiet) toast.warning(t("schoolSignIn"));
-      return false;
+  async function touchSchoolPresence(force) {
+    if (!cloudReady() || !window.INZIRA_SYNC || !window.INZIRA_SYNC.schoolTouchLastSeen) return;
+    const u = authUser();
+    if (!u) return;
+    const key = "inzira.presence.v1";
+    const now = Date.now();
+    if (!force) {
+      try {
+        const prev = JSON.parse(localStorage.getItem(key) || "{}");
+        if (prev.uid === u.id && now - (Number(prev.at) || 0) < 15 * 60 * 1000) return;
+      } catch (e) { /* ignore */ }
     }
-    if (!cloudReady()) {
-      setPendingSchool(c);
-      if (!quiet) toast.warning(t("schoolOffline"));
-      return false;
-    }
-    if (entitlement.school && entitlement.school !== c) {
-      setPendingSchool(null);
-      if (!quiet) toast.warning(t("schoolAlready"));
-      return false;
-    }
+    if (presenceBusy) return;
+    presenceBusy = true;
     try {
-      await window.INZIRA_SYNC.redeemSchoolCode(c);
-      setPendingSchool(null);
-      await refreshEntitlement();
-      if (!quiet) {
-        render();
-        toast.success(t("schoolWelcome") + (entitlement.schoolName ? ": " + entitlement.schoolName : ""));
-      }
-      return true;
-    } catch (e) {
-      setPendingSchool(null);
-      if (!quiet) toast.warning(t("invalidCode"));
-      return false;
-    }
+      await window.INZIRA_SYNC.schoolTouchLastSeen();
+      try { localStorage.setItem(key, JSON.stringify({ uid: u.id, at: now })); } catch (e) { /* ignore */ }
+    } catch (e) { /* best effort: offline or not a school learner */ }
+    presenceBusy = false;
   }
   async function refreshSchoolContext() {
     if (!cloudReady()) {
@@ -5315,18 +5329,15 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
   }
 
   /* --------------------------------------------------------------- schools */
-  // Phase 0: school access is server-validated by redeem_school_code() and
-  // delivered through get_entitlement(). The old static code registry and
-  // client-side premium flag are gone.
+  // School access is membership-based: learners request a seat with the school
+  // code (or a ?school=CODE link that prefills the request) and an owner
+  // approves it; get_entitlement() on the server is the only authority.
 
   /* -------------------------------------------------------------- settings */
   const REVIEWER_CODES = { "UMWARIMU": true, "REVIEW2026": true };
 
   function renderSettings() {
     const installed = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
-    const schoolAccess = entitlementActive() && entitlement.source === "school";
-    const schoolLabel = entitlement.schoolName || entitlement.school || "";
-    const schoolExpiry = entitlement.schoolExpires ? " · " + esc(t("payUntil")) + " " + esc(fmtDate(entitlement.schoolExpires)) : "";
     view.innerHTML = `
       ${pgHead({ title: t("settings"), sub: t("about") })}
 
@@ -5387,18 +5398,6 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
             <button class="btn btn-ghost" data-act="refresh-access">${esc(t("refreshAccess"))}</button>
           </div>
           ${entitlementActive() && !premiumReady ? `<div class="tiny muted" style="margin-top:8px">${esc(t("premiumNeedOnline"))}</div>` : ""}
-        </div>
-      </section>
-
-      <section class="section">
-        ${sectionHead(t("schoolCode"))}
-        <div class="panel">
-          <div class="row-between" style="margin-bottom:10px">
-            <span class="small muted">${esc(schoolAccess ? schoolLabel + schoolExpiry : t("schoolCodeSub"))}</span>
-            ${schoolAccess ? `<span class="pchip ok">✓ ${esc(t("unlocked"))}</span>` : ""}
-          </div>
-          ${schoolAccess ? "" : `<div class="field"><input id="codeInput" type="text" inputmode="text" autocapitalize="characters" placeholder="INZIRA2026" value=""><button class="btn btn-primary" style="width:auto;min-width:110px" data-act="unlock">${esc(t("unlock"))}</button></div>`}
-          <div class="tiny muted" style="margin-top:8px">${esc(t("pilotNote"))}</div>
         </div>
       </section>
 
@@ -7170,8 +7169,6 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       <div class="admin-kpis">
         ${kpiCard("target", Number(s.seats) || 0, t("adminSchoolSeats"), null, "brand")}
         ${kpiCard("users", schoolCountText(o.verifiedLearners), t("schoolVerifiedLearners"), null, "brand")}
-        ${kpiCard("user", schoolCountText(o.attributed), t("schoolAttributed"), esc(t("schoolUnverifiedShort")), "accent")}
-        ${kpiCard("bar-chart-3", schoolCountText(o.active7), t("schoolActive7"), esc(t("schoolUnverifiedShort")), "")}
       </div>
       <div class="admin-block">
         <div class="admin-block-head"><h2>${esc(t("adminSchoolProfile"))}</h2></div>
@@ -7183,7 +7180,6 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
           ${o.role === "owner" && o.pendingPayments !== null && o.pendingPayments !== undefined ? `<div class="admin-kv-row"><span>${esc(t("adminKpiSchoolPending"))}</span><b>${schoolCountText({ suppressed: o.pendingPayments > 0 && o.pendingPayments < 5, value: o.pendingPayments })}</b></div>` : ""}
         </div>
         ${reviewLine}
-        <div style="margin-top:12px">${adminNote(t("schoolUnverifiedNotice"), true)}</div>
         <div style="margin-top:12px">${adminNote(t("schoolPhase3Note"))}</div>
       </div>
     </div>`;
@@ -7346,7 +7342,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
         <p class="small muted">${esc(t("schoolJoinNote"))}</p>
         <div class="admin-toolbar">
           <label class="field-col" style="flex:1;min-width:180px"><span>${esc(t("schoolCode"))}</span>
-            <input id="school_join_code" placeholder="KIGALI01" autocapitalize="characters"></label>
+            <input id="school_join_code" placeholder="KIGALI01" autocapitalize="characters" value="${esc(schoolJoinPrefill || "")}"></label>
           <button class="btn btn-primary btn-sm" data-act="school-join" ${schoolLoading ? "disabled" : ""}>${ico("graduation-cap", "ico")} ${esc(t("schoolJoin"))}</button>
         </div>
         <div style="margin-top:12px">${adminNote(t("schoolJoinPrivacy"))}</div>
@@ -7382,6 +7378,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
             <div class="admin-kv-row"><span>${esc(t("average"))}</span><b>${see.avg != null ? Number(see.avg) + "%" : "—"}</b></div>
             <div class="admin-kv-row"><span>${esc(t("schoolBand"))}</span><b>${esc(schoolBandLabel(see.band))}</b></div>
             <div class="admin-kv-row"><span>${esc(t("schoolWeakTopics"))}</span><b>${(see.weakTopics && see.weakTopics.length) ? see.weakTopics.map(schoolTopicName).map(esc).join(", ") : esc(t("schoolNone"))}</b></div>
+            <div class="admin-kv-row"><span>${esc(schoolActivityLabel(see))}</span><b>${esc(schoolDate(see.lastActive))}</b></div>
           </div>` : `<p class="small muted">${esc(t("schoolSeesHidden"))}</p>`}
           <div style="margin-top:12px">${adminNote(t("schoolConsentPrivacy"))}</div>
         </div>
@@ -7397,15 +7394,23 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       ${body}
     </div>`;
   }
+  function schoolActivityLabel(r) {
+    return r && r.lastActiveKind === "mock" ? t("schoolLastMock") : t("schoolLastActive");
+  }
+  function schoolActivityCell(r) {
+    if (!r || !r.lastActive) return "-";
+    const d = esc(schoolDate(r.lastActive));
+    return r.lastActiveKind === "mock" ? `<span class="tiny muted">${esc(t("schoolLastMock"))}</span> ${d}` : d;
+  }
   function renderSchoolRosterList(rows) {
     const body = rows.length ? rows.map((r) => {
       const st = r.stats || {};
       return `<button type="button" class="admin-trow roster-row" data-act="school-roster-open" data-id="${esc(r.memberId)}">
-        <div class="acell" data-l="${esc(t("adminName"))}"><b>${esc(r.name || "")}</b><small>${esc(t("schoolSeat"))} ${Number(r.seatNo) || "—"}</small></div>
+        <div class="acell" data-l="${esc(t("adminName"))}"><b>${esc(r.name || "")}</b><small>${esc(t("schoolSeat"))} ${Number(r.seatNo) || "-"}</small></div>
         <div class="acell" data-l="${esc(t("attempts"))}">${Number(st.mocks) || 0}</div>
-        <div class="acell" data-l="${esc(t("average"))}">${st.avg != null ? Number(st.avg) + "%" : "—"}</div>
+        <div class="acell" data-l="${esc(t("average"))}">${st.avg != null ? Number(st.avg) + "%" : "-"}</div>
         <div class="acell" data-l="${esc(t("schoolBand"))}">${esc(schoolBandLabel(st.band))}</div>
-        <div class="acell" data-l="${esc(t("schoolLastActive"))}">${esc(schoolDate(r.lastActive))}</div>
+        <div class="acell" data-l="${esc(t("schoolLastActive"))}">${schoolActivityCell(r)}</div>
       </button>`;
     }).join("") : adminEmptyState("users", t("schoolNoLearners"));
     return `<div class="admin-block">
@@ -7420,20 +7425,25 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     const r = rows.filter((x) => x.memberId === schoolLearnerId)[0];
     if (!r) return renderSchoolRosterList(rows);
     const st = r.stats || {};
+    const o = schoolOverviewData || {};
+    const isOwner = o.role === "owner";
     return `<div class="admin-stack">
       <button class="back-link" data-act="school-roster-back">${ico("arrow-left", "ico")} ${esc(t("schoolRoster"))}</button>
       <div class="admin-block">
-        <div class="admin-block-head"><h2>${esc(r.name || "")}</h2><span class="tiny muted">${esc(t("schoolSeat"))} ${Number(r.seatNo) || "—"}</span></div>
+        <div class="admin-block-head"><h2>${esc(r.name || "")}</h2><span class="tiny muted">${esc(t("schoolSeat"))} ${Number(r.seatNo) || "-"}</span></div>
         <div class="admin-kv">
           <div class="admin-kv-row"><span>${esc(t("attempts"))}</span><b>${Number(st.mocks) || 0}</b></div>
-          <div class="admin-kv-row"><span>${esc(t("best"))}</span><b>${st.best != null ? Number(st.best) : "—"}</b></div>
-          <div class="admin-kv-row"><span>${esc(t("average"))}</span><b>${st.avg != null ? Number(st.avg) + "%" : "—"}</b></div>
+          <div class="admin-kv-row"><span>${esc(t("best"))}</span><b>${st.best != null ? Number(st.best) : "-"}</b></div>
+          <div class="admin-kv-row"><span>${esc(t("average"))}</span><b>${st.avg != null ? Number(st.avg) + "%" : "-"}</b></div>
           <div class="admin-kv-row"><span>${esc(t("schoolBand"))}</span><b>${esc(schoolBandLabel(st.band))}</b></div>
           <div class="admin-kv-row"><span>${esc(t("schoolWeakTopics"))}</span><b>${(st.weakTopics && st.weakTopics.length) ? st.weakTopics.map(schoolTopicName).map(esc).join(", ") : esc(t("schoolNone"))}</b></div>
-          <div class="admin-kv-row"><span>${esc(t("schoolLastActive"))}</span><b>${esc(schoolDate(r.lastActive))}</b></div>
+          <div class="admin-kv-row"><span>${esc(schoolActivityLabel(r))}</span><b>${esc(schoolDate(r.lastActive))}</b></div>
         </div>
         <div style="margin-top:12px">${adminNote(t("schoolLearnerPeriod"))}</div>
         <div style="margin-top:10px">${adminNote(t("schoolLearnerSupport"))}</div>
+        ${isOwner ? `<div class="admin-actions" style="margin-top:14px">
+          <button class="btn btn-danger btn-sm" data-act="school-revoke" data-id="${esc(r.memberId)}" ${schoolLoading ? "disabled" : ""}>${ico("trash-2", "ico")} ${esc(t("schoolRevoke"))}</button>
+        </div>` : ""}
       </div>
     </div>`;
   }
@@ -7455,8 +7465,9 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       <div class="admin-trow">
         <div class="acell" data-l="${esc(t("adminName"))}"><b>${esc(r.name || "")}</b></div>
         <div class="acell" data-l="${esc(t("adminDate"))}">${esc(schoolDate(r.joinedAt))}</div>
-        <div class="acell">
+        <div class="acell" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
           <button class="btn btn-primary btn-sm" data-act="school-approve" data-id="${esc(r.memberId)}" ${schoolLoading ? "disabled" : ""}>${esc(t("schoolApprove"))}</button>
+          <button class="btn btn-danger btn-sm" data-act="school-decline" data-id="${esc(r.memberId)}" ${schoolLoading ? "disabled" : ""}>${esc(t("schoolDecline"))}</button>
         </div>
       </div>`).join("") : adminEmptyState("user-plus", t("schoolNoRequests"));
     return `<div class="admin-block">
@@ -7472,6 +7483,8 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     schoolLoading = true;
     try {
       await window.INZIRA_SYNC.schoolJoin(code);
+      schoolJoinPrefill = null;
+      setPendingSchool(null);
       metric("school_join", {});
       await refreshSchoolContext();
       toast.success(t("schoolJoinSent"));
@@ -7490,8 +7503,13 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
   async function schoolSetConsent(grant) {
     if (schoolLoading) return;
     schoolLoading = true;
-    try { await window.INZIRA_SYNC.schoolSetConsent(grant); metric("school_consent", { grant: !!grant }); await refreshSchoolContext(); toast.success(grant ? t("schoolConsentOn") : t("schoolConsentOff")); }
-    catch (e) { toast.error(t("payErr")); }
+    try {
+      await window.INZIRA_SYNC.schoolSetConsent(grant);
+      metric("school_consent", { grant: !!grant });
+      if (grant) await touchSchoolPresence(true);
+      await refreshSchoolContext();
+      toast.success(grant ? t("schoolConsentOn") : t("schoolConsentOff"));
+    } catch (e) { toast.error(t("payErr")); }
     schoolLoading = false;
     if (current === "school") render();
   }
@@ -7508,14 +7526,43 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     schoolLoading = false;
     if (current === "school") render();
   }
+  function confirmSchoolRevoke(id) {
+    if (schoolLoading || !id) return;
+    confirmDialog({
+      title: t("schoolRemoveConfirmTitle"), message: t("schoolRemoveConfirmBody"),
+      confirmText: t("schoolRevoke"), cancelText: t("cancel"), danger: true
+    }).then((ok) => { if (ok) schoolRevokeLearner(id); });
+  }
   async function schoolRevokeLearner(id) {
     if (schoolLoading || !id) return;
     schoolLoading = true;
     try {
       await window.INZIRA_SYNC.schoolRevokeLearner(id);
       schoolRosterData = null;
+      schoolRequestsData = null;
+      schoolLearnerId = null;
       await loadSchoolOverview();
       toast.success(t("schoolRevoked"));
+    } catch (e) { toast.error(t("payErr")); }
+    schoolLoading = false;
+    if (current === "school") render();
+  }
+  function confirmSchoolDecline(id) {
+    if (schoolLoading || !id) return;
+    confirmDialog({
+      title: t("schoolDeclineConfirmTitle"), message: t("schoolDeclineConfirmBody"),
+      confirmText: t("schoolDecline"), cancelText: t("cancel"), danger: true
+    }).then((ok) => { if (ok) schoolDeclineRequest(id); });
+  }
+  async function schoolDeclineRequest(id) {
+    if (schoolLoading || !id) return;
+    schoolLoading = true;
+    try {
+      await window.INZIRA_SYNC.schoolDeclineRequest(id);
+      schoolRequestsData = null;
+      schoolRosterData = null;
+      await loadSchoolOverview();
+      toast.success(t("schoolDeclined"));
     } catch (e) { toast.error(t("payErr")); }
     schoolLoading = false;
     if (current === "school") render();
@@ -7957,14 +8004,6 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     } catch (e) { /* nothing more we can do */ }
   }
 
-  async function unlock() {
-    const input = $("#codeInput");
-    const code = (input && input.value || "").trim().toUpperCase();
-    if (!code) { toast.warning(t("invalidCode")); return; }
-    const ok = await redeemSchool(code);
-    if (ok) renderSettings();
-  }
-
   function unlockReviewer() {
     const input = $("#reviewerInput");
     const code = (input.value || "").trim().toUpperCase();
@@ -8331,7 +8370,8 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       case "school-consent-on": schoolSetConsent(true); break;
       case "school-consent-off": schoolSetConsent(false); break;
       case "school-approve": schoolApproveLearner(act.dataset.id); break;
-      case "school-revoke": schoolRevokeLearner(act.dataset.id); break;
+      case "school-decline": confirmSchoolDecline(act.dataset.id); break;
+      case "school-revoke": confirmSchoolRevoke(act.dataset.id); break;
       case "next-q": nextQuestion(); break;
       case "prev-q": if (exam && exam.idx > 0) { exam.idx--; render(); window.scrollTo({ top: 0 }); } break;
       case "exam-nav": setExamNav(!$("#examSheet")?.classList.contains("open")); break;
@@ -8358,7 +8398,6 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
         if (practice && !practice.answered && practice.selected != null) answerPractice(practice.selected);
         break;
       case "exit-practice": practice = null; nav("practice"); break;
-      case "unlock": unlock(); break;
       case "unlock-reviewer": unlockReviewer(); break;
       case "check-updates": checkUpdates(); break;
       case "go-account": nav("account"); break;
@@ -8415,6 +8454,13 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     const bar = $(".topbar");
     if (bar) bar.classList.toggle("scrolled", window.scrollY > 6);
   }, { passive: true });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") touchSchoolPresence();
+  });
+  window.addEventListener("online", () => {
+    if (authUser() && cloudReady()) touchSchoolPresence();
+  });
 
   /* --------------------------------------------------------------- startup */
   load();
@@ -8502,7 +8548,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     // then refresh from the server when online.
     const cachedOverlay = loadCorrectionsCache();
     if (cachedOverlay) applyCorrections(cachedOverlay);
-    // School join link: store the code and redeem it on the server after sign-in.
+    // School join link: prefill the join-request screen after sign-in.
     // A code no longer unlocks a device by itself.
     try {
       const params = new URLSearchParams(location.search);
