@@ -28,7 +28,8 @@ and tells a learner whether they look ready.
 ## What a learner gets
 
 - **Mock exam** in the real shape: 20 questions, 20 minutes, 12/20 to pass, no
-  feedback until submission.
+  feedback until submission. Each mock card previews a sign picture from that
+  exam and counts its picture questions.
 - **Practice** by topic, plus a picture drill for the 124 image questions.
 - **24 lessons** written from the gazette, each citing its article, broken into
   blocks: what the law says, what you do, an example (lessons 17–24 are the

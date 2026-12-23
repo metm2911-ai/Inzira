@@ -43,7 +43,7 @@
       mocksSub: "Hitamo ikizamini. Ikizamini cya mbere ni ubuntu; ibindi bisaba ifatabuguzi.",
       mockFree: "Ubuntu", mockLocked: "Bifunze", mockUnlocked: "Byafunguwe",
       mockStart: "Tangira", mockBest: "Amanota menshi", mockAttempts: "Byakozwe",
-      mockQuestions: "ibibazo", mockUnlockAll: "Fungura ibizamini byose",
+      mockQuestions: "ibibazo", mockPhotos: "ifoto", mockUnlockAll: "Fungura ibizamini byose",
       mockNote: "Ikizamini cya 01 ni ubuntu. Ibindi bisaba ifatabuguzi.",
       mockLabel: "Ikizamini cya", mockOf: "kuri",
       mockNext: "Ikizamini gikurikira", mockList: "Ibizamini byose",
@@ -457,7 +457,7 @@
       mocksSub: "Choose an exam. The first one is free; the rest need a subscription.",
       mockFree: "Free", mockLocked: "Locked", mockUnlocked: "Unlocked",
       mockStart: "Start", mockBest: "Best score", mockAttempts: "Taken",
-      mockQuestions: "questions", mockUnlockAll: "Unlock all mocks",
+      mockQuestions: "questions", mockPhotos: "photos", mockUnlockAll: "Unlock all mocks",
       mockNote: "Mock 01 is free. The rest need a subscription.",
       mockLabel: "Mock", mockOf: "of",
       mockNext: "Next mock", mockList: "All mock exams",
@@ -871,7 +871,7 @@
       mocksSub: "Choisissez un examen. Le premier est gratuit ; les autres nécessitent un abonnement.",
       mockFree: "Gratuit", mockLocked: "Verrouillé", mockUnlocked: "Débloqué",
       mockStart: "Commencer", mockBest: "Meilleur score", mockAttempts: "Effectués",
-      mockQuestions: "questions", mockUnlockAll: "Débloquer tous les examens",
+      mockQuestions: "questions", mockPhotos: "photos", mockUnlockAll: "Débloquer tous les examens",
       mockNote: "L'examen 01 est gratuit. Les autres nécessitent un abonnement.",
       mockLabel: "Examen", mockOf: "sur",
       mockNext: "Prochain examen", mockList: "Tous les examens blancs",
@@ -2855,6 +2855,32 @@
     return `<span class="pchip ok">${ico("unlock", "ico")} ${esc(t("mockUnlocked"))}</span>`;
   }
 
+  // Sign picture that is actually inside this mock: the first exam sign card
+  // among the mock's own questions, otherwise its first sign image question.
+  // Free users only hold the free images, so locked cards fall back to a glyph.
+  function mockSignVisual(m) {
+    const byId = bankById();
+    const list = (m.ids || []).map((id) => byId[id]).filter(Boolean);
+    for (const q of list) {
+      if (q.t !== "signs") continue;
+      for (const k of Object.keys(SIGNS)) {
+        const s = SIGNS[k];
+        if (s && s.bank && s.ref === q.id && typeof s.svg === "string") {
+          const src = (s.svg.match(/src="([^"]+)"/) || [])[1];
+          if (src) return src;
+        }
+      }
+    }
+    for (const q of list) {
+      if (q.t === "signs" && q.img) {
+        const src = imgSrc(q.img);
+        if (src && (IMG_BLOBS[q.img] || !/^assets\/q\//.test(src))) return src;
+      }
+    }
+    return null;
+  }
+  const MOCK_THUMB_GLYPH = `<svg viewBox="0 0 64 64"><rect x="11" y="11" width="42" height="42" rx="9" fill="#eef3fa" stroke="#c3d3e6" stroke-width="2"/><path d="M32 19.5 45 42H19z" fill="none" stroke="#3f6d9e" stroke-width="3.2" stroke-linejoin="round"/><path d="M32 29.5v6.5" stroke="#3f6d9e" stroke-width="3.2" stroke-linecap="round"/><circle cx="32" cy="40" r="1.9" fill="#3f6d9e"/></svg>`;
+
   function renderMocks() {
     const items = mockItems();
     const done = items.filter((m) => mockRecord(m.n)).length;
@@ -2862,17 +2888,22 @@
       || items.filter((m) => mockUnlocked(m.n))[0]
       || items[0];
     const pad = (n) => String(n).padStart(2, "0");
+    const byId = bankById();
+    const photoCount = (m) => m.images != null ? m.images : (m.ids || []).filter((id) => byId[id] && byId[id].img).length;
+    const nextVis = next ? mockSignVisual(next) : null;
 
     view.innerHTML = `
       <div class="stack mocks">
         ${pgHead({ title: t("mocksTitle"), sub: t("mocksSub") })}
 
         ${next ? `<button class="mock-next" data-mock="${next.n}">
-          <span class="mock-next-ico">${ico("clipboard-check", "ico")}</span>
+          ${nextVis
+            ? `<span class="mock-next-thumb" aria-hidden="true"><img src="${esc(nextVis)}" alt="" loading="lazy"></span>`
+            : `<span class="mock-next-ico">${ico("clipboard-check", "ico")}</span>`}
           <span class="mock-next-main">
             <span class="mock-next-eyebrow">${esc(t("mockNext"))}</span>
             <span class="mock-next-title"><b>${esc(t("mockLabel"))} ${pad(next.n)}</b>${mockAccessChip(next.n)}</span>
-            <small>${next.ids.length} ${esc(t("mockQuestions"))} · ${esc(t("mockStart"))}</small>
+            <small>${next.ids.length} ${esc(t("mockQuestions"))} · ${photoCount(next)} ${esc(t("mockPhotos"))} · ${esc(t("mockStart"))}</small>
           </span>
           ${ico("chevron-right", "ico")}
         </button>` : ""}
@@ -2886,13 +2917,15 @@
             ${items.map((m) => {
               const rec = mockRecord(m.n);
               const locked = !mockUnlocked(m.n);
+              const vis = mockSignVisual(m);
               return `
               <button class="mock-card${locked ? " locked" : ""}${rec ? " done" : ""}${m.n <= FREE_MOCKS ? " free" : ""}" data-mock="${m.n}">
+                <span class="mock-thumb${vis ? "" : " mock-thumb-off"}" aria-hidden="true">${vis ? `<img src="${esc(vis)}" alt="" loading="lazy">` : MOCK_THUMB_GLYPH}</span>
                 <span class="mock-head">
                   <span class="mock-n">${pad(m.n)}</span>
                   ${mockAccessChip(m.n)}
                 </span>
-                <span class="mock-count">${m.ids.length} ${esc(t("mockQuestions"))}</span>
+                <span class="mock-count">${m.ids.length} ${esc(t("mockQuestions"))} · ${photoCount(m)} ${esc(t("mockPhotos"))}</span>
                 <span class="mock-foot">
                   ${rec
                     ? `<span class="mock-score"><b>${rec.best}/${m.ids.length}</b><span>${esc(t("mockBest"))}</span></span>`
