@@ -33,7 +33,7 @@
     rw: {
       tagline: "Menya amategeko. Tsinda ikizamini.",
       navHome: "Ahabanza", navPractice: "Kwiga", navMocks: "Ibizamini", navSigns: "Ibyapa", navStats: "Amanota",
-      greeting: "Muraho", heroTitle: "Witegure ikizamini cyo gutwara",
+      greeting: "Muraho", heroTitle: "Witegure ikizamini cya Provisoire",
       continueLearning: "Komeza kwiga", whatNext: "Ubutaha wakora iki?", recentActivity: "Ibikorwa bya vuba",
       avgMock: "Impuzandengo y'ibizamini", lessonsDone: "Amasomo yarangiye", questionsPracticed: "Ibibazo byakozwe",
       lastMock: "Ikizamini cya vuba", lastLesson: "Isomo rya vuba", noRecent: "Nta bikorwa bihari.",
@@ -533,7 +533,7 @@
     en: {
       tagline: "Learn the rules. Pass the test.",
       navHome: "Home", navPractice: "Learn", navMocks: "Mocks", navSigns: "Signs", navStats: "Stats",
-      greeting: "Hello", heroTitle: "Get ready for your driving theory test",
+      greeting: "Hello", heroTitle: "Prepare for the provisional licence exam",
       continueLearning: "Continue learning", whatNext: "What to do next?", recentActivity: "Recent activity",
       avgMock: "Mock average", lessonsDone: "Lessons completed", questionsPracticed: "Questions practiced",
       lastMock: "Last mock exam", lastLesson: "Last lesson", noRecent: "No activity yet.",
@@ -1033,7 +1033,7 @@
     fr: {
       tagline: "Apprenez le code. Réussissez l'examen.",
       navHome: "Accueil", navPractice: "Apprendre", navMocks: "Examens", navSigns: "Panneaux", navStats: "Stats",
-      greeting: "Bonjour", heroTitle: "Préparez votre examen du code",
+      greeting: "Bonjour", heroTitle: "Préparez l'examen du permis provisoire",
       continueLearning: "Continuer à apprendre", whatNext: "Que faire ensuite ?", recentActivity: "Activité récente",
       avgMock: "Moyenne aux examens", lessonsDone: "Leçons terminées", questionsPracticed: "Questions pratiquées",
       lastMock: "Dernier examen blanc", lastLesson: "Dernière leçon", noRecent: "Aucune activité.",
