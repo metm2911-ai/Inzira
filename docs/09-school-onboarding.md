@@ -3,9 +3,14 @@
 > **Updated 2026-12-23:** school access is now membership-based. Admins create
 > the school in **Amashuri/Schools** and add staff; learners request a seat with
 > the school code in **Ishuri** (or open a `?school=CODE` link, which prefills
-> the request), the owner approves or declines, and the learner chooses consent.
-> The old `redeem_school_code` / `data/schools.js` unlock flow described below is
-> retired — see `docs/32-school-workflow-fixes.md`.
+> the request), and the owner approves or declines. There is no consent toggle:
+> an approved school seat means the school’s owner and instructors can see the
+> learner’s display name, seat number, mock scores, weak topics, readiness and
+> recent learning activity from the approval date onward, while the seat is
+> active. The learner can leave the seat from **Ishuri**, and both leaving and
+> removal free the seat immediately. The old `redeem_school_code` /
+> `data/schools.js` unlock flow described below is retired — see
+> `docs/32-school-workflow-fixes.md` and `docs/33-school-seat-visibility.md`.
 
 This is the practical checklist for signing up a driving school and getting its
 students onto Inzira. Everything here is already built into the app.

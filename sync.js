@@ -283,10 +283,10 @@
     if (!available()) throw new Error("offline");
     return api(`/rest/v1/rpc/cancel_school_request`, { method: "POST", headers: headers(true), body: "{}" });
   }
-  async function schoolSetConsent(grant) {
+  async function schoolLeaveSeat() {
     if (!available()) throw new Error("offline");
-    return api(`/rest/v1/rpc/set_consent`, {
-      method: "POST", headers: headers(true), body: JSON.stringify({ p_grant: grant, p_version: "v1" })
+    return api(`/rest/v1/rpc/leave_school_seat`, {
+      method: "POST", headers: headers(true), body: "{}"
     });
   }
   async function schoolRoster() {
@@ -524,7 +524,7 @@
     adminCreateSchoolPayment, adminDecideSchoolPayment,
     adminCreateSchoolReview, adminDecideSchoolReview,
     schoolMe, schoolOverview, schoolPaymentsMine, schoolSubmitReview,
-    schoolMyData, schoolJoin, schoolCancelRequest, schoolSetConsent,
+    schoolMyData, schoolJoin, schoolCancelRequest, schoolLeaveSeat,
     schoolRoster, schoolRequests, schoolApproveLearner, schoolRevokeLearner,
     schoolDeclineRequest, schoolTouchLastSeen,
     recordMockResult, recordEvents, adminInsights,

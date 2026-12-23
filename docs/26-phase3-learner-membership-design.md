@@ -289,6 +289,10 @@ Applied to production and deployed.
   `consent_at`; `last_seen_at` via `touch_last_seen()` is the real activity
   timestamp, with a clearly labelled last-mock fallback; `my_school_data().schoolSees`
   matches the roster fields, including `lastActive`/`lastActiveKind` (7d).
-- Decision 1 in §9 (“consent gates reporting, not access”) is still in force in
-  this local change set; a later product proposal to make school-seat visibility
-  mandatory is under review and not implemented.
+- **Phase 7e (2026-12-23, local — see docs/33)** supersedes the optional-consent
+  model: decision 1 in §9 (“consent gates reporting, not access”) is replaced by
+  mandatory visibility for approved school-seat learners. The consent columns,
+  `set_consent()`, the consent UI and consent-scoped stats window are removed;
+  visibility runs from seat approval (`verified_at`) until leave/removal, with
+  `leave_school_seat()` for learners. Owner and instructors of the school see
+  the roster while the seat is active.

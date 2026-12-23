@@ -144,10 +144,8 @@
       accuracy: "Umusaruro w'ibibazo", weakTopics: "Ingingo zigikeneye imbaraga",
       noData: "Nta makuru arahari. Tangira ikizamini.",
       settings: "Igenamiterere", language: "Ururimi", schoolCode: "Kode y'ishuri",
-      schoolCodeSub: "Injira mu ishuri ryawe ukoresheje kode wahawe.",
       schoolSignIn: "Injira cyangwa fungura konti mbere yo kwinjira mu ishuri.",
       schoolOffline: "Ukeneye kuba kuri interineti kugira ngo winjire mu ishuri.",
-      schoolAlready: "Usanzwe ufitanye ishuri. Vugana n'ubuyobozi niba ushaka guhindura.",
       reviewer: "Umwarimu (reviewer)", reviewerCode: "Kode y'umwarimu",
       reviewerNote: "Aha ni ho umwarimu yagenzura ibibazo: agakosora igisubizo, amagambo, cyangwa ifoto, akanongeraho ibibazo bishya.",
       openReviewer: "Fungura ikibaho cy'umwarimu", reviewerUnlocked: "Umwarimu yafunguwe", invalidCode: "Kode ntibyemewe",
@@ -189,7 +187,7 @@
       emailNotConfirmed: "Konti yawe ntiyemejwe. Reba imeyili yawe ukande umurongo wo kwemeza.",
       authRateLimit: "Imyitozo myinshi. Tegereza akanya gato hanyuma wongere ugerageze.",
       authFailed: "Habaye ikibazo. Ongera ugerageze.",
-      unlock: "Fungura", unlocked: "Byafunguwe", schoolWelcome: "Wafunguriwe n'ishuri", reset: "Siba amakuru yose",
+      unlock: "Fungura", unlocked: "Byafunguwe", reset: "Siba amakuru yose",
       resetConfirm: "Siba amanota n'amakuru yose? Ntibishobora gusubizwa.",
       about: "Ibyerekeye Inzira",
       disclaimer: "Inzira ni igikoresho cyo kwigisha. Ntabwo ihagarariye Polisi y'Igihugu (RNP). Ibibazo bigomba kugenzurwa n'umwarimu w'ubushoferi mbere yo gukoreshwa mu buryo bwemewe.",
@@ -351,7 +349,7 @@
       schoolTitle: "Ishuri ryanjye", schoolAttributed: "Abiga bahujwe n'ishuri",
       schoolActive7: "Bakora mu minsi 7", schoolUnverifiedShort: "Ntibigenzuwe",
       schoolUnverifiedNotice: "Iyi mibare ishingiye kuri kode y'ishuri n'amakuru yanditswe n'umwiga; ntabwo ari abanyamuryango bagenzuwe kandi ntigaragaza umwiga ku giti cye.",
-      schoolPhase3Note: "Urutonde rw'abiga n'imibare bigaragaza gusa abiga bemewe kandi bemeje ko ishuri ribona amanota yabo. Imibare munsi ya 5 ntigaragazwa.",
+      schoolPhase3Note: "Urutonde rw'abiga n'imibare bigaragaza gusa abiga bemewe bakoresha umwanya w'ishuri. Imibare ikubiyemo ibikorwa byabaye nyuma y'uko umwanya wemejwe; imibare munsi ya 5 ntigaragazwa.",
       schoolPaymentsReadOnly: "Ubwishyu bugaragara gusa; kwemeza bikorwa mu buyobozi.",
       schoolReviewSubmit: "Ohereza igitekerezo",
       schoolReviewMonthly: "Igitekerezo kimwe ku kwezi; kigomba kwemezwa n'ubuyobozi.",
@@ -369,30 +367,31 @@
       schoolDeclineConfirmBody: "Uyu munyeshuri ntazinjira mu ishuri. Azashobora kongera gusaba.",
       schoolRemoveConfirmTitle: "Kuraho umunyeshuri?",
       schoolRemoveConfirmBody: "Azavaho mu ishuri, umwanya we uzaboneka, kandi azongera gusaba uruhushya niba yifuza kugaruka.",
+      schoolJoinSeesTitle: "Ibyo ishuri rizabona",
+      schoolJoinSeesBody: "Nyuma y'uko umuyobozi yemeza ubusabe bwawe, nyir'ishuri n'abarimu bazabona izina ryawe, nimero y'umwanya, amanota y'ibizamini, insanganyamatsiko nkeya, uko witeguye n'ibikorwa bya vuba — guhera gusa ku italiki umwanya wawe wemejwe. Ntibazabona telefone, imeyili, ijambo ry'ibanga, ubwishyu, ibisubizo mbisi, cyangwa ibikorwa byabanje kwinjira mu ishuri.",
+      schoolSeesNote: "Ishuri ribona gusa ibikorwa byabaye nyuma y'uko umwanya wawe wemejwe. Gusohoka cyangwa gukurwaho bihagarika uburenganzira bw'ishuri kandi bikabohora umwanya.",
+      schoolLeave: "Sida ishuri",
+      schoolLeaveConfirmTitle: "Sida umwanya w'ishuri?",
+      schoolLeaveConfirmBody: "Umwanya wawe uzabohorwa, ishuri ntirizongera kubona amanota yawe, kandi kugaruka bizasaba ubusabe bushya n'uko bwemezwa. Uzakomeza gukoresha Inzira ku buntu cyangwa ku ifatabuguzi bwihariye.",
+      schoolLeft: "Wasohotse mu ishuri.",
       schoolBand: "Uko yiteguye", schoolBandNoData: "Nta makuru", schoolBandAtRisk: "Mu kaga",
       schoolBandInsufficient: "Amakuru atuzuye", schoolBandBorderline: "Hafi", schoolBandReady: "Yiteguye",
       schoolWeakTopics: "Insanganyamatsiko nkeya", schoolNone: "Nta na imwe",
       schoolReportUnverified: "Bishingiye ku bizamini byanditswe (amanota yatanzwe n'umwiga)",
-      schoolRosterNote: "Hano hagaragara gusa abiga bemewe kandi batanze uburenganzira. Imibare ikubiyemo ibizamini byakozwe nyuma y'uburenganzira gusa. Nta nimero za telefone.",
-      schoolRequestsNote: "Kwemeza biha umwanya; amakuru y'umwiga agaragara gusa nyuma y'uko yemera ko ishuri riyabona.",
+      schoolRosterNote: "Hano hagaragara abiga bemewe bakoresha umwanya w'ishuri. Imibare ikubiyemo ibikorwa byabaye nyuma y'uko umwanya wemejwe gusa. Nta nimero za telefone.",
+      schoolRequestsNote: "Kwemeza biha umwanya kandi bitangira guha ishuri amakuru y'umwiga. Nta makuru y'itumanaho agaragazwa.",
       schoolWorkRequestsSub: "Abiga basaba kwinjira mu ishuri.",
       schoolWorkPaymentsSub: "Bitegereje ko admin yemeza.",
       schoolWorkReviewSub: "Ntarasohoka ibitekerezo by'iki cyiciro.",
       schoolJoinTitle: "Injira mu ishuri", schoolJoin: "Ohereza ubusabe", schoolCode: "Kode y'ishuri",
       schoolJoinNote: "Andika kode y'ishuri wahawe n'umwarimu cyangwa umuyobozi w'ishuri.",
-      schoolJoinPrivacy: "Nyuma y'uko ishuri rikomeza, ni wowe uhitamo niba ishuri ribona amanota yawe. Hakoreshwa gusa ibizamini byakozwe nyuma y'uburenganzira.",
       schoolJoinSent: "Ubusabe bwoherejwe.", schoolJoinErr: "Ntibyashobotse. Reba kode.",
       schoolCancel: "Siba ubusabe", schoolCancelled: "Ubusabe bwasibwe.",
       schoolPendingNote: "Ubusabe bwawe bwoherejwe. Tegereza ko ishuri rirwemeza.",
-      schoolConsentTitle: "Uburenganzira ku makuru",
-      schoolConsentBody: "Uhitamo niba ishuri rishobora kubona amanota yawe. Ishuri ribona gusa ibizamini byakozwe nyuma y'uko wemera.",
-      schoolConsentGrant: "Emera ko ishuri ribona amanota", schoolConsentWithdraw: "Kuraho uburenganzira",
-      schoolConsentOn: "Wemeye.", schoolConsentOff: "Wanze.",
-      schoolConsentPrivacy: "Iyo ukuyeho uburenganzira, ishuri ntirikubona ako kanya kandi ntikibona ibisubizo bishya; ariko uguma ukoresha Inzira.",
-      schoolSeesTitle: "Ibyo ishuri ribona", schoolSeesHidden: "Ishuri ntiribona amakuru yawe kuri ubu.",
+      schoolSeesTitle: "Ibyo ishuri ribona",
       schoolOfflineTitle: "Nta murandasi", schoolOfflineSub: "Ibikorwa by'ishuri bikeneye interineti.",
       schoolSearchLearners: "Shakisha umunyeshuri…", schoolNoMatch: "Nta munyeshuri ubonetse.",
-      schoolLearnerPeriod: "Igihe: guhera ku burenganzira. Bishingiye ku bizamini byanditswe.",
+      schoolLearnerPeriod: "Igihe: guhera ku kwemezwa kw'umwanya. Bishingiye ku bizamini byanditswe.",
       schoolLearnerSupport: "Koresha aya makuru gufasha umunyeshuri, ntabwo kubarankanya.",
       helpTitle: "Ubufasha", helpSub: "Ibibazo bikunze kubazwa n'ibisubizo.", helpOpen: "Fungura ubufasha",
       communityTitle: "Umuryango n'porogaramu",
@@ -573,10 +572,8 @@
       accuracy: "Question accuracy", weakTopics: "Topics that need work",
       noData: "No data yet. Take a mock exam.",
       settings: "Settings", language: "Language", schoolCode: "School code",
-      schoolCodeSub: "Join your school with the code they gave you.",
       schoolSignIn: "Sign in or create an account before joining your school.",
       schoolOffline: "You need to be online to join your school.",
-      schoolAlready: "You are already linked to a school. Contact support to change it.",
       reviewer: "Instructor (reviewer)", reviewerCode: "Reviewer code",
       reviewerNote: "Where an instructor fixes a question's answer, wording or picture, and adds new questions.",
       openReviewer: "Open the review page", reviewerUnlocked: "Reviewer unlocked", invalidCode: "Invalid code",
@@ -618,7 +615,7 @@
       emailNotConfirmed: "Your account isn't confirmed yet. Check your email and tap the confirmation link.",
       authRateLimit: "Too many attempts. Wait a moment and try again.",
       authFailed: "Something went wrong. Please try again.",
-      unlock: "Unlock", unlocked: "Unlocked", schoolWelcome: "Unlocked by your school", reset: "Erase all data",
+      unlock: "Unlock", unlocked: "Unlocked", reset: "Erase all data",
       resetConfirm: "Erase all scores and data? This cannot be undone.",
       about: "About Inzira",
       disclaimer: "Inzira is a study aid. It is not endorsed by the Rwanda National Police (RNP). Questions must be reviewed by a qualified driving instructor before official use.",
@@ -780,7 +777,7 @@
       schoolTitle: "My school", schoolAttributed: "Learners attributed to the school",
       schoolActive7: "Active in the last 7 days", schoolUnverifiedShort: "Unverified",
       schoolUnverifiedNotice: "These counts come from the school code and learner-synced data. They are unverified, not verified memberships, and never identify an individual learner.",
-      schoolPhase3Note: "The roster and indicators show only verified learners who allowed the school to see their results. Counts under 5 are hidden.",
+      schoolPhase3Note: "The roster and indicators show only verified learners using a school seat. Results cover activity from after the seat was approved; counts under 5 are hidden.",
       schoolPaymentsReadOnly: "Read-only. Approval happens in the Inzira admin console.",
       schoolReviewSubmit: "Submit review",
       schoolReviewMonthly: "One review per month; it must be approved by Inzira.",
@@ -798,30 +795,31 @@
       schoolDeclineConfirmBody: "This learner will not join the school. They can send a new request later.",
       schoolRemoveConfirmTitle: "Remove learner?",
       schoolRemoveConfirmBody: "They will be removed from the school, their seat will be freed, and they will need new approval and consent to rejoin.",
+      schoolJoinSeesTitle: "What your school will see",
+      schoolJoinSeesBody: "After the owner approves your request, your school's owner and instructors will see your display name, seat number, mock scores, weak topics, readiness, and recent learning activity — only from the date your seat is approved. They will not see your phone, email, password, payments, raw answers, or activity from before you joined.",
+      schoolSeesNote: "Only activity from after your seat was approved is shared. Leaving or being removed ends the school's access and frees the seat.",
+      schoolLeave: "Leave school seat",
+      schoolLeaveConfirmTitle: "Leave school seat?",
+      schoolLeaveConfirmBody: "Your seat will be freed, your school will no longer see your learning results, and rejoining will need a new request and approval. You can keep using Inzira on the free plan or a personal paid plan.",
+      schoolLeft: "You left the school seat.",
       schoolBand: "Readiness", schoolBandNoData: "No data", schoolBandAtRisk: "At risk",
       schoolBandInsufficient: "Insufficient evidence", schoolBandBorderline: "Borderline", schoolBandReady: "Ready",
       schoolWeakTopics: "Weak topics", schoolNone: "None",
       schoolReportUnverified: "Based on recorded mocks (score self-reported)",
-      schoolRosterNote: "Only verified learners who have consented appear here. Results cover mocks taken since consent. No phone numbers.",
-      schoolRequestsNote: "Approving gives a seat; learner results appear only after the learner consents.",
+      schoolRosterNote: "Verified learners using a school seat appear here. Results cover activity from after the seat was approved only. No phone numbers.",
+      schoolRequestsNote: "Approving gives a seat and starts sharing the learner's results with the school. No contact details are shown.",
       schoolWorkRequestsSub: "Learners asking to join the school.",
       schoolWorkPaymentsSub: "Waiting for admin approval.",
       schoolWorkReviewSub: "No review for this period yet.",
       schoolJoinTitle: "Join a school", schoolJoin: "Send request", schoolCode: "School code",
       schoolJoinNote: "Enter the school code from your teacher or school office.",
-      schoolJoinPrivacy: "After the school verifies you, you choose whether the school can see your scores. Only mocks taken after you allow it are shared.",
       schoolJoinSent: "Request sent.", schoolJoinErr: "Could not send. Check the code.",
       schoolCancel: "Cancel request", schoolCancelled: "Request cancelled.",
       schoolPendingNote: "Your request was sent. Wait for the school to verify it.",
-      schoolConsentTitle: "Data permission",
-      schoolConsentBody: "You choose whether your school can see your scores. The school only sees mocks taken after you grant permission.",
-      schoolConsentGrant: "Let the school see my scores", schoolConsentWithdraw: "Withdraw permission",
-      schoolConsentOn: "Permission granted.", schoolConsentOff: "Permission withdrawn.",
-      schoolConsentPrivacy: "Withdrawing hides your results from the school immediately and stops sharing new results. You keep using Inzira.",
-      schoolSeesTitle: "What your school sees", schoolSeesHidden: "Your school cannot see your data right now.",
+      schoolSeesTitle: "What your school sees",
       schoolOfflineTitle: "No connection", schoolOfflineSub: "School features need network.",
       schoolSearchLearners: "Search learners…", schoolNoMatch: "No learners found.",
-      schoolLearnerPeriod: "Reporting period: since consent. Based on recorded mocks.",
+      schoolLearnerPeriod: "Reporting period: since the seat was approved. Based on recorded mocks.",
       schoolLearnerSupport: "Use this to support the learner, not to rank them.",
       helpTitle: "Help", helpSub: "Frequently asked questions and answers.", helpOpen: "Open help",
       communityTitle: "Community & app",
@@ -1002,10 +1000,8 @@
       accuracy: "Précision", weakTopics: "Thèmes à travailler",
       noData: "Pas encore de données. Faites un examen blanc.",
       settings: "Réglages", language: "Langue", schoolCode: "Code école",
-      schoolCodeSub: "Rejoignez votre école avec le code fourni.",
       schoolSignIn: "Connectez-vous ou créez un compte avant de rejoindre votre école.",
       schoolOffline: "Vous devez être en ligne pour rejoindre votre école.",
-      schoolAlready: "Vous êtes déjà lié à une école. Contactez le support pour changer.",
       reviewer: "Moniteur (révision)", reviewerCode: "Code moniteur",
       reviewerNote: "Où un moniteur corrige la réponse, le texte ou l'image d'une question, et en ajoute de nouvelles.",
       openReviewer: "Ouvrir la page de révision", reviewerUnlocked: "Moniteur déverrouillé", invalidCode: "Code invalide",
@@ -1047,7 +1043,7 @@
       emailNotConfirmed: "Votre compte n'est pas encore confirmé. Vérifiez votre e-mail et cliquez sur le lien de confirmation.",
       authRateLimit: "Trop de tentatives. Patientez un instant puis réessayez.",
       authFailed: "Une erreur est survenue. Réessayez.",
-      unlock: "Débloquer", unlocked: "Débloqué", schoolWelcome: "Débloqué par votre école", reset: "Effacer toutes les données",
+      unlock: "Débloquer", unlocked: "Débloqué", reset: "Effacer toutes les données",
       resetConfirm: "Effacer tous les scores et données ? Action irréversible.",
       about: "À propos d'Inzira",
       disclaimer: "Inzira est un outil d'étude. Il n'est pas approuvé par la Police Nationale (RNP). Les questions doivent être vérifiées par un moniteur qualifié avant tout usage officiel.",
@@ -1208,7 +1204,7 @@
       schoolTitle: "Mon école", schoolAttributed: "Apprenants rattachés à l'école",
       schoolActive7: "Actifs ces 7 derniers jours", schoolUnverifiedShort: "Non vérifié",
       schoolUnverifiedNotice: "Ces chiffres viennent du code école et des données synchronisées par l'apprenant. Ils ne sont pas des adhésions vérifiées et n'identifient jamais un apprenant.",
-      schoolPhase3Note: "La liste et les indicateurs ne montrent que les apprenants vérifiés ayant autorisé l'école à voir leurs résultats. Les chiffres inférieurs à 5 sont masqués.",
+      schoolPhase3Note: "La liste et les indicateurs ne montrent que les apprenants vérifiés utilisant une place scolaire. Les résultats couvrent l'activité postérieure à l'approbation de la place ; les chiffres inférieurs à 5 sont masqués.",
       schoolPaymentsReadOnly: "Lecture seule. La validation se fait dans la console d'administration Inzira.",
       schoolReviewSubmit: "Envoyer l'avis",
       schoolReviewMonthly: "Un avis par mois ; il doit être approuvé par Inzira.",
@@ -1226,30 +1222,31 @@
       schoolDeclineConfirmBody: "Cet apprenant ne rejoindra pas l'école. Il pourra envoyer une nouvelle demande plus tard.",
       schoolRemoveConfirmTitle: "Retirer l'apprenant ?",
       schoolRemoveConfirmBody: "Il sera retiré de l'école, sa place sera libérée et il devra obtenir une nouvelle approbation et un nouveau consentement pour revenir.",
+      schoolJoinSeesTitle: "Ce que votre école verra",
+      schoolJoinSeesBody: "Après l'approbation de votre demande par le propriétaire, le propriétaire et les moniteurs de votre école verront votre nom affiché, votre numéro de place, vos scores d'examens blancs, vos sujets faibles, votre préparation et votre activité récente — uniquement à partir de la date d'approbation de votre place. Ils ne verront pas votre téléphone, votre e-mail, votre mot de passe, vos paiements, vos réponses brutes ni votre activité antérieure à votre adhésion.",
+      schoolSeesNote: "Seule l'activité postérieure à l'approbation de votre place est partagée. Quitter ou être retiré met fin à l'accès de l'école et libère la place.",
+      schoolLeave: "Quitter l'école",
+      schoolLeaveConfirmTitle: "Quitter la place scolaire ?",
+      schoolLeaveConfirmBody: "Votre place sera libérée, votre école ne verra plus vos résultats d'apprentissage, et revenir exigera une nouvelle demande et une nouvelle approbation. Vous pouvez continuer à utiliser Inzira gratuitement ou avec une formule personnelle.",
+      schoolLeft: "Vous avez quitté la place scolaire.",
       schoolBand: "Préparation", schoolBandNoData: "Pas de données", schoolBandAtRisk: "À risque",
       schoolBandInsufficient: "Preuves insuffisantes", schoolBandBorderline: "Limite", schoolBandReady: "Prêt",
       schoolWeakTopics: "Sujets faibles", schoolNone: "Aucun",
       schoolReportUnverified: "D'après les examens enregistrés (score auto-déclaré)",
-      schoolRosterNote: "Seuls les apprenants vérifiés et consentants apparaissent ici. Les résultats ne couvrent que les examens passés depuis le consentement. Aucun numéro de téléphone.",
-      schoolRequestsNote: "Approuver attribue une place ; les résultats n'apparaissent qu'après le consentement de l'apprenant.",
+      schoolRosterNote: "Seuls les apprenants vérifiés utilisant une place scolaire apparaissent ici. Les résultats ne couvrent que l'activité postérieure à l'approbation de la place. Aucun numéro de téléphone.",
+      schoolRequestsNote: "Approuver attribue une place et commence le partage des résultats de l'apprenant avec l'école. Aucune coordonnée n'est affichée.",
       schoolWorkRequestsSub: "Apprenants demandant à rejoindre l'école.",
       schoolWorkPaymentsSub: "En attente d'approbation de l'admin.",
       schoolWorkReviewSub: "Aucun avis pour cette période.",
       schoolJoinTitle: "Rejoindre une école", schoolJoin: "Envoyer la demande", schoolCode: "Code de l'école",
       schoolJoinNote: "Saisissez le code fourni par votre enseignant ou le bureau de l'école.",
-      schoolJoinPrivacy: "Après la vérification, vous choisissez si l'école peut voir vos résultats. Seuls les examens passés après votre autorisation sont partagés.",
       schoolJoinSent: "Demande envoyée.", schoolJoinErr: "Échec. Vérifiez le code.",
       schoolCancel: "Annuler la demande", schoolCancelled: "Demande annulée.",
       schoolPendingNote: "Votre demande est envoyée. Attendez la vérification de l'école.",
-      schoolConsentTitle: "Autorisation des données",
-      schoolConsentBody: "Vous choisissez si votre école peut voir vos résultats. L'école ne voit que les examens passés après votre autorisation.",
-      schoolConsentGrant: "Autoriser l'école à voir mes résultats", schoolConsentWithdraw: "Retirer l'autorisation",
-      schoolConsentOn: "Autorisation accordée.", schoolConsentOff: "Autorisation retirée.",
-      schoolConsentPrivacy: "Le retrait masque immédiatement vos résultats à l'école et arrête le partage de nouveaux résultats. Vous continuez à utiliser Inzira.",
-      schoolSeesTitle: "Ce que votre école voit", schoolSeesHidden: "Votre école ne peut pas voir vos données actuellement.",
+      schoolSeesTitle: "Ce que votre école voit",
       schoolOfflineTitle: "Pas de connexion", schoolOfflineSub: "Les fonctions scolaires nécessitent le réseau.",
       schoolSearchLearners: "Rechercher des apprenants…", schoolNoMatch: "Aucun apprenant trouvé.",
-      schoolLearnerPeriod: "Période : depuis le consentement. D'après les examens enregistrés.",
+      schoolLearnerPeriod: "Période : depuis l'approbation de la place. D'après les examens enregistrés.",
       schoolLearnerSupport: "À utiliser pour aider l'apprenant, pas pour le classer.",
       helpTitle: "Aide", helpSub: "Questions fréquentes et réponses.", helpOpen: "Ouvrir l'aide",
       communityTitle: "Communauté et application",
@@ -1929,6 +1926,7 @@
     presenceBusy = false;
   }
   async function refreshSchoolContext() {
+    const prev = learnerSchoolData;
     if (!cloudReady()) {
       schoolContext = null;
       schoolOverviewData = null;
@@ -1947,6 +1945,9 @@
     schoolRequestsData = null;
     schoolTab = "overview";
     updateSchoolEntry();
+    const activeSeat = !!(learnerSchoolData && learnerSchoolData.status === "active" && learnerSchoolData.verified);
+    const hadActiveSeat = !!(prev && prev.status === "active" && prev.verified && prev.schoolId === (learnerSchoolData && learnerSchoolData.schoolId));
+    if (activeSeat && !hadActiveSeat) { presenceBusy = false; touchSchoolPresence(true); }
   }
   function updateSchoolEntry() {
     // Shown to any signed-in user: staff get the dashboard, learners get
@@ -7345,7 +7346,10 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
             <input id="school_join_code" placeholder="KIGALI01" autocapitalize="characters" value="${esc(schoolJoinPrefill || "")}"></label>
           <button class="btn btn-primary btn-sm" data-act="school-join" ${schoolLoading ? "disabled" : ""}>${ico("graduation-cap", "ico")} ${esc(t("schoolJoin"))}</button>
         </div>
-        <div style="margin-top:12px">${adminNote(t("schoolJoinPrivacy"))}</div>
+        <div class="panel" style="margin-top:14px;text-align:left">
+          <div class="bold" style="margin-bottom:6px">${ico("eye", "ico")} ${esc(t("schoolJoinSeesTitle"))}</div>
+          <p class="small muted" style="margin:0">${esc(t("schoolJoinSeesBody"))}</p>
+        </div>
       </div>`;
     } else if (d.status === "pending") {
       body = `<div class="admin-block">
@@ -7361,15 +7365,6 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
           <div class="admin-kv"><div class="admin-kv-row"><span>${esc(t("adminStatus"))}</span><b>${d.verified ? `<span class="pchip ok">${esc(t("schoolVerified"))}</span>` : `<span class="pchip wait">${esc(t("schoolUnverifiedShort"))}</span>`}</b></div></div>
         </div>
         <div class="admin-block">
-          <div class="admin-block-head"><h2>${esc(t("schoolConsentTitle"))}</h2></div>
-          <p class="small muted">${esc(t("schoolConsentBody"))}</p>
-          <div class="admin-toolbar" style="margin-top:10px">
-            ${d.consent
-              ? `<button class="btn btn-ghost btn-sm" data-act="school-consent-off" ${schoolLoading ? "disabled" : ""}>${esc(t("schoolConsentWithdraw"))}</button>`
-              : `<button class="btn btn-primary btn-sm" data-act="school-consent-on" ${schoolLoading ? "disabled" : ""}>${esc(t("schoolConsentGrant"))}</button>`}
-          </div>
-        </div>
-        <div class="admin-block">
           <div class="admin-block-head"><h2>${esc(t("schoolSeesTitle"))}</h2></div>
           ${see ? `<div class="admin-kv">
             <div class="admin-kv-row"><span>${esc(t("adminName"))}</span><b>${esc(see.name || "")}</b></div>
@@ -7379,8 +7374,11 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
             <div class="admin-kv-row"><span>${esc(t("schoolBand"))}</span><b>${esc(schoolBandLabel(see.band))}</b></div>
             <div class="admin-kv-row"><span>${esc(t("schoolWeakTopics"))}</span><b>${(see.weakTopics && see.weakTopics.length) ? see.weakTopics.map(schoolTopicName).map(esc).join(", ") : esc(t("schoolNone"))}</b></div>
             <div class="admin-kv-row"><span>${esc(schoolActivityLabel(see))}</span><b>${esc(schoolDate(see.lastActive))}</b></div>
-          </div>` : `<p class="small muted">${esc(t("schoolSeesHidden"))}</p>`}
-          <div style="margin-top:12px">${adminNote(t("schoolConsentPrivacy"))}</div>
+          </div>` : ""}
+          <div style="margin-top:12px">${adminNote(t("schoolSeesNote"))}</div>
+          <div class="admin-actions" style="margin-top:12px">
+            <button class="btn btn-danger btn-sm" data-act="school-leave" ${schoolLoading ? "disabled" : ""}>${ico("arrow-right", "ico")} ${esc(t("schoolLeave"))}</button>
+          </div>
         </div>
       </div>`;
     }
@@ -7500,15 +7498,21 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     schoolLoading = false;
     if (current === "school") render();
   }
-  async function schoolSetConsent(grant) {
+  function confirmSchoolLeave() {
+    if (schoolLoading) return;
+    confirmDialog({
+      title: t("schoolLeaveConfirmTitle"), message: t("schoolLeaveConfirmBody"),
+      confirmText: t("schoolLeave"), cancelText: t("cancel"), danger: true
+    }).then((ok) => { if (ok) leaveSchoolSeat(); });
+  }
+  async function leaveSchoolSeat() {
     if (schoolLoading) return;
     schoolLoading = true;
     try {
-      await window.INZIRA_SYNC.schoolSetConsent(grant);
-      metric("school_consent", { grant: !!grant });
-      if (grant) await touchSchoolPresence(true);
+      await window.INZIRA_SYNC.schoolLeaveSeat();
+      metric("school_leave", {});
       await refreshSchoolContext();
-      toast.success(grant ? t("schoolConsentOn") : t("schoolConsentOff"));
+      toast.success(t("schoolLeft"));
     } catch (e) { toast.error(t("payErr")); }
     schoolLoading = false;
     if (current === "school") render();
@@ -8367,8 +8371,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       case "admin-q-hide": adminQuestionHideHandler(act.dataset.hide === "1"); break;
       case "school-join": schoolJoin(); break;
       case "school-cancel": schoolCancelRequest(); break;
-      case "school-consent-on": schoolSetConsent(true); break;
-      case "school-consent-off": schoolSetConsent(false); break;
+      case "school-leave": confirmSchoolLeave(); break;
       case "school-approve": schoolApproveLearner(act.dataset.id); break;
       case "school-decline": confirmSchoolDecline(act.dataset.id); break;
       case "school-revoke": confirmSchoolRevoke(act.dataset.id); break;

@@ -26,6 +26,7 @@ PHASE7A = "2026-12-23-phase7a-school-seat-lock.sql"
 PHASE7B = "2026-12-23-phase7b-school-revoke-decline.sql"
 PHASE7C = "2026-12-23-phase7c-retire-school-bridge.sql"
 PHASE7D = "2026-12-23-phase7d-school-activity-transparency.sql"
+PHASE7E = "2026-12-23-phase7e-school-seat-visibility.sql"
 
 
 BASE_SQL = r"""

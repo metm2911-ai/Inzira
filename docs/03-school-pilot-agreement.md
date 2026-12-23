@@ -31,10 +31,12 @@ The Provider gives the School free access to the Inzira theory-training app for 
 
 ## 4. Data and privacy
 
-- Student progress is stored on the student's own device. The Provider does not collect names, phone numbers or national ID numbers in the pilot.
-- The School will only share results in aggregate or with student consent.
-- Both parties comply with Rwanda's Law No. 058/2021 on personal data protection.
-- The Provider may publish aggregate, anonymised results (e.g. "pilot pass rate: 82%") but will not identify the School without written permission.
+- Students using a school seat need an Inzira account. While a student holds an active, owner-approved school seat, the School's owner and instructors can see that student's display name, seat number, mock scores, weak topics, readiness and recent learning activity **from the date the seat was approved onward**.
+- School staff never see the student's phone number, email address, password, payment details, raw answers, or activity from before the seat was approved. Learners without an active school seat are not visible to any school.
+- The School will use this information only to support teaching, will not share or export it outside the School, and will tell students before enrolment what the School can see.
+- A learner can leave the school seat from the app, and the School can remove a learner. Leaving or removal ends the School's access immediately and frees the seat; rejoining requires a new request, owner approval and starts a new visibility period.
+- Both parties comply with Rwanda's Law No. 058/2021 on personal data protection and will agree retention/deletion arrangements before rollout.
+- The Provider may publish aggregate, anonymised results (e.g. "pilot pass rate: 82%") but will not identify the School or any student without written permission.
 
 ## 5. Costs
 

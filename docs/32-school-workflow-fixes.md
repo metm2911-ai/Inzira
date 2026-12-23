@@ -67,11 +67,17 @@ python -X utf8 tools/phase7d_activity_transparency_tests.py
 node tools/test_school_ui.js
 ```
 
-## 4. Pending decision / not part of this change
+## 4. Follow-up: Phase 7e (mandatory seat visibility)
 
-The owner later raised a product change: school-funded seats should require
-visibility to the school rather than optional consent. That redesign is **not**
-implemented here. Phase 7d implements the earlier instruction (optional consent,
-statistics scoped to consent, real activity with last-mock fallback). If mandatory
-school-seat visibility is adopted, 7d’s consent gating and learner consent UI
-will need a follow-up migration/change.
+The owner then specified the school-seat model: no optional consent step;
+approved school-seat learners are automatically visible to their school's owner
+and instructors for learning results from the approval date onward, and a
+learner can leave the seat with confirmation. That is implemented locally in
+`2026-12-23-phase7e-school-seat-visibility.sql` (plus client updates) and tested
+in `tools/phase7e_school_seat_visibility_tests.py` — see
+[`33-school-seat-visibility.md`](33-school-seat-visibility.md).
+
+Phase 7d remains in the migration chain for its activity helpers/transparency
+shape, but 7e removes the optional-consent columns, `set_consent()` and the
+consent-scoped stats window in favour of the seat approval window (`verified_at`).
+Apply 7a → 7b → 7c → 7d → 7e in order after approval.
