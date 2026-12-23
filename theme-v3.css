@@ -2189,3 +2189,21 @@ body[data-screen="auth"] .staff-note-main p.tiny { color: rgba(200, 219, 240, .7
 .screen-head .eyebrow { display: inline-flex; align-items: center; gap: 6px; }
 .screen-head .eyebrow .ico { width: 16px; height: 16px; flex: 0 0 auto; }
 .school-join-sees .ico { width: 18px; height: 18px; flex: 0 0 auto; vertical-align: -3px; }
+
+/* Welcome language choice + guided role tour. */
+.onboard-lang { max-width: 320px; margin: 0 auto 14px; }
+.tour { max-width: 720px; margin: 0 auto; padding: 6px 0 28px; }
+.tour-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.tour-role { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--brand); }
+.tour-role .ico { width: 16px; height: 16px; flex: 0 0 auto; }
+.tour-lang { max-width: 280px; margin: 0; }
+.tour-lang button { font-size: 12px; padding: 6px 10px; }
+.tour .onboard-progress { max-width: none; }
+.tour .onboard-hero { padding: 16px 8px 6px; }
+.tour-actions { display: flex; justify-content: center; margin: 8px 0 2px; }
+.tour-foot { display: flex; gap: 10px; justify-content: center; margin-top: 14px; }
+.tour-foot .btn { flex: 1 1 0; max-width: 220px; }
+.tour-sub { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 12px; }
+.tour-sub .link { background: none; border: 0; color: var(--brand); font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; padding: 4px; }
+.tour-note { text-align: center; max-width: 620px; margin: 14px auto 0; line-height: 1.5; }
+.tour .admin-note { margin: 10px auto 0; max-width: 620px; }
