@@ -2855,29 +2855,23 @@
     return `<span class="pchip ok">${ico("unlock", "ico")} ${esc(t("mockUnlocked"))}</span>`;
   }
 
-  // Sign picture that is actually inside this mock: the first exam sign card
-  // among the mock's own questions, otherwise its first sign image question.
-  // Free users only hold the free images, so locked cards fall back to a glyph.
+  // One small local sign picture per mock, taken from a sign question that is
+  // actually inside that mock. These are public preview assets (not the full
+  // question bank), so locked cards can show what is waiting inside the exam.
+  const MOCK_THUMBS = {
+    1: "assets/mocks/mock-01.png", 2: "assets/mocks/mock-02.png",
+    3: "assets/mocks/mock-03.svg", 4: "assets/mocks/mock-04.png",
+    5: "assets/mocks/mock-05.png", 6: "assets/mocks/mock-06.svg",
+    7: "assets/mocks/mock-07.png", 8: "assets/mocks/mock-08.svg",
+    9: "assets/mocks/mock-09.png", 10: "assets/mocks/mock-10.svg",
+    11: "assets/mocks/mock-11.svg", 12: "assets/mocks/mock-12.png",
+    13: "assets/mocks/mock-13.svg", 14: "assets/mocks/mock-14.png",
+    15: "assets/mocks/mock-15.png", 16: "assets/mocks/mock-16.png",
+    17: "assets/mocks/mock-17.png", 18: "assets/mocks/mock-18.png",
+    19: "assets/mocks/mock-19.png"
+  };
   function mockSignVisual(m) {
-    const byId = bankById();
-    const list = (m.ids || []).map((id) => byId[id]).filter(Boolean);
-    for (const q of list) {
-      if (q.t !== "signs") continue;
-      for (const k of Object.keys(SIGNS)) {
-        const s = SIGNS[k];
-        if (s && s.bank && s.ref === q.id && typeof s.svg === "string") {
-          const src = (s.svg.match(/src="([^"]+)"/) || [])[1];
-          if (src) return src;
-        }
-      }
-    }
-    for (const q of list) {
-      if (q.t === "signs" && q.img) {
-        const src = imgSrc(q.img);
-        if (src && (IMG_BLOBS[q.img] || !/^assets\/q\//.test(src))) return src;
-      }
-    }
-    return null;
+    return MOCK_THUMBS[Number(m.n)] || null;
   }
   const MOCK_THUMB_GLYPH = `<svg viewBox="0 0 64 64"><rect x="11" y="11" width="42" height="42" rx="9" fill="#eef3fa" stroke="#c3d3e6" stroke-width="2"/><path d="M32 19.5 45 42H19z" fill="none" stroke="#3f6d9e" stroke-width="3.2" stroke-linejoin="round"/><path d="M32 29.5v6.5" stroke="#3f6d9e" stroke-width="3.2" stroke-linecap="round"/><circle cx="32" cy="40" r="1.9" fill="#3f6d9e"/></svg>`;
 

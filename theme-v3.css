@@ -741,7 +741,7 @@ body.exam-sheet-open { overflow: hidden; }
   transition: transform .16s var(--ease), box-shadow .2s var(--ease), border-color .16s var(--ease);
 }
 .mock-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
-.mock-card.locked { opacity: .82; border-top-color: var(--line-strong); }
+.mock-card.locked { opacity: 1; border-top-color: var(--line-strong); }
 .mock-card.done { border-top-color: var(--ok); }
 .mock-thumb {
   position: relative; display: grid; place-items: center; width: 100%; height: 78px;
@@ -751,7 +751,6 @@ body.exam-sheet-open { overflow: hidden; }
 .mock-thumb img { position: absolute; inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); object-fit: contain; display: block; }
 .mock-thumb-off { background: #eef3fa; }
 .mock-thumb-off svg { width: 48px; height: 48px; display: block; }
-.mock-card.locked .mock-thumb { opacity: .78; }
 .mock-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .mock-n { font-size: 26px; font-weight: 850; letter-spacing: -1px; color: var(--brand); line-height: 1; font-variant-numeric: tabular-nums; }
 .mock-card.locked .mock-n { color: var(--muted); }
