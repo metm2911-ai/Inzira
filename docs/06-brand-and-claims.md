@@ -45,7 +45,7 @@ When you add accounts or a school dashboard:
 - [ ] Register as a data controller with the National Cyber Security Authority (NCSA).
 - [ ] Publish a privacy notice in Kinyarwanda and English: what you collect, why, how long, who sees it.
 - [ ] Collect the minimum: no national ID numbers, no exact location, no contacts unless needed.
-- [ ] Get explicit consent before sharing a student's results with a school.
+- [ ] Tell students clearly before joining a school seat what the school's owner and instructors will see. Under the school-seat model, approved seats automatically share the agreed learning results with that school; there is no separate consent toggle.
 - [ ] Store data in the region where possible; document any transfer outside Rwanda.
 - [ ] Define a deletion path: a learner can ask for deletion and get it within 30 days.
 - [ ] Appoint a contact person for data requests.

@@ -51,7 +51,51 @@ check("schoolSees screen always shown for active seat + leave-seat action",
 check("leave-seat sync wrapper calls leave_school_seat", has(sync, "async function schoolLeaveSeat") && has(sync, "leave_school_seat") && has(sync, "schoolLeaveSeat,"));
 check("old optional-consent strings removed", !has(app, "schoolConsentGrant") && !has(app, "schoolConsentWithdraw") && !has(app, "schoolConsentTitle") && !has(app, "schoolJoinPrivacy") && !has(app, "schoolSeesHidden"));
 
-// 6. Updated copy + cache bump.
+// 6. Stale optional-consent wording must not return anywhere in the client,
+//    especially the remove/leave confirmations and school-facing notes.
+function valuesOf(key) {
+  const re = new RegExp("^\\s*" + key + ":\\s*\"((?:[^\"\\\\]|\\\\.)*)\",\\s*$", "gm");
+  const out = [];
+  let m;
+  while ((m = re.exec(app))) out.push(m[1]);
+  return out;
+}
+const staleConsentRe = /\bconsent\b|consentement|uruhushya|share my results|share my scores|withdraw permission|opt[- ]?in/i;
+check("no 'consent' wording anywhere in app.js/sync.js", !/consent/i.test(app) && !/consent/i.test(sync));
+check("remove-learners confirmation says new request + approval (3 languages)",
+  (() => {
+    const v = valuesOf("schoolRemoveConfirmBody");
+    if (v.length !== 3 || v.some(x => staleConsentRe.test(x))) return false;
+    return /ubusabe bushya/.test(v[0]) && /bwemezwe/.test(v[0])
+      && /new request/.test(v[1]) && /approval/.test(v[1])
+      && /nouvelle demande/.test(v[2]) && /approbation/.test(v[2]);
+  })()
+);
+check("leave-seat confirmation says new request + approval (3 languages)",
+  (() => {
+    const v = valuesOf("schoolLeaveConfirmBody");
+    if (v.length !== 3 || v.some(x => staleConsentRe.test(x))) return false;
+    return /ubusabe bushya/.test(v[0]) && /bwemezw/.test(v[0])
+      && /submitting a new request/.test(v[1]) && /receiving approval/.test(v[1])
+      && /nouvelle demande/.test(v[2]) && /approbation/.test(v[2]);
+  })()
+);
+const schoolCopyKeys = ["schoolRosterNote", "schoolRequestsNote", "schoolPhase3Note", "schoolJoinSeesBody", "schoolSeesNote", "schoolLearnerPeriod", "schoolDeclineConfirmBody"];
+check("school-facing/learner-facing notes have no consent/permission wording",
+  schoolCopyKeys.every(k => {
+    const v = valuesOf(k);
+    return v.length === 3 && v.every(x => !staleConsentRe.test(x));
+  })
+);
+const docs = {};
+for (const f of ["03-school-pilot-agreement.md", "06-brand-and-claims.md", "09-school-onboarding.md", "32-school-workflow-fixes.md", "33-school-seat-visibility.md"]) {
+  docs[f] = fs.readFileSync(path.join(root, "docs", f), "utf8");
+}
+check("updated docs have no stale 'approval and consent' requirement",
+  !/new approval and consent|nouveau consentement|ku bwumvikane bw'umunyeshuri|explicit consent before sharing/i.test(docs["03-school-pilot-agreement.md"] + docs["06-brand-and-claims.md"] + docs["09-school-onboarding.md"] + docs["32-school-workflow-fixes.md"] + docs["33-school-seat-visibility.md"])
+);
+
+// 7. Updated copy + cache bump.
 check("pilot note updated", has(app, "The free plan is limited. Join your school with its code, or choose a plan.") && !has(app, "A school code unlocks everything"));
 check("roster/period copy updated for seat model", has(app, "Results cover activity from after the seat was approved") && has(app, "Reporting period: since the seat was approved"));
 check("SW cache bumped past v75", /const CACHE = "inzira-v7[6-9]"/.test(sw) || /const CACHE = "inzira-v[89]/.test(sw));

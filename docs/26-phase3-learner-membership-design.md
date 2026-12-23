@@ -1,5 +1,12 @@
 # Phase 3 — verified learner membership, consent and school reports
 
+> **Historical design record (superseded 2026-12-23):** the optional-consent
+> model described below was replaced locally by Phase 7e — approved school-seat
+> learners are automatically visible to their school while the seat is active,
+> and there is no learner consent toggle. See
+> [`33-school-seat-visibility.md`](33-school-seat-visibility.md). The consent
+> wording in this document is kept only as Phase 3 history.
+
 Status: **applied to production and deployed** (24/24 DB tests; UI fixtures for
 owner, instructor and learner flows). Phase 0–2 and this are live. This is the
 plan and the build for the learner layer.

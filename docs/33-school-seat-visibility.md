@@ -96,8 +96,8 @@ Migration: `supabase/migrations/2026-12-23-phase7e-school-seat-visibility.sql`
   raw answers, or activity from before you joined.”*
 - Active seat: *“Only activity from after your seat was approved is shared.
   Leaving or being removed ends the school’s access and frees the seat.”*
-- Leave confirmation: seat freed, school loses access, rejoining needs new
-  request + approval, personal free/paid plan stays.
+- Leave confirmation: seat freed, school loses access, rejoining requires
+  submitting a new request and receiving approval, personal free/paid plan stays.
 - Staff notes: roster shows only verified school-seat learners; results cover
   activity from after seat approval; no phone numbers.
 

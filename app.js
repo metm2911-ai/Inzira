@@ -366,13 +366,13 @@
       schoolDeclineConfirmTitle: "Anga ubusabe?",
       schoolDeclineConfirmBody: "Uyu munyeshuri ntazinjira mu ishuri. Azashobora kongera gusaba.",
       schoolRemoveConfirmTitle: "Kuraho umunyeshuri?",
-      schoolRemoveConfirmBody: "Azavaho mu ishuri, umwanya we uzaboneka, kandi azongera gusaba uruhushya niba yifuza kugaruka.",
+      schoolRemoveConfirmBody: "Azavaho mu ishuri, umwanya we uzaboneka, kandi azasaba ubusabe bushya kandi bwemezwe niba yifuza kugaruka.",
       schoolJoinSeesTitle: "Ibyo ishuri rizabona",
       schoolJoinSeesBody: "Nyuma y'uko umuyobozi yemeza ubusabe bwawe, nyir'ishuri n'abarimu bazabona izina ryawe, nimero y'umwanya, amanota y'ibizamini, insanganyamatsiko nkeya, uko witeguye n'ibikorwa bya vuba — guhera gusa ku italiki umwanya wawe wemejwe. Ntibazabona telefone, imeyili, ijambo ry'ibanga, ubwishyu, ibisubizo mbisi, cyangwa ibikorwa byabanje kwinjira mu ishuri.",
       schoolSeesNote: "Ishuri ribona gusa ibikorwa byabaye nyuma y'uko umwanya wawe wemejwe. Gusohoka cyangwa gukurwaho bihagarika uburenganzira bw'ishuri kandi bikabohora umwanya.",
       schoolLeave: "Sida ishuri",
       schoolLeaveConfirmTitle: "Sida umwanya w'ishuri?",
-      schoolLeaveConfirmBody: "Umwanya wawe uzabohorwa, ishuri ntirizongera kubona amanota yawe, kandi kugaruka bizasaba ubusabe bushya n'uko bwemezwa. Uzakomeza gukoresha Inzira ku buntu cyangwa ku ifatabuguzi bwihariye.",
+      schoolLeaveConfirmBody: "Umwanya wawe uzabohorwa, ishuri ntirizongera kubona amanota yawe, kandi kugaruka bizasaba ko wohereza ubusabe bushya n'uko bwemezwa. Uzakomeza gukoresha Inzira ku buntu cyangwa ku ifatabuguzi bwihariye.",
       schoolLeft: "Wasohotse mu ishuri.",
       schoolBand: "Uko yiteguye", schoolBandNoData: "Nta makuru", schoolBandAtRisk: "Mu kaga",
       schoolBandInsufficient: "Amakuru atuzuye", schoolBandBorderline: "Hafi", schoolBandReady: "Yiteguye",
@@ -794,13 +794,13 @@
       schoolDeclineConfirmTitle: "Decline request?",
       schoolDeclineConfirmBody: "This learner will not join the school. They can send a new request later.",
       schoolRemoveConfirmTitle: "Remove learner?",
-      schoolRemoveConfirmBody: "They will be removed from the school, their seat will be freed, and they will need new approval and consent to rejoin.",
+      schoolRemoveConfirmBody: "They will be removed from the school, their seat will be freed, and they must submit a new request and receive approval to rejoin.",
       schoolJoinSeesTitle: "What your school will see",
       schoolJoinSeesBody: "After the owner approves your request, your school's owner and instructors will see your display name, seat number, mock scores, weak topics, readiness, and recent learning activity — only from the date your seat is approved. They will not see your phone, email, password, payments, raw answers, or activity from before you joined.",
       schoolSeesNote: "Only activity from after your seat was approved is shared. Leaving or being removed ends the school's access and frees the seat.",
       schoolLeave: "Leave school seat",
       schoolLeaveConfirmTitle: "Leave school seat?",
-      schoolLeaveConfirmBody: "Your seat will be freed, your school will no longer see your learning results, and rejoining will need a new request and approval. You can keep using Inzira on the free plan or a personal paid plan.",
+      schoolLeaveConfirmBody: "Your seat will be freed, your school will no longer see your learning results, and rejoining will require submitting a new request and receiving approval. You can keep using Inzira on the free plan or a personal paid plan.",
       schoolLeft: "You left the school seat.",
       schoolBand: "Readiness", schoolBandNoData: "No data", schoolBandAtRisk: "At risk",
       schoolBandInsufficient: "Insufficient evidence", schoolBandBorderline: "Borderline", schoolBandReady: "Ready",
@@ -1221,13 +1221,13 @@
       schoolDeclineConfirmTitle: "Refuser la demande ?",
       schoolDeclineConfirmBody: "Cet apprenant ne rejoindra pas l'école. Il pourra envoyer une nouvelle demande plus tard.",
       schoolRemoveConfirmTitle: "Retirer l'apprenant ?",
-      schoolRemoveConfirmBody: "Il sera retiré de l'école, sa place sera libérée et il devra obtenir une nouvelle approbation et un nouveau consentement pour revenir.",
+      schoolRemoveConfirmBody: "Il sera retiré de l'école, sa place sera libérée et il devra soumettre une nouvelle demande et recevoir une approbation pour revenir.",
       schoolJoinSeesTitle: "Ce que votre école verra",
       schoolJoinSeesBody: "Après l'approbation de votre demande par le propriétaire, le propriétaire et les moniteurs de votre école verront votre nom affiché, votre numéro de place, vos scores d'examens blancs, vos sujets faibles, votre préparation et votre activité récente — uniquement à partir de la date d'approbation de votre place. Ils ne verront pas votre téléphone, votre e-mail, votre mot de passe, vos paiements, vos réponses brutes ni votre activité antérieure à votre adhésion.",
       schoolSeesNote: "Seule l'activité postérieure à l'approbation de votre place est partagée. Quitter ou être retiré met fin à l'accès de l'école et libère la place.",
       schoolLeave: "Quitter l'école",
       schoolLeaveConfirmTitle: "Quitter la place scolaire ?",
-      schoolLeaveConfirmBody: "Votre place sera libérée, votre école ne verra plus vos résultats d'apprentissage, et revenir exigera une nouvelle demande et une nouvelle approbation. Vous pouvez continuer à utiliser Inzira gratuitement ou avec une formule personnelle.",
+      schoolLeaveConfirmBody: "Votre place sera libérée, votre école ne verra plus vos résultats d'apprentissage, et revenir exigera de soumettre une nouvelle demande et de recevoir une approbation. Vous pouvez continuer à utiliser Inzira gratuitement ou avec une formule personnelle.",
       schoolLeft: "Vous avez quitté la place scolaire.",
       schoolBand: "Préparation", schoolBandNoData: "Pas de données", schoolBandAtRisk: "À risque",
       schoolBandInsufficient: "Preuves insuffisantes", schoolBandBorderline: "Limite", schoolBandReady: "Prêt",
@@ -1951,7 +1951,7 @@
   }
   function updateSchoolEntry() {
     // Shown to any signed-in user: staff get the dashboard, learners get
-    // join/consent, and a signed-in learner with no school gets the join form.
+    // seat request/leave, and a signed-in learner with no school gets the join form.
     const on = !!authUser();
     const side = document.getElementById("schoolNav");
     if (side) side.classList.toggle("hide", !on);

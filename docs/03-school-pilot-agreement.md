@@ -34,7 +34,7 @@ The Provider gives the School free access to the Inzira theory-training app for 
 - Students using a school seat need an Inzira account. While a student holds an active, owner-approved school seat, the School's owner and instructors can see that student's display name, seat number, mock scores, weak topics, readiness and recent learning activity **from the date the seat was approved onward**.
 - School staff never see the student's phone number, email address, password, payment details, raw answers, or activity from before the seat was approved. Learners without an active school seat are not visible to any school.
 - The School will use this information only to support teaching, will not share or export it outside the School, and will tell students before enrolment what the School can see.
-- A learner can leave the school seat from the app, and the School can remove a learner. Leaving or removal ends the School's access immediately and frees the seat; rejoining requires a new request, owner approval and starts a new visibility period.
+- A learner can leave the school seat from the app, and the School can remove a learner. Leaving or removal ends the School's access immediately and frees the seat; rejoining requires the learner to submit a new request and receive owner approval, and starts a new visibility period.
 - Both parties comply with Rwanda's Law No. 058/2021 on personal data protection and will agree retention/deletion arrangements before rollout.
 - The Provider may publish aggregate, anonymised results (e.g. "pilot pass rate: 82%") but will not identify the School or any student without written permission.
 
@@ -102,10 +102,12 @@ Utanga serivisi aha Ishuri uburenganzira bwo gukoresha porogaramu Inzira ku bany
 
 ## 4. Amakuru n'ubuzima bwite
 
-- Aho umunyeshuri ageze bibikwa kuri telefone ye. Utanga serivisi ntabika amazina, nimero ya telefone cyangwa indangamuntu mu gihe cy'igerageza.
-- Ishuri ritanga amanota gusa, cyangwa ku bwumvikane bw'umunyeshuri.
-- Impande zombi zubahiriza amategeko y'u Rwanda ku burenganzira bw'umuntu ku makuru (Law No. 058/2021).
-- Utanga serivisi ashobora gutangaza imibare rusange itaranga Ishuri, ariko ntasohora izina ry'Ishuri nta bwumvikane.
+- Abanyeshuri bakoresha umwanya w'ishuri bakeneye konti ya Inzira. Mu gihe umunyeshuri afite umwanya w'ishuri wemerejwe n'umuyobozi, nyir'ishuri n'abarimu bashobora kubona izina rye, nimero y'umwanya, amanota y'ibizamini, insanganyamatsiko nkeya, uko yiteguye n'ibikorwa bye bya vuba **guhera ku italiki umwanya wemejwe**.
+- Abakozi b'ishuri ntibabona nimero ya telefone, imeyili, ijambo ry'ibanga, ubwishyu, ibisubizo mbisi, cyangwa ibikorwa byabaye mbere y'uko umwanya wemezwa. Abanyeshuri nta mwanya w'ishuri bafite ntibagaragara ku ishuri na rimwe.
+- Ishuri rizakoresha aya makuru mu gufasha kwigisha gusa, ntirizayakwirakwiza cyangwa ngo ayasohore hanze y'ishuri, kandi rizamenyesha abanyeshuri mbere yo kwiyandikisha ibyo ishuri ribona.
+- Umunyeshuri ashobora kuva ku mwanya w'ishuri mu porogaramu, n'ishuri rishobora kumukuramo. Kuva cyangwa gukurwaho bihagarika ako kanya uburenganzira bw'ishuri kandi bikabohora umwanya; kugaruka bisaba ko umunyeshuri yohereza ubusabe bushya, ubusabe bwemezwe n'umuyobozi, kandi bigatangira igihe gishya cyo kugaragara.
+- Impande zombi zubahiriza amategeko y'u Rwanda ku burenganzira bw'umuntu ku makuru (Law No. 058/2021) kandi zemeranya uburyo bwo kubika no gusiba amakuru mbere yo gutangira.
+- Utanga serivisi ashobora gutangaza imibare rusange itaranga Ishuri cyangwa umunyeshuri, ariko ntasohora izina ry'Ishuri nta bwumvikane.
 
 ## 5. Ikiguzi
 

@@ -1,5 +1,10 @@
 # Phase 7 — school workflow fixes (local, not deployed)
 
+> **Historical step (7a–7d) — superseded for consent by Phase 7e:** the optional
+> consent wording below describes the 7a–7d change set only. The current local
+> model (mandatory visibility for approved school seats, leave-seat action, no
+> consent toggle) is in [`33-school-seat-visibility.md`](33-school-seat-visibility.md).
+
 Date: 2026-12-23 · SW `inzira-v76`
 
 **Status:** implemented in the working tree and verified in isolated scratch
