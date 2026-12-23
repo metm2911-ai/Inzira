@@ -2,6 +2,8 @@
 
 Date: 2026-12-23 · SW `inzira-v80`
 
+**Status:** implemented, tested live, deployed (web v80 + Android 1.3.8 hosted at `/download/Inzira-1.3.8.apk`).
+
 ## Issue
 
 Each mock had a fixed question sequence (`data/mocks.js` ids mapped by

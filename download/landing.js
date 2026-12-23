@@ -17,7 +17,7 @@
       heroLede: "Inzira igufasha kwiga ibibazo 394 by'ikizamini, amasomo 24 ashingiye kuri Gazette, ibyapa 69 n'ibizamini 19 by'imyitozo — mu Kinyarwanda, n'utaronse umurongo.",
       heroDownload: "Pakura kuri Android",
       heroWeb: "Fungura kuri interineti",
-      heroDownloadMeta: "APK ya v1.3.7 · Android 8.0+ · 9.7 MB",
+      heroDownloadMeta: "APK ya v1.3.8 · Android 8.0+ · 9.7 MB",
       heroNote: "Ntabwo turi kuri Play Store kuri ubu: pakura APK uyishyire muri telefoni.",
       phoneAlt: "Urugero rw'ipaji y'intangiriro ya Inzira",
       floatSigns: "ibyapa",
@@ -64,9 +64,9 @@
       dlEyebrow: "Pakura",
       dlTitle: "Inzira kuri telefoni yawe",
       dlBody: "Porogaramu yuzuye iri mu APK imwe: amasomo, ibizamini, ibyapa n'ubushobozi bwo kwiga utaronse interineti. Iyi ni yo verisiyo nshya.",
-      dlBtn: "Pakura APK (v1.3.7)",
+      dlBtn: "Pakura APK (v1.3.8)",
       dlWeb: "Fungura kuri interineti",
-      dlChip3: "Verisiyo 1.3.7",
+      dlChip3: "Verisiyo 1.3.8",
       dlChip2: "APK · 9.7 MB",
       dlPanelTitle: "Icyo ukenera mbere yo gukanda Install",
       dlReq1: "Telefoni cyangwa tablet ya Android 8.0 cyangwa hejuru.",
@@ -94,10 +94,10 @@
       footTag: "Menya amategeko. Tsinda ikizamini.",
       footDisclaimer: "Inzira ni igikoresho cyo kwigisha. Ntabwo ihagarariye Polisi y'Igihugu (RNP) cyangwa Leta y'u Rwanda.",
       footWeb: "Fungura porogaramu",
-      footDownload: "Pakura APK (v1.3.7)",
+      footDownload: "Pakura APK (v1.3.8)",
       footCommunity: "Umuryango kuri WhatsApp",
       footCopy: "© 2026 Inzira · Rwanda",
-      footVersion: "Verisiyo 1.3.7 · APK ya Android"
+      footVersion: "Verisiyo 1.3.8 · APK ya Android"
     },
     en: {
       metaTitle: "Inzira — Download the Android app | Learn the rules. Pass the test.",
@@ -112,7 +112,7 @@
       heroLede: "Inzira helps you study 394 exam questions, 24 lessons drawn from the Official Gazette, 69 road signs and 19 mock exams — in Kinyarwanda, even offline.",
       heroDownload: "Download for Android",
       heroWeb: "Open the web app",
-      heroDownloadMeta: "APK v1.3.7 · Android 8.0+ · 9.7 MB",
+      heroDownloadMeta: "APK v1.3.8 · Android 8.0+ · 9.7 MB",
       heroNote: "Not on Google Play yet: download the APK and install it on your phone.",
       phoneAlt: "Inzira home screen preview",
       floatSigns: "road signs",
@@ -159,9 +159,9 @@
       dlEyebrow: "Download",
       dlTitle: "Inzira on your phone",
       dlBody: "The full app is one APK: lessons, mock exams, signs and offline study. This is the latest version.",
-      dlBtn: "Download APK (v1.3.7)",
+      dlBtn: "Download APK (v1.3.8)",
       dlWeb: "Open the web app",
-      dlChip3: "Version 1.3.7",
+      dlChip3: "Version 1.3.8",
       dlChip2: "APK · 9.7 MB",
       dlPanelTitle: "Before you tap Install",
       dlReq1: "An Android phone or tablet on 8.0 or newer.",
@@ -189,10 +189,10 @@
       footTag: "Learn the rules. Pass the test.",
       footDisclaimer: "Inzira is a study aid. It is not endorsed by the Rwanda National Police (RNP) or the Government of Rwanda.",
       footWeb: "Open the app",
-      footDownload: "Download APK (v1.3.7)",
+      footDownload: "Download APK (v1.3.8)",
       footCommunity: "WhatsApp community",
       footCopy: "© 2026 Inzira · Rwanda",
-      footVersion: "Version 1.3.7 · Android APK"
+      footVersion: "Version 1.3.8 · Android APK"
     },
     fr: {
       metaTitle: "Inzira — Télécharger l'application Android | Apprenez le code. Réussissez l'examen.",
@@ -207,7 +207,7 @@
       heroLede: "Inzira vous aide à étudier 394 questions d'examen, 24 leçons tirées du Journal officiel, 69 panneaux et 19 examens blancs — en kinyarwanda, même hors ligne.",
       heroDownload: "Télécharger pour Android",
       heroWeb: "Ouvrir l'application web",
-      heroDownloadMeta: "APK v1.3.7 · Android 8.0+ · 9,7 Mo",
+      heroDownloadMeta: "APK v1.3.8 · Android 8.0+ · 9,7 Mo",
       heroNote: "Pas encore sur Google Play : téléchargez l'APK et installez-le sur votre téléphone.",
       phoneAlt: "Aperçu de l'écran d'accueil d'Inzira",
       floatSigns: "panneaux",
@@ -254,9 +254,9 @@
       dlEyebrow: "Téléchargement",
       dlTitle: "Inzira sur votre téléphone",
       dlBody: "L'application complète tient dans un APK : leçons, examens blancs, panneaux et étude hors ligne. Ceci est la dernière version.",
-      dlBtn: "Télécharger l'APK (v1.3.7)",
+      dlBtn: "Télécharger l'APK (v1.3.8)",
       dlWeb: "Ouvrir l'application web",
-      dlChip3: "Version 1.3.7",
+      dlChip3: "Version 1.3.8",
       dlChip2: "APK · 9,7 Mo",
       dlPanelTitle: "Avant de toucher Installer",
       dlReq1: "Un téléphone ou une tablette Android 8.0 ou plus récent.",
@@ -284,10 +284,10 @@
       footTag: "Apprenez le code. Réussissez l'examen.",
       footDisclaimer: "Inzira est un outil d'étude. Il n'est pas approuvé par la Police nationale du Rwanda (RNP) ni par le gouvernement rwandais.",
       footWeb: "Ouvrir l'application",
-      footDownload: "Télécharger l'APK (v1.3.7)",
+      footDownload: "Télécharger l'APK (v1.3.8)",
       footCommunity: "Communauté WhatsApp",
       footCopy: "© 2026 Inzira · Rwanda",
-      footVersion: "Version 1.3.7 · APK Android"
+      footVersion: "Version 1.3.8 · APK Android"
     }
   };
 
