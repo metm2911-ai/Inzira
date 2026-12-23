@@ -3057,7 +3057,9 @@
     const n = pendingMock || 1;
     if (!mockUnlocked(n)) { paywall("paywallMock"); return; }
 
-    const fixed = buildExamQuestions(n);
+    // Shuffle the paper's question order on every attempt; the fixed set of
+    // questions (and topic balance) is unchanged, only the presentation order.
+    const fixed = shuffle(buildExamQuestions(n));
     if (!fixed.length) { toast.warning(t("noQuestions")); return; }
 
     const picked = fixed.map(prep);
