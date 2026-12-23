@@ -374,6 +374,9 @@
       schoolLeaveConfirmTitle: "Sida umwanya w'ishuri?",
       schoolLeaveConfirmBody: "Umwanya wawe uzabohorwa, ishuri ntirizongera kubona amanota yawe, kandi kugaruka bizasaba ko wohereza ubusabe bushya n'uko bwemezwa. Uzakomeza gukoresha Inzira ku buntu cyangwa ku ifatabuguzi bwihariye.",
       schoolLeft: "Wasohotse mu ishuri.",
+      schoolLicenceInactiveTitle: "Uruhushya rw'ishuri ntirukora",
+      schoolLicenceInactiveLearner: "Uruhushya rw'ishuri rwawe rwahagaritswe cyangwa rwarangiye. Uburenganzira bwawe bwo kwiga nka ishuri burahagarikwa, kandi ishuri ntiribona amakuru yawe kugeza ubwo uruhushya rukora.",
+      schoolLicenceInactiveStaff: "Uruhushya rw'ishuri rwahagaritswe cyangwa rwarangiye. Urutonde rw'abiga, abasaba kwinjira n'amakuru yabo birahishwe kugeza ubwo uruhushya rukora.",
       schoolBand: "Uko yiteguye", schoolBandNoData: "Nta makuru", schoolBandAtRisk: "Mu kaga",
       schoolBandInsufficient: "Amakuru atuzuye", schoolBandBorderline: "Hafi", schoolBandReady: "Yiteguye",
       schoolWeakTopics: "Insanganyamatsiko nkeya", schoolNone: "Nta na imwe",
@@ -802,6 +805,9 @@
       schoolLeaveConfirmTitle: "Leave school seat?",
       schoolLeaveConfirmBody: "Your seat will be freed, your school will no longer see your learning results, and rejoining will require submitting a new request and receiving approval. You can keep using Inzira on the free plan or a personal paid plan.",
       schoolLeft: "You left the school seat.",
+      schoolLicenceInactiveTitle: "School licence inactive",
+      schoolLicenceInactiveLearner: "Your school's licence is suspended or expired. Your school-seat access is paused and the school cannot see your learning results until the licence is active again.",
+      schoolLicenceInactiveStaff: "The school licence is suspended or expired. The learner roster, join requests and results are hidden until the licence is active again.",
       schoolBand: "Readiness", schoolBandNoData: "No data", schoolBandAtRisk: "At risk",
       schoolBandInsufficient: "Insufficient evidence", schoolBandBorderline: "Borderline", schoolBandReady: "Ready",
       schoolWeakTopics: "Weak topics", schoolNone: "None",
@@ -1229,6 +1235,9 @@
       schoolLeaveConfirmTitle: "Quitter la place scolaire ?",
       schoolLeaveConfirmBody: "Votre place sera libérée, votre école ne verra plus vos résultats d'apprentissage, et revenir exigera de soumettre une nouvelle demande et de recevoir une approbation. Vous pouvez continuer à utiliser Inzira gratuitement ou avec une formule personnelle.",
       schoolLeft: "Vous avez quitté la place scolaire.",
+      schoolLicenceInactiveTitle: "Licence de l'école inactive",
+      schoolLicenceInactiveLearner: "La licence de votre école est suspendue ou expirée. Votre accès via l'école est en pause et l'école ne peut plus voir vos résultats jusqu'à ce que la licence soit active.",
+      schoolLicenceInactiveStaff: "La licence de l'école est suspendue ou expirée. La liste des apprenants, les demandes d'adhésion et les résultats sont masqués jusqu'à ce que la licence soit active.",
       schoolBand: "Préparation", schoolBandNoData: "Pas de données", schoolBandAtRisk: "À risque",
       schoolBandInsufficient: "Preuves insuffisantes", schoolBandBorderline: "Limite", schoolBandReady: "Prêt",
       schoolWeakTopics: "Sujets faibles", schoolNone: "Aucun",
@@ -1906,27 +1915,29 @@
     } catch (e) { return false; }
   }
   async function touchSchoolPresence(force) {
-    if (!cloudReady() || !window.INZIRA_SYNC || !window.INZIRA_SYNC.schoolTouchLastSeen) return;
+    if (!cloudReady() || !window.INZIRA_SYNC || !window.INZIRA_SYNC.schoolTouchLastSeen) return false;
     const u = authUser();
-    if (!u) return;
+    if (!u) return false;
     const key = "inzira.presence.v1";
     const now = Date.now();
     if (!force) {
       try {
         const prev = JSON.parse(localStorage.getItem(key) || "{}");
-        if (prev.uid === u.id && now - (Number(prev.at) || 0) < 15 * 60 * 1000) return;
+        if (prev.uid === u.id && now - (Number(prev.at) || 0) < 15 * 60 * 1000) return false;
       } catch (e) { /* ignore */ }
     }
-    if (presenceBusy) return;
+    if (presenceBusy) return false;
     presenceBusy = true;
+    let touched = false;
     try {
-      await window.INZIRA_SYNC.schoolTouchLastSeen();
+      const res = await window.INZIRA_SYNC.schoolTouchLastSeen();
+      touched = !!(res && res.updated > 0);
       try { localStorage.setItem(key, JSON.stringify({ uid: u.id, at: now })); } catch (e) { /* ignore */ }
     } catch (e) { /* best effort: offline or not a school learner */ }
     presenceBusy = false;
+    return touched;
   }
   async function refreshSchoolContext() {
-    const prev = learnerSchoolData;
     if (!cloudReady()) {
       schoolContext = null;
       schoolOverviewData = null;
@@ -1945,9 +1956,17 @@
     schoolRequestsData = null;
     schoolTab = "overview";
     updateSchoolEntry();
-    const activeSeat = !!(learnerSchoolData && learnerSchoolData.status === "active" && learnerSchoolData.verified);
-    const hadActiveSeat = !!(prev && prev.status === "active" && prev.verified && prev.schoolId === (learnerSchoolData && learnerSchoolData.schoolId));
-    if (activeSeat && !hadActiveSeat) { presenceBusy = false; touchSchoolPresence(true); }
+    // Refresh presence before showing the learner's transparency view so the
+    // activity date is current (and re-read schoolSees after the touch lands).
+    const activeSeat = !!(learnerSchoolData && learnerSchoolData.status === "active"
+      && learnerSchoolData.verified && learnerSchoolData.licenceActive !== false);
+    if (activeSeat) {
+      const touched = await touchSchoolPresence(true);
+      if (touched) {
+        try { learnerSchoolData = window.INZIRA_SYNC.schoolMyData ? await window.INZIRA_SYNC.schoolMyData() : learnerSchoolData; }
+        catch (e) { /* keep the previous copy */ }
+      }
+    }
   }
   function updateSchoolEntry() {
     // Shown to any signed-in user: staff get the dashboard, learners get
@@ -2593,6 +2612,11 @@
     render();
     view.focus({ preventScroll: true });
     window.scrollTo({ top: 0 });
+    // Entering the school screen refreshes the server context so a learner who
+    // just finished a mock sees current "What your school sees" values.
+    if (screen === "school" && authUser() && cloudReady()) {
+      refreshSchoolContext().then(() => { if (current === "school") render(); });
+    }
   }
 
   function render() {
@@ -3293,7 +3317,7 @@
         p_mock_id: String(record.mock || "drill"),
         p_total: record.total, p_score: record.score, p_topics: topics,
         p_answers: answerRows.map((a) => ({ qid: a.qid, topic: a.topic, chosen: a.chosen, correct: a.correct, ok: a.ok, hash: a.hash }))
-      }).catch(() => {});
+      }).then(() => { learnerSchoolData = null; }).catch(() => {});
     }
     save();
     resultReviewOpen = true;
@@ -6756,7 +6780,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
         <div class="acell" data-l="${esc(t("adminSchoolMembers"))}"><b>${Number(s.staff) || 0}</b></div>
         <div class="acell" data-l="${esc(t("adminPayments"))}">${sp ? `<span class="pchip wait">${ico("credit-card", "ico")} ${sp}</span>` : `<span class="tiny muted">0</span>`}</div>
         <div class="acell" data-l="${esc(t("adminReviewCreate"))}"><b>${Number(s.reviews) || 0}</b></div>
-        <div class="acell" data-l="${esc(t("adminExpires"))}">${esc(schoolDate(s.expiresAt))}</div>
+        <div class="acell" data-l="${esc(t("adminExpires"))}">${esc(schoolDate(s.expiresAt || s.expires_at))}</div>
         <div class="acell aacts">${ico("chevron-right", "ico")}</div>
       </div>`;
     }).join("") : adminEmptyState("map", t("adminSchoolNoData"));
@@ -6841,7 +6865,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
         <div class="admin-head-main">
           <div class="eyebrow admin-eyebrow">${ico("map", "ico")} ${esc(s.code || "")}</div>
           <h1>${esc(s.name || "—")}</h1>
-          <p>${schoolStatusChip(s.status)} · ${esc(t("adminSchoolSeats"))}: ${Number(s.seats) || 0} · ${esc(t("adminExpires"))}: ${esc(schoolDate(s.expiresAt))}</p>
+          <p>${schoolStatusChip(s.status)} · ${esc(t("adminSchoolSeats"))}: ${Number(s.seats) || 0} · ${esc(t("adminExpires"))}: ${esc(schoolDate(s.expiresAt || s.expires_at))}</p>
         </div>
       </div>
 
@@ -7176,7 +7200,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
         <div class="admin-kv">
           <div class="admin-kv-row"><span>${esc(t("adminStatus"))}</span><b>${schoolStatusChip(s.status)}</b></div>
           <div class="admin-kv-row"><span>${esc(t("adminSchoolStarts"))}</span><b>${esc(schoolDate(s.startsAt))}</b></div>
-          <div class="admin-kv-row"><span>${esc(t("adminExpires"))}</span><b>${esc(schoolDate(s.expiresAt))}</b></div>
+          <div class="admin-kv-row"><span>${esc(t("adminExpires"))}</span><b>${esc(schoolDate(s.expiresAt || s.expires_at))}</b></div>
           ${s.contactName ? `<div class="admin-kv-row"><span>${esc(t("adminSchoolContacts"))}</span><b>${esc(s.contactName)}${s.contactPhone ? " · " + esc(s.contactPhone) : ""}</b></div>` : ""}
           ${o.role === "owner" && o.pendingPayments !== null && o.pendingPayments !== undefined ? `<div class="admin-kv-row"><span>${esc(t("adminKpiSchoolPending"))}</span><b>${schoolCountText({ suppressed: o.pendingPayments > 0 && o.pendingPayments < 5, value: o.pendingPayments })}</b></div>` : ""}
         </div>
@@ -7267,6 +7291,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
         </div>
       </div>
       ${schoolTabs(o)}
+      ${o.licenceActive === false ? adminNote(t("schoolLicenceInactiveStaff"), true) : ""}
       ${body}
     </div>`;
     if (schoolTab === "roster") {
@@ -7346,7 +7371,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
             <input id="school_join_code" placeholder="KIGALI01" autocapitalize="characters" value="${esc(schoolJoinPrefill || "")}"></label>
           <button class="btn btn-primary btn-sm" data-act="school-join" ${schoolLoading ? "disabled" : ""}>${ico("graduation-cap", "ico")} ${esc(t("schoolJoin"))}</button>
         </div>
-        <div class="panel" style="margin-top:14px;text-align:left">
+        <div class="panel school-join-sees" style="margin-top:14px;text-align:left">
           <div class="bold" style="margin-bottom:6px">${ico("eye", "ico")} ${esc(t("schoolJoinSeesTitle"))}</div>
           <p class="small muted" style="margin:0">${esc(t("schoolJoinSeesBody"))}</p>
         </div>
@@ -7358,13 +7383,22 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
         <button class="btn btn-ghost btn-sm" data-act="school-cancel" style="margin-top:12px" ${schoolLoading ? "disabled" : ""}>${esc(t("schoolCancel"))}</button>
       </div>`;
     } else {
-      const see = d.schoolSees;
+      const licenceOff = d.licenceActive === false;
+      const see = licenceOff ? null : d.schoolSees;
       body = `<div class="admin-stack">
         <div class="admin-block">
           <div class="admin-block-head"><h2>${esc(d.schoolName || "")}</h2><span class="tiny muted">${esc(t("schoolSeat"))} ${d.seatNo ? Number(d.seatNo) : "—"}</span></div>
-          <div class="admin-kv"><div class="admin-kv-row"><span>${esc(t("adminStatus"))}</span><b>${d.verified ? `<span class="pchip ok">${esc(t("schoolVerified"))}</span>` : `<span class="pchip wait">${esc(t("schoolUnverifiedShort"))}</span>`}</b></div></div>
+          <div class="admin-kv"><div class="admin-kv-row"><span>${esc(t("adminStatus"))}</span><b>${licenceOff ? `<span class="pchip wait">${esc(t("schoolLicenceInactiveTitle"))}</span>` : d.verified ? `<span class="pchip ok">${esc(t("schoolVerified"))}</span>` : `<span class="pchip wait">${esc(t("schoolUnverifiedShort"))}</span>`}</b></div></div>
         </div>
-        <div class="admin-block">
+        ${licenceOff
+          ? `<div class="admin-block">
+          <div class="admin-block-head"><h2>${esc(t("schoolLicenceInactiveTitle"))}</h2></div>
+          <p class="small muted">${esc(t("schoolLicenceInactiveLearner"))}</p>
+          <div class="admin-actions" style="margin-top:12px">
+            <button class="btn btn-danger btn-sm" data-act="school-leave" ${schoolLoading ? "disabled" : ""}>${ico("arrow-right", "ico")} ${esc(t("schoolLeave"))}</button>
+          </div>
+        </div>`
+          : `<div class="admin-block">
           <div class="admin-block-head"><h2>${esc(t("schoolSeesTitle"))}</h2></div>
           ${see ? `<div class="admin-kv">
             <div class="admin-kv-row"><span>${esc(t("adminName"))}</span><b>${esc(see.name || "")}</b></div>
@@ -7379,7 +7413,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
           <div class="admin-actions" style="margin-top:12px">
             <button class="btn btn-danger btn-sm" data-act="school-leave" ${schoolLoading ? "disabled" : ""}>${ico("arrow-right", "ico")} ${esc(t("schoolLeave"))}</button>
           </div>
-        </div>
+        </div>`}
       </div>`;
     }
     view.innerHTML = `<div class="stack">

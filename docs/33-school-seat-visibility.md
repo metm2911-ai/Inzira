@@ -2,8 +2,7 @@
 
 Date: 2026-12-23 · SW `inzira-v77`
 
-**Status:** implemented locally and verified in isolated scratch databases.
-**Not deployed and not applied to production** — migrations await owner approval.
+**Status:** Phase 7e implemented locally; follow-up review fixes + licence-pause migration 7f are in `34-school-review-fixes.md`.
 
 ## 1. Agreed model
 
@@ -122,7 +121,7 @@ decline cleanup, legacy-code retirement and activity helpers, while replacing
 
 ## 7. Deployment order (after approval)
 
-1. Apply migrations in order: 7a → 7b → 7c → 7d → 7e.
+1. Apply migrations in order: 7a → 7b → 7c → 7d → 7e → 7f (see `34-school-review-fixes.md`).
 2. Deploy web app (cache `inzira-v77`).
 3. Rebuild/sync Android `www` and APK separately if desired (not done here).
 

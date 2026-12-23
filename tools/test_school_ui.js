@@ -8,6 +8,7 @@ const root = path.dirname(__dirname);
 const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
 const sync = fs.readFileSync(path.join(root, "sync.js"), "utf8");
 const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+const css = fs.readFileSync(path.join(root, "theme-v3.css"), "utf8");
 let failed = 0;
 const results = [];
 function check(name, cond) {
@@ -95,10 +96,20 @@ check("updated docs have no stale 'approval and consent' requirement",
   !/new approval and consent|nouveau consentement|ku bwumvikane bw'umunyeshuri|explicit consent before sharing/i.test(docs["03-school-pilot-agreement.md"] + docs["06-brand-and-claims.md"] + docs["09-school-onboarding.md"] + docs["32-school-workflow-fixes.md"] + docs["33-school-seat-visibility.md"])
 );
 
-// 7. Updated copy + cache bump.
+// 7. Review fixes: icon sizing, expiry fallback, transparency refresh,
+//    licence-inactive state.
+check("school header/join icons are size-constrained", has(css, ".screen-head .eyebrow .ico") && has(css, ".school-join-sees .ico") && has(app, 'panel school-join-sees'));
+check("admin detail expiry falls back to expires_at", has(app, "schoolDate(s.expiresAt || s.expires_at)"));
+check("school screen refreshes context on entry + after mock", has(app, 'if (screen === "school" && authUser() && cloudReady())') && has(app, "refreshSchoolContext().then") && has(app, ".then(() => { learnerSchoolData = null; })"));
+check("presence touch + transparency re-fetch on active seat", has(app, "const touched = await touchSchoolPresence(true)") && has(app, "learnerSchoolData = window.INZIRA_SYNC.schoolMyData ? await window.INZIRA_SYNC.schoolMyData() : learnerSchoolData"));
+check("licence-inactive copy present in 3 languages", ["schoolLicenceInactiveTitle", "schoolLicenceInactiveLearner", "schoolLicenceInactiveStaff"].every(k => keyCount(k) === 3));
+check("licence-inactive UI wired for learner and staff",
+  has(app, "const licenceOff = d.licenceActive === false;") && has(app, 't("schoolLicenceInactiveLearner")') && has(app, "o.licenceActive === false") && has(app, 'adminNote(t("schoolLicenceInactiveStaff"), true)'));
+
+// 8. Updated copy + cache bump.
 check("pilot note updated", has(app, "The free plan is limited. Join your school with its code, or choose a plan.") && !has(app, "A school code unlocks everything"));
 check("roster/period copy updated for seat model", has(app, "Results cover activity from after the seat was approved") && has(app, "Reporting period: since the seat was approved"));
-check("SW cache bumped past v75", /const CACHE = "inzira-v7[6-9]"/.test(sw) || /const CACHE = "inzira-v[89]/.test(sw));
+check("SW cache bumped past v77", /const CACHE = "inzira-v7[8-9]"/.test(sw) || /const CACHE = "inzira-v[89]/.test(sw));
 
 const failures = results.filter(r => r[1] === "FAIL");
 for (const [n, s] of results) console.log(n.padEnd(66), s);

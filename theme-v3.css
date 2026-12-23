@@ -1289,8 +1289,11 @@ body.focus-mode #view[data-screen="sign"] { padding-bottom: calc(40px + env(safe
 .field input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 18%, transparent); }
 .field-col { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
 .field-col label { font-size: 13px; font-weight: 700; color: var(--muted); }
-.field-col input { min-height: 50px; padding: 0 14px; border-radius: var(--r-md); width: 100%; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); }
-.field-col input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 18%, transparent); }
+.field-col input,
+.field-col select { min-height: 50px; padding: 0 14px; border-radius: var(--r-md); width: 100%; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); font: inherit; }
+.field-col select option { background: var(--card); color: var(--ink); }
+.field-col input:focus,
+.field-col select:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 18%, transparent); }
 
 /* ============================================================= BUTTONS ==== */
 .btn { border-radius: var(--r-md); font-weight: 750; min-height: 50px; }
@@ -1537,8 +1540,9 @@ html.perf-low .band::after { display: none; }
 .admin-live.on i { background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 18%, transparent); }
 .admin-refresh .ico { width: 16px; height: 16px; }
 
-.admin-tabs { display: flex; gap: 3px; padding: 5px; overflow-x: auto; background: color-mix(in srgb, var(--line) 65%, transparent); border-radius: 99px; scrollbar-width: none; }
-.admin-tabs::-webkit-scrollbar { display: none; }
+.admin-tabs { display: flex; gap: 3px; padding: 5px; overflow-x: auto; background: color-mix(in srgb, var(--line) 65%, transparent); border-radius: 99px; scrollbar-width: thin; scrollbar-color: var(--muted) transparent; }
+.admin-tabs::-webkit-scrollbar { height: 4px; }
+.admin-tabs::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 99px; }
 .admin-tab { display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: 0 0 auto; padding: 9px 13px; border-radius: 99px; color: var(--muted); font-size: 13px; font-weight: 700; white-space: nowrap; }
 .admin-tab .ico { width: 15px; height: 15px; }
 .admin-tab.active { background: var(--brand); color: #fff; box-shadow: var(--shadow-sm); }
@@ -2180,3 +2184,8 @@ body[data-screen="auth"] .staff-note-main p.tiny { color: rgba(200, 219, 240, .7
 @media (prefers-color-scheme: dark) {
   :root[data-theme="auto"] .wa-go { color: #4ade80; }
 }
+
+/* School header/join disclosure icons: keep unsized SVGs from blowing up. */
+.screen-head .eyebrow { display: inline-flex; align-items: center; gap: 6px; }
+.screen-head .eyebrow .ico { width: 16px; height: 16px; flex: 0 0 auto; }
+.school-join-sees .ico { width: 18px; height: 18px; flex: 0 0 auto; vertical-align: -3px; }
