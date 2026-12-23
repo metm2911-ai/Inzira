@@ -1,9 +1,11 @@
 # Phase 7f — fixes from the production walkthrough review
 
-Date: 2026-12-23 · SW `inzira-v78`
+Date: 2026-12-23 · SW `inzira-v79`
 
-**Status:** implemented locally and verified; **not deployed/pushed and migration
-7f not applied to production** until owner review.
+**Status:** implemented and verified; **migration 7f applied to production** and
+web deployed (`inzira-v78`, then `inzira-v79` with the Android 1.3.7 landing/APK
+update). Live production verification passed for all four fixes. Android 1.3.7
+(versionCode 11) built and hosted at `/download/Inzira-1.3.7.apk`.
 
 ## 1. Oversized school icons (fixed)
 
@@ -70,8 +72,10 @@ records are kept for audit/renewal but all learner visibility is paused:
 | Icon CSS browser check | 16×16 header, 18×18 join panel |
 | 7f rollback / full 7a–7f rollback chain | applied cleanly; licenceActive removed, bridge restored, newer helpers/seat index dropped |
 
-Deployment order after approval: existing 7a–7e already live + apply 7f, then
-deploy web `inzira-v78`.
+Deployment order: 7a–7e already live → 7f applied to production → web v78
+deployed and verified live → web v79 + Android 1.3.7 APK landed and verified
+(APK SHA-256 `FDAF4772B1742E2B6ADD6267685E694E61FF52813E82843D4E72679863DEF10D`,
+same signing cert `1aa185c5…46acb`).
 
 ## 6. Assumptions
 
