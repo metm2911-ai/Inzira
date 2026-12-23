@@ -25,6 +25,8 @@
   const EXAM_SIZE = 20;
   const EXAM_MINUTES = 20;
   const PASS_MARK = 12;
+  const WHATSAPP_URL = "https://chat.whatsapp.com/LMIk2OfYeE4Cyi2oNIpFKm";
+  const ANDROID_PAGE_URL = "https://menyamategeko.vercel.app/download";
 
   /* ------------------------------------------------------------------ i18n */
   const I18N = {
@@ -386,6 +388,14 @@
       schoolLearnerPeriod: "Igihe: byose. Ibi bipimo ntibigenzuwe (byanditswe n'umwiga).",
       schoolLearnerSupport: "Koresha aya makuru gufasha umunyeshuri, ntabwo kubarankanya.",
       helpTitle: "Ubufasha", helpSub: "Ibibazo bikunze kubazwa n'ibisubizo.", helpOpen: "Fungura ubufasha",
+      communityTitle: "Umuryango n'porogaramu",
+      waHomeTitle: "Injira mu muryango wa Inzira",
+      waHomeSub: "Baza ibibazo, sanganira inama n'abandi biga.",
+      waSettingsSub: "Grupu y'umuryango kuri WhatsApp: ibibazo, inama n'amakuru.",
+      androidTitle: "Porogaramu ya Android",
+      androidSub: "Pakura APK ya Inzira, uyikoreshe nta murongo.",
+      navCommunity: "Umuryango (WhatsApp)",
+      navAndroid: "Porogaramu ya Android",
       faqSearch: "Shakisha ubufasha…", faqNoResults: "Nta gisubizo kibonetse.", faqEmpty: "Nta bufasha burahari.", faqEmptySub: "Buzaza vuba.",
       faqCat_general: "Rusange", faqCat_learning: "Kwiga", faqCat_exams: "Ibizamini", faqCat_payments: "Kwishyura", faqCat_account: "Konti", faqCat_schools: "Amashuri",
       adminHelp: "Ubufasha (FAQ)", faqTitle: "Umutwe", faqCategory: "Icyiciro", faqStatus: "Imimerere", faqSort: "Urutonde",
@@ -800,6 +810,14 @@
       schoolLearnerPeriod: "Reporting period: all time. Indicators are unverified (self-reported).",
       schoolLearnerSupport: "Use this to support the learner, not to rank them.",
       helpTitle: "Help", helpSub: "Frequently asked questions and answers.", helpOpen: "Open help",
+      communityTitle: "Community & app",
+      waHomeTitle: "Join the Inzira community",
+      waHomeSub: "Ask questions and share tips with other learners.",
+      waSettingsSub: "Community group on WhatsApp: questions, tips and updates.",
+      androidTitle: "Android app",
+      androidSub: "Download the Inzira APK and study offline.",
+      navCommunity: "Community (WhatsApp)",
+      navAndroid: "Android app",
       faqSearch: "Search help…", faqNoResults: "No answers found.", faqEmpty: "No help articles yet.", faqEmptySub: "They will appear here soon.",
       faqCat_general: "General", faqCat_learning: "Learning", faqCat_exams: "Exams", faqCat_payments: "Payments", faqCat_account: "Account", faqCat_schools: "Schools",
       adminHelp: "Help (FAQ)", faqTitle: "Title", faqCategory: "Category", faqStatus: "Status", faqSort: "Sort",
@@ -1213,6 +1231,14 @@
       schoolLearnerPeriod: "Période : tout l'historique. Indicateurs non vérifiés (auto-déclarés).",
       schoolLearnerSupport: "À utiliser pour aider l'apprenant, pas pour le classer.",
       helpTitle: "Aide", helpSub: "Questions fréquentes et réponses.", helpOpen: "Ouvrir l'aide",
+      communityTitle: "Communauté et application",
+      waHomeTitle: "Rejoignez la communauté Inzira",
+      waHomeSub: "Posez vos questions et partagez des conseils avec d'autres apprenants.",
+      waSettingsSub: "Groupe communautaire WhatsApp : questions, conseils et actualités.",
+      androidTitle: "Application Android",
+      androidSub: "Téléchargez l'APK Inzira et étudiez hors ligne.",
+      navCommunity: "Communauté (WhatsApp)",
+      navAndroid: "Application Android",
       faqSearch: "Rechercher dans l'aide…", faqNoResults: "Aucune réponse trouvée.", faqEmpty: "Aucun article d'aide pour l'instant.", faqEmptySub: "Ils apparaîtront bientôt.",
       faqCat_general: "Général", faqCat_learning: "Apprentissage", faqCat_exams: "Examens", faqCat_payments: "Paiements", faqCat_account: "Compte", faqCat_schools: "Écoles",
       adminHelp: "Aide (FAQ)", faqTitle: "Titre", faqCategory: "Catégorie", faqStatus: "Statut", faqSort: "Ordre",
@@ -2023,6 +2049,10 @@
       const label = b.querySelector("span:last-child");
       if (label) label.textContent = t(key);
     });
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.dataset.i18n;
+      if (key && t(key) !== key) el.textContent = t(key);
+    });
     const mb = document.getElementById("menuBtn");
     if (mb) mb.setAttribute("aria-label", t("menu"));
     const cb = document.getElementById("drawerClose");
@@ -2774,6 +2804,15 @@
           ${recent.length
             ? `<div class="section-group">${recent.join("")}</div>`
             : uiState("clock", t("recentActivity"), t("noRecent"), `<button class="btn btn-primary btn-sm" data-act="go-lessons">${esc(t("startLearning"))}</button>`)}
+        </section>
+
+        <section class="section">
+          ${sectionHead(t("communityTitle"))}
+          <a class="wa-card" href="${WHATSAPP_URL}" target="_blank" rel="noopener noreferrer">
+            <span class="wa-mark">${ico("whatsapp", "ico")}</span>
+            <span class="wa-copy"><b>${esc(t("waHomeTitle"))}</b><small>${esc(t("waHomeSub"))}</small></span>
+            <span class="wa-go">${ico("arrow-right", "ico")}</span>
+          </a>
         </section>
 
         ${isFull()
@@ -3879,7 +3918,8 @@
     const chev = o.chevron === false ? "" : ico("chevron-right", "ico");
     const sub = o.sub ? `<small>${o.subHtml ? o.sub : esc(o.sub)}</small>` : "";
     const title = o.title ? `<b>${esc(o.title)}</b>` : "";
-    return `<${tag} class="${cls}" ${o.attrs || ""}>${lico}<span class="lmain">${title}${sub}</span>${meta}${bar}${chev}</${tag}>`;
+    const href = o.href ? ` href="${esc(o.href)}"` : "";
+    return `<${tag} class="${cls}"${href} ${o.attrs || ""}>${lico}<span class="lmain">${title}${sub}</span>${meta}${bar}${chev}</${tag}>`;
   }
 
   function renderSaved() {
@@ -5323,6 +5363,14 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
           ${lrow({ icon: "refresh-cw", plain: true, title: t("renewalOpen"), sub: t("renewalSub"), attrs: 'data-act="go-renewal"' })}
           ${lrow({ icon: "trophy", plain: true, title: t("certOpen"), sub: t("certSub"), attrs: 'data-act="go-certificates"' })}
           ${isAdmin() ? lrow({ icon: "shield-check", plain: true, title: t("adminTitle"), sub: t("adminSub"), attrs: 'data-act="go-admin"' }) : ""}
+        </div>
+      </section>
+
+      <section class="section">
+        ${sectionHead(t("communityTitle"))}
+        <div class="section-group">
+          ${lrow({ icon: "whatsapp", tone: "#1da851", title: t("waHomeTitle"), sub: t("waSettingsSub"), href: WHATSAPP_URL, attrs: 'target="_blank" rel="noopener noreferrer"', meta: ico("external-link", "ico") })}
+          ${lrow({ icon: "smartphone", title: t("androidTitle"), sub: t("androidSub"), href: ANDROID_PAGE_URL, attrs: 'target="_blank" rel="noopener noreferrer"', meta: ico("external-link", "ico") })}
         </div>
       </section>
 
