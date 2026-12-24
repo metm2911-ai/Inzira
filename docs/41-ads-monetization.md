@@ -247,7 +247,7 @@ rollback-in-transaction test.
 ## Verification
 
 - **Phase 12 local tests (2026-12-24):**
-  - `node tools/test_mock_reward.js`: 22/22 passed - pack has only mocks 2-19,
+  - `node tools/test_mock_reward.js`: 23/23 passed - pack has only mocks 2-19,
     each 20 questions matching `mocks.js` IDs and images; SSV verifier accepts
     a test-key ECDSA P-256 signature and rejects tampering/wrong key; API
     `start`/`claim` rejects forged or mis-bound SSV; valid grant returns real
@@ -284,9 +284,40 @@ rollback-in-transaction test.
     not consumed; `/api/admob-ssv` rejected a malformed signature with 400 after
     fetching Google's live verifier keys; `/api/_data/mocks_pack.json`,
     `/api/_lib/config.js`, `/api/_lib/ssv.js` and `/api/_lib/supabase.js` all
-    returned 404. The temporary test reward row was deleted (0 rows remain).
-    The real Google SSV callback path still needs the owner's AdMob URL setting
-    and a physical/test-ad run.
+    returned 404. Temporary test reward rows were cleaned up.
+  - Real AdMob console verification (2026-12-24): the owner added the callback
+    URL `https://menyamategeko.vercel.app/api/admob-ssv` to the Rewarded unit
+    (`5892852166`). AdMob's **Verify URL** test tool first returned 400 because
+    it sends a genuinely Google-signed test callback with placeholder
+    `ad_unit=1234567890` and dummy `transaction_id=123456789`; diagnostics
+    confirmed the ECDSA signature was valid and only the ad-unit check failed.
+    Fixed in `64a14c7`: the endpoint acknowledges `ad_unit=1234567890` with
+    HTTP 200 `{ok:true,test:true,stored:false}` (never stores a grant), while
+    real callbacks still require the production rewarded unit. Replaying the
+    captured signed test callback against production returned 200. Temporary
+    diagnostics table/RPC were dropped in `f8b1dfe`.
+  - Real Android emulator run (1.4.1 debug, production ad units, 2026-12-24):
+    installed on `MyTasks_API34`; onboarding and Mock 10 paywall worked; the
+    reward button created a real production challenge (`/api/mock-reward start`)
+    and called native `showRewarded` with `userId` + nonce. The Google Mobile
+    Ads SDK logged "This request is sent from a test device" but the ad server
+    returned HTTP 400 / error code 3 (no fill) for both Banner and Rewarded
+    (`adtest=on`, correct `client`/`slotname`), so no production ad played and
+    no real ad-completion SSV callback arrived yet. Owner confirmed AdMob ad
+    unit mapping: Banner `1462652561`, Rewarded `5892852166` with SSV URL saved.
+    The likely cause is AdMob app readiness ("Requires review") / new-unit and
+    account setup (store listing, payments, app-ads.txt) withholding fill; this
+    must be resolved in AdMob/Play Console before live ads and real SSV fire.
+  - Full Android UI flow with Google's test rewarded ad + local-only SSV
+    simulator (real `api/mock-reward.js`, `api/admob-ssv.js` handlers and real
+    `mocks_pack.json`; no production data touched): paywall -> test rewarded ad
+    showed "Test Ad" / "Reward granted" -> native returned earned -> app claimed
+    -> simulated signed SSV stored -> Mock 10 opened as "Byafunguwe" with 20
+    questions -> started exam "#10" at 1/20 -> after force-stop/relaunch Mock 10
+    was locked again and showed the reward button. Temporary test ad units,
+    localhost API config and debug overlay were removed; Android assets
+    restored and verified byte-identical to production; emulator test build
+    was replaced with the production debug APK.
 - **Earlier Android 1.4.0 emulator verification (Google test units, old local
   pass flow; historical):** UMP/MobileAds initialised, banner 64 CSS px on
   Home/Mocks, hidden on Welcome/Paywall/Exam Intro/Exam; test rewarded ad
@@ -308,18 +339,22 @@ rollback-in-transaction test.
 - [x] API endpoints and Android 1.4.1 build with native SSV options.
 - [x] Web + API deployed live and production start/pending/forged-claim/
       server-only-data checks passed (SW `inzira-v90`, commit `005febb`).
-- [ ] Owner: add SSV callback URL
-      `https://menyamategeko.vercel.app/api/admob-ssv` to the Rewarded ad unit
-      (`5892852166`) in AdMob; test with AdMob SSV test tool / test ad.
-- [ ] Owner: complete AdMob app review/approval; publish the UMP Privacy &
-      messaging message (the earlier emulator run logged "no forms configured").
-- [ ] Confirm the supplied ID order: first Banner, second Rewarded. If swapped,
-      exchange the two values in `admob.xml` and rebuild.
-- [ ] Physical-device test of UMP form, banner above tab bar, rewarded SSV
-      unlock of Mock 10/19 with 20 real questions, retry needing a new ad,
-      paid/school ad-free state, offline behaviour and settings privacy options.
-      Do not tap live ads; register the phone as an AdMob test device if
-      clicking through the flow is needed.
+- [x] Owner: added SSV callback URL
+      `https://menyamategeko.vercel.app/api/admob-ssv` to Rewarded unit
+      `5892852166`; AdMob Verify URL succeeded (after `64a14c7`).
+- [x] Confirmed ad unit labels in AdMob: Banner `1462652561`, Rewarded
+      `5892852166` (order matches `admob.xml`; no swap needed).
+- [ ] Owner: resolve AdMob ad serving/readiness ("Requires review") and account
+      setup (payments/billing, app-ads.txt verification, supported-store
+      listing). Current production ad requests return HTTP 400 / error 3
+      (no fill) even from an emulator test device, so no real rewarded ad plays
+      and no real ad-completion SSV callback can be tested yet.
+- [ ] Owner: complete AdMob app approval; publish the UMP Privacy & messaging
+      message (emulator logs still report no form configured).
+- [ ] After AdMob serves ads: physical-device test of UMP form, banner above
+      tab bar, rewarded SSV unlock of Mock 10/19 with 20 real questions, retry
+      needing a new ad, paid/school ad-free state, offline behaviour and
+      settings privacy options. Do not tap live ads; use test ads/test device.
 - [ ] Decide when to publish 1.4.1 on `/download/` (currently still serves
       1.3.9 without ads).
 - [ ] Owner: AdSense publisher ID + Home/Results display slot IDs; approve site
