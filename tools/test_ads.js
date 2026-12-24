@@ -131,8 +131,8 @@ if (fs.existsSync(ANDROID)) {
   check("no Google test ad unit IDs remain", !admob.includes("ca-app-pub-3940256099942544"));
 
   const gradle = read("android/app/build.gradle", ANDROID);
-  has(gradle, "versionCode 17", "Android versionCode 17");
-  has(gradle, 'versionName "1.4.3"', "Android versionName 1.4.3");
+  has(gradle, "versionCode 18", "Android versionCode 18");
+  has(gradle, 'versionName "1.4.4"', "Android versionName 1.4.4");
   has(gradle, "com.google.android.gms:play-services-ads:25.6.0", "Play Services Ads dependency");
   has(gradle, "com.google.android.ump:user-messaging-platform:4.0.0", "UMP dependency");
 
