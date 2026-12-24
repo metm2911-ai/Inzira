@@ -34,20 +34,38 @@ engine headlessly against it, checks the returned billing reference and queue
 updates, and verifies that the live selector profile fails closed while it is
 uncalibrated.
 
-To run against Supabase:
+To run against Supabase, use either queue mode in `.env`:
 
 ```powershell
 Copy-Item .env.example .env
-# Fill SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env, then load them into
-# the process environment using your host or shell of choice.
+# Option A (hosted): SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY (service_role is
+#   server-only; never put it in the browser).
+# Option B (local/self-hosted): DATABASE_URL with a dedicated login role that
+#   has CONNECT + USAGE on public and EXECUTE on the two worker RPCs only
+#   (no table privileges). Example:
+#   postgresql://irembo_worker.PROJECT_REF:PASSWORD@aws-0-eu-central-1.pooler.supabase.com:5432/postgres
 node --env-file=.env index.js
 ```
+
+The worker supports both queue clients in `lib/supabase.js` with the same
+queue contract. `pg` is installed for `DATABASE_URL` mode.
+
+## Live preflight
+
+`selectors/dlt_provisional_test.json` includes a preflight check against
+Irembo's public service-group API. Before launching a browser, the worker
+checks the IR2.DLT services and fails with `irembo_service_suspended` when
+Irembo marks them as suspended/under maintenance (`officerSuspended`). This
+avoids touching a disabled form. As of 2026-12-24 the service is under
+maintenance (`Iyi serivisi irimo gukora.`), so live submissions are blocked
+until Irembo restores it.
 
 ## Live selector calibration (required before real submissions)
 
 `selectors/dlt_provisional_test.json` is derived from the public Irembo help
-articles and is marked `"calibrated": false`. The worker refuses to run that
-profile until:
+articles and the live RNP route chunk (`/user/citizen/service/rnp/registration_
+for_driving_license_test_provisional_{computer,paper}_based`) and is marked
+`"calibrated": false`. The worker refuses to run that profile until:
 
 1. In a supervised window, navigate the live Irembo flow and record the real
    selectors for each step (selectors can be CSS, label, role, text,

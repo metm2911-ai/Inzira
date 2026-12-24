@@ -1,8 +1,19 @@
 # Irembo automation architecture (phase 11)
 
-Status: **implemented locally, not yet applied to production or deployed.**
-SW `inzira-v88`. Production remains SW `inzira-v87` (phase 10 admin-manual
-flow) until owner approval.
+Status (2026-12-24): **phase-11 migration applied to production and web app
+deployed (`inzira-v88`)**. The selector worker is runnable locally and supports
+both Supabase REST (`service_role`, server-only) and a dedicated Postgres login
+role (`DATABASE_URL`). It is **not yet hosted on an always-on container host**
+and the live selector profile is **not calibrated** yet.
+
+External blocker found during live test: Irembo currently reports
+`REGISTRATION_FOR_DRIVING_TEST` as `partiallySuspended: true` and the IR2.DLT
+services as `officerSuspended: true` with message `Iyi serivisi irimo gukora.`
+("This service is under maintenance"). The live service anchors are disabled
+and direct `/user/citizen/service/rnp/registration_for_driving_license_test_
+provisional_{computer,paper}_based` routes redirect to `all_services`. The
+worker preflight now detects this and returns `irembo_service_suspended`
+without launching a browser or submitting anything.
 
 ## Decision
 
@@ -166,12 +177,17 @@ When Irembo partnership/API access is available:
 
 ## Current pending items
 
-- Owner approval for production migration `phase11` and web deployment
-  (`inzira-v88`).
-- Host/deploy the worker (container service + env) — not done in this session.
-- Calibrate live Irembo selectors with a supervised test before enabling real
-  submissions; worker currently fails closed on the live profile.
-- Live end-to-end test after migration (temp learner/admin + mock/real worker)
-  and cleanup.
+- Production phase-11 migration and web deploy (`inzira-v88`) — **done
+  2026-12-24**.
+- Host/deploy the worker on an always-on container service — not done; local
+  worker can run with the dedicated `irembo_worker` Postgres role (EXECUTE only
+  on the two worker RPCs, no table privileges).
+- Calibrate live Irembo selectors with a supervised test once the live service
+  is no longer under maintenance; worker preflight currently fails closed with
+  `irembo_service_suspended`.
+- After maintenance ends: complete selector calibration, set
+  `calibrated: true`, run a supervised live submission (real consenting learner
+  or owner-approved test details), then enable normal traffic.
+- Hosted worker needs monitoring/alerts for failed jobs and support runbook.
 - Legal/terms review of selector automation; pursue Irembo API partnership for
   the long-term upgrade.

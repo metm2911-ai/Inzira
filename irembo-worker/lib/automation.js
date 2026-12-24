@@ -52,11 +52,51 @@ function loadProfile(profileName, opts) {
   if (!profile || !Array.isArray(profile.steps)) {
     throw new AutomationError("profile_invalid", "Selector profile has no steps.");
   }
+  return profile;
+}
+
+function assertCalibrated(profile, opts) {
   const allowUncalibrated = (opts && opts.allowUncalibrated) || process.env.IREMBO_ALLOW_UNCALIBRATED === "1";
   if (profile.calibrated !== true && !allowUncalibrated) {
     throw new AutomationError("selectors_not_calibrated", "Selector profile is not calibrated for the live Irembo site yet.");
   }
-  return profile;
+}
+
+// Fail closed with a clear message when Irembo itself marks the service as
+// suspended/maintenance before launching a browser or touching the form.
+async function runPreflight(profile, ctx, opts) {
+  if (opts && opts.skipPreflight) return;
+  const p = profile.preflight;
+  if (!p) return;
+  if (p.type !== "irembo-service-group") {
+    throw new AutomationError("preflight_invalid", "Unsupported preflight check.");
+  }
+  const url = template(p.url || "{{baseUrl}}/irembo/rest/public/service/group", ctx);
+  let res;
+  try {
+    res = await fetch(url, {
+      headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json", groupCode: String(p.groupCode || "") }
+    });
+  } catch (e) {
+    throw new AutomationError("irembo_unreachable", "Could not reach Irembo to check service availability.");
+  }
+  if (!res.ok) {
+    throw new AutomationError("irembo_preflight_failed", "Irembo service availability check failed.");
+  }
+  let data;
+  try { data = await res.json(); }
+  catch (e) { throw new AutomationError("irembo_preflight_failed", "Irembo returned an invalid availability response."); }
+  const items = Array.isArray(data && data.data) ? data.data : [];
+  const codes = Array.isArray(p.applicationCodes) ? p.applicationCodes : [];
+  const matching = items.filter((x) => x && codes.includes(x.applicationCode));
+  if (!matching.length) {
+    throw new AutomationError("irembo_service_not_found", "Irembo did not list this service.");
+  }
+  const blocked = matching.find((x) => x.suspended || x.fullySuspended || x.officerSuspended || x.state !== "ACTIVE");
+  if (blocked) {
+    const detail = blocked.suspensionMessage ? " " + blocked.suspensionMessage : "";
+    throw new AutomationError("irembo_service_suspended", "Irembo reports this service is under maintenance." + detail);
+  }
 }
 
 function resolveLocator(page, spec) {
@@ -137,6 +177,13 @@ async function runAutomation(job, opts) {
     baseUrl,
     job_ref: job.request && job.request.ref
   });
+  if (profile.startUrls) {
+    const mode = (job.request && job.request.test_mode) || "computer";
+    const tpl = profile.startUrls[mode] || profile.startUrls.computer || "";
+    if (tpl) ctx.startUrl = template(tpl, ctx);
+  }
+  await runPreflight(profile, ctx, opts);
+  assertCalibrated(profile, opts);
 
   const launchOpts = { headless: opts.headless !== false, args: ["--no-sandbox", "--disable-dev-shm-usage"] };
   const chromePath = opts.chromePath || process.env.CHROME_PATH || detectChrome();
@@ -181,4 +228,4 @@ async function runAutomation(job, opts) {
   }
 }
 
-module.exports = { AutomationError, detectChrome, executeStep, loadProfile, resolveLocator, runAutomation, template };
+module.exports = { AutomationError, assertCalibrated, detectChrome, executeStep, loadProfile, resolveLocator, runAutomation, runPreflight, template };

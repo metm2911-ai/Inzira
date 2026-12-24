@@ -1,12 +1,16 @@
 "use strict";
 
-// Minimal Supabase REST client for the worker. The worker must use the
-// service_role key from its server environment; never put this key in the
-// browser app or commit it to the repository.
+// Queue clients for the worker.
+//
+// Production option: Supabase REST + service_role key (server-only).
+// Local/self-hosted option: direct Postgres with a dedicated login role that
+// has EXECUTE on the two worker RPCs and no table privileges. Both paths call
+// the same security-definer functions, so the queue contract is identical.
+
 function normalizeConfig(input) {
   const url = String((input && input.url) || "").replace(/\/+$/, "");
   const key = String((input && input.key) || "");
-  if (!url || !key) throw new Error("SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required");
+  if (!url || !key) throw new Error("SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required (or set DATABASE_URL)");
   return { url, key };
 }
 
@@ -30,7 +34,7 @@ async function rpc(cfg, name, args) {
   try { return JSON.parse(text); } catch (e) { return text; }
 }
 
-function createQueue(input) {
+function createRestQueue(input) {
   const cfg = normalizeConfig(input);
   return {
     async claimJob(workerId) {
@@ -48,8 +52,53 @@ function createQueue(input) {
         p_error_code: data.error_code || null,
         p_error_message: data.error_message || null
       });
+    },
+    async close() {}
+  };
+}
+
+function createPgQueue(databaseUrl) {
+  if (!databaseUrl) throw new Error("DATABASE_URL is required");
+  let Client;
+  try { ({ Client } = require("pg")); }
+  catch (e) { throw new Error("Install the 'pg' package to use DATABASE_URL queue mode"); }
+  const client = new Client({ connectionString: databaseUrl, ssl: { rejectUnauthorized: false } });
+  let connected = null;
+  function connect() {
+    if (!connected) connected = client.connect();
+    return connected;
+  }
+  client.on("error", (e) => { console.error("[worker] postgres client error:", e.message); connected = null; });
+  return {
+    async claimJob(workerId) {
+      await connect();
+      const r = await client.query("select public.worker_claim_irembo_job($1) as job", [workerId]);
+      return r.rows[0] ? r.rows[0].job : null;
+    },
+    async updateJob(jobId, workerId, payload) {
+      await connect();
+      const data = payload || {};
+      await client.query(
+        "select public.worker_update_irembo_job($1,$2,$3,$4,$5,$6::jsonb,$7,$8)",
+        [
+          jobId, workerId, data.status,
+          data.billing_ref || null,
+          data.payment_instructions || null,
+          data.result ? JSON.stringify(data.result) : null,
+          data.error_code || null,
+          data.error_message || null
+        ]
+      );
+    },
+    async close() {
+      if (connected) { try { await connected; await client.end(); } catch (e) { /* ignore */ } }
     }
   };
 }
 
-module.exports = { createQueue, normalizeConfig, rpc };
+function createQueue(input) {
+  if (input && input.databaseUrl) return createPgQueue(input.databaseUrl);
+  return createRestQueue(input || {});
+}
+
+module.exports = { createQueue, createPgQueue, createRestQueue, normalizeConfig, rpc };

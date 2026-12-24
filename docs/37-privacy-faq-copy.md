@@ -1,6 +1,6 @@
 # FAQ copy, privacy notice and retention decisions
 
-Date: 2026-12-24 · SW `inzira-v88` (phase 11 local; production still `v87` until approved)
+Date: 2026-12-24 · SW `inzira-v88` (phase 11 applied to production and deployed; live Irembo service currently under maintenance)
 
 ## Help/FAQ copy (production)
 
@@ -25,8 +25,8 @@ Applied `supabase/migrations/2026-12-23-phase8-faq-copy.sql` to production
   in Inzira. National ID is cleared automatically when the request is completed
   or rejected. Never ask for an Irembo password/OTP, ID photo or vaccination
   certificate. Migration file:
-  `2026-12-24-phase11-irembo-automation-foundation.sql` (not yet applied to
-  production; rollback available).
+  `2026-12-24-phase11-irembo-automation-foundation.sql` (applied to production
+  2026-12-24; rollback available).
 
 ## Irembo automation data (phase 11)
 
@@ -105,6 +105,9 @@ recommended before a commercial launch.
   registration-help data, admin-only access, automatic National ID clearing,
   sharing with Irembo at the learner's request and retention; corrected minor
   eligibility wording (provisional test 16+, e-PDL 18+).
-- 2026-12-24 (phase 11, local only, SW `inzira-v88`): updated to automated
+- 2026-12-24 (phase 11, SW `inzira-v88`, deployed): updated to automated
   worker submission, job/billing-reference records, worker-only access and
-  retention. Production deploy requires approval.
+  retention.
+- Live Irembo check 2026-12-24: IR2.DLT service currently marked under
+  maintenance (`officerSuspended`), so live selector calibration and real
+  submissions are blocked until Irembo restores the form.

@@ -62,7 +62,7 @@ const job = {
     const blockedUpdates = [];
     const blockedQueue = { async updateJob(id, workerId, payload) { blockedUpdates.push(payload); } };
     const blocked = await processJob(Object.assign({}, job, { job_id: "job-test-2" }), {
-      baseUrl: mock.baseUrl, selectorDir: path.join(__dirname, "..", "selectors"), queue: blockedQueue, workerId: "test-worker"
+      baseUrl: mock.baseUrl, selectorDir: path.join(__dirname, "..", "selectors"), queue: blockedQueue, workerId: "test-worker", skipPreflight: true
     });
     assert.equal(blocked.status, "failed");
     assert.equal(blocked.error_code, "selectors_not_calibrated");

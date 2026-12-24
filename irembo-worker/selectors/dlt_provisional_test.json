@@ -1,30 +1,40 @@
 {
   "profile": "dlt_provisional_test",
   "calibrated": false,
-  "notes": "Field sequence comes from the public Irembo help articles. Run a supervised calibration against the live Irembo site, update selectors, set calibrated=true, then deploy the worker. The worker refuses to run live while calibrated is false.",
+  "notes": "Field sequence comes from the public Irembo help articles and live RNP route map. Live route: /user/citizen/service/rnp/registration_for_driving_license_test_provisional_<mode>_based. Run a supervised calibration against the live Irembo form, update selectors, set calibrated=true, then deploy the worker. The worker refuses to run live while calibrated is false.",
   "timeoutMs": 20000,
+  "preflight": {
+    "type": "irembo-service-group",
+    "url": "{{baseUrl}}/irembo/rest/public/service/group",
+    "groupCode": "REGISTRATION_FOR_DRIVING_TEST",
+    "applicationCodes": [
+      "REGISTRATION_FOR_DRIVING_LICENSE_TEST_PROVISIONAL_COMPUTER_BASED",
+      "REGISTRATION_FOR_DRIVING_LICENSE_TEST_PROVISIONAL_PAPER_BASED"
+    ]
+  },
+  "startUrls": {
+    "computer": "{{baseUrl}}/user/citizen/service/rnp/registration_for_driving_license_test_provisional_computer_based",
+    "paper": "{{baseUrl}}/user/citizen/service/rnp/registration_for_driving_license_test_provisional_paper_based"
+  },
   "steps": [
-    { "action": "goto", "url": "{{baseUrl}}/home/citizen/all_services", "waitUntil": "networkidle" },
-    { "action": "waitForText", "text": "Registration for Driving Test" },
-    { "action": "click", "selector": { "text": "Registration for Driving Test" } },
-    { "action": "waitForText", "text": "provisional" },
-    { "action": "click", "selector": { "text": "Registration for driving test - provisional paper based or computer based" } },
-    { "action": "click", "selector": { "role": "button", "name": "Apply" } },
-    { "action": "fill", "selector": { "label": "National ID" }, "value": "{{national_id}}" },
-    { "action": "click", "selector": { "role": "button", "name": "Next" } },
-    { "action": "select", "selector": { "label": "Preferred exam language" }, "value": "{{exam_language}}" },
-    { "action": "select", "selector": { "label": "Preferred district" }, "value": "{{district}}" },
-    { "action": "fill", "selector": { "label": "Date" }, "value": "{{preferred_date}}" },
-    { "action": "select", "selector": { "label": "Time range" }, "value": "{{preferred_time}}" },
-    { "action": "fill", "selector": { "label": "Test center" }, "value": "{{test_center}}" },
-    { "action": "click", "selector": { "role": "button", "name": "Next" } },
-    { "action": "fill", "selector": { "label": "Phone number" }, "value": "{{contact_phone}}" },
-    { "action": "fill", "selector": { "label": "Email address" }, "value": "{{contact_email}}" },
+    { "action": "goto", "url": "{{startUrl}}", "waitUntil": "domcontentloaded" },
+    { "action": "waitFor", "selector": { "label": "Indangamuntu" } },
+    { "action": "fill", "selector": { "label": "Indangamuntu" }, "value": "{{national_id}}" },
+    { "action": "click", "selector": { "role": "button", "name": "Komeza" } },
+    { "action": "waitForText", "text": "Ururimi" },
+    { "action": "select", "selector": { "label": "Ururimi" }, "value": "{{exam_language}}" },
+    { "action": "select", "selector": { "label": "Akarere" }, "value": "{{district}}" },
+    { "action": "fill", "selector": { "label": "Itariki" }, "value": "{{preferred_date}}" },
+    { "action": "select", "selector": { "label": "Igihe" }, "value": "{{preferred_time}}" },
+    { "action": "fill", "selector": { "label": "Ikigo" }, "value": "{{test_center}}" },
+    { "action": "click", "selector": { "role": "button", "name": "Komeza" } },
+    { "action": "fill", "selector": { "label": "Telefone" }, "value": "{{contact_phone}}" },
+    { "action": "fill", "selector": { "label": "Imeyili" }, "value": "{{contact_email}}" },
     { "action": "check", "selector": { "role": "checkbox" } },
-    { "action": "click", "selector": { "role": "button", "name": "Submit" } },
+    { "action": "click", "selector": { "role": "button", "name": "Ohereza" } },
     { "action": "waitForText", "text": "billing" },
     { "action": "extractPattern", "pattern": "(88\\.[0-9]{6,})", "saveAs": "billing_ref" },
-    { "action": "extractPattern", "pattern": "(Pay[^\\n]{0,240})", "flags": "i", "saveAs": "payment_instructions" }
+    { "action": "extractPattern", "pattern": "(Pay[^\\n]{0,240}|Wishyure[^\\n]{0,240})", "flags": "i", "saveAs": "payment_instructions" }
   ],
   "success": {
     "status": "awaiting_payment",

@@ -1,8 +1,11 @@
 # Irembo intake flow — verified selector/fields and phase-11 status
 
-Status: **Phase 11 selector-automation foundation implemented locally
-(2026-12-24, SW `inzira-v88`); production migration, web deploy, worker hosting
-and live selector calibration are pending owner approval.** Architecture and
+Status (2026-12-24): **Phase 11 migration applied to production and web app
+deployed (`inzira-v88`).** Worker selector automation code + local Postgres
+queue mode are ready; always-on worker hosting and live selector calibration
+are still pending. Live Irembo test found the IR2.DLT service is currently
+under maintenance (`officerSuspended: true`, group `partiallySuspended: true`),
+so the real form cannot be reached/calibrated right now. Architecture and
 upgrade path: `docs/40-irembo-automation-architecture.md`.
 
 Sources (checked 2026-12-23):
@@ -209,22 +212,34 @@ Directory: `irembo-worker/` (excluded from Vercel deploy). See
   engine against a local mock Irembo page, verifies billing reference output,
   queue update, uncalibrated fail-closed, API-mode isolation, error scrubbing
   and missing-profile handling. All 6 assertions passed locally.
-- Live Irembo public page probe on 2026-12-24 confirmed the site is a dynamic
-  Angular SPA served with `X-Frame-Options: SAMEORIGIN`; selectors/DOM must be
-  calibrated against the live application form before enabling submissions.
+- Live Irembo public probe on 2026-12-24 confirmed:
+  - dynamic Angular SPA with `X-Frame-Options: SAMEORIGIN`;
+  - actual RNP route slugs from the public RNP chunk:
+    `/user/citizen/service/rnp/registration_for_driving_license_test_provisional_computer_based`
+    and `..._paper_based`;
+  - public API `https://irembo.gov.rw/irembo/rest/public/service/group` with
+    header `groupCode: REGISTRATION_FOR_DRIVING_TEST` returns the IR2.DLT
+    subservices;
+  - **currently `officerSuspended: true`** on both IR2.DLT entries
+    (`suspensionMessage: "Iyi serivisi irimo gukora."`) and
+    `partiallySuspended: true` on the group. The list anchor has class
+    `suspended`, is non-clickable, and direct routes redirect to
+    `/home/citizen/all_services`.
+- Worker preflight checks the public group API before launching a browser and
+  fails with `irembo_service_suspended` while maintenance is active. Live
+  selector calibration must wait until Irembo restores the service form.
 
 ## 7. Remaining work / approvals
 
-- Owner approval to apply `phase11` migration to production and deploy web
-  (`inzira-v88`), plus updated privacy/FAQ and service worker. Phase 9/10 are
-  already applied in production; phase 11 is local-only right now.
-- Host the worker on an always-on container service with service-role env; not
-  done in this session (no host credentials provided).
-- Calibrate live selectors and run a supervised real submission before normal
-  traffic; worker currently fails closed live.
-- Live E2E after migration with temporary accounts and cleanup (UI flow,
-  job queue, worker claim/update against real Supabase; worker can use mock
-  Irembo URL).
+- Production migration + web deploy — done 2026-12-24.
+- Host the worker on an always-on container service; local mode uses the
+  dedicated `irembo_worker` DB role (`DATABASE_URL`) with EXECUTE only on the
+  worker RPCs.
+- Wait for Irembo maintenance to end, then calibrate live selectors and run a
+  supervised real submission before normal traffic; worker preflight currently
+  returns `irembo_service_suspended`.
+- Live E2E after maintenance/calibration (real learner data with consent or
+  owner-approved test details), then cleanup.
 - Legal/terms review of selector automation and Irembo API partnership for the
   later `api` upgrade; payment/settlement design if official fees will ever be
   collected by Inzira.

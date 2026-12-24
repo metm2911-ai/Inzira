@@ -19,10 +19,9 @@ async function tick(queue, opts) {
 
 async function main() {
   const workerId = process.env.WORKER_ID || `inzira-worker-${os.hostname()}-${process.pid}`;
-  const queue = createQueue({
-    url: process.env.SUPABASE_URL,
-    key: process.env.SUPABASE_SERVICE_ROLE_KEY
-  });
+  const queue = createQueue(process.env.DATABASE_URL
+    ? { databaseUrl: process.env.DATABASE_URL }
+    : { url: process.env.SUPABASE_URL, key: process.env.SUPABASE_SERVICE_ROLE_KEY });
   const opts = {
     queue,
     workerId,
