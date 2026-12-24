@@ -228,7 +228,7 @@ rollback-in-transaction test.
 | `www/ads.css`, `inzira/ads.css` | Banner/tabbar spacing + web slot layout |
 | `www/data/ads.config.js`, `inzira/data/ads.config.js` | Ad config (`rewardApiBase`, web disabled, Android banner screens + rewarded flag) |
 | `www/app.js`, `inzira/app.js` | Server-verified unlock flow, locked-mock negative guard, paywall button, Settings privacy choices, render-time sync, `__inzira.adFree()` |
-| `inzira/sw.js` (`inzira-v94`), Android `www/sw.js` (`inzira-v88`) | Precaches ads assets/app code; caches bumped |
+| `inzira/sw.js` (`inzira-v95`), Android `www/sw.js` (`inzira-v89`) | Precaches ads assets/app code; caches bumped |
 | `inzira/privacy/index.html` | Trilingual advertising + reward-verification disclosure + UMP choices + Google sharing |
 | `inzira/app-ads.txt` | AdMob authorised sellers file (apps) |
 | `inzira/ads.txt` | AdSense authorised seller file for the web domain |

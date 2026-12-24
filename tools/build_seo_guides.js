@@ -24,7 +24,11 @@ function clean(v) { return String(v == null ? "" : v).replace(/\s+/g, " ").trim(
 function wordCount(html) { return clean(html.replace(/<[^>]+>/g, " ")).split(" ").filter(Boolean).length; }
 
 const lessons = loadWindow("data/lessons.js").INZIRA_LESSONS;
-const signs = loadWindow("data/signs.bank.js").SIGNS;
+const signsCtx = { window: {} };
+vm.createContext(signsCtx);
+vm.runInContext(fs.readFileSync(path.join(ROOT, "data/signs.bank.js"), "utf8"), signsCtx);
+vm.runInContext(fs.readFileSync(path.join(ROOT, "data/signs.fixes.js"), "utf8"), signsCtx);
+const signs = signsCtx.window.SIGNS;
 const freeBank = loadWindow("data/free.js").INZIRA_BANK;
 
 const guides = [
@@ -185,6 +189,8 @@ ${body}
   const desc = "Menya ibyapa 49 by'umuhanda mu Rwanda: ibiburira, ibibuza, ibitegeka, iby'uburenganzira, ibiyobora n'amatara n'icyo buri cyapa gisobanura.";
   const h1 = "Ibyapa by'umuhanda mu Rwanda: amoko n'ibisobanuro by'ibyapa 49 byo mu kizamini";
   const lede = "Ibyapa ni uruhande rukomeye rw'ikizamini cya provisoire. Muri Inzira hari ibyapa 69: ibyapa 20 byo kwigisha n'ibyapa 49 byo mu bibazo by'imyitofo. Aha hari ibisobanuro by'ibyapa 49 byo mu kizamini, bifatanye n'amoko yabyo n'ingingo z'itegeko.";
+  // Rebuild the public sign image folder from the original PNGs only.
+  fs.rmSync(path.join(ROOT, "assets", "seo", "signs"), { recursive: true, force: true });
   const familyOrder = ["warning", "prohibition", "mandatory", "priority", "information", "lights"];
   const familyInfo = {
     warning: { label: "Ibyapa biburira", desc: "Mpandeshatu y'umutuku iburira ku cyago kiri imbere. Ntibibuza urugendo, ariko bikutegeka kwitonda, kugabanya umuvuduko no kwitegura." },
@@ -205,14 +211,25 @@ ${body}
       const srcMatch = String(s.svg || "").match(/src="([^"]+)"/);
       if (srcMatch) {
         const src = srcMatch[1].replace(/^\/+/, "");
-        if (src.startsWith("assets/q/") && fs.existsSync(path.join(ROOT, src))) {
-          // assets/q/ is excluded from the Vercel deploy; copy the 49 exam-sign
-          // images into a public SEO folder that is deployed.
-          const rel = src.slice("assets/q/".length);
-          const dest = path.join(ROOT, "assets", "seo", "signs", rel);
-          fs.mkdirSync(path.dirname(dest), { recursive: true });
-          fs.copyFileSync(path.join(ROOT, src), dest);
-          thumb = `<span class="sign-thumb"><img src="/assets/seo/signs/${esc(rel)}" alt="${esc(name)}" loading="lazy" width="48" height="48"></span>`;
+        if (src.startsWith("assets/q/")) {
+          // Always use the original raster image (never the auto-traced "clean"
+          // SVGs, which deform some signs). assets/q/ is excluded from Vercel,
+          // so copy the original PNGs to a public SEO folder that is deployed.
+          const base = path.posix.basename(src).replace(/\.(svg|png|jpe?g|webp)$/i, "");
+          const pngRel = base + ".png";
+          const pngSrc = path.join(ROOT, "assets", "q", pngRel);
+          if (fs.existsSync(pngSrc)) {
+            const dest = path.join(ROOT, "assets", "seo", "signs", pngRel);
+            fs.mkdirSync(path.dirname(dest), { recursive: true });
+            fs.copyFileSync(pngSrc, dest);
+            thumb = `<span class="sign-thumb"><img src="/assets/seo/signs/${esc(pngRel)}" alt="${esc(name)}" loading="lazy" width="48" height="48"></span>`;
+          } else if (fs.existsSync(path.join(ROOT, src))) {
+            const rel = src.slice("assets/q/".length);
+            const dest = path.join(ROOT, "assets", "seo", "signs", rel);
+            fs.mkdirSync(path.dirname(dest), { recursive: true });
+            fs.copyFileSync(path.join(ROOT, src), dest);
+            thumb = `<span class="sign-thumb"><img src="/assets/seo/signs/${esc(rel)}" alt="${esc(name)}" loading="lazy" width="48" height="48"></span>`;
+          }
         } else if (src.startsWith("assets/seo/") && fs.existsSync(path.join(ROOT, src))) {
           thumb = `<span class="sign-thumb"><img src="/${esc(src)}" alt="${esc(name)}" loading="lazy" width="48" height="48"></span>`;
         }

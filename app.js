@@ -2242,6 +2242,7 @@
     BANK = data.bank.questions;
     LESSONS = data.lessons;
     SIGNS = data.signs;
+    if (typeof window.INZIRA_APPLY_SIGN_FIXES === "function") window.INZIRA_APPLY_SIGN_FIXES(SIGNS);
     window.INZIRA_BANK = data.bank;
     window.INZIRA_LESSONS = LESSONS;
     window.SIGNS = SIGNS;
@@ -2261,6 +2262,7 @@
     BANK = FREE_BUNDLE_BANK;
     LESSONS = FREE_BUNDLE_LESSONS;
     SIGNS = FREE_BUNDLE_SIGNS;
+    if (typeof window.INZIRA_APPLY_SIGN_FIXES === "function") window.INZIRA_APPLY_SIGN_FIXES(SIGNS);
     window.INZIRA_BANK = FREE_BANK_META;
     window.INZIRA_LESSONS = FREE_BUNDLE_LESSONS;
     window.SIGNS = FREE_BUNDLE_SIGNS;

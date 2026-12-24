@@ -39,7 +39,7 @@ has(webHtml, 'src="ads.js"', "web index loads ads.js");
 has(webSw, '"ads.css"', "web SW precaches ads.css");
 has(webSw, '"ads.js"', "web SW precaches ads.js");
 has(webSw, '"data/ads.config.js"', "web SW precaches ads config");
-has(webSw, 'const CACHE = "inzira-v94";', "web SW cache bumped to v94");
+has(webSw, 'const CACHE = "inzira-v95";', "web SW cache bumped to v95");
 
 has(webCfg, "window.INZIRA_ADS_CONFIG", "web config global present");
 check("web AdSense disabled by default", /web:\s*\{\s*enabled:\s*false/m.test(webCfg));
@@ -169,7 +169,7 @@ if (fs.existsSync(ANDROID)) {
   const wwwCfg = read("www/data/ads.config.js", ANDROID);
   check("Android www web AdSense disabled", /web:\s*\{\s*enabled:\s*false/m.test(wwwCfg));
   const wwwSw = read("www/sw.js", ANDROID);
-  has(wwwSw, 'const CACHE = "inzira-v88";', "Android www SW cache bumped to v88");
+  has(wwwSw, 'const CACHE = "inzira-v89";', "Android www SW cache bumped to v89");
   has(wwwSw, '"ads.js"', "Android www SW precaches ads.js");
   const wwwApp = read("www/app.js", ANDROID);
   has(wwwApp, "adFree() { return entitlementActive(); }", "Android app exposes entitlement to ads");

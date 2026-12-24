@@ -14,7 +14,7 @@ and tells a learner whether they look ready.
 | | |
 |---|---|
 | App version | `0.16.2-pilot` |
-| Service worker | `inzira-v94` |
+| Service worker | `inzira-v95` |
 | Questions | 394 verified, 124 with the exam's own sign images |
 | Content source | Official Gazette, *Livre du Maître — Code de la Route* |
 | Lessons | 16, written as short blocks that end on what you do |
@@ -177,6 +177,7 @@ python tools/apply_sql.py supabase/migrations/<file>.sql
 node tools/test_ads.js
 node tools/test_mock_reward.js
 node tools/test_seo.js
+node tools/test_signs.js
 node tools/test_irembo_ui.js
 node tools/test_school_ui.js
 node tools/test_onboarding.js

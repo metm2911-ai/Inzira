@@ -73,6 +73,22 @@ privacy and each other:
 `/download` now has a translated guide-card section (RW/EN/FR) and footer
 links to all four guides; the home `<noscript>` also links to them.
 
+### Sign artwork and meanings (2026-12-24)
+- The 11 auto-traced "clean" sign SVGs (including `Amatungo` and `Abana`)
+  looked deformed. `/ibyapa-by-umuhanda/` and the app now use the original
+  PNGs (`assets/seo/signs/*.png` for the guide; `assets/q/*.png` inside the
+  premium bundle for the app).
+- Added `data/signs.fixes.js` (69 overrides): clearer Kinyarwanda meanings for
+  all 49 exam signs (e.g. Abana = children/school warning, Amatungo =
+  livestock warning, Ntuhite = no horn) and clean redrawn inline SVGs for all
+  20 teaching signs. It loads after `data/free.js`; `app.js` re-applies the
+  fixes after the premium bundle loads, so free and paid views match.
+- `data/signs.js` source SVGs updated; SW cache bumped to `inzira-v95`.
+- `node tools/test_signs.js`: 258 checks (SVG validity, original PNGs, meaning
+  quality, guide images, runtime wiring).
+- Note: `assets/q/` is excluded from Vercel; guide images must live under
+  `assets/seo/signs/`.
+
 ### Privacy page
 - Robots meta expanded to `index, follow, max-image-preview:large`; canonical
   already present.
@@ -167,7 +183,8 @@ Next content wins:
 - `robots.txt`, `sitemap.xml`, `google8f25fb0773afe311.html`
 - `index.html` (meta, JSON-LD, noscript)
 - `download/index.html`, `download/landing.js`, `download/landing.css`
-- `guides/guide.css`, `assets/seo/signs/` (49 exam-sign images)
+- `guides/guide.css`, `assets/seo/signs/` (49 original exam-sign PNGs)
+- `data/signs.fixes.js`, `tools/test_signs.js`
 - `amategeko-y-umuhanda/index.html`, `ibyapa-by-umuhanda/index.html`,
   `ikizamini-cya-provisoire/index.html`, `ibibazo-by-ikizamini/index.html`
 - `privacy/index.html`
