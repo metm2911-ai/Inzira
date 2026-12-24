@@ -1,0 +1,33 @@
+/* Inzira - ad layout.
+   Android: the native AdMob banner is a bottom overlay; ads.js publishes its
+   height as --iz-ad-h and body.iz-ad-visible, and this file keeps the fixed
+   tab bar and scrollable content clear of it.
+   Web: AdSense slots are normal in-flow blocks at the end of the view. */
+
+:root { --iz-ad-h: 0px; }
+
+body.iz-ad-visible .tabbar { bottom: var(--iz-ad-h); }
+body.iz-ad-visible #view { padding-bottom: calc(116px + var(--iz-ad-h)); }
+body.iz-ad-visible .toast-region {
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px) + var(--iz-ad-h));
+}
+
+/* Result screen is focus-mode (no tab bar), so only the banner height is needed. */
+body.iz-ad-visible.focus-mode #view[data-screen="result"] {
+  padding-bottom: calc(var(--iz-ad-h) + 16px);
+}
+
+.iz-web-ad {
+  margin: 22px auto 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  max-width: 728px;
+  min-height: 60px;
+  overflow: hidden;
+}
+.iz-web-ad .adsbygoogle { min-height: 60px; }
+
+@media (min-width: 1024px) {
+  body.iz-ad-visible #view { padding-bottom: calc(80px + var(--iz-ad-h)); }
+  body.iz-ad-visible .toast-region { bottom: calc(22px + var(--iz-ad-h)); }
+}

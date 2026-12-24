@@ -1,0 +1,25 @@
+/* Inzira - advertising configuration (web AdSense).
+ * Android AdMob App ID and ad unit IDs live in native Android resources:
+ *   Inzira-Android-App/android/app/src/main/AndroidManifest.xml (App ID)
+ *   Inzira-Android-App/android/app/src/main/res/values/admob.xml (units)
+ *
+ * Web ads stay OFF until enabled AND both the AdSense publisher ID and at
+ * least one screen slot ID are filled in below. Ads only render for the free
+ * tier on the configured screens, never offline, never on exam/payment/Irembo
+ * screens. Google's consent management (CMP) must be configured in AdSense
+ * before enabling this in production.
+ */
+window.INZIRA_ADS_CONFIG = {
+  web: {
+    enabled: false,
+    client: "", // e.g. "ca-pub-1234567890123456"
+    slots: {
+      home: "",   // e.g. "1234567890" (Display ad unit created in AdSense)
+      result: ""  // e.g. "0987654321"
+    }
+  },
+  android: {
+    rewarded: true,
+    bannerScreens: ["home", "mocks", "stats", "result"]
+  }
+};

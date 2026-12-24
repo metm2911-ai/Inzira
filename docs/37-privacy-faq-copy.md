@@ -68,6 +68,17 @@ Applied `supabase/migrations/2026-12-23-phase8-faq-copy.sql` to production
   footer (`footPrivacy`), and linked internally to `/` and `/download/`.
 - Contact route uses the existing **Help → Support** inbox or the WhatsApp
   community (no new email/phone invented).
+- 2026-12-24 (ads, SW `inzira-v89`): added an explicit advertising section
+  (RW/EN/FR) for Google AdMob (Android) and Google AdSense (web, when enabled):
+  free-tier ads only, paid and school-seat learners ad-free, Google may receive
+  advertising ID / IP / device and app info / approximate location from IP /
+  ad interactions, UMP consent where required, privacy choices in Settings,
+  and no ads during timed mock exams, on payment screens or on Irembo
+  registration screens. Removed the previous "no advertising trackers" claim
+  and added Google advertising to the sharing section. Android build 1.4.0
+  hosts the AdMob SDK; web AdSense code is present but **disabled** in
+  `data/ads.config.js` until the owner supplies the AdSense publisher ID and
+  display-unit slot IDs and configures Google CMP.
 
 ## Retention and deletion rules (now stated publicly)
 
@@ -80,6 +91,7 @@ Applied `supabase/migrations/2026-12-23-phase8-faq-copy.sql` to production
 | Irembo requests + automation jobs | National ID number cleared automatically when completed or rejected; remaining request/job data (preferences, contacts, service-fee FT Id, status, billing reference, sanitized result/error, admin messages) kept for accounting, fraud prevention or disputes and deleted with the account or within 30 days after a verified request |
 | Support conversations | Deleted within 30 days after a verified request or after 24 months of inactivity |
 | Product events | Up to 12 months, then deleted; earlier deletion on request |
+| Ad data (free tier) | Processed by Google AdMob (Android) / AdSense (web, when enabled) under Google's policies; Inzira does not add ad interaction data to the learning profile |
 
 Deletion/access/correction requests are handled manually through **Help →
 Support** (sign-in required) after verifying account ownership. This is a pilot
@@ -108,6 +120,8 @@ recommended before a commercial launch.
 - 2026-12-24 (phase 11, SW `inzira-v88`, deployed): updated to automated
   worker submission, job/billing-reference records, worker-only access and
   retention.
+- 2026-12-24 (ads, SW `inzira-v89`): added the advertising disclosure described
+  above; no schema change.
 - Live Irembo check 2026-12-24: API flags `officerSuspended` /
   `partiallySuspended`, but the real form is reachable via the service-group
   modal. Worker navigation and NID entry step are calibrated; remaining steps

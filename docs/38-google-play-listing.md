@@ -1,4 +1,4 @@
-# Google Play listing pack — Inzira 1.3.9
+# Google Play listing pack - Inzira 1.4.0
 
 Status: **prepared, not submitted.** Publishing needs the Play Console account
 (USD 25 one-time fee), a developer contact email, and a physical-device smoke
@@ -8,14 +8,23 @@ test. Do not invent a contact email; use the account owner's approved email.
 
 - App name: **Inzira: Provisional Licence** (alt: `Inzira`)
 - Package: `rw.inzira.app`
-- Version: **1.3.9 (versionCode 13)**
-- AAB to upload: `Inzira-Android-App/dist/Inzira-1.3.9-release.aab`
+- Version: **1.4.0 (versionCode 14)**
+- AAB to upload: `Inzira-Android-App/dist/Inzira-1.4.0-release.aab`
 - Category: **Education**
 - Privacy policy URL: `https://menyamategeko.vercel.app/privacy/`
 - Website: `https://menyamategeko.vercel.app/`
 - Free app with paid content / subscriptions? **Yes** (1 day, 7 days, 30 days,
   90 days; school seat code via school owner approval).
-- Ads: **No**.
+- Ads: **Yes - contains ads.** Google AdMob banner on free-tier Home, Mocks,
+  Stats and Results screens, plus an optional rewarded ad a free learner can
+  choose to watch to unlock one mock attempt. Paid and school-seat learners see
+  no ads. No ads during timed mock exams, on payment screens, on lessons or on
+  Irembo registration screens. Web uses AdSense only after separate activation
+  in `data/ads.config.js` (currently off).
+- **Build gate:** the 1.4.0 code ships with Google's official TEST ad unit IDs
+  in `android/app/src/main/res/values/admob.xml` until the owner creates the
+  AdMob Banner and Rewarded units. Replace both IDs (and confirm AdMob approval)
+  before uploading a production AAB; never upload a build with test ad units.
 - Content rating questionnaire: no violence, sexual content, profanity, drugs,
   gambling, or user-to-user chat; app is educational.
 - Target audience: 16+ (intended for provisional-licence learners; not directed
@@ -79,8 +88,10 @@ Inzira est un outil indépendant d'étude. Ce n'est pas l'examen officiel, elle 
 
 - App icon: `Inzira-Android-App/brand/play-icon-512.png` (512×512, existing).
 - Feature graphic 1024×500: **to create** (brand mark + tagline).
-- Phone screenshots (min 2, 1080×1920 or similar): **to capture from 1.3.9**
-  (Home, Mocks, spotlight tour, Lessons, Stats, School seat).
+- Phone screenshots (min 2, 1080×1920 or similar): **to capture from 1.4.0**
+  (Home, Mocks, spotlight tour, Lessons, Stats, School seat). Capture after
+  real ad units are in place if the banner is visible; never show a "Test Ad"
+  label in store screenshots.
 - Tablet screenshots optional.
 - No screenshots should show real learner data or school names.
 
@@ -103,18 +114,29 @@ Inzira est un outil indépendant d'étude. Ce n'est pas l'examen officiel, elle 
   - App activity: learning progress, mock results, per-question answers,
     certificates, notification reads, product events.
   - App info and performance: app version, platform, anonymous device ID.
-  - Device or other IDs: anonymous device ID for product events.
+  - Device or other IDs: anonymous device ID for product events; Android
+    advertising ID when ads are served to free-tier learners.
+  - Advertising data (free tier only): advertising ID, IP address, device and
+    app information, approximate location derived from IP, and ad interactions
+    processed by Google AdMob (Android) or Google AdSense (web, when enabled).
 - Purposes: app functionality (account/sync, study progress, school seat
   visibility, manual service-fee verification, automated Irembo application
-  help), analytics (first-party product events), and fraud prevention/security.
-- Sharing: Supabase (hosting/auth), Google (only if user chooses Google
-  sign-in), MTN MoMo (manual payment outside the app flow), the server-side
-  automation worker hosting provider acting on Inzira's instructions (if
-  deployed separately), and Irembo (separate government service) only when the
-  learner requests application help and the automated worker submits their
-  details there. Irembo official fees are paid directly by the learner on
-  Irembo; Inzira charges only its separate service fee. Data is not sold; no
-  advertising/tracking.
+  help), analytics (first-party product events), advertising or marketing
+  (showing ads to free-tier learners), and fraud prevention/security.
+- Sharing: Supabase (hosting/auth), Google (if the user chooses Google
+  sign-in; and Google AdMob for advertising on the free tier - advertising ID,
+  IP address, device/app info, approximate location from IP, ad interactions;
+  Google AdSense for web ads when enabled), MTN MoMo (manual payment outside
+  the app flow), the server-side automation worker hosting provider acting on
+  Inzira's instructions (if deployed separately), and Irembo (separate
+  government service) only when the learner requests application help and the
+  automated worker submits their details there. Irembo official fees are paid
+  directly by the learner on Irembo; Inzira charges only its separate service
+  fee. Data is not sold. Ads are shown only to free-tier learners; paid and
+  school-seat learners see no ads, and ads are never shown during timed mock
+  exams, on payment screens or on Irembo registration screens. Where required,
+  Google's UMP consent form collects ad consent choices; Android Settings
+  exposes a privacy-options entry point when Google requires one.
 - Data is encrypted in transit (HTTPS).
 - Users can request deletion via Help → Support; in-app local erase is in
   Settings → Erase all data.
@@ -129,23 +151,32 @@ Inzira est un outil indépendant d'étude. Ce n'est pas l'examen officiel, elle 
   vaccination certificates, cookies, screenshots or raw page HTML.
 - Data may be processed outside Rwanda.
 - **Release note:** the Irembo feature in the hosted Android 1.3.9 build is
-  not present; phase-11 automation is web-app + server worker only and requires
-  owner approval before production migration/deploy. Update the Data safety
-  form only for a build that actually contains the feature, and deploy/calibrate
-  the worker before enabling live submissions.
+  not present and it is still the build linked from `/download/`. Phase-11
+  Irembo automation is web-app + server worker only; 1.4.0 adds Android AdMob
+  ads on top of the same 1.3.9 app code (no Irembo UI). Update the Data safety
+  form only for a build that actually contains Irembo, and deploy/calibrate the
+  worker before enabling live submissions. AdMob builds must declare "Contains
+  ads" and the advertising ID / advertising data above.
 
-## Release notes (1.3.9)
+## Release notes (1.4.0)
 
-- New guided spotlight tour for learners, school owners, instructors and admins.
-- Clearer Rwanda driving-theory / provisional-licence wording in Kinyarwanda, English and French.
-- Native Google sign-in return via system browser and app deep link.
-- Privacy notice link in Settings.
+- Free-tier Android app now shows a Google AdMob banner on Home, Mocks, Stats and Results; paid and school-seat learners are ad-free.
+- Free learners can choose to watch a short rewarded ad to unlock one locked mock exam for one attempt.
+- Google UMP consent is requested before ads; Settings shows "Ad privacy choices" when Google requires a privacy-options entry point.
+- No ads during timed mock exams, on payment screens or on Irembo registration screens; ads are not requested offline.
+- Privacy notice updated (RW/EN/FR) with advertising, consent and Google sharing details.
+- **Not for public release yet:** ad unit IDs are Google test IDs until replaced in `android/app/src/main/res/values/admob.xml`.
 
 ## Publishing checklist
 
 - [ ] Play Console account + developer email (owner action)
-- [ ] Create app `rw.inzira.app`, upload `Inzira-1.3.9-release.aab` to internal testing
-- [ ] Add store listing copy and assets (feature graphic + fresh 1.3.9 screenshots)
-- [ ] Complete Data safety and content rating forms
-- [ ] Install the release APK/AAB build on a physical device; verify school screens, licence notices, mock shuffle, offline study and Google sign-in return
+- [ ] Create AdMob app `rw.inzira.app` approval complete (owner action; App ID `ca-app-pub-3427481903584171~8643313595`)
+- [ ] Create AdMob **Banner** ad unit and **Rewarded** ad unit; replace both test IDs in `android/app/src/main/res/values/admob.xml`
+- [ ] Configure AdMob Privacy & messaging message (UMP) and publish it; confirm privacy-options requirement on a test device
+- [ ] Host `app-ads.txt` at the root of the Play developer website domain (`menyamategeko.vercel.app/app-ads.txt` already added; it must match the developer website in Play Console)
+- [ ] Create app `rw.inzira.app` in Play Console, upload `Inzira-Android-App/dist/Inzira-1.4.0-release.aab` to internal testing
+- [ ] Add store listing copy and assets; tick **Contains ads**; capture fresh 1.4.0 screenshots without "Test Ad" labels
+- [ ] Complete Data safety (advertising ID / advertising data / ads purposes) and content rating forms
+- [ ] Install the release APK/AAB build on a physical device; verify UMP consent, banner placement above the tab bar, rewarded unlock, ad-free paid/school state, no ads on exam/payment, offline study and Google sign-in return
 - [ ] Promote internal test → production
+- [ ] Web AdSense (separate): create AdSense Display units, enter publisher ID + `home`/`result` slot IDs in `data/ads.config.js`, configure Google CMP in AdSense, then set `enabled: true` and deploy

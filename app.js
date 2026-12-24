@@ -48,6 +48,10 @@
       mockStart: "Tangira", mockBest: "Amanota menshi", mockAttempts: "Byakozwe",
       mockQuestions: "ibibazo", mockPhotos: "ifoto", mockUnlockAll: "Fungura ibizamini byose by'imyitozo",
       mockNote: "Ikizamini cy'imyitozo 01 ni ubuntu. Ibindi bisaba ifatabuguzi.",
+      adRewardBtn: "Reba amatangazo make ufungure ikizamini kimwe",
+      adRewardLoading: "Turashakisha amatangazo...",
+      adRewardFail: "Nta matangazo yabonetse. Ongera ugerageze cyangwa wishyure.",
+      adRewardDone: "Ikizamini cyafunguwe ku rugerero rumwe.",
       mockLabel: "Ikizamini cy'imyitozo", mockOf: "kuri",
       mockNext: "Ikizamini cy'imyitozo gikurikira", mockList: "Ibizamini byose by'imyitozo",
       examFactQuestions: "Ibibazo", examFactTime: "Igihe", examFactPass: "Amanota yo gutsinda",
@@ -468,6 +472,7 @@
       schoolLearnerSupport: "Koresha aya makuru gufasha umunyeshuri, ntabwo kubarankanya.",
       helpTitle: "Ubufasha", helpSub: "Ibibazo bikunze kubazwa n'ibisubizo.", helpOpen: "Fungura ubufasha",
       privacyTitle: "Politiki y'ibanga", privacySub: "Uko amakuru yawe abikwa, arebwa n'uko asibwa.",
+      adPrivacyOptions: "Amahitamo y'ibanga ry'amatangazo", adPrivacySub: "Hindura uburenganzira bwawe ku matangazo.",
       iremboEntryTitle: "Kwiyandikisha ikizamini kuri Irembo",
       iremboEntrySub: "Inzira ikoresha uburyo bwikora; wishyura amafaranga ya Inzira n'ayemewe ya Irembo ukwabo.",
       iremboTitle: "Serivisi za Irembo",
@@ -638,6 +643,10 @@
       mockStart: "Start", mockBest: "Best score", mockAttempts: "Taken",
       mockQuestions: "questions", mockPhotos: "photos", mockUnlockAll: "Unlock all mock exams",
       mockNote: "Mock exam 01 is free. The rest need a subscription.",
+      adRewardBtn: "Watch a short ad to unlock one mock exam",
+      adRewardLoading: "Loading ad…",
+      adRewardFail: "No ad available. Try again or subscribe.",
+      adRewardDone: "Mock unlocked for one attempt.",
       mockLabel: "Mock", mockOf: "of",
       mockNext: "Next mock exam", mockList: "All mock exams",
       examFactQuestions: "Questions", examFactTime: "Time", examFactPass: "Mock pass mark",
@@ -1058,6 +1067,7 @@
       schoolLearnerSupport: "Use this to support the learner, not to rank them.",
       helpTitle: "Help", helpSub: "Frequently asked questions and answers.", helpOpen: "Open help",
       privacyTitle: "Privacy notice", privacySub: "What data is stored, who sees it and how to delete it.",
+      adPrivacyOptions: "Ad privacy choices", adPrivacySub: "Change your ad privacy choices.",
       iremboEntryTitle: "Register for the theory test on Irembo",
       iremboEntrySub: "Inzira uses an automated worker; you pay the Inzira fee and the official Irembo fee separately.",
       iremboTitle: "Irembo services",
@@ -1228,6 +1238,10 @@
       mockStart: "Commencer", mockBest: "Meilleur score", mockAttempts: "Effectués",
       mockQuestions: "questions", mockPhotos: "photos", mockUnlockAll: "Débloquer tous les examens blancs",
       mockNote: "L'examen blanc 01 est gratuit. Les autres nécessitent un abonnement.",
+      adRewardBtn: "Regarder une courte publicité pour débloquer un examen blanc",
+      adRewardLoading: "Chargement de la publicité…",
+      adRewardFail: "Aucune publicité disponible. Réessayez ou abonnez-vous.",
+      adRewardDone: "Examen blanc débloqué pour une tentative.",
       mockLabel: "Examen blanc", mockOf: "sur",
       mockNext: "Prochain examen blanc", mockList: "Tous les examens blancs",
       examFactQuestions: "Questions", examFactTime: "Temps", examFactPass: "Note de passage (examen blanc)",
@@ -1647,6 +1661,7 @@
       schoolLearnerSupport: "À utiliser pour aider l'apprenant, pas pour le classer.",
       helpTitle: "Aide", helpSub: "Questions fréquentes et réponses.", helpOpen: "Ouvrir l'aide",
       privacyTitle: "Politique de confidentialité", privacySub: "Données stockées, qui peut les voir et comment les supprimer.",
+      adPrivacyOptions: "Choix de confidentialité publicitaire", adPrivacySub: "Modifier vos choix de confidentialité publicitaire.",
       iremboEntryTitle: "S'inscrire à l'examen théorique sur Irembo",
       iremboEntrySub: "Inzira utilise un automate ; vous payez séparément les frais Inzira et les frais officiels Irembo.",
       iremboTitle: "Services Irembo",
@@ -3112,6 +3127,8 @@
 
   function render() {
     view.dataset.screen = current;
+    // Ads follow the active screen and entitlement; sync after the DOM updates.
+    if (window.INZIRA_ADS) requestAnimationFrame(() => { try { window.INZIRA_ADS.sync(); } catch (e) {} });
     // Photo-backed surfaces (welcome, sign-in) are keyed on the body so the
     // fixed backdrop can sit behind the whole app shell.
     const A = window.INZIRA_AUTH;
@@ -3924,11 +3941,52 @@
     return fixed.slice(0, EXAM_SIZE);
   }
   // The first mock is the free sample; the rest need an active plan.
-  function mockUnlocked(n) { return isFull() || n <= FREE_MOCKS; }
+  // One rewarded ad grants a single attempt at one locked mock. The pass is
+  // local, expires after 2 hours and is consumed when the exam starts.
+  const AD_PASS_KEY = "inzira.adpass.v1";
+  const AD_PASS_TTL = 2 * 60 * 60 * 1000;
+  function adPassMap() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(AD_PASS_KEY) || "{}");
+      const out = {};
+      if (raw && typeof raw === "object") {
+        Object.keys(raw).forEach((k) => {
+          const exp = Number(raw[k]) || 0;
+          if (exp > Date.now()) out[k] = exp;
+        });
+      }
+      return out;
+    } catch (e) { return {}; }
+  }
+  function adPassActive(n) { return !!adPassMap()[String(n)]; }
+  function grantAdPass(n) {
+    try {
+      const m = adPassMap();
+      m[String(n)] = Date.now() + AD_PASS_TTL;
+      localStorage.setItem(AD_PASS_KEY, JSON.stringify(m));
+    } catch (e) { /* private mode */ }
+  }
+  function consumeAdPass(n) {
+    try {
+      const m = adPassMap();
+      if (m[String(n)]) {
+        delete m[String(n)];
+        localStorage.setItem(AD_PASS_KEY, JSON.stringify(m));
+      }
+    } catch (e) { /* ignore */ }
+  }
+  function rewardedAdsReady() {
+    return !!(window.INZIRA_ADS && typeof window.INZIRA_ADS.rewardedAvailable === "function" && window.INZIRA_ADS.rewardedAvailable());
+  }
+  function mockUnlocked(n) { return isFull() || n <= FREE_MOCKS || adPassActive(n); }
   function mockRecord(n) { return (state.mocks || {})[n] || null; }
 
   function openMock(n) {
-    if (!mockUnlocked(n)) { paywall("paywallMock"); return; }
+    if (!mockUnlocked(n)) {
+      pendingMock = n;
+      paywall("paywallMock");
+      return;
+    }
     if (!buildExamQuestions(n).length) { toast.warning(t("noQuestions")); return; }
     if (exam) { stopTimer(); exam = null; }
     pendingMock = n;
@@ -4067,6 +4125,8 @@
   function startExam() {
     const n = pendingMock || 1;
     if (!mockUnlocked(n)) { paywall("paywallMock"); return; }
+    // A rewarded-ad pass covers one attempt; consume it when that attempt starts.
+    if (!isFull() && adPassActive(n)) consumeAdPass(n);
 
     // Shuffle the paper's question order on every attempt; the fixed set of
     // questions (and topic balance) is unchanged, only the presentation order.
@@ -6353,7 +6413,30 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
 
   // Shown when a free account hits a limit. Sends them to the account screen,
   // where the school code / future MoMo payment unlocks the full bank.
+  function startRewardedMock() {
+    const n = pendingMock || 1;
+    if (!rewardedAdsReady() || !window.INZIRA_ADS || typeof window.INZIRA_ADS.showRewarded !== "function") {
+      paywall("paywallMock");
+      return;
+    }
+    const loading = toast.loading(t("adRewardLoading"));
+    window.INZIRA_ADS.showRewarded().then((res) => {
+      try { if (loading && loading.close) loading.close(); } catch (e) {}
+      if (res && res.rewarded) {
+        grantAdPass(n);
+        toast.success(t("adRewardDone"));
+        openMock(n);
+      } else {
+        toast.warning(t("adRewardFail"));
+      }
+    }).catch(() => {
+      try { if (loading && loading.close) loading.close(); } catch (e) {}
+      toast.warning(t("adRewardFail"));
+    });
+  }
+
   function paywall(reasonKey) {
+    const rewardOk = reasonKey === "paywallMock" && rewardedAdsReady();
     view.innerHTML = `
       <div class="stack">
         <div class="panel center locked-panel">
@@ -6361,11 +6444,14 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
           <h2 style="margin:12px 0 6px">${esc(t("paywallTitle"))}</h2>
           <p class="muted small" style="margin:0 0 16px">${esc(t(reasonKey))}</p>
           <button class="btn btn-primary" data-act="go-pay">${esc(t("payUnlock"))}</button>
+          ${rewardOk ? `<button class="btn btn-soft" style="margin-top:10px" data-act="reward-mock">${ico("play", "ico")} ${esc(t("adRewardBtn"))}</button>` : ""}
           <button class="btn btn-ghost" style="margin-top:10px" data-act="go-home">${esc(t("backHome"))}</button>
         </div>
       </div>`;
     current = "paywall";
+    view.dataset.screen = current;
     document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+    if (window.INZIRA_ADS) requestAnimationFrame(() => { try { window.INZIRA_ADS.sync(); } catch (e) {} });
     window.scrollTo({ top: 0 });
   }
 
@@ -6414,6 +6500,9 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
           ${lrow({ icon: "book-open", plain: true, title: t("helpOpen"), sub: t("helpSub"), attrs: 'data-act="go-help"' })}
           ${lrow({ icon: "external-link", plain: true, title: t("iremboEntryTitle"), sub: t("iremboEntrySub"), attrs: 'data-act="go-irembo"' })}
           ${lrow({ icon: "lock", plain: true, title: t("privacyTitle"), sub: t("privacySub"), href: PRIVACY_URL, attrs: 'target="_blank" rel="noopener noreferrer"', meta: ico("external-link", "ico") })}
+          ${window.INZIRA_ADS && window.INZIRA_ADS.privacyOptionsRequired && window.INZIRA_ADS.privacyOptionsRequired()
+            ? lrow({ icon: "shield-check", plain: true, title: t("adPrivacyOptions"), sub: t("adPrivacySub"), attrs: 'data-act="ad-privacy-options"' })
+            : ""}
           ${lrow({ icon: "credit-card", plain: true, title: t("receiptsOpen"), sub: t("receiptsSub"), attrs: 'data-act="go-receipts"' })}
           ${lrow({ icon: "refresh-cw", plain: true, title: t("renewalOpen"), sub: t("renewalSub"), attrs: 'data-act="go-renewal"' })}
           ${lrow({ icon: "trophy", plain: true, title: t("certOpen"), sub: t("certSub"), attrs: 'data-act="go-certificates"' })}
@@ -9831,6 +9920,12 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       case "go-signs": if (act.dataset.tab) signTab = act.dataset.tab; nav("signs"); break;
       case "back-lessons": nav("practice"); break;
       case "go-pay": nav("pay"); break;
+      case "reward-mock": startRewardedMock(); break;
+      case "ad-privacy-options":
+        if (window.INZIRA_ADS && window.INZIRA_ADS.showPrivacyOptions) {
+          window.INZIRA_ADS.showPrivacyOptions().then(() => { if (current === "settings") renderSettings(); });
+        }
+        break;
       case "refresh-access":
         refreshEntitlement().then((ok) => {
           if (ok) { render(); toast.success(t("adminRefreshDone")); }
@@ -10140,8 +10235,13 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
   /* ------------------------------------------------- native shell bridge */
   // Used by native.js (Android/Capacitor) for the hardware back button and
   // to know which screen is active. Never meant for the public web build.
+  window.addEventListener("inzira:ads-state", () => {
+    try { if (current === "settings") renderSettings(); } catch (e) {}
+  });
+
   window.__inzira = {
     get screen() { return current; },
+    adFree() { return entitlementActive(); },
     back() {
       try {
         if (current === "exam") {
