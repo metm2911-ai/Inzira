@@ -24,7 +24,7 @@ window.SIGNS = {
   speed60: {
     name: { rw: "Umuvuduko ntarengwa 60", en: "Maximum 60 km/h", fr: "Maximum 60 km/h" },
     type: { rw: "Kubuza", en: "Prohibitory", fr: "Interdiction" },
-    svg: `<svg viewBox="0 0 100 100" role="img" aria-label="Icyapa umuvuduko 60"><circle cx="50" cy="50" r="43" fill="#fff" stroke="#c8102e" stroke-width="9"/><text x="50" y="62" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="800" fill="#111">60</text></svg>`,
+    svg: `<img src="assets/signs/teaching/speed60.png" alt="speed60" loading="lazy">`,
     meaning: { rw: "Nturenze 60 km/h kugeza aho umuvuduko urangirira cyangwa ikindi cyapa ukawuhindura.", en: "Do not exceed 60 km/h until the limit ends or another sign changes it.", fr: "Ne dépassez pas 60 km/h jusqu'à la fin de la limitation ou un autre panneau." }
   },
   pedestrian: {
@@ -72,19 +72,19 @@ window.SIGNS = {
   trafficlight: {
     name: { rw: "Amatara y'isangano", en: "Traffic light", fr: "Feu de circulation" },
     type: { rw: "Ikimenyetso", en: "Signal", fr: "Signal" },
-    svg: `<svg viewBox="0 0 100 100" role="img" aria-label="Amatara y'isangano"><rect x="32" y="6" width="36" height="88" rx="11" fill="#1b1b1b"/><circle cx="50" cy="27" r="10.5" fill="#e53935"/><circle cx="50" cy="50" r="10.5" fill="#f7c600" opacity="0.35"/><circle cx="50" cy="73" r="10.5" fill="#2e7d32" opacity="0.35"/></svg>`,
+    svg: `<img src="assets/signs/teaching/trafficlight.png" alt="trafficlight" loading="lazy">`,
     meaning: { rw: "Umutuku = hagarara; umuhondo = witegure guhagarara; icyatsi = komeza gusa iyo inzira iriho.", en: "Red = stop; amber = prepare to stop; green = go only if the way is clear.", fr: "Rouge = arrêt ; orange = préparez-vous à arrêter ; vert = passez si la voie est libre." }
   },
   brokenline: {
     name: { rw: "Umurongo ucagaguye", en: "Broken centre line", fr: "Ligne discontinue" },
     type: { rw: "Ikimenyetso cyo mu muhanda", en: "Road marking", fr: "Marquage" },
-    svg: `<svg viewBox="0 0 100 100" role="img" aria-label="Umurongo wera ucagaguye"><rect x="8" y="4" width="84" height="92" rx="4" fill="#4a4a4a"/><g fill="#fff"><rect x="44" y="8" width="12" height="18"/><rect x="44" y="34" width="12" height="18"/><rect x="44" y="60" width="12" height="18"/></g></svg>`,
+    svg: `<img src="assets/signs/teaching/brokenline.png" alt="brokenline" loading="lazy">`,
     meaning: { rw: "Ushobora kwambuka umurongo ucagaguye niba ushaka kunyuranaho kandi bitekanye.", en: "You may cross a broken line to overtake when it is safe.", fr: "Vous pouvez franchir une ligne discontinue pour dépasser si c'est sûr." }
   },
   solidline: {
     name: { rw: "Umurongo ukomeye", en: "Solid centre line", fr: "Ligne continue" },
     type: { rw: "Ikimenyetso cyo mu muhanda", en: "Road marking", fr: "Marquage" },
-    svg: `<svg viewBox="0 0 100 100" role="img" aria-label="Umurongo wera ukomeye"><rect x="8" y="4" width="84" height="92" rx="4" fill="#4a4a4a"/><rect x="44" y="4" width="12" height="92" fill="#fff"/></svg>`,
+    svg: `<img src="assets/signs/teaching/solidline.png" alt="solidline" loading="lazy">`,
     meaning: { rw: "Nturenge umurongo ukomeye kandi ntukunyuranaho.", en: "Do not cross or overtake on a solid line.", fr: "Ne franchissez pas une ligne continue et ne dépassez pas." }
   },
   roundabout: {

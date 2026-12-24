@@ -344,7 +344,7 @@ Object.assign(window.SIGNS, {
     name: { rw: "Tanga inzira ku ibumoso" },
     type: { rw: "Uburenganzira", en: "Priority", fr: "Priorité" },
     meaning: { rw: "Tanga inzira ku binyabiziga biturutse i bumoso" },
-    svg: "<img src=\"assets/q/clean/405.svg\" alt=\"Tanga inzira ku ibumoso\" loading=\"lazy\">"
+    svg: "<img src=\"assets/q/405.png\" alt=\"Tanga inzira ku ibumoso\" loading=\"lazy\">"
   },
   "ex-0376": {
     bank: true,

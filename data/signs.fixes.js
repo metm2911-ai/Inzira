@@ -14,7 +14,7 @@ window.INZIRA_SIGN_FIXES = {
     "svg": "<img src=\"assets/signs/teaching/noentry.png\" alt=\"noentry\" loading=\"lazy\">"
   },
   "speed60": {
-    "svg": "<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Icyapa umuvuduko 60\"><circle cx=\"50\" cy=\"50\" r=\"43\" fill=\"#fff\" stroke=\"#c8102e\" stroke-width=\"9\"/><text x=\"50\" y=\"62\" text-anchor=\"middle\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"36\" font-weight=\"800\" fill=\"#111\">60</text></svg>"
+    "svg": "<img src=\"assets/signs/teaching/speed60.png\" alt=\"speed60\" loading=\"lazy\">"
   },
   "pedestrian": {
     "svg": "<img src=\"assets/signs/teaching/pedestrian.png\" alt=\"Abanyamaguru\" loading=\"lazy\">",
@@ -53,13 +53,13 @@ window.INZIRA_SIGN_FIXES = {
     "svg": "<img src=\"assets/signs/teaching/mandatory.png\" alt=\"mandatory\" loading=\"lazy\">"
   },
   "trafficlight": {
-    "svg": "<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Amatara y'isangano\"><rect x=\"32\" y=\"6\" width=\"36\" height=\"88\" rx=\"11\" fill=\"#1b1b1b\"/><circle cx=\"50\" cy=\"27\" r=\"10.5\" fill=\"#e53935\"/><circle cx=\"50\" cy=\"50\" r=\"10.5\" fill=\"#f7c600\" opacity=\"0.35\"/><circle cx=\"50\" cy=\"73\" r=\"10.5\" fill=\"#2e7d32\" opacity=\"0.35\"/></svg>"
+    "svg": "<img src=\"assets/signs/teaching/trafficlight.png\" alt=\"trafficlight\" loading=\"lazy\">"
   },
   "brokenline": {
-    "svg": "<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Umurongo wera ucagaguye\"><rect x=\"8\" y=\"4\" width=\"84\" height=\"92\" rx=\"4\" fill=\"#4a4a4a\"/><g fill=\"#fff\"><rect x=\"44\" y=\"8\" width=\"12\" height=\"18\"/><rect x=\"44\" y=\"34\" width=\"12\" height=\"18\"/><rect x=\"44\" y=\"60\" width=\"12\" height=\"18\"/></g></svg>"
+    "svg": "<img src=\"assets/signs/teaching/brokenline.png\" alt=\"brokenline\" loading=\"lazy\">"
   },
   "solidline": {
-    "svg": "<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Umurongo wera ukomeye\"><rect x=\"8\" y=\"4\" width=\"84\" height=\"92\" rx=\"4\" fill=\"#4a4a4a\"/><rect x=\"44\" y=\"4\" width=\"12\" height=\"92\" fill=\"#fff\"/></svg>"
+    "svg": "<img src=\"assets/signs/teaching/solidline.png\" alt=\"solidline\" loading=\"lazy\">"
   },
   "roundabout": {
     "svg": "<img src=\"assets/signs/teaching/roundabout.png\" alt=\"roundabout\" loading=\"lazy\">"
