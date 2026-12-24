@@ -1,7 +1,9 @@
 # SEO and discoverability (Google search)
 
-Status: **technical SEO implemented on 2026-12-24 (SW `inzira-v93`); Google
-Search Console verification and off-page/content work are owner next steps.**
+Status: **technical SEO and four static guide pages implemented on 2026-12-24
+(SW `inzira-v94`). Search Console URL-prefix property verified via HTML file
+`google8f25fb0773afe311.html`; submit/check the sitemap, request indexing and
+continue content/off-page work.**
 Ranking cannot be guaranteed; this document records what is implemented, what
 still needs to be done, and how to measure it.
 
@@ -21,8 +23,8 @@ still needs to be done, and how to measure it.
 ### Crawl/index files
 - `robots.txt`: allows public pages, disallows `/api/`, points to
   `https://menyamategeko.vercel.app/sitemap.xml`.
-- `sitemap.xml`: canonical URLs for `/`, `/download`, `/privacy/` with
-  `lastmod` 2026-12-24.
+- `sitemap.xml`: canonical URLs for `/`, `/download`, `/privacy/` and the four
+guide pages below, with `lastmod` 2026-12-24.
 
 ### Home page (`index.html`)
 - Title: `Inzira | Ikizamini cya provisoire n'amategeko y'umuhanda`.
@@ -50,34 +52,59 @@ still needs to be done, and how to measure it.
   language.
 - `download/landing.css`: accessible `<details>/<summary>` FAQ styling.
 
+### Guide pages (static, Kinyarwanda-first, generated from Inzira data)
+`node tools/build_seo_guides.js` generates four crawlable pages with shared
+`/guides/guide.css`, canonical URLs, robots meta, OG/Twitter, `Article` +
+`BreadcrumbList` JSON-LD, a visible disclaimer and links to the app, download,
+privacy and each other:
+- `/amategeko-y-umuhanda/` — all 24 lessons (7,648 words) with article
+  citations, law/do/example blocks and a table of contents.
+- `/ibyapa-by-umuhanda/` — 49 exam signs grouped into 6 families with names,
+  meanings, article references and 49 local sign images.
+- `/ikizamini-cya-provisoire/` — verified Irembo/official-test facts (RNP,
+  RWF 5,000 on Irembo, 16+, RW/EN/FR, computer/paper, 8-hour billing window,
+  website only), preparation steps, Inzira features and 6-question FAQ with
+  matching `FAQPage` schema. Facts dated 2026-12-24 and link to Irembo.
+- `/ibibazo-by-ikizamini/` — 20 free practice questions with images, options,
+  highlighted correct answers (1,390 words).
+
+`/download` now has a translated guide-card section (RW/EN/FR) and footer
+links to all four guides; the home `<noscript>` also links to them.
+
 ### Privacy page
 - Robots meta expanded to `index, follow, max-image-preview:large`; canonical
   already present.
 
-### Tests
-- `node tools/test_seo.js`: 64 static checks covering robots, sitemap, titles,
+### Verification / tests
+- `node tools/test_seo.js`: 143 static checks covering robots, sitemap, titles,
   descriptions, canonicals, OG/Twitter, JSON-LD parse/types, no fake ratings,
-  visible FAQ matching FAQ schema, three-language i18n keys, manifest and
-  shared assets.
-- Headless Edge check: FAQ renders/toggles, language switch updates FAQ and
-  title, home app shell still loads with JSON-LD in DOM, zero page errors.
+  visible FAQ matching FAQ schema, guide pages (content, schema, disclaimers,
+  internal links), three-language i18n keys, manifest and shared assets.
+- Headless Edge checks: FAQ toggles, language switch updates FAQ/guides/title,
+  all 4 guides render with one H1 and JSON-LD, 49 sign images and 8 question
+  images load, 20 answers highlighted, all local internal links return 200,
+  zero page errors, home app shell still loads.
+- Search Console: URL-prefix property for `https://menyamategeko.vercel.app/`
+  verified with the HTML file `google8f25fb0773afe311.html` (committed and
+  live). Reports were still processing on first check (normal).
 
-## Owner actions — Google Search Console (do first)
+## Google Search Console status / next actions
 
-1. Go to `https://search.google.com/search-console`.
-2. Add a **URL-prefix** property: `https://menyamategeko.vercel.app/`.
-3. Verify ownership with the **HTML tag** method. Send the exact
-   `<meta name="google-site-verification" content="...">` tag to be added to
-   `index.html`, `download/index.html` and `privacy/index.html` (or use the
-   HTML file method by adding the supplied file to the site root).
-4. After verification, submit sitemap:
-   `https://menyamategeko.vercel.app/sitemap.xml`.
-5. Use **URL Inspection → Request indexing** for:
+1. [x] URL-prefix property verified: `https://menyamategeko.vercel.app/`
+   using the HTML file method (`google8f25fb0773afe311.html` at site root).
+   Keep that file live.
+2. [ ] Sitemaps → submit `https://menyamategeko.vercel.app/sitemap.xml` (if not
+   already submitted) and confirm it reads Success.
+3. [ ] URL Inspection → Request indexing for:
    - `https://menyamategeko.vercel.app/`
    - `https://menyamategeko.vercel.app/download`
-   - `https://menyamategeko.vercel.app/privacy/`
-6. Check the **Pages** report and **Core Web Vitals** in the following weeks.
-7. Also submit the sitemap in Bing Webmaster Tools (optional).
+   - `https://menyamategeko.vercel.app/ikizamini-cya-provisoire/`
+   - `https://menyamategeko.vercel.app/amategeko-y-umuhanda/`
+   - `https://menyamategeko.vercel.app/ibyapa-by-umuhanda/`
+   - `https://menyamategeko.vercel.app/ibibazo-by-ikizamini/`
+4. [ ] Check **Pages** and **Core Web Vitals** after 1–3 days (processing
+   takes time for new properties).
+5. [ ] Bing Webmaster Tools sitemap submission (optional).
 
 ## Keyword themes (truthful, no competitor copying)
 
@@ -97,21 +124,21 @@ Rules:
 - Do not invent pass rates, user counts, reviews or official fees; use verified
   facts only.
 
-## Content roadmap (next SEO wins)
+## Content roadmap (done + next)
 
-The app itself is a JS shell; content-rich static pages are what earn rankings
-for informational searches. Recommended next static pages (linked from
-`/download` and sitemap):
-1. `/amategeko-y-umuhanda/` — overview of Rwanda road rules with links to
-   lessons/topics (from the Gazette-cited lesson content, reviewed first).
-2. `/ibyapa-by-umuhanda/` — road-sign meanings guide (from the reviewed sign
-   library; text + alt descriptions, no copied competitor assets).
-3. `/ikizamini-cya-provisoire/` — what the official provisional test is, how
-   to prepare, what Inzira covers (with the clear independence disclaimer and
-   only verified Irembo facts).
-4. Expand FAQ/guides for English and French search queries; consider separate
-   URLs or keep language switch updated (current single URL switches language
-   client-side, so hreflang pages do not exist yet).
+Done: four static Kinyarwanda content pages (`/amategeko-y-umuhanda/`,
+`/ibyapa-by-umuhanda/`, `/ikizamini-cya-provisoire/`, `/ibibazo-by-ikizamini/`)
+built from Inzira's own data and linked site-wide.
+
+Next content wins:
+1. Add English and French versions of the four guide pages under separate
+   URLs (with hreflang) if search demand justifies translation effort.
+2. Add more free question sets or topic drills (`ibibazo by'ibyapa`,
+   `ibibazo by'umuvuduko`, etc.) with original, reviewed content.
+3. Keep Irembo facts updated when the official process changes; date every
+   update and never claim Inzira is official.
+4. Review held-back question records and sign-detail copy before adding them
+   to public content (content sign-offs still pending).
 
 ## Off-page / distribution (practical, low cost)
 
@@ -135,8 +162,11 @@ for informational searches. Recommended next static pages (linked from
 
 ## Files
 
-- `robots.txt`, `sitemap.xml`
+- `robots.txt`, `sitemap.xml`, `google8f25fb0773afe311.html`
 - `index.html` (meta, JSON-LD, noscript)
 - `download/index.html`, `download/landing.js`, `download/landing.css`
+- `guides/guide.css`
+- `amategeko-y-umuhanda/index.html`, `ibyapa-by-umuhanda/index.html`,
+  `ikizamini-cya-provisoire/index.html`, `ibibazo-by-ikizamini/index.html`
 - `privacy/index.html`
-- `tools/test_seo.js`
+- `tools/build_seo_guides.js`, `tools/test_seo.js`

@@ -33,3 +33,7 @@ data/CHANGELOG.md
 README.md
 
 # tools/review.html is intentionally published so the in-app "Umwarimu" link works.
+
+tools/build_seo_guides.js
+
+tools/test_seo.js

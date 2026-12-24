@@ -14,7 +14,7 @@ and tells a learner whether they look ready.
 | | |
 |---|---|
 | App version | `0.16.2-pilot` |
-| Service worker | `inzira-v93` |
+| Service worker | `inzira-v94` |
 | Questions | 394 verified, 124 with the exam's own sign images |
 | Content source | Official Gazette, *Livre du Maître — Code de la Route* |
 | Lessons | 16, written as short blocks that end on what you do |
@@ -184,7 +184,8 @@ node tools/test_mock_shuffle.js
 node tools/test_option_shuffle.js
 ```
 
-`tools/build_mock_pack.py` rebuilds the server-only locked-mock pack
+`node tools/build_seo_guides.js` rebuilds the four static SEO guide pages from
+Inzira's own lesson/sign/free-question data. `tools/build_mock_pack.py` rebuilds the server-only locked-mock pack
 (`api/_data/mocks_pack.json`) from the verified bank; run it after changing
 mock questions or images.
 

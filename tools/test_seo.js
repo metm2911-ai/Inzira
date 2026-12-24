@@ -19,6 +19,7 @@ function jsonLdBlocks(html) {
   while ((m = re.exec(html))) blocks.push(JSON.parse(m[1]));
   return blocks;
 }
+function wordCount(html) { return String(html).replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean).length; }
 function meta(html, attr, name) {
   const re = new RegExp(`<meta\\s+${attr}="${name}"\\s+content="([^"]*)"`, "i");
   const m = html.match(re);
@@ -36,10 +37,12 @@ has(robots, "Sitemap: https://menyamategeko.vercel.app/sitemap.xml", "robots poi
 const sitemap = read("sitemap.xml");
 check("sitemap is XML urlset", sitemap.startsWith("<?xml") && sitemap.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'));
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-check("sitemap has root, download and privacy URLs",
+const guideSlugs = ["ikizamini-cya-provisoire", "amategeko-y-umuhanda", "ibyapa-by-umuhanda", "ibibazo-by-ikizamini"];
+check("sitemap has root, download, privacy and guide URLs",
   locs.includes("https://menyamategeko.vercel.app/") &&
   locs.includes("https://menyamategeko.vercel.app/download") &&
-  locs.includes("https://menyamategeko.vercel.app/privacy/"));
+  locs.includes("https://menyamategeko.vercel.app/privacy/") &&
+  guideSlugs.every((slug) => locs.includes(`https://menyamategeko.vercel.app/${slug}/`)));
 check("sitemap has no duplicate or trailing-slash duplicate /download/", new Set(locs).size === locs.length && !locs.includes("https://menyamategeko.vercel.app/download/"));
 check("sitemap all locs are https", locs.every((u) => u.startsWith("https://")));
 check("sitemap has lastmod on every URL", (sitemap.match(/<lastmod>/g) || []).length === locs.length);
@@ -93,7 +96,7 @@ has(dl, 'href="/privacy/"', "download links to privacy notice");
 
 /* ------------------------------------------------------ landing i18n meta */
 const landingJs = read("download/landing.js");
-for (const key of ["metaTitle", "metaDesc", "navFaq", ...Array.from({ length: 7 }, (_, i) => `faq${i + 1}Q`), ...Array.from({ length: 7 }, (_, i) => `faq${i + 1}A`), "faqEyebrow", "faqTitle", "faqSub"]) {
+for (const key of ["metaTitle", "metaDesc", "navFaq", ...Array.from({ length: 7 }, (_, i) => `faq${i + 1}Q`), ...Array.from({ length: 7 }, (_, i) => `faq${i + 1}A`), "faqEyebrow", "faqTitle", "faqSub", "guidesEyebrow", "guidesTitle", "guidesSub", "guideExamTitle", "guideExamDesc", "guideRulesTitle", "guideRulesDesc", "guideSignsTitle", "guideSignsDesc", "guideQuestionsTitle", "guideQuestionsDesc", "footExam", "footRules", "footSigns", "footQuestions"]) {
   const re = new RegExp(`\\b${key}:\\s*"[^"]+"`, "g");
   const count = (landingJs.match(re) || []).length;
   check(`landing.js i18n ${key} in RW/EN/FR (found ${count})`, count === 3);
@@ -101,6 +104,52 @@ for (const key of ["metaTitle", "metaDesc", "navFaq", ...Array.from({ length: 7 
 const rwTitle = (landingJs.match(/metaTitle:\s*"([^"]+)"/) || [])[1] || "";
 check("static download title matches RW landing.js metaTitle", dlTitle === rwTitle);
 check("static download description matches RW landing.js metaDesc", dlDesc === ((landingJs.match(/metaDesc:\s*"([^"]+)"/) || [])[1] || ""));
+
+/* ----------------------------------------------------------- guide pages */
+function decodeEntities(v) {
+  return String(v).replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+}
+const guideSpecs = [
+  { slug: "ikizamini-cya-provisoire", minWords: 800, schemaExtra: "FAQPage", must: ["RWF 5,000", "Irembo", "ibizamini 19", "12/20", "Ntabwo ni ikizamini cyemewe"] },
+  { slug: "amategeko-y-umuhanda", minWords: 3000, schemaExtra: null, must: ["Amasomo 24", "Iteka 85/01", "isomo-1", "isomo-24"] },
+  { slug: "ibyapa-by-umuhanda", minWords: 600, schemaExtra: null, must: ["ibyapa 49", "Ibyapa biburira", "Ibyapa bibuza", "Amatara y'ibimenyetso"] },
+  { slug: "ibibazo-by-ikizamini", minWords: 700, schemaExtra: null, must: ["Ikibazo 20/20", "Igisubizo cy'ukuri", "ibibazo 20", "394"] },
+];
+for (const g of guideSpecs) {
+  const html = read(`${g.slug}/index.html`);
+  const canonical = `https://menyamategeko.vercel.app/${g.slug}/`;
+  const plain = decodeEntities(html);
+  const title = decodeEntities((html.match(/<title>([^<]*)<\/title>/) || [])[1] || "");
+  const desc = decodeEntities(meta(html, "name", "description"));
+  check(`${g.slug}: title present`, title.length >= 30 && title.length <= 75);
+  check(`${g.slug}: meta description present`, desc.length >= 90 && desc.length <= 180);
+  check(`${g.slug}: html lang rw`, html.includes('<html lang="rw">'));
+  check(`${g.slug}: canonical`, html.includes(`<link rel="canonical" href="${canonical}">`));
+  check(`${g.slug}: indexable robots meta`, html.includes('name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"'));
+  check(`${g.slug}: exactly one H1`, (html.match(/<h1>/g) || []).length === 1);
+  check(`${g.slug}: Open Graph + Twitter tags`, !!meta(html, "property", "og:title") && !!meta(html, "property", "og:description") && meta(html, "property", "og:url") === canonical && !!meta(html, "name", "twitter:title"));
+  const lds = jsonLdBlocks(html);
+  const flat = lds.flatMap((b) => b["@graph"] || [b]);
+  const gTypes = flat.map((x) => x["@type"]);
+  check(`${g.slug}: JSON-LD has Article and BreadcrumbList`, gTypes.includes("Article") && gTypes.includes("BreadcrumbList"));
+  if (g.schemaExtra) check(`${g.slug}: JSON-LD has ${g.schemaExtra}`, gTypes.includes(g.schemaExtra));
+  lacks(html, "aggregateRating", `${g.slug}: no fabricated aggregate rating`);
+  check(`${g.slug}: has enough indexable text`, wordCount(html) >= g.minWords);
+  check(`${g.slug}: key facts/content present`, g.must.every((m) => plain.includes(m) || html.includes(m)));
+  check(`${g.slug}: disclaimer present`, html.includes("Ntabwo ni ikizamini cyemewe"));
+  check(`${g.slug}: links to home, download, privacy`, html.includes('href="/"') && html.includes('href="/download"') && html.includes('href="/privacy/"'));
+  check(`${g.slug}: links to other guides`, guideSlugs.filter((x) => x !== g.slug).every((x) => html.includes(`href="/${x}/"`)));
+  if (g.slug === "ikizamini-cya-provisoire") {
+    const faq = flat.find((x) => x["@type"] === "FAQPage");
+    const visible = [...html.matchAll(/<details class="faq-item"[^>]*><summary>([^<]+)<\/summary><div class="a">([^<]+)<\/div><\/details>/g)];
+    check("exam guide visible FAQ matches FAQPage schema",
+      faq && Array.isArray(faq.mainEntity) && visible.length === faq.mainEntity.length && visible.length >= 5 &&
+      visible.every((m, i) => faq.mainEntity[i].name === decodeEntities(m[1]) && faq.mainEntity[i].acceptedAnswer.text === decodeEntities(m[2])));
+  }
+}
+has(dl, 'id="guides"', "download has guides section");
+for (const slug of guideSlugs) has(dl, `href="/${slug}/"`, `download links to /${slug}/`);
+check("root noscript links to all guides", guideSlugs.every((slug) => home.includes(`href="/${slug}/"`)));
 
 /* --------------------------------------------------------------- privacy */
 const privacy = read("privacy/index.html");

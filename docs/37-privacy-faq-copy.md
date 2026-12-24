@@ -135,6 +135,9 @@ recommended before a commercial launch.
 - 2026-12-24 (SEO, SW `inzira-v93`): no change to data collection or
   retention; added robots/sitemap/structured data and landing FAQ. See
   `docs/42-seo-discovery.md`.
+- 2026-12-24 (SEO guide pages, SW `inzira-v94`): added four static guide
+  pages and Search Console verification file; no change to data collection or
+  retention.
 - Live Irembo check 2026-12-24: API flags `officerSuspended` /
   `partiallySuspended`, but the real form is reachable via the service-group
   modal. Worker navigation and NID entry step are calibrated; remaining steps
