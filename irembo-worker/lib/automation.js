@@ -101,6 +101,41 @@ async function runPreflight(profile, ctx, opts) {
     const detail = blocked.suspensionMessage ? " " + blocked.suspensionMessage : "";
     throw new AutomationError("irembo_service_suspended", "Irembo reports this service is unavailable." + detail);
   }
+
+  const sched = profile.scheduleLocations;
+  if (sched) {
+    const mode = (ctx && ctx.test_mode) || "computer";
+    const cfg = sched[mode] || sched.computer;
+    if (cfg) {
+      const u = new URL("/irembo/rest/public/police/v2/request/schedule-locations", ctx.baseUrl);
+      u.searchParams.set("service", cfg.service || "");
+      u.searchParams.set("category", cfg.category || "P");
+      u.searchParams.set("beneficiaries", cfg.beneficiaries || "PrivateCandidate");
+      let locRes;
+      try {
+        locRes = await fetch(u.toString(), {
+          headers: {
+            Accept: "application/json",
+            "x-requested-with": "XMLHttpRequest",
+            "x-irembo-service-code": cfg.serviceCode || "",
+            nls: "Kinyarwanda",
+            service: cfg.service || "",
+            category: cfg.category || "P",
+            beneficiaries: cfg.beneficiaries || "PrivateCandidate"
+          }
+        });
+      } catch (e) {
+        throw new AutomationError("irembo_unreachable", "Could not reach Irembo to check test locations.");
+      }
+      if (locRes.ok) {
+        let locData = null;
+        try { locData = await locRes.json(); } catch (e) { locData = null; }
+        if (locData && locData.status === true && Array.isArray(locData.data) && locData.data.length === 0) {
+          throw new AutomationError("irembo_no_schedule_locations", "Irembo currently returns no test locations (Akarere) for this service, so the form cannot proceed.");
+        }
+      }
+    }
+  }
 }
 
 function resolveLocator(page, spec, ctx) {

@@ -236,9 +236,15 @@ Directory: `irembo-worker/` (excluded from Vercel deploy). See
     and `.../paper-based/application` (not yet exercised; HAR stops at NID
     lookup).
 - Worker preflight no longer blocks on `officerSuspended`; only real
-  suspension/discontinued/non-ACTIVE states block. Navigation + NID entry step
-  are calibrated live; the profile remains `calibrated: false` until steps after
-  NID lookup are calibrated with a consenting learner's NID.
+  suspension/discontinued/non-ACTIVE states block, plus a schedule-location
+  check. Navigation + NID entry step are calibrated live; the profile remains
+  `calibrated: false`.
+- Live supervised step-1 test (2026-12-24): after a consenting user entered
+  their NID and chose language, the Akarere dropdown was empty. Irembo's own
+  `/police/v2/request/schedule-locations` and `/schedule-categories` APIs return
+  `{"status":true,"data":[]}` for both computer and paper modes, so the real
+  form cannot proceed. Worker preflight now returns
+  `irembo_no_schedule_locations` in this state.
 
 ## 7. Remaining work / approvals
 

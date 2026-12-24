@@ -12,6 +12,20 @@
       "REGISTRATION_FOR_DRIVING_LICENSE_TEST_PROVISIONAL_PAPER_BASED"
     ]
   },
+  "scheduleLocations": {
+    "computer": {
+      "service": "COMPUTER_BASED_EXAM",
+      "category": "P",
+      "beneficiaries": "PrivateCandidate",
+      "serviceCode": "REGISTRATION_FOR_DRIVING_LICENSE_TEST_PROVISIONAL_COMPUTER_BASED"
+    },
+    "paper": {
+      "service": "PAPER_BASED_EXAM",
+      "category": "P",
+      "beneficiaries": "PrivateCandidate",
+      "serviceCode": "REGISTRATION_FOR_DRIVING_LICENSE_TEST_PROVISIONAL_PAPER_BASED"
+    }
+  },
   "modeOptions": {
     "computer": "agateganyo gikorerwa kuri mudasobwa",
     "paper": "agateganyo gikorerwa kumpapuro"

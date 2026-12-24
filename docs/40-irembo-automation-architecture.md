@@ -19,10 +19,17 @@ Live findings (2026-12-24, from the owner's HAR + live probe):
 - Because the flag is stale/partial, the worker preflight only blocks on
   `suspended`, `fullySuspended`, `discontinued` or non-`ACTIVE` services; it no
   longer blocks on `officerSuspended`.
-- The production selector profile is now calibrated through navigation and the
+- However, after entering a real consenting NID on the live form (step 1),
+  the **Akarere (district) dropdown is empty** because Irembo's own
+  `GET /irembo/rest/public/police/v2/request/schedule-locations` and
+  `/schedule-categories` return `{"status":true,"data":[]}` for both
+  computer-based and paper-based provisional test services. The form cannot
+  proceed until Irembo returns locations. The worker preflight now checks this
+  and fails with `irembo_no_schedule_locations` before launching a browser.
+- The production selector profile is calibrated through navigation and the
   **National ID entry / `#next_btn`** step against the real page. Steps after
-  the NID lookup remain provisional and `calibrated` stays `false` until a
-  supervised run with a consenting learner's NID.
+  the NID lookup remain provisional and `calibrated` stays `false` until Irembo
+  restores locations and a supervised run completes the remaining steps.
 - HAR analysis revealed the real API sequence (service/group, service/service,
   `generate-application_number`, office, `schedule-locations`, `server-time`,
   `record/external`, `police/v2/request/theory-exam/get-dl-by-national-id`)
@@ -198,9 +205,12 @@ When Irembo partnership/API access is available:
 - Host/deploy the worker on an always-on container service — not done; local
   worker can run with the dedicated `irembo_worker` Postgres role (EXECUTE only
   on the two worker RPCs, no table privileges).
-- Complete selector calibration from the NID lookup step onward with a
+- Wait for Irembo to restore schedule locations/categories; its API currently
+  returns `data: []` for both modes, leaving Akarere empty.
+- Then complete selector calibration from the NID lookup step onward with a
   supervised run using a consenting learner's National ID (the HAR's personal
-  NID was intentionally not reused); set `calibrated: true` only after that.
+  NID and the live-test NID were not stored); set `calibrated: true` only after
+  that.
 - Run a supervised live submission with owner-approved test details before
   enabling normal traffic.
 - Hosted worker needs monitoring/alerts for failed jobs and support runbook.

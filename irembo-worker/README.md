@@ -63,9 +63,12 @@ treated as a hard block.
 Live calibration status (2026-12-24): navigation through the group modal
 (`all_services` → group link → `.ng-input` combobox → computer/paper option →
 **Saba**) and the National ID entry step (`input[placeholder*="indangamuntu"]`
-→ `#next_btn`) are verified against the real site. Steps after the NID lookup
-remain provisional and `calibrated` stays `false` until a supervised run with
-a consenting learner's National ID.
+→ `#next_btn`) are verified against the real site. The preflight also calls
+Irembo's `schedule-locations` endpoint; currently it returns `data: []` for
+both modes, so the live form's Akarere dropdown is empty and the worker fails
+closed with `irembo_no_schedule_locations`. Steps after the NID lookup remain
+provisional and `calibrated` stays `false` until Irembo returns locations and a
+supervised run completes calibration.
 
 ## Live selector calibration (required before real submissions)
 
