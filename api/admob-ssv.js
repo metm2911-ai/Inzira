@@ -48,6 +48,14 @@ module.exports = async function handler(req, res) {
       return send(res, 400, { ok: false });
     }
     const p = verified.params || {};
+    // AdMob console -> "Verify URL" sends a genuinely Google-signed test
+    // callback with the placeholder ad_unit 1234567890 and dummy transaction
+    // 123456789. Acknowledge it so the console can save the callback URL, but
+    // never store a grant from it (the placeholder is not this app's unit).
+    if (p.ad_unit === "1234567890") {
+      await debugLog(rawQuery, "test_tool_ack");
+      return send(res, 200, { ok: true, test: true, stored: false });
+    }
     if (!p.custom_data || !p.user_id || !p.transaction_id) {
       await debugLog(rawQuery, "missing_fields custom=" + !!p.custom_data + " user=" + !!p.user_id + " tx=" + !!p.transaction_id + " ad_unit=" + (p.ad_unit || ""));
       return send(res, 400, { ok: false });

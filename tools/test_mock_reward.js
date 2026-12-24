@@ -376,6 +376,19 @@ function fakeRes() {
       await ssvHandler({ method: "POST", url: "/api/admob-ssv", body: null }, r3);
       assert.strictEqual(r3.statusCode, 405);
     });
+
+    await checkAsync("GET /api/admob-ssv acknowledges console Verify URL test callback without storing a grant", async () => {
+      rpcState = {};
+      const q = makeSsvQuery({ nonce: SSV_NONCE, device: SSV_DEVICE, mock: 19, unit: "1234567890", tx: "123456789" });
+      const before = rpcCalls.filter((c) => c.name === "ad_mock_reward_ssv_store").length;
+      const res = fakeRes();
+      await ssvHandler({ method: "GET", url: "/api/admob-ssv?" + q, body: null }, res);
+      assert.strictEqual(res.statusCode, 200);
+      assert.strictEqual(res.body.ok, true);
+      assert.strictEqual(res.body.test, true);
+      assert.strictEqual(res.body.stored, false);
+      assert.strictEqual(rpcCalls.filter((c) => c.name === "ad_mock_reward_ssv_store").length, before, "test tool callback must not store a reward");
+    });
   } finally {
     global.fetch = originalFetch;
   }
