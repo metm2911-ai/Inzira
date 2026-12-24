@@ -1,8 +1,10 @@
 # Ads and monetisation (AdMob + AdSense)
 
-Status: **Android AdMob code integrated in 1.4.0 with Google TEST ad units. Web
-AdSense code integrated but disabled. Production ad unit IDs are still needed
-from the owner before a Play release.** Date: 2026-12-24.
+Status: **Android AdMob integrated in 1.4.0 with the owner's production Banner
+and Rewarded ad units. Web AdSense code is integrated but disabled until the
+owner supplies the AdSense publisher ID + slot IDs and configures Google CMP.
+AdMob app approval and the UMP message are still owner actions.** Date:
+2026-12-24.
 
 ## Business model implemented
 
@@ -26,12 +28,18 @@ Ads are served by Google, not by Inzira; Inzira charges nothing extra for ads.
 - **SDK:** `com.google.android.gms:play-services-ads:25.6.0` and
   `com.google.android.ump:user-messaging-platform:4.0.0`.
 - **Ad units:** `android/app/src/main/res/values/admob.xml`.
-  - Currently Google's official **test** IDs:
-    - Banner adaptive: `ca-app-pub-3940256099942544/9214589741`
-    - Rewarded: `ca-app-pub-3940256099942544/5224354917`
-  - **Owner action:** create a Banner ad unit and a Rewarded ad unit in AdMob
-    for `rw.inzira.app`, then replace both values in `admob.xml`. Never upload
-    a Play build with the `3940256099942544` test publisher IDs.
+  - Production units created in AdMob and supplied by the owner on 2026-12-24
+    (mapped in the order given: first Banner, second Rewarded):
+    - Banner adaptive: `ca-app-pub-3427481903584171/1462652561`
+    - Rewarded: `ca-app-pub-3427481903584171/5892852166`
+  - These replaced Google's sample test IDs (`ca-app-pub-3940256099942544/...`);
+    no test unit IDs remain in the build. If the owner's order was different
+    (first Rewarded, second Banner), swap the two values in `admob.xml` and
+    rebuild before release.
+  - With production IDs the plugin status/log `testMode` is `false`. Do not
+    click your own live ads or test real units on an emulator/own device
+    outside AdMob's test-device setup - that creates invalid traffic. The
+    prior emulator verification was done with Google test units.
 - **Native bridge:** `rw.inzira.app.InziraAdsPlugin` (Capacitor plugin name
   `InziraAds`), registered in `MainActivity` before `super.onCreate`.
   - `initialize()` requests Google UMP consent info, loads/shows the consent
@@ -133,8 +141,9 @@ Ads are served by Google, not by Inzira; Inzira charges nothing extra for ads.
 - Play Data safety draft updated in `docs/38-google-play-listing.md`:
   contains ads; advertising ID; advertising/marketing purpose; Google sharing;
   no sale of personal data.
-- Play listing must tick **Contains ads**. Do not upload 1.4.0 until real ad
-  unit IDs replace the test IDs and AdMob approval is complete.
+- Play listing must tick **Contains ads**. The production ad unit IDs are now
+  in the 1.4.0 build; confirm AdMob app approval and publish the UMP message
+  before relying on ads in production.
 - Ads are not shown to children-directed contexts differently than the general
   audience; app target audience remains 16+ (not under-16). Review Play Families
   policy only if the target audience changes.
@@ -160,13 +169,18 @@ Ads are served by Google, not by Inzira; Inzira charges nothing extra for ads.
   - `privacyOptionsRequired` was false, so the Settings privacy-options row
     was not shown; it will show once AdMob has a published message that
     requires the entry point.
-- **Final Android 1.4.0 artifacts:** `Inzira-Android-App/dist/Inzira-1.4.0-debug.apk`,
+- **Production-ID Android 1.4.0 artifacts (rebuilt 2026-12-24):**
+  `Inzira-Android-App/dist/Inzira-1.4.0-debug.apk`,
   `Inzira-1.4.0-release.apk`, `Inzira-1.4.0-release.aab`. Release APK verifies
   with the same Inzira release certificate as 1.3.9 (SHA-256
   `1aa185c5…`), reports version 1.4.0 (versionCode 14), contains AdMob App ID
-  `ca-app-pub-3427481903584171~8643313595` and the Google test unit IDs. The
-  public `/download/` page still serves 1.3.9 (no ads) until real unit IDs are
-  in place.
+  `ca-app-pub-3427481903584171~8643313595`, Banner unit
+  `ca-app-pub-3427481903584171/1462652561`, Rewarded unit
+  `ca-app-pub-3427481903584171/5892852166`, and contains no
+  `ca-app-pub-3940256099942544` test unit IDs. The artifacts were checked
+  statically; the real units were not requested from the emulator to avoid
+  invalid-traffic risk. The public `/download/` page still serves 1.3.9 (no
+  ads) until the owner approves switching it to 1.4.0.
 - **Web (headless Edge, local static server):**
   - Default config: zero requests to AdSense/ad networks, no ad slot, no
     script tag, no page errors.
@@ -177,12 +191,18 @@ Ads are served by Google, not by Inzira; Inzira charges nothing extra for ads.
 
 ## Open items
 
-- [ ] Owner: create AdMob Banner + Rewarded units; send IDs to replace test IDs.
-- [ ] Owner: complete AdMob app review; publish UMP message.
-- [ ] Owner: AdSense publisher ID + Home/Results display slot IDs; approve site
-      and configure CMP; then enable `data/ads.config.js`.
+- [x] Owner: create AdMob Banner + Rewarded units; IDs placed in `admob.xml`
+      (Banner `1462652561`, Rewarded `5892852166`, mapped in the order given).
+- [x] Rebuild 1.4.0 AAB/APK with production IDs and verify no test IDs remain.
+- [ ] Owner: complete AdMob app review/approval; publish the UMP Privacy &
+      messaging message (the earlier emulator run logged "no forms configured").
+- [ ] Confirm the supplied ID order: first Banner, second Rewarded. If swapped,
+      exchange the two values in `admob.xml` and rebuild.
 - [ ] Physical-device test of UMP form, banner above tab bar, rewarded unlock,
       paid/school ad-free state, offline behaviour and settings privacy options.
-- [ ] Rebuild 1.4.0 AAB/APK with production IDs before Play upload.
-- [ ] Do not publish 1.4.0 APK on `/download/` until it is a production-ID
-      build; site currently serves 1.3.9 (no ads).
+      Do not tap live ads; register the phone as an AdMob test device if
+      clicking through the flow is needed.
+- [ ] Decide when to publish 1.4.0 on `/download/` (currently still serves
+      1.3.9 without ads).
+- [ ] Owner: AdSense publisher ID + Home/Results display slot IDs; approve site
+      and configure CMP; then enable `data/ads.config.js`.

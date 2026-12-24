@@ -21,10 +21,14 @@ test. Do not invent a contact email; use the account owner's approved email.
   no ads. No ads during timed mock exams, on payment screens, on lessons or on
   Irembo registration screens. Web uses AdSense only after separate activation
   in `data/ads.config.js` (currently off).
-- **Build gate:** the 1.4.0 code ships with Google's official TEST ad unit IDs
-  in `android/app/src/main/res/values/admob.xml` until the owner creates the
-  AdMob Banner and Rewarded units. Replace both IDs (and confirm AdMob approval)
-  before uploading a production AAB; never upload a build with test ad units.
+- **Ad units:** production AdMob units are configured in
+  `android/app/src/main/res/values/admob.xml` (owner-supplied on 2026-12-24,
+  first Banner `ca-app-pub-3427481903584171/1462652561`, second Rewarded
+  `ca-app-pub-3427481903584171/5892852166`). They replaced Google's official
+  test unit IDs; no test unit IDs remain in the 1.4.0 build. Confirm AdMob
+  app approval and publish the UMP Privacy & messaging message before relying
+  on ads in production; if the owner's order was first Rewarded/second Banner,
+  swap the two values and rebuild.
 - Content rating questionnaire: no violence, sexual content, profanity, drugs,
   gambling, or user-to-user chat; app is educational.
 - Target audience: 16+ (intended for provisional-licence learners; not directed
@@ -165,17 +169,17 @@ Inzira est un outil indépendant d'étude. Ce n'est pas l'examen officiel, elle 
 - Google UMP consent is requested before ads; Settings shows "Ad privacy choices" when Google requires a privacy-options entry point.
 - No ads during timed mock exams, on payment screens or on Irembo registration screens; ads are not requested offline.
 - Privacy notice updated (RW/EN/FR) with advertising, consent and Google sharing details.
-- **Not for public release yet:** ad unit IDs are Google test IDs until replaced in `android/app/src/main/res/values/admob.xml`.
+- Production AdMob ad units are configured in `android/app/src/main/res/values/admob.xml` (Banner `1462652561`, Rewarded `5892852166`); web AdSense remains disabled. Confirm AdMob app approval and the UMP message before Play release.
 
 ## Publishing checklist
 
 - [ ] Play Console account + developer email (owner action)
 - [ ] Create AdMob app `rw.inzira.app` approval complete (owner action; App ID `ca-app-pub-3427481903584171~8643313595`)
-- [ ] Create AdMob **Banner** ad unit and **Rewarded** ad unit; replace both test IDs in `android/app/src/main/res/values/admob.xml`
+- [x] Create AdMob **Banner** ad unit and **Rewarded** ad unit; production IDs are in `android/app/src/main/res/values/admob.xml` (Banner `1462652561`, Rewarded `5892852166`; mapped in the order supplied)
 - [ ] Configure AdMob Privacy & messaging message (UMP) and publish it; confirm privacy-options requirement on a test device
 - [ ] Host `app-ads.txt` at the root of the Play developer website domain (`menyamategeko.vercel.app/app-ads.txt` already added; it must match the developer website in Play Console)
 - [ ] Create app `rw.inzira.app` in Play Console, upload `Inzira-Android-App/dist/Inzira-1.4.0-release.aab` to internal testing
-- [ ] Add store listing copy and assets; tick **Contains ads**; capture fresh 1.4.0 screenshots without "Test Ad" labels
+- [ ] Add store listing copy and assets; tick **Contains ads**; capture fresh 1.4.0 screenshots (if a live ad appears, make sure it is suitable and contains no personal data; do not click your own ads)
 - [ ] Complete Data safety (advertising ID / advertising data / ads purposes) and content rating forms
 - [ ] Install the release APK/AAB build on a physical device; verify UMP consent, banner placement above the tab bar, rewarded unlock, ad-free paid/school state, no ads on exam/payment, offline study and Google sign-in return
 - [ ] Promote internal test → production

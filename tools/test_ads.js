@@ -114,8 +114,11 @@ if (fs.existsSync(ANDROID)) {
   has(manifest, "com.google.android.gms.permission.AD_ID", "manifest AD_ID permission");
 
   const admob = read("android/app/src/main/res/values/admob.xml", ANDROID);
-  has(admob, "ca-app-pub-3940256099942544/9214589741", "banner uses official Google test unit");
-  has(admob, "ca-app-pub-3940256099942544/5224354917", "rewarded uses official Google test unit");
+  const bannerId = (admob.match(/name="admob_banner_unit_id"[^>]*>([^<]+)</) || [])[1];
+  const rewardedId = (admob.match(/name="admob_rewarded_unit_id"[^>]*>([^<]+)</) || [])[1];
+  check("banner uses owner's Banner unit ID (first ID supplied)", (bannerId || "").trim() === "ca-app-pub-3427481903584171/1462652561");
+  check("rewarded uses owner's Rewarded unit ID (second ID supplied)", (rewardedId || "").trim() === "ca-app-pub-3427481903584171/5892852166");
+  check("no Google test ad unit IDs remain", !admob.includes("ca-app-pub-3940256099942544"));
 
   const gradle = read("android/app/build.gradle", ANDROID);
   has(gradle, "versionCode 14", "Android versionCode 14");
