@@ -3,8 +3,8 @@
 Status: **Android AdMob integrated; Phase 12 server-side reward verification
 (SSV) is implemented in Android 1.4.1 (versionCode 15). Web AdSense code is
 integrated with the owner's AdSense publisher ID (`pub-6633388352218563`)
-but still disabled until the owner creates Home/Results Display units, gets
-site approval and configures Google CMP. Owner actions still open: add the SSV
+with Home/Results Display unit slot IDs wired, but still disabled until
+AdSense approves the site and Google CMP is published. Owner actions still open: add the SSV
 callback URL in AdMob, complete AdMob app approval and publish the UMP message.**
 Date: 2026-12-24.
 
@@ -185,17 +185,19 @@ rollback-in-transaction test.
 ## Web/PWA (Google AdSense)
 
 - Code lives in `ads.js`, `ads.css` and `data/ads.config.js`.
-- **Disabled by default**: `web.enabled: false`, slots empty. The owner's
-  AdSense publisher ID is set as `web.client: "ca-pub-6633388352218563"`
-  (publisher `pub-6633388352218563`); web `ads.txt` is live at
-  `https://menyamategeko.vercel.app/ads.txt`.
+- **Disabled by default**: `web.enabled: false`, with owner IDs already wired:
+  `web.client: "ca-pub-6633388352218563"` (publisher
+  `pub-6633388352218563`), Home slot `4429037730` (`Inzira - Home`), Results
+  slot `9727622565` (`Inzira - Results`). Web `ads.txt` is live at
+  `https://menyamategeko.vercel.app/ads.txt`. Auto ads stay OFF.
 - **Owner action to enable:**
   1. In AdSense, add site `menyamategeko.vercel.app` (or the custom domain used)
      and wait for approval.
   2. Create two **Display** ad units (responsive) for Home and Results.
-  3. [x] Publisher ID in `web.client`; `ads.txt` added (pending AdSense site
-     verification). Still needed: two Display unit slot IDs in
-     `web.slots.home` / `web.slots.result`.
+  3. [x] Publisher ID in `web.client`; `ads.txt` added and site review
+     requested; Home slot `4429037730` and Results slot `9727622565` wired.
+     Still needed: AdSense site approval + published Google CMP before
+     `web.enabled: true`.
   4. Configure Google's consent management (CMP / Privacy & messaging) in
      AdSense for EEA/UK/Swiss visitors.
   5. Set `web.enabled: true`, run the static tests, deploy and verify with
@@ -226,7 +228,7 @@ rollback-in-transaction test.
 | `www/ads.css`, `inzira/ads.css` | Banner/tabbar spacing + web slot layout |
 | `www/data/ads.config.js`, `inzira/data/ads.config.js` | Ad config (`rewardApiBase`, web disabled, Android banner screens + rewarded flag) |
 | `www/app.js`, `inzira/app.js` | Server-verified unlock flow, locked-mock negative guard, paywall button, Settings privacy choices, render-time sync, `__inzira.adFree()` |
-| `inzira/sw.js` (`inzira-v91`), Android `www/sw.js` (`inzira-v88`) | Precaches ads assets/app code; caches bumped |
+| `inzira/sw.js` (`inzira-v92`), Android `www/sw.js` (`inzira-v88`) | Precaches ads assets/app code; caches bumped |
 | `inzira/privacy/index.html` | Trilingual advertising + reward-verification disclosure + UMP choices + Google sharing |
 | `inzira/app-ads.txt` | AdMob authorised sellers file (apps) |
 | `inzira/ads.txt` | AdSense authorised seller file for the web domain |
@@ -366,5 +368,8 @@ rollback-in-transaction test.
       1.3.9 without ads).
 - [x] Owner: AdSense publisher ID supplied (`pub-6633388352218563`) and wired
       as `ca-pub-6633388352218563` in `data/ads.config.js`; web `ads.txt` added.
-- [ ] Owner: AdSense site approval, Home/Results Display slot IDs, Google CMP
-      message; then fill slots, set `web.enabled: true`, test and deploy.
+- [x] Owner: AdSense publisher ID, Home (`4429037730`) and Results
+      (`9727622565`) Display slots supplied and wired; `ads.txt` live; site
+      review requested.
+- [ ] Owner: AdSense site approval and published Google CMP message; then set
+      `web.enabled: true`, test and deploy.

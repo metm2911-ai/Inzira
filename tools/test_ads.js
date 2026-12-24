@@ -39,12 +39,12 @@ has(webHtml, 'src="ads.js"', "web index loads ads.js");
 has(webSw, '"ads.css"', "web SW precaches ads.css");
 has(webSw, '"ads.js"', "web SW precaches ads.js");
 has(webSw, '"data/ads.config.js"', "web SW precaches ads config");
-has(webSw, 'const CACHE = "inzira-v91";', "web SW cache bumped to v91");
+has(webSw, 'const CACHE = "inzira-v92";', "web SW cache bumped to v92");
 
 has(webCfg, "window.INZIRA_ADS_CONFIG", "web config global present");
 check("web AdSense disabled by default", /web:\s*\{\s*enabled:\s*false/m.test(webCfg));
 check("web client has owner AdSense publisher ID", /client:\s*"ca-pub-6633388352218563"/.test(webCfg));
-check("web slots start empty until Display units exist", /home:\s*""/.test(webCfg) && /result:\s*""/.test(webCfg));
+check("web slots have owner Home and Results Display unit IDs", /home:\s*"4429037730"/.test(webCfg) && /result:\s*"9727622565"/.test(webCfg));
 lacks(webCfg, "ca-pub-3427481903584171", "web config does not assume the AdMob publisher as AdSense client");
 
 has(webAds, "window.INZIRA_ADS", "ads.js exposes public API");

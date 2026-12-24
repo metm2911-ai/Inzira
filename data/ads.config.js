@@ -16,8 +16,8 @@ window.INZIRA_ADS_CONFIG = {
     enabled: false,
     client: "ca-pub-6633388352218563", // owner AdSense publisher ID (pub-6633388352218563)
     slots: {
-      home: "",   // e.g. "1234567890" (Display ad unit created in AdSense)
-      result: ""  // e.g. "0987654321"
+      home: "4429037730",   // Inzira - Home (responsive Display)
+      result: "9727622565" // Inzira - Results (responsive Display)
     }
   },
   android: {
