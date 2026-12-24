@@ -253,7 +253,7 @@
       paySignIn: "Injira mbere yo kwishyura", paySignInSub: "Ubwishyu bufitanye isano na konti yawe, kugira ngo ubushoboza bukurikire ku bindi bikoresho.",
       payGoAccount: "Jya kuri konti", payOffline: "Nta internet. Ukeneye urusaku kugira ngo wohereze ubwishyu.",
       payMine: "Ubwishyu bwanjye", payNone: "Nta bwishyu buhari.",
-      payRenew: "Ongeraho igihe", payErr: "Ntibyakunze. Ongera ugerageze.", refreshAccess: "Ongera ugenzure uburenganzira", premiumNeedOnline: "Koresha interineti rimwe kugira ngo upakurure ibiri muri gahunda yawe.",
+      payRenew: "Ongeraho igihe", payErr: "Ntibyakunze. Ongera ugerageze.", refreshAccess: "Ongera ugenzure uburenganzira", premiumNeedOnline: "Koresha interineti rimwe kugira ngo upakurure ibiri muri gahunda yawe.", premiumPendingTitle: "Konti yawe iri gukora", premiumPendingBody: "Ifatabuguzi ryawe rirakora, ariko ibikoresho bya premium ntibirazakara. Ongera ugerageze cyangwa ufungure porogaramu.", premiumReload: "Fungura porogaramu",
       adminTitle: "Ubuyobozi", adminSub: "Genzura ubwishyu, abiga n'ububiko.",
       adminEmpty: "Nta bwishyu butegereje.", adminApprove: "Emeza", adminReject: "Injiza mu kosa",
       adminDone: "Byemejwe. Ubushoboza bwarongerewe.", adminRejected: "Byanzwe.",
@@ -850,7 +850,7 @@
       paySignIn: "Sign in before paying", paySignInSub: "Payments belong to your account, so access follows you to other devices.",
       payGoAccount: "Go to account", payOffline: "No internet. You need a connection to submit a payment.",
       payMine: "My payments", payNone: "No payments yet.",
-      payRenew: "Add time", payErr: "That did not work. Please try again.", refreshAccess: "Refresh access", premiumNeedOnline: "Connect once to download your premium content.",
+      payRenew: "Add time", payErr: "That did not work. Please try again.", refreshAccess: "Refresh access", premiumNeedOnline: "Connect once to download your premium content.", premiumPendingTitle: "Your plan is active", premiumPendingBody: "Your subscription is active, but the premium content has not loaded yet. Try again or reopen the app.", premiumReload: "Reopen app",
       adminTitle: "Admin console", adminSub: "Manage payments, learners and the library.",
       adminEmpty: "No payments waiting.", adminApprove: "Approve", adminReject: "Reject",
       adminDone: "Approved. Access extended.", adminRejected: "Rejected.",
@@ -1446,7 +1446,7 @@
       paySignIn: "Connectez-vous avant de payer", paySignInSub: "Le paiement est lié à votre compte, l'accès vous suit sur vos appareils.",
       payGoAccount: "Aller au compte", payOffline: "Pas d'internet. Une connexion est nécessaire pour envoyer un paiement.",
       payMine: "Mes paiements", payNone: "Aucun paiement.",
-      payRenew: "Ajouter du temps", payErr: "Cela n'a pas fonctionné. Réessayez.", refreshAccess: "Actualiser l'accès", premiumNeedOnline: "Connectez-vous une fois pour télécharger votre contenu premium.",
+      payRenew: "Ajouter du temps", payErr: "Cela n'a pas fonctionné. Réessayez.", refreshAccess: "Actualiser l'accès", premiumNeedOnline: "Connectez-vous une fois pour télécharger votre contenu premium.", premiumPendingTitle: "Votre forfait est actif", premiumPendingBody: "Votre abonnement est actif, mais le contenu premium n'est pas encore chargé. Réessayez ou rouvrez l'application.", premiumReload: "Rouvrir l'application",
       adminTitle: "Administration", adminSub: "Gérez les paiements, les apprenants et la bibliothèque.",
       adminEmpty: "Aucun paiement en attente.", adminApprove: "Valider", adminReject: "Refuser",
       adminDone: "Validé. Accès prolongé.", adminRejected: "Refusé.",
@@ -2057,6 +2057,8 @@
   let premiumReady = false;
   let premiumData = null;
   let premiumLoading = null;
+  let premiumRetryBusy = false;
+  let premiumPendingReason = "premiumPendingBody";
   let IMG_BLOBS = {};
 
   function msOf(value) {
@@ -3166,6 +3168,7 @@
     if (current === "result") return renderResult();
     if (current === "sign") return renderSignDetail();
     if (current === "lesson") return renderLesson();
+    if (current === "premium") return renderPremiumPending();
     if (current === "pay") return renderPay();
     if (current === "irembo") return renderIrembo();
     if (current === "admin") return renderAdmin();
@@ -4168,11 +4171,15 @@
     return !!(window.INZIRA_ADS && typeof window.INZIRA_ADS.rewardedAvailable === "function" && window.INZIRA_ADS.rewardedAvailable());
   }
   function mockUnlocked(n) { return isFull() || n <= FREE_MOCKS || adUnlockActive(n); }
+  function accessPending() { return entitlementActive() && !isFull(); }
   function mockRecord(n) { return (state.mocks || {})[n] || null; }
 
   function openMock(n) {
     if (!mockUnlocked(n)) {
       pendingMock = n;
+      // An active subscriber whose premium bundle is still loading (or failed
+      // to load) must never be sent to the payment screen.
+      if (accessPending()) { retryPremiumAccess(n); return; }
       paywall("paywallMock");
       return;
     }
@@ -4266,7 +4273,11 @@
           </div>
         </div>
 
-        ${isFull() ? "" : `<div class="locked-note">
+        ${isFull() ? "" : accessPending() ? `<div class="locked-note">
+          ${ico("refresh-cw", "ico")}
+          <span class="grow">${esc(t("premiumPendingBody"))}</span>
+          <button class="btn btn-sm btn-soft" style="width:auto" data-act="retry-premium">${esc(t("refreshAccess"))}</button>
+        </div>` : `<div class="locked-note">
           ${ico("lock", "ico")}
           <span class="grow">${esc(t("mockNote"))}</span>
           <button class="btn btn-sm btn-primary" style="width:auto" data-act="go-pay">${esc(t("mockUnlockAll"))}</button>
@@ -4313,7 +4324,10 @@
 
   function startExam() {
     const n = pendingMock || 1;
-    if (!mockUnlocked(n)) { paywall("paywallMock"); return; }
+    if (!mockUnlocked(n)) {
+      if (entitlementActive()) { premiumPending("premiumPendingBody"); return; }
+      paywall("paywallMock"); return;
+    }
 
     // Shuffle the paper's question order on every attempt; the fixed set of
     // questions (and topic balance) is unchanged, only the presentation order.
@@ -6627,7 +6641,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
   }
 
   function paywall(reasonKey) {
-    const rewardOk = reasonKey === "paywallMock" && (pendingMock || 1) > FREE_MOCKS && rewardedAdsReady();
+    const rewardOk = reasonKey === "paywallMock" && (pendingMock || 1) > FREE_MOCKS && rewardedAdsReady() && !entitlementActive();
     view.innerHTML = `
       <div class="stack">
         <div class="panel center locked-panel">
@@ -6644,6 +6658,49 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
     if (window.INZIRA_ADS) requestAnimationFrame(() => { try { window.INZIRA_ADS.sync(); } catch (e) {} });
     window.scrollTo({ top: 0 });
+  }
+
+  // Active plan, but the premium bundle is still downloading / failed to load.
+  // Never show the payment screen to someone who has already paid.
+  function premiumPending(reasonKey) {
+    premiumPendingReason = reasonKey || "premiumPendingBody";
+    current = "premium";
+    render();
+    window.scrollTo({ top: 0 });
+  }
+  function renderPremiumPending() {
+    document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+    view.innerHTML = `
+      <div class="stack">
+        <div class="panel center locked-panel">
+          ${ico("refresh-cw", "ico")}
+          <h2 style="margin:12px 0 6px">${esc(t("premiumPendingTitle"))}</h2>
+          <p class="muted small" style="margin:0 0 16px">${esc(t(premiumPendingReason))}</p>
+          <button class="btn btn-primary" data-act="retry-premium">${esc(t("refreshAccess"))}</button>
+          <button class="btn btn-soft" style="margin-top:10px" data-act="reload-app">${esc(t("premiumReload"))}</button>
+          <button class="btn btn-ghost" style="margin-top:10px" data-act="go-home">${esc(t("backHome"))}</button>
+        </div>
+      </div>`;
+  }
+  async function retryPremiumAccess(n) {
+    if (premiumRetryBusy) return;
+    premiumRetryBusy = true;
+    if (n) pendingMock = n;
+    const loading = toast.loading(t("premiumNeedOnline"));
+    let ok = false;
+    try {
+      ok = await ensurePremium();
+      if (!ok) { await refreshEntitlement(); ok = isFull(); }
+    } catch (e) { ok = false; }
+    try { if (loading && loading.close) loading.close(); } catch (e) {}
+    premiumRetryBusy = false;
+    if (isFull()) {
+      if (pendingMock && mockUnlocked(pendingMock)) openMock(pendingMock);
+      else { current = "mocks"; render(); }
+      return;
+    }
+    if (entitlementActive()) premiumPending("premiumPendingBody");
+    else paywall("paywallMock");
   }
 
   /* --------------------------------------------------------------- schools */
@@ -10111,6 +10168,8 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       case "go-signs": if (act.dataset.tab) signTab = act.dataset.tab; nav("signs"); break;
       case "back-lessons": nav("practice"); break;
       case "go-pay": nav("pay"); break;
+      case "retry-premium": retryPremiumAccess(pendingMock || null); break;
+      case "reload-app": try { location.reload(); } catch (e) {} break;
       case "reward-mock": startRewardedMock(); break;
       case "ad-privacy-options":
         if (window.INZIRA_ADS && window.INZIRA_ADS.showPrivacyOptions) {

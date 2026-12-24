@@ -364,16 +364,23 @@ rollback-in-transaction test.
       tab bar, rewarded SSV unlock of Mock 10/19 with 20 real questions, retry
       needing a new ad, paid/school ad-free state, offline behaviour and
       settings privacy options. Do not tap live ads; use test ads/test device.
-- [x] Publish Android 1.4.4 on `/download/` (2026-12-24, `Inzira-1.4.4.apk`,
-      versionCode 18, 39.2 MB) with AdMob units and the HD image library;
-      `vercel.json` attachment header updated and 1.3.9 APK removed.
+- [x] Publish Android 1.4.5 on `/download/` (2026-12-24, `Inzira-1.4.5.apk`,
+      versionCode 19, 39.2 MB) with AdMob units, the HD image library and the
+      active-plan loading guard; `vercel.json` attachment header updated and
+      older APKs (1.3.9/1.4.4) removed.
+- [x] Active-plan loading guard: paid/school users whose premium bundle is
+      still downloading or failed to load now see an "active plan / content
+      loading" notice with Retry / Reopen app instead of the payment screen;
+      rewarded-ad button hidden for active plans. (Web SW `inzira-v97`; old
+      installed APKs <=1.4.3 expected `bundle-0.27.0-pilot` and must be
+      updated to 1.4.5; on web a reload refreshes the cached manifest.)
 - [x] HD image integration (2026-12-24, bundle `bundle-0.28.0-hd`, key
       `content-bundle-0.28.0-hd`, SW `inzira-v97`): 20 teaching signs use
       faithful 1024px PNGs; 49 exam signs + 75 question pictures replaced by
       clean upscales/redraws of the original references (give-way signs
       redrawn red-outline/white interior; road photos kept as clean upscales,
       no AI additions); 18 clean SVG diagrams unchanged; free bundle images
-      refreshed; Android 1.4.4 (code 18) rebuilt and signed with the same
+      refreshed; Android 1.4.5 (code 19) rebuilt and signed with the same
       certificate.
 - [x] Owner: AdSense publisher ID supplied (`pub-6633388352218563`) and wired
       as `ca-pub-6633388352218563` in `data/ads.config.js`; web `ads.txt` added.

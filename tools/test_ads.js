@@ -68,6 +68,9 @@ check("ads.css protects result focus layout", webCss.includes("body.iz-ad-visibl
 has(webApp, "adFree() { return entitlementActive(); }", "web app exposes entitlement to ads");
 has(webApp, "window.INZIRA_ADS.sync()", "web app syncs ads on render/paywall");
 has(webApp, "startRewardedMock", "web app includes rewarded flow (native-only at runtime)");
+has(webApp, "function accessPending()", "web app detects active plan with premium not loaded");
+has(webApp, 'if (accessPending()) { retryPremiumAccess(n); return; }', "web app never sends an active plan to paywall while content loads");
+has(webApp, 'data-act="retry-premium"', "web app offers retry for premium content loading");
 has(webApp, 'AD_UNLOCK_KEY = "inzira.adunlock.v1"', "server-verified ad unlock key present");
 has(webApp, 'localStorage.removeItem("inzira.adpass.v1")', "legacy local rewarded pass removed");
 lacks(webApp, "grantAdPass(", "web app has no local ad pass grant");
@@ -131,8 +134,8 @@ if (fs.existsSync(ANDROID)) {
   check("no Google test ad unit IDs remain", !admob.includes("ca-app-pub-3940256099942544"));
 
   const gradle = read("android/app/build.gradle", ANDROID);
-  has(gradle, "versionCode 18", "Android versionCode 18");
-  has(gradle, 'versionName "1.4.4"', "Android versionName 1.4.4");
+  has(gradle, "versionCode 19", "Android versionCode 19");
+  has(gradle, 'versionName "1.4.5"', "Android versionName 1.4.5");
   has(gradle, "com.google.android.gms:play-services-ads:25.6.0", "Play Services Ads dependency");
   has(gradle, "com.google.android.ump:user-messaging-platform:4.0.0", "UMP dependency");
 
@@ -181,6 +184,9 @@ if (fs.existsSync(ANDROID)) {
   has(wwwApp, 'showRewarded({ userId: device, customData: nonce })', "Android app sends SSV userId + customData");
   has(wwwApp, 'adUnlockActive(n)) return []', "Android app blocks locked mock fallback to free bank");
   has(wwwApp, 'if (!isFull() && n > FREE_MOCKS) consumeAdUnlock(n);', "Android app consumes unlock on attempt start");
+  has(wwwApp, "function accessPending()", "Android app detects active plan with premium not loaded");
+  has(wwwApp, 'if (accessPending()) { retryPremiumAccess(n); return; }', "Android app never sends an active plan to paywall while content loads");
+  has(wwwApp, 'data-act="retry-premium"', "Android app offers retry for premium content loading");
   for (const key of ["adRewardBtn", "adRewardLoading", "adRewardFail", "adRewardDone", "adRewardPending", "adRewardUnverified", "adPrivacyOptions", "adPrivacySub"]) {
     const re = new RegExp(`\\b${key}:\\s*"[^"]+"`, "g");
     const count = (wwwApp.match(re) || []).length;

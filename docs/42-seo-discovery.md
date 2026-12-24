@@ -44,7 +44,7 @@ guide pages below, with `lastmod` 2026-12-24.
   - What Inzira is; question/mock counts; how mocks work; offline use;
     independent/not official; Android/web; pricing/free tier.
 - JSON-LD: `MobileApplication` (publisher, feature list, download URL,
-  version 1.4.4 as currently offered) and `FAQPage` matching the 7 visible
+  version 1.4.5 as currently offered) and `FAQPage` matching the 7 visible
   Q&As exactly.
 - Shorter title/description, robots meta, locale alternates, image alts.
 - `download/landing.js`: translated meta title/description and FAQ strings
@@ -89,10 +89,11 @@ links to all four guides; the home `<noscript>` also links to them.
   (or original exam PNGs) under `assets/signs/teaching/`; only standard
   diagrams (60 speed, traffic light, broken/solid line) remain clean SVG.
   The pedestrian card now matches official sign A.10 (Abanyamaguru warning).
-- Android 1.4.4 (versionCode 18) rebuilt with the same fixes plus the HD
-  teaching/question image library (`Inzira-Android-App/dist/Inzira-1.4.4-*`)
-  and published on `/download/`; SW cache is `inzira-v97` and the premium
-  bundle was rebuilt as `bundle-0.28.0-hd`.
+- Android 1.4.5 (versionCode 19) rebuilt with the same fixes, the HD
+  teaching/question image library and the active-plan loading guard
+  (`Inzira-Android-App/dist/Inzira-1.4.5-*`) and published on `/download/`;
+  SW cache is `inzira-v97` and the premium bundle was rebuilt as
+  `bundle-0.28.0-hd`.
 - `node tools/test_signs.js`: 258 checks (SVG validity, original PNGs, meaning
   quality, guide images, runtime wiring).
 - Note: `assets/q/` is excluded from Vercel; guide images must live under
