@@ -205,7 +205,15 @@ ${body}
       const srcMatch = String(s.svg || "").match(/src="([^"]+)"/);
       if (srcMatch) {
         const src = srcMatch[1].replace(/^\/+/, "");
-        if (src.startsWith("assets/") && fs.existsSync(path.join(ROOT, src))) {
+        if (src.startsWith("assets/q/") && fs.existsSync(path.join(ROOT, src))) {
+          // assets/q/ is excluded from the Vercel deploy; copy the 49 exam-sign
+          // images into a public SEO folder that is deployed.
+          const rel = src.slice("assets/q/".length);
+          const dest = path.join(ROOT, "assets", "seo", "signs", rel);
+          fs.mkdirSync(path.dirname(dest), { recursive: true });
+          fs.copyFileSync(path.join(ROOT, src), dest);
+          thumb = `<span class="sign-thumb"><img src="/assets/seo/signs/${esc(rel)}" alt="${esc(name)}" loading="lazy" width="48" height="48"></span>`;
+        } else if (src.startsWith("assets/seo/") && fs.existsSync(path.join(ROOT, src))) {
           thumb = `<span class="sign-thumb"><img src="/${esc(src)}" alt="${esc(name)}" loading="lazy" width="48" height="48"></span>`;
         }
       }

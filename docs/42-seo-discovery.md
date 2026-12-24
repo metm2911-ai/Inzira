@@ -60,7 +60,9 @@ privacy and each other:
 - `/amategeko-y-umuhanda/` — all 24 lessons (7,648 words) with article
   citations, law/do/example blocks and a table of contents.
 - `/ibyapa-by-umuhanda/` — 49 exam signs grouped into 6 families with names,
-  meanings, article references and 49 local sign images.
+  meanings, article references and 49 local sign images copied to
+  `assets/seo/signs/` (because `assets/q/` is excluded from the Vercel deploy
+  by `.vercelignore`; verified live all 49 return 200).
 - `/ikizamini-cya-provisoire/` — verified Irembo/official-test facts (RNP,
   RWF 5,000 on Irembo, 16+, RW/EN/FR, computer/paper, 8-hour billing window,
   website only), preparation steps, Inzira features and 6-question FAQ with
@@ -165,7 +167,7 @@ Next content wins:
 - `robots.txt`, `sitemap.xml`, `google8f25fb0773afe311.html`
 - `index.html` (meta, JSON-LD, noscript)
 - `download/index.html`, `download/landing.js`, `download/landing.css`
-- `guides/guide.css`
+- `guides/guide.css`, `assets/seo/signs/` (49 exam-sign images)
 - `amategeko-y-umuhanda/index.html`, `ibyapa-by-umuhanda/index.html`,
   `ikizamini-cya-provisoire/index.html`, `ibibazo-by-ikizamini/index.html`
 - `privacy/index.html`

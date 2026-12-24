@@ -147,6 +147,17 @@ for (const g of guideSpecs) {
       visible.every((m, i) => faq.mainEntity[i].name === decodeEntities(m[1]) && faq.mainEntity[i].acceptedAnswer.text === decodeEntities(m[2])));
   }
 }
+/* guide images must be in a deployed folder (assets/q is excluded by .vercelignore) */
+{
+  const signsHtml = read("ibyapa-by-umuhanda/index.html");
+  const signImgs = [...signsHtml.matchAll(/<img src="([^"]+)" alt="[^"]*" loading="lazy" width="48" height="48">/g)].map((m) => m[1]);
+  check("signs guide has 49 image tags", signImgs.length === 49);
+  check("signs guide images do not use excluded /assets/q/ paths", !signsHtml.includes("/assets/q/"));
+  check("all 49 sign image files exist under public /assets/seo/signs/", signImgs.every((src) => src.startsWith("/assets/seo/signs/") && fs.existsSync(path.join(ROOT, src.slice(1)))));
+  const qHtml = read("ibibazo-by-ikizamini/index.html");
+  const qImgs = [...qHtml.matchAll(/<img src="([^"]+)" alt="Ifoto y[^"]*" loading="lazy">/g)].map((m) => m[1]);
+  check("questions guide has 8 image tags under deployed /assets/free/", qImgs.length === 8 && qImgs.every((src) => src.startsWith("/assets/free/") && fs.existsSync(path.join(ROOT, src.slice(1)))));
+}
 has(dl, 'id="guides"', "download has guides section");
 for (const slug of guideSlugs) has(dl, `href="/${slug}/"`, `download links to /${slug}/`);
 check("root noscript links to all guides", guideSlugs.every((slug) => home.includes(`href="/${slug}/"`)));
