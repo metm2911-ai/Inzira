@@ -138,9 +138,10 @@ recommended before a commercial launch.
 - 2026-12-24 (SEO guide pages, SW `inzira-v94`): added four static guide
   pages and Search Console verification file; no change to data collection or
   retention.
-- 2026-12-24 (sign corrections, SW `inzira-v95`): replaced malformed exam-sign
-  vectors with original PNGs, clarified 49 exam-sign meanings, and replaced
-  the 20 teaching-sign SVGs; no change to data collection or retention.
+- 2026-12-24 (sign corrections, SW `inzira-v96`): switched 11 malformed exam
+  signs and 16 teaching signs to original gazette/exam PNGs extracted from the
+  official signs PDF; clarified 49 exam-sign meanings; no change to data
+  collection or retention.
 - Live Irembo check 2026-12-24: API flags `officerSuspended` /
   `partiallySuspended`, but the real form is reachable via the service-group
   modal. Worker navigation and NID entry step are calibrated; remaining steps

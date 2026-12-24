@@ -83,7 +83,12 @@ links to all four guides; the home `<noscript>` also links to them.
   livestock warning, Ntuhite = no horn) and clean redrawn inline SVGs for all
   20 teaching signs. It loads after `data/free.js`; `app.js` re-applies the
   fixes after the premium bundle loads, so free and paid views match.
-- `data/signs.js` source SVGs updated; SW cache bumped to `inzira-v95`.
+- `data/signs.js` source SVGs updated; SW cache bumped to `inzira-v96`.
+- Follow-up from owner review: 16 teaching signs now use official images
+  extracted from `Rwanda_Driving_Road_Code/app_extracted/Signs_Ibyapa_from_app.pdf`
+  (or original exam PNGs) under `assets/signs/teaching/`; only standard
+  diagrams (60 speed, traffic light, broken/solid line) remain clean SVG.
+  The pedestrian card now matches official sign A.10 (Abanyamaguru warning).
 - Android 1.4.2 (versionCode 16) rebuilt with the same fixes
   (`Inzira-Android-App/dist/Inzira-1.4.2-*`).
 - `node tools/test_signs.js`: 258 checks (SVG validity, original PNGs, meaning

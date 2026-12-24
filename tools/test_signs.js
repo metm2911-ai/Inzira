@@ -21,17 +21,25 @@ const examKeys = Object.keys(fixes).filter((k) => k.startsWith("ex-"));
 
 check("fixes cover 20 teaching signs + 49 exam signs", teachingKeys.length === 20 && examKeys.length === 49);
 
-// 1. Teaching sign SVGs are clean inline SVG, not raster images or broken markup.
+// 1. Teaching signs: 16 use original gazette/exam PNGs; 4 remain clean inline SVG.
+const teachingImageKeys = ["stop","giveway","noentry","pedestrian","noparking","noovertaking","children","slippery","roadworks","mandatory","roundabout","narrow","steep","crossroad","oncoming","nocycle"];
+const teachingSvgKeys = teachingKeys.filter((k) => !teachingImageKeys.includes(k));
 for (const k of teachingKeys) {
   const svg = fixes[k].svg || "";
-  check(`teaching ${k}: inline SVG present`, svg.startsWith("<svg ") && svg.endsWith("</svg>"));
-  check(`teaching ${k}: has viewBox and aria-label`, svg.includes('viewBox="0 0 100 100"') && svg.includes('aria-label='));
-  check(`teaching ${k}: no <img> or external asset`, !svg.includes("<img") && !svg.includes("assets/"));
+  if (teachingImageKeys.includes(k)) {
+    const rel = `assets/signs/teaching/${k}.png`;
+    check(`teaching ${k}: uses official image ${rel}`, svg === `<img src="${rel}" alt="${(fixes[k].name && fixes[k].name.rw) || k}" loading="lazy">`);
+    check(`teaching ${k}: image file exists`, fs.existsSync(path.join(ROOT, rel)) && fs.statSync(path.join(ROOT, rel)).size > 1000);
+  } else {
+    check(`teaching ${k}: clean inline SVG present`, svg.startsWith("<svg ") && svg.endsWith("</svg>"));
+    check(`teaching ${k}: has viewBox and aria-label`, svg.includes('viewBox="0 0 100 100"') && svg.includes('aria-label='));
+  }
+  check(`teaching ${k}: no auto-traced clean SVG or assets/q reference`, !svg.includes("/clean/") && !svg.includes("assets/q/"));
 }
-check("STOP sign has STOP text", /STOP/.test(fixes.stop.svg));
-check("children sign has two figures", (fixes.children.svg.match(/<circle /g) || []).length >= 2);
-check("no-entry sign has red disc + white bar", fixes.noentry.svg.includes("#c8102e") && fixes.noentry.svg.includes('fill="#fff"'));
-check("nocycle sign has bicycle wheels and slash", (fixes.nocycle.svg.match(/<circle /g) || []).length >= 3 && fixes.nocycle.svg.includes("<line"));
+check("4 teaching signs remain clean SVG diagrams (speed60, trafficlight, brokenline, solidline)", teachingSvgKeys.length === 4 && teachingSvgKeys.every((k) => ["speed60","trafficlight","brokenline","solidline"].includes(k)));
+check("speed limit SVG has 60 text", /60/.test(fixes.speed60.svg));
+check("traffic light SVG has three lights", (fixes.trafficlight.svg.match(/<circle /g) || []).length >= 3);
+check("pedestrian card matches official pedestrians warning (Abanyamaguru / Iburira)", fixes.pedestrian.name.rw === "Abanyamaguru" && fixes.pedestrian.type.rw === "Iburira" && /abanyamaguru/i.test(fixes.pedestrian.meaning.rw));
 
 // 2. data/signs.js source carries the same fixed teaching SVGs.
 const sourceSigns = load(["data/signs.js"]).SIGNS;
@@ -79,7 +87,8 @@ const app = read("app.js");
 check("app applies sign fixes after premium load", (app.match(/INZIRA_APPLY_SIGN_FIXES\(SIGNS\)/g) || []).length >= 2);
 const sw = read("sw.js");
 check("SW precaches signs.fixes.js", sw.includes('"data/signs.fixes.js"'));
-check("SW cache is v95", sw.includes('const CACHE = "inzira-v95";'));
+check("SW precaches all 16 teaching sign images", teachingImageKeys.every((k) => sw.includes(`"assets/signs/teaching/${k}.png"`)));
+check("SW cache is v96", sw.includes('const CACHE = "inzira-v96";'));
 
 if (failed) { console.error(`\nSign checks: ${passed} passed, ${failed} failed`); process.exit(1); }
 console.log(`Sign checks: ${passed} passed, ${failed} failed`);
