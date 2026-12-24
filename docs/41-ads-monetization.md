@@ -276,9 +276,17 @@ rollback-in-transaction test.
     `ServerSideVerificationOptions`/`setServerSideVerificationOptions` in DEX;
     bundled `assets/public/app.js` has no `AD_PASS_KEY`/`grantAdPass`, has the
     unlock key/API/guard/consume logic.
-  - Live production API checks after deploy: recorded in the deployment log /
-    final handoff (start/pending, forged claim rejected, direct
-    `/api/_data/mocks_pack.json` 404).
+  - Deployed to production (commit `005febb`, SW `inzira-v90`) and verified live
+    on 2026-12-24: `GET /api/mock-reward` -> 405 with CORS `*`; `OPTIONS` -> 204;
+    `POST start` for Mock 19 -> 200 with nonce; `start` for Mock 1 -> 400
+    `bad_mock`; `claim` before SSV -> `pending`; a forged SSV stored through the
+    public anon RPC was rejected by live `claim` with 403 `unverified` and was
+    not consumed; `/api/admob-ssv` rejected a malformed signature with 400 after
+    fetching Google's live verifier keys; `/api/_data/mocks_pack.json`,
+    `/api/_lib/config.js`, `/api/_lib/ssv.js` and `/api/_lib/supabase.js` all
+    returned 404. The temporary test reward row was deleted (0 rows remain).
+    The real Google SSV callback path still needs the owner's AdMob URL setting
+    and a physical/test-ad run.
 - **Earlier Android 1.4.0 emulator verification (Google test units, old local
   pass flow; historical):** UMP/MobileAds initialised, banner 64 CSS px on
   Home/Mocks, hidden on Welcome/Paywall/Exam Intro/Exam; test rewarded ad
@@ -298,6 +306,8 @@ rollback-in-transaction test.
       (Banner `1462652561`, Rewarded `5892852166`, mapped in the order given).
 - [x] Phase 12 migration applied to production; reward RPCs verified via anon.
 - [x] API endpoints and Android 1.4.1 build with native SSV options.
+- [x] Web + API deployed live and production start/pending/forged-claim/
+      server-only-data checks passed (SW `inzira-v90`, commit `005febb`).
 - [ ] Owner: add SSV callback URL
       `https://menyamategeko.vercel.app/api/admob-ssv` to the Rewarded ad unit
       (`5892852166`) in AdMob; test with AdMob SSV test tool / test ad.
