@@ -52,6 +52,8 @@
       adRewardLoading: "Turashakisha amatangazo...",
       adRewardFail: "Nta matangazo yabonetse. Ongera ugerageze cyangwa wishyure.",
       adRewardDone: "Ikizamini cyafunguwe ku rugerero rumwe.",
+      adRewardPending: "Igitangaza kiracyegenzwa. Ongera ugerageze mu kanya gato.",
+      adRewardUnverified: "Igitangaza ntikwemezwa. Ongera ugerageze cyangwa wishyure.",
       mockLabel: "Ikizamini cy'imyitozo", mockOf: "kuri",
       mockNext: "Ikizamini cy'imyitozo gikurikira", mockList: "Ibizamini byose by'imyitozo",
       examFactQuestions: "Ibibazo", examFactTime: "Igihe", examFactPass: "Amanota yo gutsinda",
@@ -647,6 +649,8 @@
       adRewardLoading: "Loading ad…",
       adRewardFail: "No ad available. Try again or subscribe.",
       adRewardDone: "Mock unlocked for one attempt.",
+      adRewardPending: "Your ad reward is still being verified. Try again in a moment.",
+      adRewardUnverified: "We could not verify that ad. Please try again or subscribe.",
       mockLabel: "Mock", mockOf: "of",
       mockNext: "Next mock exam", mockList: "All mock exams",
       examFactQuestions: "Questions", examFactTime: "Time", examFactPass: "Mock pass mark",
@@ -1242,6 +1246,8 @@
       adRewardLoading: "Chargement de la publicité…",
       adRewardFail: "Aucune publicité disponible. Réessayez ou abonnez-vous.",
       adRewardDone: "Examen blanc débloqué pour une tentative.",
+      adRewardPending: "Votre récompense est en cours de vérification. Réessayez dans un instant.",
+      adRewardUnverified: "Impossible de vérifier cette publicité. Réessayez ou abonnez-vous.",
       mockLabel: "Examen blanc", mockOf: "sur",
       mockNext: "Prochain examen blanc", mockList: "Tous les examens blancs",
       examFactQuestions: "Questions", examFactTime: "Temps", examFactPass: "Note de passage (examen blanc)",
@@ -3924,6 +3930,13 @@
   // from the same topics so hiding a question never shortens (or unbalances) an
   // exam. Hidden questions stay in the bank for the admin, never in a paper.
   function buildExamQuestions(n) {
+    // Locked mocks never fall back to the free bank. The only way a free
+    // learner gets a locked mock is a verified rewarded-ad unlock for that
+    // exact mock; otherwise the caller must show the paywall.
+    if (n > FREE_MOCKS && !isFull()) {
+      if (!adUnlockActive(n)) return [];
+      return adUnlockQuestions(n).filter((q) => q && !hiddenQuestions.has(q.id)).slice(0, EXAM_SIZE);
+    }
     const fixed = mockQuestions(n).filter((q) => !hiddenQuestions.has(q.id));
     if (fixed.length >= EXAM_SIZE) return fixed.slice(0, EXAM_SIZE);
     const used = new Set(fixed.map((q) => q.id));
@@ -3941,44 +3954,218 @@
     return fixed.slice(0, EXAM_SIZE);
   }
   // The first mock is the free sample; the rest need an active plan.
-  // One rewarded ad grants a single attempt at one locked mock. The pass is
-  // local, expires after 2 hours and is consumed when the exam starts.
-  const AD_PASS_KEY = "inzira.adpass.v1";
-  const AD_PASS_TTL = 2 * 60 * 60 * 1000;
-  function adPassMap() {
+  // Rewarded ads unlock one attempt at one locked mock. The reward is only
+  // granted after Google's AdMob server-side verification (SSV) callback is
+  // verified by /api/mock-reward; the verified questions for that exact mock
+  // are stored for one attempt and deleted as soon as the exam starts. Trying
+  // again (or quitting/retrying after starting) needs another ad.
+  const AD_UNLOCK_KEY = "inzira.adunlock.v1";
+  const AD_PENDING_KEY = "inzira.adpending.v1";
+  const AD_DEVICE_KEY = "inzira.addv.v1";
+  const AD_UNLOCK_TTL = 2 * 60 * 60 * 1000;
+  const AD_PENDING_TTL = 2 * 60 * 1000;
+  const AD_REWARD_TIMEOUT_MS = 30000;
+  const AD_REWARD_POLL_MS = 1500;
+  try { localStorage.removeItem("inzira.adpass.v1"); } catch (e) { /* old local pass removed */ }
+
+  function adDeviceId() {
     try {
-      const raw = JSON.parse(localStorage.getItem(AD_PASS_KEY) || "{}");
-      const out = {};
+      let v = localStorage.getItem(AD_DEVICE_KEY);
+      if (v && /^[A-Za-z0-9_-]{8,80}$/.test(v)) return v;
+      const raw = (window.crypto && typeof window.crypto.randomUUID === "function")
+        ? "iz-" + window.crypto.randomUUID()
+        : "iz-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 14);
+      v = raw.replace(/[^A-Za-z0-9_-]/g, "").slice(0, 72);
+      localStorage.setItem(AD_DEVICE_KEY, v);
+      return v;
+    } catch (e) {
+      if (!window.__inziraAdDevice) {
+        window.__inziraAdDevice = ("iz-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 14)).slice(0, 72);
+      }
+      return window.__inziraAdDevice;
+    }
+  }
+
+  function adRewardApiBase() {
+    const cfg = window.INZIRA_ADS_CONFIG || {};
+    return cfg.rewardApiBase ? String(cfg.rewardApiBase).replace(/\/+$/, "") : "https://menyamategeko.vercel.app";
+  }
+
+  function adRewardPost(body) {
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, 10000) : null;
+    return fetch(adRewardApiBase() + "/api/mock-reward", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(body),
+      cache: "no-store",
+      ...(ctrl ? { signal: ctrl.signal } : {})
+    }).then((res) => res.text().then((text) => {
+      let data = null;
+      try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+      return { status: res.status, data };
+    })).finally(() => { if (timer) clearTimeout(timer); });
+  }
+
+  function validAdQuestions(n, qs) {
+    if (!Array.isArray(qs) || qs.length !== EXAM_SIZE) return false;
+    const item = mockItems().filter((m) => m.n === n)[0];
+    if (!item || !Array.isArray(item.ids) || item.ids.length !== EXAM_SIZE) return false;
+    const expected = {};
+    item.ids.forEach((id) => { expected[id] = true; });
+    const seen = {};
+    return qs.every((q) => {
+      if (!q || typeof q.id !== "string" || !expected[q.id] || seen[q.id]) return false;
+      if (typeof q.q !== "string" || !Array.isArray(q.o) || q.o.length < 2 || !Number.isInteger(q.a) || q.a < 0 || q.a >= q.o.length || typeof q.t !== "string") return false;
+      seen[q.id] = true;
+      return true;
+    });
+  }
+
+  function adUnlockMap() {
+    const out = {};
+    try {
+      const raw = JSON.parse(localStorage.getItem(AD_UNLOCK_KEY) || "{}");
       if (raw && typeof raw === "object") {
         Object.keys(raw).forEach((k) => {
-          const exp = Number(raw[k]) || 0;
-          if (exp > Date.now()) out[k] = exp;
+          const ent = raw[k];
+          if (ent && Array.isArray(ent.qs) && ent.qs.length === EXAM_SIZE && Number(ent.exp) > Date.now()) out[k] = ent;
         });
       }
-      return out;
-    } catch (e) { return {}; }
+    } catch (e) { /* ignore corrupt storage */ }
+    const mem = window.__inziraAdUnlock || {};
+    Object.keys(mem).forEach((k) => {
+      const ent = mem[k];
+      if (ent && Array.isArray(ent.qs) && ent.qs.length === EXAM_SIZE && Number(ent.exp) > Date.now()) out[k] = ent;
+    });
+    return out;
   }
-  function adPassActive(n) { return !!adPassMap()[String(n)]; }
-  function grantAdPass(n) {
-    try {
-      const m = adPassMap();
-      m[String(n)] = Date.now() + AD_PASS_TTL;
-      localStorage.setItem(AD_PASS_KEY, JSON.stringify(m));
-    } catch (e) { /* private mode */ }
+  function adUnlockActive(n) { return n > FREE_MOCKS && !!adUnlockMap()[String(n)]; }
+  function adUnlockQuestions(n) {
+    const ent = adUnlockMap()[String(n)];
+    return ent && Array.isArray(ent.qs) ? ent.qs : [];
   }
-  function consumeAdPass(n) {
+  function grantAdUnlock(n, qs) {
+    if (!validAdQuestions(n, qs)) return false;
+    const entry = {
+      exp: Date.now() + AD_UNLOCK_TTL,
+      qs: qs.map((q) => ({
+        id: q.id,
+        q: q.q,
+        o: q.o.slice(),
+        a: q.a,
+        t: q.t,
+        e: q.e || null,
+        img: typeof q.img === "string" && q.img.indexOf("data:image/") === 0 ? q.img : null
+      }))
+    };
+    window.__inziraAdUnlock = window.__inziraAdUnlock || {};
+    window.__inziraAdUnlock[String(n)] = entry;
     try {
-      const m = adPassMap();
+      const m = adUnlockMap();
+      m[String(n)] = entry;
+      const keys = Object.keys(m).sort((a, b) => (m[b].exp || 0) - (m[a].exp || 0));
+      keys.slice(4).forEach((k) => {
+        delete m[k];
+        if (window.__inziraAdUnlock) delete window.__inziraAdUnlock[k];
+      });
+      localStorage.setItem(AD_UNLOCK_KEY, JSON.stringify(m));
+    } catch (e) { /* quota: keep the unlock in memory for this session */ }
+    return true;
+  }
+  function consumeAdUnlock(n) {
+    try {
+      const m = adUnlockMap();
       if (m[String(n)]) {
         delete m[String(n)];
-        localStorage.setItem(AD_PASS_KEY, JSON.stringify(m));
+        localStorage.setItem(AD_UNLOCK_KEY, JSON.stringify(m));
       }
     } catch (e) { /* ignore */ }
+    try { if (window.__inziraAdUnlock) delete window.__inziraAdUnlock[String(n)]; } catch (e) { /* ignore */ }
   }
+  function adPendingGet() {
+    try {
+      const p = JSON.parse(localStorage.getItem(AD_PENDING_KEY) || "null");
+      if (p && typeof p.nonce === "string" && typeof p.device === "string" && Number.isInteger(p.mock) && Number(p.expiresAt) > Date.now()) return p;
+    } catch (e) { /* ignore */ }
+    return null;
+  }
+  function adPendingSet(p) {
+    try { localStorage.setItem(AD_PENDING_KEY, JSON.stringify(p)); } catch (e) { /* session only */ }
+  }
+  function adPendingClear() {
+    try { localStorage.removeItem(AD_PENDING_KEY); } catch (e) { /* ignore */ }
+  }
+
+  async function claimAdReward(pending, waitMs) {
+    const deadline = Date.now() + Math.max(0, Number(waitMs) || 0);
+    while (true) {
+      try {
+        const r = await adRewardPost({ action: "claim", nonce: pending.nonce, device: pending.device, mock: pending.mock });
+        const d = r && r.data;
+        if (d && d.ok && d.mock && validAdQuestions(pending.mock, d.mock.questions)) {
+          return { ok: true, questions: d.mock.questions };
+        }
+        if (d && d.ok) return { ok: false, status: "bad_payload", fatal: true };
+        const st = d && d.status;
+        if (st === "claimed" || st === "missing" || st === "expired" || st === "invalid" || st === "unverified") {
+          return { ok: false, status: st, fatal: true };
+        }
+      } catch (e) { /* transient network error: keep polling until deadline */ }
+      if (Date.now() >= deadline) return { ok: false, status: "pending" };
+      await new Promise((resolve) => setTimeout(resolve, AD_REWARD_POLL_MS));
+    }
+  }
+
+  async function obtainAdReward(n) {
+    const device = adDeviceId();
+    let pending = adPendingGet();
+    if (pending && pending.mock === n && pending.device === device) {
+      const resumed = await claimAdReward(pending, 2000);
+      if (resumed.ok) {
+        adPendingClear();
+        grantAdUnlock(n, resumed.questions);
+        return { ok: true };
+      }
+      if (!resumed.fatal) return { ok: false, pending: true };
+      adPendingClear();
+      if (resumed.status === "unverified" || resumed.status === "invalid" || resumed.status === "bad_payload") {
+        return { ok: false, reason: "unverified" };
+      }
+    }
+    if (!rewardedAdsReady() || !window.INZIRA_ADS || typeof window.INZIRA_ADS.showRewarded !== "function") {
+      return { ok: false, reason: "unavailable" };
+    }
+    let start;
+    try {
+      start = await adRewardPost({ action: "start", mock: n, device });
+    } catch (e) { return { ok: false, reason: "network" }; }
+    const nonce = start && start.data && start.data.ok ? start.data.nonce : "";
+    if (typeof nonce !== "string" || !/^[A-Za-z0-9_-]{20,64}$/.test(nonce)) return { ok: false, reason: "start_failed" };
+    let ad;
+    try {
+      ad = await window.INZIRA_ADS.showRewarded({ userId: device, customData: nonce });
+    } catch (e) { ad = null; }
+    if (!ad || !ad.rewarded) return { ok: false, reason: "not_earned" };
+    pending = { nonce, device, mock: n, expiresAt: Date.now() + AD_PENDING_TTL };
+    adPendingSet(pending);
+    const claimed = await claimAdReward(pending, AD_REWARD_TIMEOUT_MS);
+    if (claimed.ok) {
+      adPendingClear();
+      grantAdUnlock(n, claimed.questions);
+      return { ok: true };
+    }
+    if (claimed.fatal) {
+      adPendingClear();
+      return { ok: false, reason: "unverified" };
+    }
+    return { ok: false, pending: true };
+  }
+
   function rewardedAdsReady() {
     return !!(window.INZIRA_ADS && typeof window.INZIRA_ADS.rewardedAvailable === "function" && window.INZIRA_ADS.rewardedAvailable());
   }
-  function mockUnlocked(n) { return isFull() || n <= FREE_MOCKS || adPassActive(n); }
+  function mockUnlocked(n) { return isFull() || n <= FREE_MOCKS || adUnlockActive(n); }
   function mockRecord(n) { return (state.mocks || {})[n] || null; }
 
   function openMock(n) {
@@ -4095,7 +4282,7 @@
 
   function renderExamIntro() {
     const n = pendingMock || 1;
-    const total = mockQuestions(n).length || EXAM_SIZE;
+    const total = buildExamQuestions(n).length || EXAM_SIZE;
     view.innerHTML = `
       <div class="exam-intro">
         <section class="exam-hero">
@@ -4125,13 +4312,15 @@
   function startExam() {
     const n = pendingMock || 1;
     if (!mockUnlocked(n)) { paywall("paywallMock"); return; }
-    // A rewarded-ad pass covers one attempt; consume it when that attempt starts.
-    if (!isFull() && adPassActive(n)) consumeAdPass(n);
 
     // Shuffle the paper's question order on every attempt; the fixed set of
     // questions (and topic balance) is unchanged, only the presentation order.
     const fixed = shuffle(buildExamQuestions(n));
     if (!fixed.length) { toast.warning(t("noQuestions")); return; }
+    // A rewarded-ad unlock covers exactly one attempt. Consume it after the
+    // questions are built and before the attempt starts, so quitting or
+    // retrying needs another ad (or a paid plan).
+    if (!isFull() && n > FREE_MOCKS) consumeAdUnlock(n);
 
     const picked = fixed.map(prep);
     exam = {
@@ -6413,30 +6602,30 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
 
   // Shown when a free account hits a limit. Sends them to the account screen,
   // where the school code / future MoMo payment unlocks the full bank.
-  function startRewardedMock() {
+  async function startRewardedMock() {
     const n = pendingMock || 1;
+    if (n <= FREE_MOCKS || isFull()) return;
     if (!rewardedAdsReady() || !window.INZIRA_ADS || typeof window.INZIRA_ADS.showRewarded !== "function") {
       paywall("paywallMock");
       return;
     }
     const loading = toast.loading(t("adRewardLoading"));
-    window.INZIRA_ADS.showRewarded().then((res) => {
-      try { if (loading && loading.close) loading.close(); } catch (e) {}
-      if (res && res.rewarded) {
-        grantAdPass(n);
-        toast.success(t("adRewardDone"));
-        openMock(n);
-      } else {
-        toast.warning(t("adRewardFail"));
-      }
-    }).catch(() => {
-      try { if (loading && loading.close) loading.close(); } catch (e) {}
+    const out = await obtainAdReward(n).catch(() => ({ ok: false, reason: "error" }));
+    try { if (loading && loading.close) loading.close(); } catch (e) {}
+    if (out && out.ok) {
+      toast.success(t("adRewardDone"));
+      openMock(n);
+    } else if (out && out.reason === "unverified") {
+      toast.warning(t("adRewardUnverified"));
+    } else if (out && out.pending) {
+      toast.warning(t("adRewardPending"));
+    } else {
       toast.warning(t("adRewardFail"));
-    });
+    }
   }
 
   function paywall(reasonKey) {
-    const rewardOk = reasonKey === "paywallMock" && rewardedAdsReady();
+    const rewardOk = reasonKey === "paywallMock" && (pendingMock || 1) > FREE_MOCKS && rewardedAdsReady();
     view.innerHTML = `
       <div class="stack">
         <div class="panel center locked-panel">

@@ -26,6 +26,16 @@
       "permanent": true
     }
   ],
+  "rewrites": [
+    {
+      "source": "/api/_data/:path*",
+      "destination": "/api/__forbidden"
+    },
+    {
+      "source": "/api/_lib/:path*",
+      "destination": "/api/__forbidden"
+    }
+  ],
   "headers": [
     {
       "source": "/sw.js",

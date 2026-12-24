@@ -39,7 +39,7 @@ has(webHtml, 'src="ads.js"', "web index loads ads.js");
 has(webSw, '"ads.css"', "web SW precaches ads.css");
 has(webSw, '"ads.js"', "web SW precaches ads.js");
 has(webSw, '"data/ads.config.js"', "web SW precaches ads config");
-has(webSw, 'const CACHE = "inzira-v89";', "web SW cache bumped to v89");
+has(webSw, 'const CACHE = "inzira-v90";', "web SW cache bumped to v90");
 
 has(webCfg, "window.INZIRA_ADS_CONFIG", "web config global present");
 check("web AdSense disabled by default", /web:\s*\{\s*enabled:\s*false/m.test(webCfg));
@@ -52,6 +52,9 @@ has(webAds, "window.__inzira.adFree", "ads.js checks entitlement");
 has(webAds, "plugin.initialize()", "native init calls UMP/MobileAds init");
 has(webAds, "canRequestAds", "native gating on consent");
 has(webAds, "plugin.showPrivacyOptions()", "privacy options bridge");
+has(webAds, "function showRewarded(options)", "showRewarded accepts SSV options");
+has(webAds, "plugin.showRewarded(callOpts)", "passes SSV options to native plugin");
+has(webCfg, 'rewardApiBase: "https://menyamategeko.vercel.app"', "config points rewarded API at production");
 has(webAds, "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js", "AdSense script URL");
 has(webAds, 'screen === "exam"', "web blocks exam screen");
 has(webAds, 'screen === "paywall"', "web blocks paywall");
@@ -65,12 +68,17 @@ check("ads.css protects result focus layout", webCss.includes("body.iz-ad-visibl
 has(webApp, "adFree() { return entitlementActive(); }", "web app exposes entitlement to ads");
 has(webApp, "window.INZIRA_ADS.sync()", "web app syncs ads on render/paywall");
 has(webApp, "startRewardedMock", "web app includes rewarded flow (native-only at runtime)");
-has(webApp, 'AD_PASS_KEY = "inzira.adpass.v1"', "rewarded pass key present");
-has(webApp, "adPassActive(n)) consumeAdPass(n)", "web app consumes pass on attempt start");
+has(webApp, 'AD_UNLOCK_KEY = "inzira.adunlock.v1"', "server-verified ad unlock key present");
+has(webApp, 'localStorage.removeItem("inzira.adpass.v1")', "legacy local rewarded pass removed");
+lacks(webApp, "grantAdPass(", "web app has no local ad pass grant");
+has(webApp, 'api/mock-reward', "web app calls mock-reward API");
+has(webApp, 'showRewarded({ userId: device, customData: nonce })', "web app sends SSV userId + customData");
+has(webApp, 'adUnlockActive(n)) return []', "web app blocks locked mock fallback to free bank");
+has(webApp, 'if (!isFull() && n > FREE_MOCKS) consumeAdUnlock(n);', "web app consumes unlock on attempt start");
 lacks(webApp, "adRewardBtn: undefined", "web app has rewarded strings");
 
 /* i18n keys in all three languages */
-for (const key of ["adRewardBtn", "adRewardLoading", "adRewardFail", "adRewardDone", "adPrivacyOptions", "adPrivacySub"]) {
+for (const key of ["adRewardBtn", "adRewardLoading", "adRewardFail", "adRewardDone", "adRewardPending", "adRewardUnverified", "adPrivacyOptions", "adPrivacySub"]) {
   const re = new RegExp(`\\b${key}:\\s*"[^"]+"`, "g");
   const count = (webApp.match(re) || []).length;
   check(`web app i18n ${key} present in RW/EN/FR (found ${count})`, count === 3);
@@ -121,8 +129,8 @@ if (fs.existsSync(ANDROID)) {
   check("no Google test ad unit IDs remain", !admob.includes("ca-app-pub-3940256099942544"));
 
   const gradle = read("android/app/build.gradle", ANDROID);
-  has(gradle, "versionCode 14", "Android versionCode 14");
-  has(gradle, 'versionName "1.4.0"', "Android versionName 1.4.0");
+  has(gradle, "versionCode 15", "Android versionCode 15");
+  has(gradle, 'versionName "1.4.1"', "Android versionName 1.4.1");
   has(gradle, "com.google.android.gms:play-services-ads:25.6.0", "Play Services Ads dependency");
   has(gradle, "com.google.android.ump:user-messaging-platform:4.0.0", "UMP dependency");
 
@@ -141,6 +149,12 @@ if (fs.existsSync(ANDROID)) {
   has(plugin, "getCurrentOrientationAnchoredAdaptiveBannerAdSize", "adaptive banner");
   has(plugin, "RewardedAd.load", "rewarded load");
   has(plugin, "onUserEarnedReward", "reward callback");
+  has(plugin, "ServerSideVerificationOptions", "rewarded SSV options supported");
+  has(plugin, 'call.getString("userId")', "plugin reads SSV userId");
+  has(plugin, 'call.getString("customData")', "plugin reads SSV customData");
+  has(plugin, "setServerSideVerificationOptions", "plugin binds SSV options to rewarded ad");
+  has(plugin, "setCustomData", "plugin sets SSV customData");
+  has(plugin, "setUserId", "plugin sets SSV userId");
   has(plugin, "notifyListeners(\"bannerChanged\"", "banner height event");
   has(plugin, "setAdEligible", "setAdEligible method");
   has(plugin, "showRewarded", "showRewarded method");
@@ -153,13 +167,19 @@ if (fs.existsSync(ANDROID)) {
   const wwwCfg = read("www/data/ads.config.js", ANDROID);
   check("Android www web AdSense disabled", /web:\s*\{\s*enabled:\s*false/m.test(wwwCfg));
   const wwwSw = read("www/sw.js", ANDROID);
-  has(wwwSw, 'const CACHE = "inzira-v87";', "Android www SW cache bumped to v87");
+  has(wwwSw, 'const CACHE = "inzira-v88";', "Android www SW cache bumped to v88");
   has(wwwSw, '"ads.js"', "Android www SW precaches ads.js");
   const wwwApp = read("www/app.js", ANDROID);
   has(wwwApp, "adFree() { return entitlementActive(); }", "Android app exposes entitlement to ads");
   has(wwwApp, "startRewardedMock", "Android app has rewarded flow");
-  has(wwwApp, "adPassActive(n)) consumeAdPass(n)", "Android app consumes pass on attempt start");
-  for (const key of ["adRewardBtn", "adRewardLoading", "adRewardFail", "adRewardDone", "adPrivacyOptions", "adPrivacySub"]) {
+  has(wwwApp, 'AD_UNLOCK_KEY = "inzira.adunlock.v1"', "Android app uses server-verified ad unlock");
+  has(wwwApp, 'localStorage.removeItem("inzira.adpass.v1")', "Android app removes legacy local pass");
+  lacks(wwwApp, "grantAdPass(", "Android app has no local ad pass grant");
+  has(wwwApp, 'api/mock-reward', "Android app calls mock-reward API");
+  has(wwwApp, 'showRewarded({ userId: device, customData: nonce })', "Android app sends SSV userId + customData");
+  has(wwwApp, 'adUnlockActive(n)) return []', "Android app blocks locked mock fallback to free bank");
+  has(wwwApp, 'if (!isFull() && n > FREE_MOCKS) consumeAdUnlock(n);', "Android app consumes unlock on attempt start");
+  for (const key of ["adRewardBtn", "adRewardLoading", "adRewardFail", "adRewardDone", "adRewardPending", "adRewardUnverified", "adPrivacyOptions", "adPrivacySub"]) {
     const re = new RegExp(`\\b${key}:\\s*"[^"]+"`, "g");
     const count = (wwwApp.match(re) || []).length;
     check(`Android app i18n ${key} present in RW/EN/FR (found ${count})`, count === 3);

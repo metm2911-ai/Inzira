@@ -231,13 +231,17 @@
     return isFreeUser();
   }
 
-  function showRewarded() {
+  function showRewarded(options) {
     if (!isNative || !plugin) return Promise.resolve({ rewarded: false, reason: "unsupported" });
     if (!REWARDED_ENABLED || !isFreeUser()) return Promise.resolve({ rewarded: false, reason: "not_eligible" });
     if (!online) return Promise.resolve({ rewarded: false, reason: "offline" });
+    var opts = options && typeof options === "object" ? options : {};
+    var callOpts = {};
+    if (typeof opts.userId === "string" && opts.userId) callOpts.userId = opts.userId;
+    if (typeof opts.customData === "string" && opts.customData) callOpts.customData = opts.customData;
     return ensureInit().then(function () {
       if (!ready || !canRequestAds) return { rewarded: false, reason: "unavailable" };
-      return plugin.showRewarded();
+      return plugin.showRewarded(callOpts);
     }).then(function (res) {
       try { console.info("[InziraAds] rewarded=" + !!(res && res.rewarded) + " reason=" + ((res && res.reason) || "")); } catch (e) {}
       return res;

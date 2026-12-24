@@ -10,6 +10,8 @@
  * before enabling this in production.
  */
 window.INZIRA_ADS_CONFIG = {
+  // Server endpoint that verifies AdMob SSV and releases the one unlocked mock.
+  rewardApiBase: "https://menyamategeko.vercel.app",
   web: {
     enabled: false,
     client: "", // e.g. "ca-pub-1234567890123456"

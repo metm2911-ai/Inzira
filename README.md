@@ -63,6 +63,23 @@ approves it after matching the SMS. See [docs/14](docs/14-payments.md).
 Schools buy seats and hand out a code; `?school=CODE` unlocks the full app
 offline. See [docs/09](docs/09-school-onboarding.md).
 
+## Ads on the free tier (Android AdMob; web AdSense prepared, disabled)
+
+- Free learners on Android see a Google AdMob banner on Home, Mocks, Stats and
+  Results only. Paid plans and active school seats are ad-free.
+- A free learner may choose to watch a rewarded ad to unlock **one attempt at
+  one chosen locked mock** (for example Mock 10). The unlock is verified by
+  Google AdMob server-side verification (SSV) through
+  `/api/admob-ssv` + `/api/mock-reward` and releases that mock's real 20
+  questions once. Retrying requires another ad. Locked mocks never fall back to
+  the free Mock 01 bank. Rewarded unlock is online-only; the paid offline
+  bundle is unchanged.
+- No ads during a timed mock exam, on exam intro, payment/paywall, Irembo,
+  lessons, auth/welcome, sign detail/settings or offline.
+- Web AdSense stays disabled in `data/ads.config.js` until the owner supplies
+  the publisher ID + Home/Results slots and configures Google CMP.
+- Setup, architecture, owner checklist and tests: [docs/41](docs/41-ads-monetization.md).
+
 ## Quick start
 
 No build step, no dependencies, no bundler.
@@ -84,6 +101,8 @@ styles.css            design tokens + every rule (light/dark)
 app.js                all UI and app logic
 auth.js               accounts: local mode and Supabase behind one API
 sync.js               progress pull/push/merge, profile, payments API
+ads.js / ads.css      AdMob/AdSense eligibility, banner spacing, rewarded SSV options
+api/                  Vercel serverless reward API (mock-reward.js, admob-ssv.js) + server-only helpers/pack
 sw.js                 offline cache and update behaviour
 data/
   bank.js             generated question bundle (do not edit)
@@ -150,6 +169,22 @@ $env:INZIRA_PG = "postgresql://postgres.<ref>:<password>@<pooler>:5432/postgres"
 python tools/apply_sql.py supabase/migrations/<file>.sql --dry-run
 python tools/apply_sql.py supabase/migrations/<file>.sql
 ```
+
+## Tests
+
+```powershell
+node tools/test_ads.js
+node tools/test_mock_reward.js
+node tools/test_irembo_ui.js
+node tools/test_school_ui.js
+node tools/test_onboarding.js
+node tools/test_mock_shuffle.js
+node tools/test_option_shuffle.js
+```
+
+`tools/build_mock_pack.py` rebuilds the server-only locked-mock pack
+(`api/_data/mocks_pack.json`) from the verified bank; run it after changing
+mock questions or images.
 
 ## Security model, stated plainly
 
