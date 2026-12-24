@@ -92,11 +92,12 @@ Inzira est un outil indépendant d'étude. Ce n'est pas l'examen officiel, elle 
   - Personal info: name, email or phone number. Optional; account required only
     for cloud sync, payments and school seats.
   - Government ID / National ID number: collected only when a signed-in learner
-    requests Inzira's help registering for the provisional driving test on
-    Irembo (16-digit number only; no photo or copy). Admin-only access inside
-    Inzira; automatically cleared when the request is completed or rejected.
-    Never visible to school staff. Users can also study and pay without using
-    this feature.
+    requests Irembo application help (currently the provisional driving test;
+    16-digit number only; no photo or copy). Used by Inzira's server-side
+    automated worker to fill/submit the application on Irembo. Admin and
+    automation-operator access only; automatically cleared when the request is
+    completed or rejected. Never visible to school staff. Users can study, or
+    pay for other features, without using this feature.
   - Financial info: payment amount, MoMo phone number, FT transaction ID and
     status (no card/bank details).
   - App activity: learning progress, mock results, per-question answers,
@@ -104,27 +105,34 @@ Inzira est un outil indépendant d'étude. Ce n'est pas l'examen officiel, elle 
   - App info and performance: app version, platform, anonymous device ID.
   - Device or other IDs: anonymous device ID for product events.
 - Purposes: app functionality (account/sync, study progress, school seat
-  visibility, manual payment verification, Irembo registration help),
-  analytics (first-party product events), and fraud prevention/security.
+  visibility, manual service-fee verification, automated Irembo application
+  help), analytics (first-party product events), and fraud prevention/security.
 - Sharing: Supabase (hosting/auth), Google (only if user chooses Google
-  sign-in), MTN MoMo (manual payment outside the app flow), and Irembo
-  (separate government service) only when the learner requests registration
-  help and an Inzira admin submits their details there. Data is not sold; no
+  sign-in), MTN MoMo (manual payment outside the app flow), the server-side
+  automation worker hosting provider acting on Inzira's instructions (if
+  deployed separately), and Irembo (separate government service) only when the
+  learner requests application help and the automated worker submits their
+  details there. Irembo official fees are paid directly by the learner on
+  Irembo; Inzira charges only its separate service fee. Data is not sold; no
   advertising/tracking.
 - Data is encrypted in transit (HTTPS).
 - Users can request deletion via Help → Support; in-app local erase is in
   Settings → Erase all data.
 - School visibility only after seat approval while active (owner/instructors
   see name, seat, mock scores, weak topics, readiness, recent activity).
-- Irembo help data retention: National ID number cleared automatically when
-  the request is completed or rejected; other request records kept for
-  accounting/fraud/dispute handling and deleted with the account or within 30
-  days after a verified deletion request.
+- Irembo data retention: National ID number cleared automatically when the
+  request is completed or rejected; other request and automation-job records
+  (preferences, contacts, service-fee FT Id, status, Irembo payment reference,
+  sanitized result/error, admin messages) kept for accounting/fraud/dispute
+  handling and deleted with the account or within 30 days after a verified
+  deletion request. Workers never store Irembo passwords/OTPs, ID photos,
+  vaccination certificates, cookies, screenshots or raw page HTML.
 - Data may be processed outside Rwanda.
-- **Release note:** the Irembo help feature is in the web app only so far. The
-  hosted Android 1.3.9 build does not include it; update the Data safety form
-  only for a build that actually contains the feature, or publish a new
-  Android build that does and then use the answers above.
+- **Release note:** the Irembo feature in the hosted Android 1.3.9 build is
+  not present; phase-11 automation is web-app + server worker only and requires
+  owner approval before production migration/deploy. Update the Data safety
+  form only for a build that actually contains the feature, and deploy/calibrate
+  the worker before enabling live submissions.
 
 ## Release notes (1.3.9)
 

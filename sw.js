@@ -1,7 +1,7 @@
 /* Inzira service worker - offline first.
  * Bump CACHE when you change any file in CORE or the question bank/images.
  */
-const CACHE = "inzira-v87";
+const CACHE = "inzira-v88";
 const CORE = [
   "./",
   "index.html",
@@ -12,6 +12,7 @@ const CORE = [
   "app.js",
   "auth.js",
   "sync.js",
+  "irembo-adapters.js",
   "analytics.js",
   "native.js",
   "manifest.webmanifest",

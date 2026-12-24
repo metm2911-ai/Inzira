@@ -14,6 +14,8 @@
   const PROFILES = cfg.profilesTable || "profiles";
   const PAYMENTS = cfg.paymentsTable || "payments";
   const IREMBO = "irembo_requests";
+  const IREMBO_SERVICES = "irembo_services";
+  const IREMBO_JOBS = "irembo_jobs";
 
   function auth() { return window.INZIRA_AUTH; }
   function available() { return cloudOn && !!(auth() && auth().current()); }
@@ -178,11 +180,20 @@
     });
   }
 
-  /* -------------------------------------------- Irembo test-registration help */
-  // A claim for the RWF 1,000 manual service fee plus the learner's Irembo
-  // registration details. The server only accepts status 'pending', amount
-  // 1000 and no admin fields. national_id is required so an admin can register
-  // the learner on Irembo; it is cleared automatically when the request closes.
+  /* -------------------------------------------- Irembo services + automation */
+  // Server-owned service catalog (fees, status, adapter_mode). Read-only for
+  // learners; the request trigger copies official/service fees and adapter
+  // mode from this table so the browser never sets prices.
+  async function listIremboServices() {
+    if (!available()) throw new Error("offline");
+    return (await api(`/rest/v1/${IREMBO_SERVICES}?select=*&order=sort_order.asc,code.asc`, { headers: headers(true) })) || [];
+  }
+
+  // A claim for the Inzira service fee plus the learner's Irembo application
+  // details. The server trigger fills official_fee_rwf, amount and adapter_mode
+  // from irembo_services; RLS rejects anything except status 'pending' and no
+  // admin fields. national_id is sent only when the adapter needs it (handoff
+  // does not) and is cleared automatically when the request closes.
   // Never add an ID photo, Irembo password/OTP or vaccination certificate.
   async function submitIremboRequest(row) {
     if (!available()) throw new Error("offline");
@@ -190,6 +201,7 @@
     const body = {
       user_id: id,
       ref: row.ref,
+      service_code: row.service_code,
       exam_language: row.exam_language,
       test_mode: row.test_mode,
       district: row.district,
@@ -197,13 +209,14 @@
       preferred_date: row.preferred_date,
       preferred_time: row.preferred_time || "any",
       alt_date: row.alt_date || null,
-      national_id: row.national_id,
+      national_id: row.national_id || null,
       contact_phone: row.contact_phone,
       contact_email: row.contact_email || null,
       notes: row.notes || null,
       txn: row.txn,
       pay_phone: row.pay_phone,
-      amount: 1000,
+      amount: row.service_fee_rwf,
+      official_fee_rwf: row.official_fee_rwf,
       status: "pending"
     };
     const rows = await api(`/rest/v1/${IREMBO}?select=*`, {
@@ -220,12 +233,27 @@
     return (await api(`/rest/v1/${IREMBO}?select=*&order=created_at.desc&limit=${limit || 50}`, { headers: headers(true) })) || [];
   }
 
+  // RLS: a learner sees jobs for their own requests; an admin sees all.
+  async function listIremboJobs(limit) {
+    if (!available()) return [];
+    return (await api(`/rest/v1/${IREMBO_JOBS}?select=*&order=created_at.desc&limit=${limit || 50}`, { headers: headers(true) })) || [];
+  }
+
   async function adminDecideIremboRequest(row) {
     if (!available()) throw new Error("offline");
     return api(`/rest/v1/rpc/admin_decide_irembo_request`, {
       method: "POST",
       headers: headers(true),
       body: JSON.stringify({ p_id: row.id, p_status: row.status, p_note: row.note || null })
+    });
+  }
+
+  async function adminRequeueIremboJob(requestId) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/admin_requeue_irembo_job`, {
+      method: "POST",
+      headers: headers(true),
+      body: JSON.stringify({ p_request_id: requestId })
     });
   }
 
@@ -571,7 +599,8 @@
     available, pull, push, merge, loadProfile, updateProfile,
     entitlement,
     submitPayment, listPayments, approvePayment, rejectPayment, listProfiles,
-    submitIremboRequest, listIremboRequests, adminDecideIremboRequest,
+    listIremboServices, submitIremboRequest, listIremboRequests, listIremboJobs,
+    adminDecideIremboRequest, adminRequeueIremboJob,
     adminSchools, adminSchoolDetail, adminCreateSchool, adminUpdateSchool,
     adminUpsertSchoolMember, adminRevokeSchoolMember,
     adminCreateSchoolPayment, adminDecideSchoolPayment,

@@ -1,0 +1,27 @@
+{
+  "profile": "dlt_provisional_test",
+  "calibrated": true,
+  "timeoutMs": 8000,
+  "steps": [
+    { "action": "goto", "url": "{{baseUrl}}/mock-irembo" },
+    { "action": "waitFor", "selector": { "css": "#nid" } },
+    { "action": "fill", "selector": { "css": "#nid" }, "value": "{{national_id}}" },
+    { "action": "select", "selector": { "css": "#lang" }, "value": "{{exam_language}}" },
+    { "action": "select", "selector": { "css": "#mode" }, "value": "{{test_mode}}" },
+    { "action": "fill", "selector": { "css": "#district" }, "value": "{{district}}" },
+    { "action": "fill", "selector": { "css": "#center" }, "value": "{{test_center}}" },
+    { "action": "fill", "selector": { "css": "#date" }, "value": "{{preferred_date}}" },
+    { "action": "select", "selector": { "css": "#time" }, "value": "{{preferred_time}}" },
+    { "action": "fill", "selector": { "css": "#phone" }, "value": "{{contact_phone}}" },
+    { "action": "fill", "selector": { "css": "#email" }, "value": "{{contact_email}}" },
+    { "action": "check", "selector": { "css": "#confirm" } },
+    { "action": "click", "selector": { "css": "#submit" } },
+    { "action": "waitFor", "selector": { "css": "#result" } },
+    { "action": "extractText", "selector": { "css": "#billing" }, "saveAs": "billing_ref" },
+    { "action": "extractText", "selector": { "css": "#instructions" }, "saveAs": "payment_instructions" }
+  ],
+  "success": {
+    "status": "awaiting_payment",
+    "resultKeys": ["billing_ref", "payment_instructions"]
+  }
+}

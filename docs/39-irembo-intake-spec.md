@@ -1,8 +1,9 @@
-# Irembo intake flow — verified selector/fields and implementation
+# Irembo intake flow — verified selector/fields and phase-11 status
 
-Status: **Phase 1 implemented in the web app (theory/provisional test
-registration only).** Production DB migrations phase 9 and phase 10 are
-applied; web deploy and Android rebuild are pending owner approval.
+Status: **Phase 11 selector-automation foundation implemented locally
+(2026-12-24, SW `inzira-v88`); production migration, web deploy, worker hosting
+and live selector calibration are pending owner approval.** Architecture and
+upgrade path: `docs/40-irembo-automation-architecture.md`.
 
 Sources (checked 2026-12-23):
 
@@ -56,9 +57,8 @@ Sources (checked 2026-12-23):
    information with the verification checkbox → Submit.
 6. Billing number (`88.`) generated; pay within 8 hours. After payment, SMS/
    email confirms test date and centre.
-7. Inzira must **never** ask for the applicant's Irembo password or OTP; an
-   Inzira admin enters the application manually only with the learner's
-   submitted details and consent.
+7. Inzira must **never** ask for the applicant's Irembo password or OTP; the
+   automated worker uses only the learner's submitted details.
 
 **Flag:** the FAQ (modified Apr 2026) also lists a **valid COVID-19 vaccination
 certificate** among requirements; the How-to article (Oct 2026) does not
@@ -67,7 +67,8 @@ for or store the certificate.
 
 ## 2. Follow-on service: e-Provisional Driving Licence (e-PDL)
 
-**Not in phase 1.** Kept here for later scoping.
+Seeded in the catalog as **coming soon** (official fee RWF 10,000; no service
+fee or automation profile yet). Not open for requests.
 
 **Irembo path:** Police → Application for Driving License → select
 **"Application for Provisional Driving License"**.
@@ -86,129 +87,144 @@ for or store the certificate.
      select the valid one. If registration code is used, applicant details for
      that code are shown.
   3. Verify displayed applicant information.
-  4. Enter **phone number and/or email address** (FAQ says email required; How-to
-     says phone and/or email — confirm current rule). Phone must be linked to
-     the National ID (`*125#`).
+  4. Enter **phone number and/or email address** (FAQ says email required;
+     How-to says phone and/or email — confirm current rule). Phone must be
+     linked to the National ID (`*125#`).
   5. Check the verification box → Submit; pay RWF 10,000; download the
      e-PDL from the Irembo profile (or receive by email).
 
-## 3. Owner decisions (resolved 2026-12-24)
+## 3. Owner decisions (updated for phase 11, 2026-12-24)
 
-1. **Scope:** phase 1 is **provisional driving test registration only**
-   (`IR2.DLT`). Practical test registration and e-PDL (`IR2.DLPA`) are not
-   included yet.
-2. **Division of labour:** the learner submits details in Inzira; an Inzira
-   admin registers the learner on Irembo using those details; Irembo sends the
-   learner a payment prompt on their phone; the learner pays **RWF 5,000**
-   directly to Irembo. Inzira charges a separate **RWF 1,000** service fee by
-   MTN MoMo (FT Id verified by an admin).
-3. **National ID:** approved for collection as a **number only** in the Inzira
-   request, admin-only access, automatically cleared when the request is
-   completed or rejected. No ID photo/copy. Privacy notice and Play Data safety
-   updated (local files; deploy/store update pending approval).
-4. **COVID-19 certificate:** not enforced; never collected.
-5. **Service fee/refunds:** RWF 1,000 manual service fee. An admin can reject
-   a request with a note (for example if the slot is unavailable or payment
-   cannot be verified). There is no automated refund flow; refund/credit
-   handling is manual via the owner/support and must not be promised in-app
-   beyond the published terms.
+1. **Scope:** provisional driving test registration (`IR2.DLT`) is the first
+   active service. e-PDL is cataloged as coming soon. Practical test
+   registration is not added (fee/flow not verified).
+2. **Transport:** **selector-based background automation** is the foundation
+   for now, implemented behind an adapter (`automation`), with an upgrade path
+   to an official Irembo API (`api`) later. Handoff mode exists in the adapter
+   registry/schema as a fallback.
+3. **Division of labour:** learner submits details in Inzira; Inzira's
+   server-side worker fills and submits the Irembo application using selectors.
+   The learner pays the **RWF 5,000 official fee directly on Irembo** using the
+   payment reference produced by automation; Inzira charges a separate
+   **RWF 1,000 service fee** via MoMo (FT Id verified by an admin). Official
+   fees are not held or settled by Inzira in this phase.
+4. **National ID:** number only (16 digits), required for automation/API
+   adapters, admin/automation-operator access only, automatically cleared when
+   the request is completed or rejected. No ID photo/copy.
+5. **COVID-19 certificate:** not enforced; never collected.
+6. **Service fee/refunds:** RWF 1,000 manual service fee confirmed by admin;
+   retry/reject handled manually; no automated refund flow, and in-app copy
+   does not promise refunds beyond published terms.
 
-## 4. Implemented Inzira flow (phase 1)
+## 4. Implemented Inzira flow (phase 11)
 
-Entry points: Home → "What next", Mocks, and Settings → Help. Screen route is
-`irembo` in `app.js`; data wrapper is `sync.js`. Requires sign-in and internet
-(offline fails closed with a retry button; nothing is cached locally).
+Entry points: Home → "What next", Mocks, and Settings → Help. Route `irembo`
+in `app.js`; data wrappers in `sync.js`; adapter metadata in
+`irembo-adapters.js`. Requires sign-in and internet; offline fails closed with
+retry/refresh.
 
-Learner form fields:
-
-- National ID number (16 digits, required).
-- Exam language: Kinyarwanda / English / French.
-- Test mode: computer-based / paper-based.
-- Preferred district (required) and preferred test centre (optional).
-- Preferred date (today or later) and time preference (any / morning /
-  afternoon); optional alternative date (on or after preferred date).
-- Contact phone (required; note it must be linked to the National ID on Irembo)
-  and optional email; optional note to admin.
-- RWF 1,000 service-fee MoMo payment details: FT Id (transaction reference) and
-  payment phone.
-- Mandatory acknowledgement checkbox (not Irembo/Police, admin uses National ID
-  and details to register on Irembo, RWF 5,000 paid by learner on Irembo,
-  RWF 1,000 is a service fee only, no password/OTP/ID photo/vaccination
-  certificate).
+1. Learner opens **Irembo services** (catalog from `irembo_services`).
+   - Theory test registration shows: **Official Irembo fee RWF 5,000 — paid on
+     Irembo** and **Inzira service fee RWF 1,000 — paid in Inzira**.
+   - e-PDL shows "Coming soon", official fee RWF 10,000, disabled button.
+2. Learner starts the active service and fills:
+   - National ID number (16 digits; rendered only when adapter needs it)
+   - Exam language, test mode, preferred district, optional centre, preferred
+     date/time, optional alternative date
+   - Contact phone, optional email, optional notes
+   - MoMo FT Id and payment phone for the Inzira service fee
+   - Dynamic acknowledgement showing the official and service fees separately.
+3. Learner submits. Status `pending`: an admin verifies the RWF 1,000 service
+   fee. One open request per learner is enforced in the UI.
+4. Admin → **Irembo** tab: pending badge, filters, learner name, full request
+   details (full National ID while open), catalog service/fees, automation job
+   status, note field and actions:
+   - **Confirm fee & start** (`pending` → `in_progress`) creates the automation
+     job.
+   - **Retry automation** appears when a job failed.
+   - **Mark completed** (`in_progress` → `completed`) or **Reject** (note
+     required) clears the National ID; rejection cancels active jobs.
+5. Worker processes job and updates status:
+   - `queued`, `claimed`, `running` → learner sees automation progress.
+   - `awaiting_payment` → learner sees **Irembo payment reference** (copyable),
+     payment instructions and the official fee; learner pays RWF 5,000 directly
+     on Irembo; admin confirms completion once paid.
+   - `failed` / `awaiting_learner` → sanitized message shown to admin (and
+     general support message to learner); admin can retry or reject.
+   - `completed` → request completed and National ID cleared automatically.
+6. Learner request history shows closed requests (National ID cleared) and the
+   catalog is available again.
 
 Never collected: Irembo password, OTP, ID photo/copy, vaccination certificate.
 
-Request statuses:
+## 5. Database and security (phase 11 migration)
 
-- `pending` — learner submitted; awaiting admin verification of the RWF 1,000
-  service fee.
-- `in_progress` — admin confirmed the service-fee payment; admin registers the
-  learner on Irembo using the submitted details. Learner sees "Payment
-  confirmed — in progress".
-- `completed` — admin confirms registration is done (learner has paid Irembo
-  and has the test date/centre). **National ID number is cleared
-  automatically.**
-- `rejected` — admin must include a note. **National ID number is cleared
-  automatically.**
+File: `supabase/migrations/2026-12-24-phase11-irembo-automation-foundation.sql`
+(+ rollback). Scratch-DB tests passed for phase 9, 10, 11 and rollback.
 
-One MoMo FT Id can back only one non-rejected request. A learner with a
-`pending` or `in_progress` request sees its details (National ID masked) and
-cannot submit another until it closes. History is visible below.
+- `irembo_services`: catalog (`official_fee_rwf`, `service_fee_rwf`,
+  `adapter_mode in (automation, api, handoff)`, `automation_profile`,
+  `external_url`, `status`, trilingual title/description, `sort_order`).
+  Public read-only via grant + RLS select; no browser writes.
+  Seeded: `theory_test_registration` active (5000/1000, automation,
+  `dlt_provisional_test`), `epdl` coming soon (10000, no service fee/profile).
+- `irembo_requests` additions: `service_code` FK, `official_fee_rwf`,
+  `adapter_mode`, `integration_ref`, `integration_payload`, `last_synced_at`.
+  `BEFORE INSERT` trigger `irembo_requests_apply_service` copies server-owned
+  fees/mode/status from the catalog, rejects inactive/unknown services and
+  requires a 16-digit National ID for automation/api; handoff clears it.
+  RLS insert policy enforces own user, pending/no-admin fields, catalog fees,
+  matching adapter mode and National ID rules. Learners have select+insert
+  only; no update/delete grant.
+- `irembo_jobs`: `queued | claimed | running | awaiting_payment |
+  awaiting_learner | completed | failed | cancelled`, attempts (0–20), lease
+  fields, `billing_ref`, `payment_instructions`, sanitized `result` JSON,
+  `error_code`, `error_message`. RLS select-own/admin only; no browser writes.
+- RPCs:
+  - `admin_decide_irembo_request`: keeps phase-10 transitions; enqueues a job
+    on `pending → in_progress` for automation/api; syncs job completion/cancel
+    on request completed/rejected; clears National ID on terminal states.
+  - `admin_requeue_irembo_job`: admin-only retry for `failed`/`awaiting_learner`.
+  - `worker_claim_irembo_job`: `service_role` only; reaps/requeues expired
+    leases, `FOR UPDATE SKIP LOCKED`, 3-minute lease, max 5 attempts, returns
+    request data (including National ID) to the worker.
+  - `worker_update_irembo_job`: `service_role` only; validates worker
+    ownership and active status; stores sanitized result/billing reference;
+    on `completed` marks request completed and clears National ID.
+- FAQ article updated for automated worker, direct Irembo fee separation,
+  National ID clearing and never-ask rules.
 
-Admin console → **Irembo** tab: pending badge, filters by status/all, learner
-name (from profiles), full request details including National ID while the
-request is open, note field, and actions: Confirm payment (`pending` →
-`in_progress`), Mark completed (`in_progress` → `completed`), Reject
-(`pending`/`in_progress` → `rejected`, note required). Safety banner reminds
-admins never to ask for ID photos, Irembo password/OTP or vaccination
-certificate, and to use the National ID only to register the learner on Irembo.
+## 6. Automation worker and selector calibration
 
-## 5. Database and security
+Directory: `irembo-worker/` (excluded from Vercel deploy). See
+`irembo-worker/README.md` and `docs/40-irembo-automation-architecture.md`.
 
-- `supabase/migrations/2026-12-24-phase9-irembo-intake.sql`: creates
-  `public.irembo_requests`, indexes, RLS, `admin_decide_irembo_request`, FAQ
-  article. Rollback file alongside.
-- `supabase/migrations/2026-12-24-phase10-irembo-national-id.sql`: adds
-  `national_id`, format constraint, requires it on insert, updates policy/RPC to
-  clear it on `completed`/`rejected`, and updates the FAQ article text.
-  Rollback file alongside.
-- RLS: learners can insert only their own `pending` request with amount 1000
-  and no admin/review fields, and select only their own rows; admins can select
-  all rows via `public.is_admin()`. No learner update/delete policy or grant.
-  Status changes only through the security-definer admin RPC. Schools have no
-  access to `irembo_requests`.
-- `sync.js` wrappers: `submitIremboRequest`, `listIremboRequests`,
-  `adminDecideIremboRequest`.
-- RPC guards: admin only; valid transitions only; completion requires
-  `in_progress`; rejection requires a non-empty note; closed requests cannot be
-  changed; National ID cleared on any terminal transition.
-- Scratch-DB tests passed for phase 9 and phase 10 (insert constraints, RLS
-  own/admin, role restrictions, transitions, duplicate FT Id, FAQ update).
-- Production phase 9 + phase 10 were applied on 2026-12-24; no rows existed in
-  `irembo_requests` at the time.
+- Node + `playwright-core` worker using the system Chrome (Windows dev) or
+  Docker Playwright image; claims jobs via service-role RPC; runs selector
+  profile JSON through a template/step engine; reports sanitized outcome.
+- `selectors/dlt_provisional_test.json` is a research-derived field flow marked
+  `"calibrated": false`. The worker refuses to run it live until calibrated;
+  `IREMBO_ALLOW_UNCALIBRATED=1` is for supervised debugging only.
+- Local mock test (`npm.cmd test` in `irembo-worker/`) runs the real selector
+  engine against a local mock Irembo page, verifies billing reference output,
+  queue update, uncalibrated fail-closed, API-mode isolation, error scrubbing
+  and missing-profile handling. All 6 assertions passed locally.
+- Live Irembo public page probe on 2026-12-24 confirmed the site is a dynamic
+  Angular SPA served with `X-Frame-Options: SAMEORIGIN`; selectors/DOM must be
+  calibrated against the live application form before enabling submissions.
 
-## 6. Disclaimer copy (in-app, trilingual)
+## 7. Remaining work / approvals
 
-The live app strings are the source of truth (`iremboOfficialBody`,
-`iremboFeeBody`, `iremboSub`, `iremboAckLabel`, `adminIremboSafety` in
-`app.js`). Core promises:
-
-- Inzira is not Irembo or the Rwanda National Police and does not guarantee a
-  slot, date, pass or licence.
-- Irembo official fee: RWF 5,000, paid by the learner directly on Irembo from
-  the prompt sent to their phone.
-- Inzira service fee: RWF 1,000, separate from Irembo, for manual registration
-  help only.
-- Admin uses the National ID number and submitted details to register the
-  learner on Irembo; National ID is cleared when the request closes.
-- Never send an Irembo password/OTP, ID photo/copy, or vaccination certificate.
-
-## 7. Remaining work
-
-- Owner approval before production web deploy (`inzira-v87`) and before any
-  Android rebuild/release containing the Irembo screens.
-- After deploy: verify live privacy notice and SW cache update.
-- Optional later phases: practical test registration and e-PDL; no UI or schema
-  work started for either.
-- Refund/credit operational policy for rejected requests is still manual and
-  should be documented for support before scale.
+- Owner approval to apply `phase11` migration to production and deploy web
+  (`inzira-v88`), plus updated privacy/FAQ and service worker. Phase 9/10 are
+  already applied in production; phase 11 is local-only right now.
+- Host the worker on an always-on container service with service-role env; not
+  done in this session (no host credentials provided).
+- Calibrate live selectors and run a supervised real submission before normal
+  traffic; worker currently fails closed live.
+- Live E2E after migration with temporary accounts and cleanup (UI flow,
+  job queue, worker claim/update against real Supabase; worker can use mock
+  Irembo URL).
+- Legal/terms review of selector automation and Irembo API partnership for the
+  later `api` upgrade; payment/settlement design if official fees will ever be
+  collected by Inzira.

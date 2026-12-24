@@ -1,0 +1,17 @@
+{
+  "name": "inzira-irembo-worker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Server-side selector automation worker for Inzira Irembo service requests",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node test/worker_flow.test.js"
+  },
+  "dependencies": {
+    "playwright-core": "1.66.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

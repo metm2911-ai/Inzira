@@ -5,6 +5,11 @@ __pycache__/
 # Vercel CLI
 .vercel/
 
+# Irembo automation worker (server-side, not part of the static site)
+irembo-worker/node_modules/
+irembo-worker/.env
+irembo-worker/artifacts/
+
 # OS / editor junk
 .DS_Store
 Thumbs.db

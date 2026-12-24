@@ -1,0 +1,33 @@
+{
+  "profile": "dlt_provisional_test",
+  "calibrated": false,
+  "notes": "Field sequence comes from the public Irembo help articles. Run a supervised calibration against the live Irembo site, update selectors, set calibrated=true, then deploy the worker. The worker refuses to run live while calibrated is false.",
+  "timeoutMs": 20000,
+  "steps": [
+    { "action": "goto", "url": "{{baseUrl}}/home/citizen/all_services", "waitUntil": "networkidle" },
+    { "action": "waitForText", "text": "Registration for Driving Test" },
+    { "action": "click", "selector": { "text": "Registration for Driving Test" } },
+    { "action": "waitForText", "text": "provisional" },
+    { "action": "click", "selector": { "text": "Registration for driving test - provisional paper based or computer based" } },
+    { "action": "click", "selector": { "role": "button", "name": "Apply" } },
+    { "action": "fill", "selector": { "label": "National ID" }, "value": "{{national_id}}" },
+    { "action": "click", "selector": { "role": "button", "name": "Next" } },
+    { "action": "select", "selector": { "label": "Preferred exam language" }, "value": "{{exam_language}}" },
+    { "action": "select", "selector": { "label": "Preferred district" }, "value": "{{district}}" },
+    { "action": "fill", "selector": { "label": "Date" }, "value": "{{preferred_date}}" },
+    { "action": "select", "selector": { "label": "Time range" }, "value": "{{preferred_time}}" },
+    { "action": "fill", "selector": { "label": "Test center" }, "value": "{{test_center}}" },
+    { "action": "click", "selector": { "role": "button", "name": "Next" } },
+    { "action": "fill", "selector": { "label": "Phone number" }, "value": "{{contact_phone}}" },
+    { "action": "fill", "selector": { "label": "Email address" }, "value": "{{contact_email}}" },
+    { "action": "check", "selector": { "role": "checkbox" } },
+    { "action": "click", "selector": { "role": "button", "name": "Submit" } },
+    { "action": "waitForText", "text": "billing" },
+    { "action": "extractPattern", "pattern": "(88\\.[0-9]{6,})", "saveAs": "billing_ref" },
+    { "action": "extractPattern", "pattern": "(Pay[^\\n]{0,240})", "flags": "i", "saveAs": "payment_instructions" }
+  ],
+  "success": {
+    "status": "awaiting_payment",
+    "resultKeys": ["billing_ref", "payment_instructions"]
+  }
+}
