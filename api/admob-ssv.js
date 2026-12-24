@@ -23,7 +23,13 @@ function adUnitMatches(adUnit) {
   if (!adUnit) return false;
   const full = REWARDED_AD_UNIT_ID || "";
   const numeric = full.split("/").pop();
-  return adUnit === full || adUnit === numeric;
+  return adUnit === full || adUnit === numeric || (full && full.endsWith("/" + adUnit));
+}
+
+async function debugLog(rawQuery, reason) {
+  try {
+    await callRpc("ad_ssv_debug_log", { p_raw: String(rawQuery || "").slice(0, 3500), p_reason: String(reason || "").slice(0, 200) });
+  } catch (e) { /* diagnostics must never break the callback */ }
 }
 
 module.exports = async function handler(req, res) {
@@ -34,15 +40,21 @@ module.exports = async function handler(req, res) {
     const rawQuery = qi >= 0 ? url.slice(qi + 1) : "";
     const verified = await verifySsvQuery(rawQuery);
     if (!verified.ok) {
-      if (verified.transient) return send(res, 503, { ok: false });
+      if (verified.transient) {
+        await debugLog(rawQuery, "keys_unavailable");
+        return send(res, 503, { ok: false });
+      }
+      await debugLog(rawQuery, "bad_signature:" + verified.reason);
       return send(res, 400, { ok: false });
     }
     const p = verified.params || {};
     if (!p.custom_data || !p.user_id || !p.transaction_id) {
+      await debugLog(rawQuery, "missing_fields custom=" + !!p.custom_data + " user=" + !!p.user_id + " tx=" + !!p.transaction_id + " ad_unit=" + (p.ad_unit || ""));
       return send(res, 400, { ok: false });
     }
     if (!adUnitMatches(p.ad_unit)) {
       console.warn("[admob-ssv] ad_unit mismatch");
+      await debugLog(rawQuery, "ad_unit_mismatch:" + (p.ad_unit || "none"));
       return send(res, 400, { ok: false });
     }
     const amount = parseInt(p.reward_amount || "0", 10);
@@ -55,11 +67,13 @@ module.exports = async function handler(req, res) {
       p_reward_item: p.reward_item || "",
       p_ssv_query: rawQuery,
     });
+    await debugLog(rawQuery, "ok stored=" + !!(stored && stored.ok));
     // 200 after a verified callback so Google does not keep retrying. If the
     // nonce was missing/expired, the app's claim will simply fail safely.
     return send(res, 200, { ok: true, stored: !!(stored && stored.ok) });
   } catch (e) {
     console.error("[admob-ssv] error", e && e.message ? e.message : e);
+    await debugLog(req.url || "", "exception:" + (e && e.message ? e.message : ""));
     return send(res, 500, { ok: false });
   }
 };
