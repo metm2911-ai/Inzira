@@ -14,7 +14,7 @@ window.INZIRA_ADS_CONFIG = {
   rewardApiBase: "https://menyamategeko.vercel.app",
   web: {
     enabled: false,
-    client: "", // e.g. "ca-pub-1234567890123456"
+    client: "ca-pub-6633388352218563", // owner AdSense publisher ID (pub-6633388352218563)
     slots: {
       home: "",   // e.g. "1234567890" (Display ad unit created in AdSense)
       result: ""  // e.g. "0987654321"

@@ -2,8 +2,9 @@
 
 Status: **Android AdMob integrated; Phase 12 server-side reward verification
 (SSV) is implemented in Android 1.4.1 (versionCode 15). Web AdSense code is
-integrated but disabled until the owner supplies the AdSense publisher ID +
-slot IDs and configures Google CMP. Owner actions still open: add the SSV
+integrated with the owner's AdSense publisher ID (`pub-6633388352218563`)
+but still disabled until the owner creates Home/Results Display units, gets
+site approval and configures Google CMP. Owner actions still open: add the SSV
 callback URL in AdMob, complete AdMob app approval and publish the UMP message.**
 Date: 2026-12-24.
 
@@ -184,13 +185,17 @@ rollback-in-transaction test.
 ## Web/PWA (Google AdSense)
 
 - Code lives in `ads.js`, `ads.css` and `data/ads.config.js`.
-- **Disabled by default**: `web.enabled: false`, empty `client` and slots.
+- **Disabled by default**: `web.enabled: false`, slots empty. The owner's
+  AdSense publisher ID is set as `web.client: "ca-pub-6633388352218563"`
+  (publisher `pub-6633388352218563`); web `ads.txt` is live at
+  `https://menyamategeko.vercel.app/ads.txt`.
 - **Owner action to enable:**
   1. In AdSense, add site `menyamategeko.vercel.app` (or the custom domain used)
      and wait for approval.
   2. Create two **Display** ad units (responsive) for Home and Results.
-  3. Put the AdSense publisher ID (`ca-pub-...`) in `web.client` and the two
-     slot IDs in `web.slots.home` / `web.slots.result`.
+  3. [x] Publisher ID in `web.client`; `ads.txt` added (pending AdSense site
+     verification). Still needed: two Display unit slot IDs in
+     `web.slots.home` / `web.slots.result`.
   4. Configure Google's consent management (CMP / Privacy & messaging) in
      AdSense for EEA/UK/Swiss visitors.
   5. Set `web.enabled: true`, run the static tests, deploy and verify with
@@ -221,9 +226,10 @@ rollback-in-transaction test.
 | `www/ads.css`, `inzira/ads.css` | Banner/tabbar spacing + web slot layout |
 | `www/data/ads.config.js`, `inzira/data/ads.config.js` | Ad config (`rewardApiBase`, web disabled, Android banner screens + rewarded flag) |
 | `www/app.js`, `inzira/app.js` | Server-verified unlock flow, locked-mock negative guard, paywall button, Settings privacy choices, render-time sync, `__inzira.adFree()` |
-| `inzira/sw.js` (`inzira-v90`), Android `www/sw.js` (`inzira-v88`) | Precaches ads assets/app code; caches bumped |
+| `inzira/sw.js` (`inzira-v91`), Android `www/sw.js` (`inzira-v88`) | Precaches ads assets/app code; caches bumped |
 | `inzira/privacy/index.html` | Trilingual advertising + reward-verification disclosure + UMP choices + Google sharing |
-| `inzira/app-ads.txt` | AdMob authorised sellers file |
+| `inzira/app-ads.txt` | AdMob authorised sellers file (apps) |
+| `inzira/ads.txt` | AdSense authorised seller file for the web domain |
 
 ## Privacy / Play compliance
 
@@ -329,7 +335,8 @@ rollback-in-transaction test.
   - Dummy enabled config (real ad network blocked): Home slot rendered with
     configured client/slot, removed on Mocks and Paywall and offline, removed
     when `adFree()` returned true, and restored for free tier.
-  - Real AdSense IDs, domain approval and Google CMP are still owner actions.
+  - AdSense publisher ID and `ads.txt` are in place; Display slot IDs, domain
+  approval and Google CMP are still owner actions, so web ads remain disabled.
 
 ## Open items
 
@@ -357,5 +364,7 @@ rollback-in-transaction test.
       settings privacy options. Do not tap live ads; use test ads/test device.
 - [ ] Decide when to publish 1.4.1 on `/download/` (currently still serves
       1.3.9 without ads).
-- [ ] Owner: AdSense publisher ID + Home/Results display slot IDs; approve site
-      and configure CMP; then enable `data/ads.config.js`.
+- [x] Owner: AdSense publisher ID supplied (`pub-6633388352218563`) and wired
+      as `ca-pub-6633388352218563` in `data/ads.config.js`; web `ads.txt` added.
+- [ ] Owner: AdSense site approval, Home/Results Display slot IDs, Google CMP
+      message; then fill slots, set `web.enabled: true`, test and deploy.

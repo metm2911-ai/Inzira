@@ -76,9 +76,9 @@ Applied `supabase/migrations/2026-12-23-phase8-faq-copy.sql` to production
   and no ads during timed mock exams, on payment screens or on Irembo
   registration screens. Removed the previous "no advertising trackers" claim
   and added Google advertising to the sharing section. Android build 1.4.0
-  hosts the AdMob SDK; web AdSense code is present but **disabled** in
-  `data/ads.config.js` until the owner supplies the AdSense publisher ID and
-  display-unit slot IDs and configures Google CMP.
+  hosts the AdMob SDK; web AdSense code and the owner publisher ID are present
+  but **disabled** in `data/ads.config.js` until the owner supplies the
+  display-unit slot IDs, approves the site and configures Google CMP.
 
 ## Retention and deletion rules (now stated publicly)
 
@@ -126,6 +126,9 @@ recommended before a commercial launch.
   AdMob server-side verification (SSV) plus an anonymous device challenge;
   added the reward-record disclosure (kept up to 30 days) to the public notice.
   Additive migration `2026-12-24-phase12-admob-mock-rewards.sql`.
+- 2026-12-24 (AdSense setup, SW `inzira-v91`): added the owner's AdSense
+  publisher ID to `data/ads.config.js` and web `ads.txt`; AdSense remains
+  disabled pending Home/Results slot IDs, site approval and Google CMP.
 - Live Irembo check 2026-12-24: API flags `officerSuspended` /
   `partiallySuspended`, but the real form is reachable via the service-group
   modal. Worker navigation and NID entry step are calibrated; remaining steps

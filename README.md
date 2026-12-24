@@ -14,7 +14,7 @@ and tells a learner whether they look ready.
 | | |
 |---|---|
 | App version | `0.16.2-pilot` |
-| Service worker | `inzira-v90` |
+| Service worker | `inzira-v91` |
 | Questions | 394 verified, 124 with the exam's own sign images |
 | Content source | Official Gazette, *Livre du Maître — Code de la Route* |
 | Lessons | 16, written as short blocks that end on what you do |
@@ -76,8 +76,9 @@ offline. See [docs/09](docs/09-school-onboarding.md).
   bundle is unchanged.
 - No ads during a timed mock exam, on exam intro, payment/paywall, Irembo,
   lessons, auth/welcome, sign detail/settings or offline.
-- Web AdSense stays disabled in `data/ads.config.js` until the owner supplies
-  the publisher ID + Home/Results slots and configures Google CMP.
+- Web AdSense publisher ID (`pub-6633388352218563`) and `ads.txt` are in place,
+  but web ads stay disabled until Home/Results Display slot IDs are added,
+  AdSense approves the site and Google CMP is configured.
 - Setup, architecture, owner checklist and tests: [docs/41](docs/41-ads-monetization.md).
 
 ## Quick start
