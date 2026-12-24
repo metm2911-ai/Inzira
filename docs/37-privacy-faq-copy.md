@@ -132,6 +132,9 @@ recommended before a commercial launch.
 - 2026-12-24 (AdSense slots, SW `inzira-v92`): added Home slot `4429037730`
   and Results slot `9727622565`; AdSense remains disabled pending site
   approval and Google CMP.
+- 2026-12-24 (SEO, SW `inzira-v93`): no change to data collection or
+  retention; added robots/sitemap/structured data and landing FAQ. See
+  `docs/42-seo-discovery.md`.
 - Live Irembo check 2026-12-24: API flags `officerSuspended` /
   `partiallySuspended`, but the real form is reachable via the service-group
   modal. Worker navigation and NID entry step are calibrated; remaining steps

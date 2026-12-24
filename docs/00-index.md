@@ -42,6 +42,7 @@ with the code, the code wins — then fix the document in the same commit.
 | 15 | [Architecture](15-architecture.md) | How the pieces fit |
 | 16 | [Operations](16-operations.md) | Daily, weekly, and when something breaks |
 | 17 | [QA and release](17-qa-and-release.md) | What to test before shipping |
+| 42 | [SEO and discoverability](42-seo-discovery.md) | Crawl/index setup, structured data, target queries, Search Console steps |
 
 ## Historical
 

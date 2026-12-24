@@ -1,0 +1,120 @@
+/* Static SEO / discoverability checks.
+ * Run from the repo root: node tools/test_seo.js
+ */
+const fs = require("fs");
+const path = require("path");
+const ROOT = path.resolve(__dirname, "..");
+let passed = 0, failed = 0;
+function read(rel) { return fs.readFileSync(path.join(ROOT, rel), "utf8"); }
+function check(name, cond) {
+  if (cond) { passed++; return; }
+  failed++; console.error("FAIL:", name);
+}
+function has(hay, needle, name) { check(name || `contains ${needle}`, hay.includes(needle)); }
+function lacks(hay, needle, name) { check(name || `does not contain ${needle}`, !hay.includes(needle)); }
+function jsonLdBlocks(html) {
+  const blocks = [];
+  const re = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;
+  let m;
+  while ((m = re.exec(html))) blocks.push(JSON.parse(m[1]));
+  return blocks;
+}
+function meta(html, attr, name) {
+  const re = new RegExp(`<meta\\s+${attr}="${name}"\\s+content="([^"]*)"`, "i");
+  const m = html.match(re);
+  return m ? m[1] : "";
+}
+
+/* ---------------------------------------------------------------- robots */
+const robots = read("robots.txt");
+has(robots, "User-agent: *", "robots has User-agent");
+has(robots, "Allow: /", "robots allows public pages");
+has(robots, "Disallow: /api/", "robots blocks API paths");
+has(robots, "Sitemap: https://menyamategeko.vercel.app/sitemap.xml", "robots points to sitemap");
+
+/* --------------------------------------------------------------- sitemap */
+const sitemap = read("sitemap.xml");
+check("sitemap is XML urlset", sitemap.startsWith("<?xml") && sitemap.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'));
+const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+check("sitemap has root, download and privacy URLs",
+  locs.includes("https://menyamategeko.vercel.app/") &&
+  locs.includes("https://menyamategeko.vercel.app/download") &&
+  locs.includes("https://menyamategeko.vercel.app/privacy/"));
+check("sitemap has no duplicate or trailing-slash duplicate /download/", new Set(locs).size === locs.length && !locs.includes("https://menyamategeko.vercel.app/download/"));
+check("sitemap all locs are https", locs.every((u) => u.startsWith("https://")));
+check("sitemap has lastmod on every URL", (sitemap.match(/<lastmod>/g) || []).length === locs.length);
+
+/* ------------------------------------------------------------- home page */
+const home = read("index.html");
+const homeTitle = (home.match(/<title>([^<]*)<\/title>/) || [])[1] || "";
+check("home title present and keyword-rich", homeTitle.length >= 30 && homeTitle.length <= 70 && /ikizamini|provisoire|amategeko/i.test(homeTitle));
+const homeDesc = meta(home, "name", "description");
+check("home meta description present and reasonable length", homeDesc.length >= 90 && homeDesc.length <= 180);
+has(home, 'name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"', "home is indexable with large image preview");
+has(home, '<link rel="canonical" href="https://menyamategeko.vercel.app/">', "home canonical");
+has(home, '<html lang="rw">', "home html lang rw");
+check("home Open Graph title/description/url/image present", !!meta(home, "property", "og:title") && !!meta(home, "property", "og:description") && meta(home, "property", "og:url") === "https://menyamategeko.vercel.app/" && meta(home, "property", "og:image").endsWith("/assets/og.png"));
+check("home Twitter card complete", !!meta(home, "name", "twitter:title") && !!meta(home, "name", "twitter:description") && !!meta(home, "name", "twitter:image"));
+check("home has locale alternates", home.includes('property="og:locale:alternate" content="en_US"') && home.includes('property="og:locale:alternate" content="fr_FR"'));
+const homeLd = jsonLdBlocks(home);
+check("home has valid JSON-LD graphs", homeLd.length >= 1);
+const graph = homeLd.flatMap((b) => b["@graph"] || [b]);
+const types = graph.map((x) => x["@type"]);
+check("home JSON-LD includes WebSite, SoftwareApplication and Organization", types.includes("WebSite") && types.includes("SoftwareApplication") && types.includes("Organization"));
+lacks(home, "aggregateRating", "no fabricated aggregate rating in structured data");
+has(home, "<noscript>", "home has noscript fallback");
+has(home, 'href="/download"', "noscript links to /download");
+has(home, 'href="/privacy/"', "noscript links to /privacy/");
+
+/* ----------------------------------------------------------- download page */
+const dl = read("download/index.html");
+const dlTitle = (dl.match(/<title>([^<]*)<\/title>/) || [])[1] || "";
+check("download title present and keyword-rich", dlTitle.length >= 30 && dlTitle.length <= 75 && /ikizamini|provisoire|ikizamini/i.test(dlTitle));
+const dlDesc = meta(dl, "name", "description");
+check("download description present and reasonable length", dlDesc.length >= 90 && dlDesc.length <= 180);
+has(dl, '<link rel="canonical" href="https://menyamategeko.vercel.app/download">', "download canonical");
+has(dl, 'name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"', "download is indexable");
+const dlLd = jsonLdBlocks(dl);
+const dlFlat = dlLd.flatMap((b) => b["@graph"] || [b]);
+const dlTypes = dlFlat.map((x) => x["@type"]);
+check("download JSON-LD includes MobileApplication and FAQPage", dlTypes.includes("MobileApplication") && dlTypes.includes("FAQPage"));
+const mobile = dlFlat.find((x) => x["@type"] === "MobileApplication");
+check("MobileApplication has name, url, category, language and operatingSystem",
+  mobile && mobile.name === "Inzira" && mobile.url === "https://menyamategeko.vercel.app/download" && mobile.applicationCategory && Array.isArray(mobile.inLanguage) && mobile.operatingSystem);
+lacks(dl, "aggregateRating", "no fabricated aggregate rating on download page");
+const faqLd = dlFlat.find((x) => x["@type"] === "FAQPage");
+check("FAQPage has 7 questions with answers", faqLd && Array.isArray(faqLd.mainEntity) && faqLd.mainEntity.length === 7 && faqLd.mainEntity.every((q) => q["@type"] === "Question" && q.name && q.acceptedAnswer && q.acceptedAnswer.text));
+const visibleFaq = [...dl.matchAll(/<summary[^>]*data-i18n="faq(\d)Q"[^>]*>([^<]+)<\/summary>\s*<div class="faq-a"[^>]*data-i18n="faq\1A"[^>]*>([^<]+)<\/div>/g)];
+check("visible FAQ section has 7 Q&A matching JSON-LD", visibleFaq.length === 7 && faqLd && visibleFaq.every((m, i) => faqLd.mainEntity[i].name === m[2] && faqLd.mainEntity[i].acceptedAnswer.text === m[3]));
+has(dl, 'id="faq"', "download has #faq anchor");
+has(dl, 'href="#faq"', "download nav links to #faq");
+has(dl, 'href="/"', "download links to web app");
+has(dl, 'href="/privacy/"', "download links to privacy notice");
+
+/* ------------------------------------------------------ landing i18n meta */
+const landingJs = read("download/landing.js");
+for (const key of ["metaTitle", "metaDesc", "navFaq", ...Array.from({ length: 7 }, (_, i) => `faq${i + 1}Q`), ...Array.from({ length: 7 }, (_, i) => `faq${i + 1}A`), "faqEyebrow", "faqTitle", "faqSub"]) {
+  const re = new RegExp(`\\b${key}:\\s*"[^"]+"`, "g");
+  const count = (landingJs.match(re) || []).length;
+  check(`landing.js i18n ${key} in RW/EN/FR (found ${count})`, count === 3);
+}
+const rwTitle = (landingJs.match(/metaTitle:\s*"([^"]+)"/) || [])[1] || "";
+check("static download title matches RW landing.js metaTitle", dlTitle === rwTitle);
+check("static download description matches RW landing.js metaDesc", dlDesc === ((landingJs.match(/metaDesc:\s*"([^"]+)"/) || [])[1] || ""));
+
+/* --------------------------------------------------------------- privacy */
+const privacy = read("privacy/index.html");
+has(privacy, '<link rel="canonical" href="https://menyamategeko.vercel.app/privacy/">', "privacy canonical");
+has(privacy, 'name="robots" content="index, follow, max-image-preview:large"', "privacy indexable");
+has(privacy, 'name="description"', "privacy description present");
+
+/* ------------------------------------------------------ shared assets exist */
+check("OG image exists", fs.existsSync(path.join(ROOT, "assets/og.png")));
+check("icon-512 exists", fs.existsSync(path.join(ROOT, "assets/icon-512.png")));
+check("web manifest exists and has name/description", (() => { const m = JSON.parse(read("manifest.webmanifest")); return m.name && m.description && m.start_url && m.icons && m.icons.length >= 3; })());
+
+if (failed) {
+  console.error(`\nSEO checks: ${passed} passed, ${failed} failed`);
+  process.exit(1);
+}
+console.log(`SEO checks: ${passed} passed, ${failed} failed`);
