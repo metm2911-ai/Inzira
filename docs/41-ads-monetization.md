@@ -1,7 +1,7 @@
 # Ads and monetisation (AdMob + AdSense)
 
 Status: **Android AdMob integrated; Phase 12 server-side reward verification
-(SSV) is implemented in Android 1.4.1 (versionCode 15). Web AdSense code is
+(SSV) is implemented in Android 1.4.2 (versionCode 16). Web AdSense code is
 integrated with the owner's AdSense publisher ID (`pub-6633388352218563`)
 with Home/Results Display unit slot IDs wired, but still disabled until
 AdSense approves the site and Google CMP is published. Owner actions still open: add the SSV
@@ -74,7 +74,7 @@ Ads are served by Google, not by Inzira; Inzira charges nothing extra for ads.
 
 The earlier 1.4.0 test build stored a local pass (`inzira.adpass.v1`) and only
 knew the 20 free questions, so a rewarded unlock of Mock 10/19 opened 7
-questions from Mock 01. That local pass is removed. 1.4.1 uses AdMob SSV and
+questions from Mock 01. That local pass is removed. 1.4.2 uses AdMob SSV and
 releases the chosen mock's real 20 questions only after Google's signed
 callback is verified.
 
@@ -217,7 +217,7 @@ rollback-in-transaction test.
 | `Inzira-Android-App/android/app/src/main/java/rw/inzira/app/InziraAdsPlugin.java` | Native AdMob + UMP + banner + rewarded + SSV options bridge |
 | `Inzira-Android-App/android/app/src/main/res/values/admob.xml` | Banner + rewarded ad unit IDs (production) |
 | `Inzira-Android-App/android/app/src/main/AndroidManifest.xml` | AdMob App ID + AD_ID permission |
-| `Inzira-Android-App/android/app/build.gradle` | Play Services Ads + UMP dependencies; version 1.4.1 (15) |
+| `Inzira-Android-App/android/app/build.gradle` | Play Services Ads + UMP dependencies; version 1.4.2 (16) |
 | `api/mock-reward.js`, `api/admob-ssv.js` | Reward challenge/claim API and AdMob SSV callback |
 | `api/_lib/config.js`, `api/_lib/supabase.js`, `api/_lib/ssv.js` | Server config, RPC client, SSV signature verifier |
 | `api/_data/mocks_pack.json` | Server-only pack: locked mocks 2-19 with 20 questions + images each |
@@ -275,11 +275,11 @@ rollback-in-transaction test.
     executable by `anon`; direct anon table access returned 401. Public anon RPC
     flow tested (`start` -> `pending` -> `ssv_store` -> `granted` -> consume
     true/false -> `claimed`) and temporary test row deleted.
-  - Android 1.4.1 (versionCode 15) built with `assembleDebug`, `assembleRelease`,
+  - Android 1.4.2 (versionCode 16) built with `assembleDebug`, `assembleRelease`,
     `bundleRelease`; artifacts copied to `Inzira-Android-App/dist/`
-    (`Inzira-1.4.1-debug.apk`, `Inzira-1.4.1-release.apk`,
-    `Inzira-1.4.1-release.aab`, `READ-ME-1.4.1.txt`). Static checks: version
-    1.4.1/15; same release certificate SHA-256 `1aa185c5...` as 1.3.9;
+    (`Inzira-1.4.2-debug.apk`, `Inzira-1.4.2-release.apk`,
+    `Inzira-1.4.2-release.aab`, `READ-ME-1.4.2.txt`). Static checks: version
+    1.4.2/16; same release certificate SHA-256 `1aa185c5...` as 1.3.9;
     production Banner/Rewarded IDs in resources; no test unit IDs in resources;
     `ServerSideVerificationOptions`/`setServerSideVerificationOptions` in DEX;
     bundled `assets/public/app.js` has no `AD_PASS_KEY`/`grantAdPass`, has the
@@ -364,7 +364,7 @@ rollback-in-transaction test.
       tab bar, rewarded SSV unlock of Mock 10/19 with 20 real questions, retry
       needing a new ad, paid/school ad-free state, offline behaviour and
       settings privacy options. Do not tap live ads; use test ads/test device.
-- [ ] Decide when to publish 1.4.1 on `/download/` (currently still serves
+- [ ] Decide when to publish 1.4.2 on `/download/` (currently still serves
       1.3.9 without ads).
 - [x] Owner: AdSense publisher ID supplied (`pub-6633388352218563`) and wired
       as `ca-pub-6633388352218563` in `data/ads.config.js`; web `ads.txt` added.

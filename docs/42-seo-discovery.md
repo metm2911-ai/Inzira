@@ -84,6 +84,8 @@ links to all four guides; the home `<noscript>` also links to them.
   20 teaching signs. It loads after `data/free.js`; `app.js` re-applies the
   fixes after the premium bundle loads, so free and paid views match.
 - `data/signs.js` source SVGs updated; SW cache bumped to `inzira-v95`.
+- Android 1.4.2 (versionCode 16) rebuilt with the same fixes
+  (`Inzira-Android-App/dist/Inzira-1.4.2-*`).
 - `node tools/test_signs.js`: 258 checks (SVG validity, original PNGs, meaning
   quality, guide images, runtime wiring).
 - Note: `assets/q/` is excluded from Vercel; guide images must live under
