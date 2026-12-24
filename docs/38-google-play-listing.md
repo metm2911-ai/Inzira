@@ -1,4 +1,4 @@
-# Google Play listing pack - Inzira 1.4.2
+# Google Play listing pack - Inzira 1.4.3
 
 Status: **prepared, not submitted.** Publishing needs the Play Console account
 (USD 25 one-time fee), a developer contact email, and a physical-device smoke
@@ -8,8 +8,8 @@ test. Do not invent a contact email; use the account owner's approved email.
 
 - App name: **Inzira: Provisional Licence** (alt: `Inzira`)
 - Package: `rw.inzira.app`
-- Version: **1.4.2 (versionCode 16)**
-- AAB to upload: `Inzira-Android-App/dist/Inzira-1.4.2-release.aab`
+- Version: **1.4.3 (versionCode 17)**
+- AAB to upload: `Inzira-Android-App/dist/Inzira-1.4.3-release.aab`
 - Category: **Education**
 - Privacy policy URL: `https://menyamategeko.vercel.app/privacy/`
 - Website: `https://menyamategeko.vercel.app/`
@@ -25,7 +25,7 @@ test. Do not invent a contact email; use the account owner's approved email.
   `android/app/src/main/res/values/admob.xml` (owner-supplied on 2026-12-24,
   first Banner `ca-app-pub-3427481903584171/1462652561`, second Rewarded
   `ca-app-pub-3427481903584171/5892852166`). They replaced Google's official
-  test unit IDs; no test unit IDs remain in the 1.4.2 build. Confirm AdMob
+  test unit IDs; no test unit IDs remain in the 1.4.3 build. Confirm AdMob
   app approval, add the SSV callback URL `https://menyamategeko.vercel.app/api/admob-ssv`
   to the Rewarded unit (`5892852166`) and publish the UMP Privacy & messaging
   message before relying on ads in production; if the owner's order was first
@@ -93,7 +93,7 @@ Inzira est un outil indépendant d'étude. Ce n'est pas l'examen officiel, elle 
 
 - App icon: `Inzira-Android-App/brand/play-icon-512.png` (512×512, existing).
 - Feature graphic 1024×500: **to create** (brand mark + tagline).
-- Phone screenshots (min 2, 1080×1920 or similar): **to capture from 1.4.2**
+- Phone screenshots (min 2, 1080×1920 or similar): **to capture from 1.4.3**
   (Home, Mocks, spotlight tour, Lessons, Stats, School seat). Capture after
   real ad units are in place if the banner is visible; never show a "Test Ad"
   label in store screenshots.
@@ -162,13 +162,13 @@ Inzira est un outil indépendant d'étude. Ce n'est pas l'examen officiel, elle 
 - Data may be processed outside Rwanda.
 - **Release note:** the Irembo feature in the hosted Android 1.3.9 build is
   not present and it is still the build linked from `/download/`. Phase-11
-  Irembo automation is web-app + server worker only; 1.4.2 adds Android AdMob
+  Irembo automation is web-app + server worker only; 1.4.3 adds Android AdMob
   ads + rewarded SSV on top of the same 1.3.9 app code (no Irembo UI). Update
   the Data safety form only for a build that actually contains Irembo, and
   deploy/calibrate the worker before enabling live submissions. AdMob builds
   must declare "Contains ads" and the advertising ID / advertising data above.
 
-## Release notes (1.4.2)
+## Release notes (1.4.3)
 
 - Free-tier Android app shows a Google AdMob banner on Home, Mocks, Stats and Results; paid and school-seat learners are ad-free.
 - Rewarded ad fix: one completed rewarded ad now unlocks one attempt at the chosen locked mock (for example Mock 10 or Mock 19) with that mock's real 20 questions. The reward is verified by Google AdMob server-side verification (SSV) and is released once; retrying requires watching another ad. The 1.4.0 7-question Mock 01 fallback is removed and locked mocks can never fall back to the free question bank.
@@ -178,7 +178,7 @@ Inzira est un outil indépendant d'étude. Ce n'est pas l'examen officiel, elle 
 - Privacy notice updated (RW/EN/FR) with advertising, consent, Google sharing and rewarded-verification retention (reward records up to 30 days).
 - Production AdMob ad units are configured in `android/app/src/main/res/values/admob.xml` (Banner `1462652561`, Rewarded `5892852166`); web AdSense remains disabled. Confirm AdMob app approval, the SSV callback URL and the UMP message before Play release.
 - Corrected the sign library: cleaner redrawn teaching-sign SVGs, original PNGs for 11 previously malformed exam signs, and clearer meanings for all 49 exam signs (Abana, Amatungo, Ntuhite, etc.).
-- Note: 1.4.0 and 1.4.1 were internal builds and are superseded by 1.4.2; do not publish older builds.
+- Note: 1.4.0-1.4.2 were internal builds and are superseded by 1.4.3; do not publish older builds.
 
 ## Publishing checklist
 
@@ -188,8 +188,8 @@ Inzira est un outil indépendant d'étude. Ce n'est pas l'examen officiel, elle 
 - [ ] Add SSV callback URL `https://menyamategeko.vercel.app/api/admob-ssv` to the AdMob Rewarded unit (`5892852166`) and verify with AdMob's SSV test tool
 - [ ] Configure AdMob Privacy & messaging message (UMP) and publish it; confirm privacy-options requirement on a test device
 - [ ] Host `app-ads.txt` at the root of the Play developer website domain (`menyamategeko.vercel.app/app-ads.txt` already added; it must match the developer website in Play Console)
-- [ ] Create app `rw.inzira.app` in Play Console, upload `Inzira-Android-App/dist/Inzira-1.4.2-release.aab` to internal testing
-- [ ] Add store listing copy and assets; tick **Contains ads**; capture fresh 1.4.2 screenshots (if a live ad appears, make sure it is suitable and contains no personal data; do not click your own ads)
+- [ ] Create app `rw.inzira.app` in Play Console, upload `Inzira-Android-App/dist/Inzira-1.4.3-release.aab` to internal testing
+- [ ] Add store listing copy and assets; tick **Contains ads**; capture fresh 1.4.3 screenshots (if a live ad appears, make sure it is suitable and contains no personal data; do not click your own ads)
 - [ ] Complete Data safety (advertising ID / advertising data / ads purposes) and content rating forms
 - [ ] Install the release APK/AAB build on a physical device; verify UMP consent, banner placement above the tab bar, rewarded SSV unlock of Mock 10 and Mock 19 with 20 real questions each, retry requiring another ad, ad-free paid/school state, no ads on exam/payment, offline study and Google sign-in return
 - [ ] Promote internal test → production

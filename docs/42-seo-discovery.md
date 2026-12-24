@@ -89,8 +89,8 @@ links to all four guides; the home `<noscript>` also links to them.
   (or original exam PNGs) under `assets/signs/teaching/`; only standard
   diagrams (60 speed, traffic light, broken/solid line) remain clean SVG.
   The pedestrian card now matches official sign A.10 (Abanyamaguru warning).
-- Android 1.4.2 (versionCode 16) rebuilt with the same fixes
-  (`Inzira-Android-App/dist/Inzira-1.4.2-*`).
+- Android 1.4.3 (versionCode 17) rebuilt with the same fixes
+  (`Inzira-Android-App/dist/Inzira-1.4.3-*`).
 - `node tools/test_signs.js`: 258 checks (SVG validity, original PNGs, meaning
   quality, guide images, runtime wiring).
 - Note: `assets/q/` is excluded from Vercel; guide images must live under
