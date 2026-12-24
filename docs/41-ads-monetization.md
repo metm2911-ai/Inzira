@@ -371,11 +371,11 @@ rollback-in-transaction test.
 - [x] Active-plan loading guard: paid/school users whose premium bundle is
       still downloading or failed to load now see an "active plan / content
       loading" notice with Retry / Reopen app instead of the payment screen;
-      rewarded-ad button hidden for active plans. (Web SW `inzira-v97`; old
+      rewarded-ad button hidden for active plans. (Web SW `inzira-v98`; old
       installed APKs <=1.4.3 expected `bundle-0.27.0-pilot` and must be
       updated to 1.4.5; on web a reload refreshes the cached manifest.)
 - [x] HD image integration (2026-12-24, bundle `bundle-0.28.0-hd`, key
-      `content-bundle-0.28.0-hd`, SW `inzira-v97`): 20 teaching signs use
+      `content-bundle-0.28.0-hd`, SW `inzira-v98`): 20 teaching signs use
       faithful 1024px PNGs; 49 exam signs + 75 question pictures replaced by
       clean upscales/redraws of the original references (give-way signs
       redrawn red-outline/white interior; road photos kept as clean upscales,

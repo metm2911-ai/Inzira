@@ -39,7 +39,7 @@ has(webHtml, 'src="ads.js"', "web index loads ads.js");
 has(webSw, '"ads.css"', "web SW precaches ads.css");
 has(webSw, '"ads.js"', "web SW precaches ads.js");
 has(webSw, '"data/ads.config.js"', "web SW precaches ads config");
-has(webSw, 'const CACHE = "inzira-v97";', "web SW cache bumped to v97");
+has(webSw, 'const CACHE = "inzira-v98";', "web SW cache bumped to v98");
 
 has(webCfg, "window.INZIRA_ADS_CONFIG", "web config global present");
 check("web AdSense disabled by default", /web:\s*\{\s*enabled:\s*false/m.test(webCfg));

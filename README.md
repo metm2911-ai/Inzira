@@ -14,7 +14,7 @@ and tells a learner whether they look ready.
 | | |
 |---|---|
 | App version | `0.16.2-pilot` |
-| Service worker | `inzira-v97` |
+| Service worker | `inzira-v98` |
 | Questions | 394 verified, 124 with the exam's own sign images |
 | Content source | Official Gazette, *Livre du Maître — Code de la Route* |
 | Lessons | 16, written as short blocks that end on what you do |

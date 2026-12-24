@@ -92,7 +92,7 @@ links to all four guides; the home `<noscript>` also links to them.
 - Android 1.4.5 (versionCode 19) rebuilt with the same fixes, the HD
   teaching/question image library and the active-plan loading guard
   (`Inzira-Android-App/dist/Inzira-1.4.5-*`) and published on `/download/`;
-  SW cache is `inzira-v97` and the premium bundle was rebuilt as
+  SW cache is `inzira-v98` and the premium bundle was rebuilt as
   `bundle-0.28.0-hd`.
 - `node tools/test_signs.js`: 258 checks (SVG validity, original PNGs, meaning
   quality, guide images, runtime wiring).
