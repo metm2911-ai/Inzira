@@ -364,8 +364,17 @@ rollback-in-transaction test.
       tab bar, rewarded SSV unlock of Mock 10/19 with 20 real questions, retry
       needing a new ad, paid/school ad-free state, offline behaviour and
       settings privacy options. Do not tap live ads; use test ads/test device.
-- [ ] Decide when to publish 1.4.3 on `/download/` (currently still serves
-      1.3.9 without ads).
+- [x] Publish Android 1.4.4 on `/download/` (2026-12-24, `Inzira-1.4.4.apk`,
+      versionCode 18, 39.2 MB) with AdMob units and the HD image library;
+      `vercel.json` attachment header updated and 1.3.9 APK removed.
+- [x] HD image integration (2026-12-24, bundle `bundle-0.28.0-hd`, key
+      `content-bundle-0.28.0-hd`, SW `inzira-v97`): 20 teaching signs use
+      faithful 1024px PNGs; 49 exam signs + 75 question pictures replaced by
+      clean upscales/redraws of the original references (give-way signs
+      redrawn red-outline/white interior; road photos kept as clean upscales,
+      no AI additions); 18 clean SVG diagrams unchanged; free bundle images
+      refreshed; Android 1.4.4 (code 18) rebuilt and signed with the same
+      certificate.
 - [x] Owner: AdSense publisher ID supplied (`pub-6633388352218563`) and wired
       as `ca-pub-6633388352218563` in `data/ads.config.js`; web `ads.txt` added.
 - [x] Owner: AdSense publisher ID, Home (`4429037730`) and Results
