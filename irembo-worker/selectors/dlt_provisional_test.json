@@ -1,7 +1,7 @@
 {
   "profile": "dlt_provisional_test",
   "calibrated": false,
-  "notes": "Field sequence comes from the public Irembo help articles and live RNP route map. Live route: /user/citizen/service/rnp/registration_for_driving_license_test_provisional_<mode>_based. Run a supervised calibration against the live Irembo form, update selectors, set calibrated=true, then deploy the worker. The worker refuses to run live while calibrated is false.",
+  "notes": "Navigation and step 1 (National ID entry) are calibrated against the live Irembo form on 2026-12-24 via the group modal (the group shows partiallySuspended/officerSuspended but the real service form is reachable). Steps after the National ID lookup still require supervised calibration with a consenting learner's National ID before setting calibrated=true. Live route: /user/citizen/service/rnp/registration_for_driving_license_test_provisional_{computer,paper}_based.",
   "timeoutMs": 20000,
   "preflight": {
     "type": "irembo-service-group",
@@ -12,26 +12,32 @@
       "REGISTRATION_FOR_DRIVING_LICENSE_TEST_PROVISIONAL_PAPER_BASED"
     ]
   },
+  "modeOptions": {
+    "computer": "agateganyo gikorerwa kuri mudasobwa",
+    "paper": "agateganyo gikorerwa kumpapuro"
+  },
   "startUrls": {
     "computer": "{{baseUrl}}/user/citizen/service/rnp/registration_for_driving_license_test_provisional_computer_based",
     "paper": "{{baseUrl}}/user/citizen/service/rnp/registration_for_driving_license_test_provisional_paper_based"
   },
   "steps": [
-    { "action": "goto", "url": "{{startUrl}}", "waitUntil": "domcontentloaded" },
-    { "action": "waitFor", "selector": { "label": "Indangamuntu" } },
-    { "action": "fill", "selector": { "label": "Indangamuntu" }, "value": "{{national_id}}" },
-    { "action": "click", "selector": { "role": "button", "name": "Komeza" } },
-    { "action": "waitForText", "text": "Ururimi" },
-    { "action": "select", "selector": { "label": "Ururimi" }, "value": "{{exam_language}}" },
-    { "action": "select", "selector": { "label": "Akarere" }, "value": "{{district}}" },
-    { "action": "fill", "selector": { "label": "Itariki" }, "value": "{{preferred_date}}" },
-    { "action": "select", "selector": { "label": "Igihe" }, "value": "{{preferred_time}}" },
-    { "action": "fill", "selector": { "label": "Ikigo" }, "value": "{{test_center}}" },
-    { "action": "click", "selector": { "role": "button", "name": "Komeza" } },
-    { "action": "fill", "selector": { "label": "Telefone" }, "value": "{{contact_phone}}" },
-    { "action": "fill", "selector": { "label": "Imeyili" }, "value": "{{contact_email}}" },
-    { "action": "check", "selector": { "role": "checkbox" } },
-    { "action": "click", "selector": { "role": "button", "name": "Ohereza" } },
+    { "action": "goto", "url": "{{baseUrl}}/home/citizen/all_services", "waitUntil": "domcontentloaded" },
+    { "action": "waitForText", "text": "Kwiyandikisha gukora ikizamini cyo gutwara ibinyabiziga" },
+    { "action": "click", "selector": { "css": "a:visible:has-text(\"Kwiyandikisha gukora ikizamini cyo gutwara ibinyabiziga\")" } },
+    { "action": "waitFor", "selector": { "css": ".cdk-overlay-container .ng-input:visible" } },
+    { "action": "click", "selector": { "css": ".cdk-overlay-container .ng-input:visible" } },
+    { "action": "waitFor", "selector": { "css": ".cdk-overlay-container .ng-option:visible:has-text(\"{{mode_option}}\")" } },
+    { "action": "click", "selector": { "css": ".cdk-overlay-container .ng-option:visible:has-text(\"{{mode_option}}\")" } },
+    { "action": "click", "selector": { "css": ".cdk-overlay-container button.btn-primary:visible" } },
+    { "action": "waitForUrl", "contains": "/user/citizen/service/rnp/registration_for_driving_license_test_provisional_" },
+    { "action": "waitFor", "selector": { "css": "input[placeholder*=\"indangamuntu\"]" } },
+    { "action": "fill", "selector": { "css": "input[placeholder*=\"indangamuntu\"]" }, "value": "{{national_id}}" },
+    { "action": "click", "selector": { "css": "#next_btn" } },
+
+    { "action": "waitForText", "text": "Incamake", "timeoutMs": 20000 },
+    { "action": "click", "selector": { "css": "#next_btn" } },
+    { "action": "waitForText", "text": "Kwishyura", "timeoutMs": 20000 },
+    { "action": "click", "selector": { "css": "#submit_btn" } },
     { "action": "waitForText", "text": "billing" },
     { "action": "extractPattern", "pattern": "(88\\.[0-9]{6,})", "saveAs": "billing_ref" },
     { "action": "extractPattern", "pattern": "(Pay[^\\n]{0,240}|Wishyure[^\\n]{0,240})", "flags": "i", "saveAs": "payment_instructions" }

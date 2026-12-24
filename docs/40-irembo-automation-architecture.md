@@ -6,14 +6,30 @@ both Supabase REST (`service_role`, server-only) and a dedicated Postgres login
 role (`DATABASE_URL`). It is **not yet hosted on an always-on container host**
 and the live selector profile is **not calibrated** yet.
 
-External blocker found during live test: Irembo currently reports
-`REGISTRATION_FOR_DRIVING_TEST` as `partiallySuspended: true` and the IR2.DLT
-services as `officerSuspended: true` with message `Iyi serivisi irimo gukora.`
-("This service is under maintenance"). The live service anchors are disabled
-and direct `/user/citizen/service/rnp/registration_for_driving_license_test_
-provisional_{computer,paper}_based` routes redirect to `all_services`. The
-worker preflight now detects this and returns `irembo_service_suspended`
-without launching a browser or submitting anything.
+Live findings (2026-12-24, from the owner's HAR + live probe):
+
+- Irembo's public API still reports `REGISTRATION_FOR_DRIVING_TEST` as
+  `partiallySuspended: true` and IR2.DLT as `officerSuspended: true`
+  (`Iyi serivisi irimo gukora.`), and direct navigation to the service route
+  redirects to `all_services`.
+- However the **real form is reachable** through the service-group modal:
+  click the group in `all_services` → open the `.ng-input` combobox → choose
+  the computer/paper option → click **Saba**. The form URL then loads
+  `/user/citizen/service/rnp/registration_for_driving_license_test_provisional_{computer,paper}_based`.
+- Because the flag is stale/partial, the worker preflight only blocks on
+  `suspended`, `fullySuspended`, `discontinued` or non-`ACTIVE` services; it no
+  longer blocks on `officerSuspended`.
+- The production selector profile is now calibrated through navigation and the
+  **National ID entry / `#next_btn`** step against the real page. Steps after
+  the NID lookup remain provisional and `calibrated` stays `false` until a
+  supervised run with a consenting learner's NID.
+- HAR analysis revealed the real API sequence (service/group, service/service,
+  `generate-application_number`, office, `schedule-locations`, `server-time`,
+  `record/external`, `police/v2/request/theory-exam/get-dl-by-national-id`)
+  and submission endpoints in the public RNP chunk
+  (`POST /public/police/v2/create/pdl-registration/{computer,paper}-based/application`).
+  The HAR contains real National ID/licence data and is not committed or reused
+  in tests.
 
 ## Decision
 
@@ -182,12 +198,11 @@ When Irembo partnership/API access is available:
 - Host/deploy the worker on an always-on container service — not done; local
   worker can run with the dedicated `irembo_worker` Postgres role (EXECUTE only
   on the two worker RPCs, no table privileges).
-- Calibrate live Irembo selectors with a supervised test once the live service
-  is no longer under maintenance; worker preflight currently fails closed with
-  `irembo_service_suspended`.
-- After maintenance ends: complete selector calibration, set
-  `calibrated: true`, run a supervised live submission (real consenting learner
-  or owner-approved test details), then enable normal traffic.
+- Complete selector calibration from the NID lookup step onward with a
+  supervised run using a consenting learner's National ID (the HAR's personal
+  NID was intentionally not reused); set `calibrated: true` only after that.
+- Run a supervised live submission with owner-approved test details before
+  enabling normal traffic.
 - Hosted worker needs monitoring/alerts for failed jobs and support runbook.
 - Legal/terms review of selector automation; pursue Irembo API partnership for
   the long-term upgrade.

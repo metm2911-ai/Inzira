@@ -54,11 +54,18 @@ queue contract. `pg` is installed for `DATABASE_URL` mode.
 
 `selectors/dlt_provisional_test.json` includes a preflight check against
 Irembo's public service-group API. Before launching a browser, the worker
-checks the IR2.DLT services and fails with `irembo_service_suspended` when
-Irembo marks them as suspended/under maintenance (`officerSuspended`). This
-avoids touching a disabled form. As of 2026-12-24 the service is under
-maintenance (`Iyi serivisi irimo gukora.`), so live submissions are blocked
-until Irembo restores it.
+checks the IR2.DLT services and fails with `irembo_service_suspended` only when
+Irembo marks them suspended, discontinued or not `ACTIVE`. The API's
+`officerSuspended` / `partiallySuspended` flags are currently set even though
+the real form is reachable through the group modal, so those flags are not
+treated as a hard block.
+
+Live calibration status (2026-12-24): navigation through the group modal
+(`all_services` → group link → `.ng-input` combobox → computer/paper option →
+**Saba**) and the National ID entry step (`input[placeholder*="indangamuntu"]`
+→ `#next_btn`) are verified against the real site. Steps after the NID lookup
+remain provisional and `calibrated` stays `false` until a supervised run with
+a consenting learner's National ID.
 
 ## Live selector calibration (required before real submissions)
 

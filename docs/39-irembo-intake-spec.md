@@ -3,9 +3,11 @@
 Status (2026-12-24): **Phase 11 migration applied to production and web app
 deployed (`inzira-v88`).** Worker selector automation code + local Postgres
 queue mode are ready; always-on worker hosting and live selector calibration
-are still pending. Live Irembo test found the IR2.DLT service is currently
-under maintenance (`officerSuspended: true`, group `partiallySuspended: true`),
-so the real form cannot be reached/calibrated right now. Architecture and
+are still pending. Live probe + HAR show the IR2.DLT form is reachable via the
+service-group modal even though the API flags `partiallySuspended` /
+`officerSuspended`. Worker navigation and the National ID entry step are
+calibrated against the real page; steps after the NID lookup still need a
+supervised calibration with a consenting learner's NID. Architecture and
 upgrade path: `docs/40-irembo-automation-architecture.md`.
 
 Sources (checked 2026-12-23):
@@ -212,22 +214,31 @@ Directory: `irembo-worker/` (excluded from Vercel deploy). See
   engine against a local mock Irembo page, verifies billing reference output,
   queue update, uncalibrated fail-closed, API-mode isolation, error scrubbing
   and missing-profile handling. All 6 assertions passed locally.
-- Live Irembo public probe on 2026-12-24 confirmed:
+- Live Irembo probe + owner HAR (2026-12-24) confirmed:
   - dynamic Angular SPA with `X-Frame-Options: SAMEORIGIN`;
-  - actual RNP route slugs from the public RNP chunk:
+  - actual RNP route slugs:
     `/user/citizen/service/rnp/registration_for_driving_license_test_provisional_computer_based`
     and `..._paper_based`;
-  - public API `https://irembo.gov.rw/irembo/rest/public/service/group` with
-    header `groupCode: REGISTRATION_FOR_DRIVING_TEST` returns the IR2.DLT
-    subservices;
-  - **currently `officerSuspended: true`** on both IR2.DLT entries
-    (`suspensionMessage: "Iyi serivisi irimo gukora."`) and
-    `partiallySuspended: true` on the group. The list anchor has class
-    `suspended`, is non-clickable, and direct routes redirect to
-    `/home/citizen/all_services`.
-- Worker preflight checks the public group API before launching a browser and
-  fails with `irembo_service_suspended` while maintenance is active. Live
-  selector calibration must wait until Irembo restores the service form.
+  - direct URL navigation redirects to `all_services`; the real path is the
+    group modal: click the group link → open `.cdk-overlay-container .ng-input`
+    → choose the computer/paper option → click **Saba**;
+  - the first form step has `input[placeholder*="indangamuntu"]` and
+    `#next_btn`; the header flags `officerSuspended: true` /
+    `partiallySuspended: true` are stale because the form itself works;
+  - API sequence from HAR: `service/group` → `service/service` →
+    `application/check-pending/config/.../exist` →
+    `knowledge-base/get-service-knowledge-base` → `config/maintenance/services`
+    → `request/generate-application_number` → `office/service` / `office/` →
+    `police/v2/request/schedule-locations` → `service/server-time` →
+    `record/external` → `police/v2/request/theory-exam/get-dl-by-national-id`;
+  - public RNP chunk exposes submission endpoints:
+    `POST /irembo/rest/public/police/v2/create/pdl-registration/computer-based/application`
+    and `.../paper-based/application` (not yet exercised; HAR stops at NID
+    lookup).
+- Worker preflight no longer blocks on `officerSuspended`; only real
+  suspension/discontinued/non-ACTIVE states block. Navigation + NID entry step
+  are calibrated live; the profile remains `calibrated: false` until steps after
+  NID lookup are calibrated with a consenting learner's NID.
 
 ## 7. Remaining work / approvals
 
@@ -235,11 +246,10 @@ Directory: `irembo-worker/` (excluded from Vercel deploy). See
 - Host the worker on an always-on container service; local mode uses the
   dedicated `irembo_worker` DB role (`DATABASE_URL`) with EXECUTE only on the
   worker RPCs.
-- Wait for Irembo maintenance to end, then calibrate live selectors and run a
-  supervised real submission before normal traffic; worker preflight currently
-  returns `irembo_service_suspended`.
-- Live E2E after maintenance/calibration (real learner data with consent or
-  owner-approved test details), then cleanup.
+- Finish live selector calibration after the NID lookup step with a consenting
+  learner's NID, then run a supervised real submission before normal traffic.
+- Live E2E after calibration (real learner data with consent or owner-approved
+  test details), then cleanup.
 - Legal/terms review of selector automation and Irembo API partnership for the
   later `api` upgrade; payment/settlement design if official fees will ever be
   collected by Inzira.

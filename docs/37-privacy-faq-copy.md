@@ -108,6 +108,7 @@ recommended before a commercial launch.
 - 2026-12-24 (phase 11, SW `inzira-v88`, deployed): updated to automated
   worker submission, job/billing-reference records, worker-only access and
   retention.
-- Live Irembo check 2026-12-24: IR2.DLT service currently marked under
-  maintenance (`officerSuspended`), so live selector calibration and real
-  submissions are blocked until Irembo restores the form.
+- Live Irembo check 2026-12-24: API flags `officerSuspended` /
+  `partiallySuspended`, but the real form is reachable via the service-group
+  modal. Worker navigation and NID entry step are calibrated; remaining steps
+  need a supervised calibration with a consenting NID.

@@ -92,22 +92,27 @@ async function runPreflight(profile, ctx, opts) {
   if (!matching.length) {
     throw new AutomationError("irembo_service_not_found", "Irembo did not list this service.");
   }
-  const blocked = matching.find((x) => x.suspended || x.fullySuspended || x.officerSuspended || x.state !== "ACTIVE");
+  // Note: Irembo sets officerSuspended/partiallySuspended on this group even
+  // while the actual service form is reachable via the group modal. Only block
+  // when the service itself is suspended, discontinued or not ACTIVE; navigation
+  // and the selector steps verify the real form if the flag is stale.
+  const blocked = matching.find((x) => x.suspended || x.fullySuspended || x.discontinued || x.state !== "ACTIVE");
   if (blocked) {
     const detail = blocked.suspensionMessage ? " " + blocked.suspensionMessage : "";
-    throw new AutomationError("irembo_service_suspended", "Irembo reports this service is under maintenance." + detail);
+    throw new AutomationError("irembo_service_suspended", "Irembo reports this service is unavailable." + detail);
   }
 }
 
-function resolveLocator(page, spec) {
-  if (typeof spec === "string") return page.locator(spec);
+function resolveLocator(page, spec, ctx) {
+  if (typeof spec === "string") return page.locator(template(spec, ctx || {}));
   if (!spec || typeof spec !== "object") throw new Error("Missing selector");
-  if (spec.css) return page.locator(spec.css);
-  if (spec.label) return page.getByLabel(spec.label, { exact: !!spec.exact });
-  if (spec.role) return page.getByRole(spec.role, { name: spec.name, exact: !!spec.exact });
-  if (spec.text) return page.getByText(spec.text, { exact: !!spec.exact });
-  if (spec.placeholder) return page.getByPlaceholder(spec.placeholder, { exact: !!spec.exact });
-  if (spec.testId) return page.getByTestId(spec.testId);
+  const val = (v) => (typeof v === "string" ? template(v, ctx || {}) : v);
+  if (spec.css) return page.locator(val(spec.css));
+  if (spec.label) return page.getByLabel(val(spec.label), { exact: !!spec.exact });
+  if (spec.role) return page.getByRole(val(spec.role), { name: val(spec.name), exact: !!spec.exact });
+  if (spec.text) return page.getByText(val(spec.text), { exact: !!spec.exact });
+  if (spec.placeholder) return page.getByPlaceholder(val(spec.placeholder), { exact: !!spec.exact });
+  if (spec.testId) return page.getByTestId(val(spec.testId));
   throw new Error("Unsupported selector");
 }
 
@@ -119,28 +124,28 @@ async function executeStep(page, step, ctx, results) {
       await page.goto(template(step.url, ctx), { waitUntil: step.waitUntil || "domcontentloaded", timeout: opts && opts.timeout });
       return;
     case "waitFor":
-      await resolveLocator(page, step.selector).first().waitFor({ state: "visible", timeout });
+      await resolveLocator(page, step.selector, ctx).first().waitFor({ state: "visible", timeout });
       return;
     case "waitForText":
       await page.getByText(template(step.text, ctx), { exact: !!step.exact }).first().waitFor({ state: "visible", timeout });
       return;
     case "click":
-      await resolveLocator(page, step.selector).first().click(opts);
+      await resolveLocator(page, step.selector, ctx).first().click(opts);
       return;
     case "fill":
-      await resolveLocator(page, step.selector).first().fill(template(step.value, ctx), opts);
+      await resolveLocator(page, step.selector, ctx).first().fill(template(step.value, ctx), opts);
       return;
     case "select":
-      await resolveLocator(page, step.selector).first().selectOption(template(step.value, ctx), opts);
+      await resolveLocator(page, step.selector, ctx).first().selectOption(template(step.value, ctx), opts);
       return;
     case "check":
-      await resolveLocator(page, step.selector).first().check(opts);
+      await resolveLocator(page, step.selector, ctx).first().check(opts);
       return;
     case "uncheck":
-      await resolveLocator(page, step.selector).first().uncheck(opts);
+      await resolveLocator(page, step.selector, ctx).first().uncheck(opts);
       return;
     case "press":
-      await resolveLocator(page, step.selector).first().press(template(step.key, ctx), opts);
+      await resolveLocator(page, step.selector, ctx).first().press(template(step.key, ctx), opts);
       return;
     case "waitForUrl":
       await page.waitForURL((url) => String(url).includes(template(step.contains, ctx)), opts);
@@ -149,12 +154,12 @@ async function executeStep(page, step, ctx, results) {
       results[step.saveAs] = template(step.value, ctx);
       return;
     case "extractText": {
-      const text = await resolveLocator(page, step.selector).first().innerText(opts);
+      const text = await resolveLocator(page, step.selector, ctx).first().innerText(opts);
       results[step.saveAs] = text.trim();
       return;
     }
     case "extractPattern": {
-      const source = step.selector ? await resolveLocator(page, step.selector).first().innerText(opts) : await page.locator("body").innerText(opts);
+      const source = step.selector ? await resolveLocator(page, step.selector, ctx).first().innerText(opts) : await page.locator("body").innerText(opts);
       const flags = step.flags || "";
       const m = source.match(new RegExp(step.pattern, flags));
       if (!m) throw new Error("Pattern not found for " + step.saveAs);
@@ -181,6 +186,10 @@ async function runAutomation(job, opts) {
     const mode = (job.request && job.request.test_mode) || "computer";
     const tpl = profile.startUrls[mode] || profile.startUrls.computer || "";
     if (tpl) ctx.startUrl = template(tpl, ctx);
+  }
+  if (profile.modeOptions) {
+    const mode = (job.request && job.request.test_mode) || "computer";
+    ctx.mode_option = profile.modeOptions[mode] || profile.modeOptions.computer || "";
   }
   await runPreflight(profile, ctx, opts);
   assertCalibrated(profile, opts);
