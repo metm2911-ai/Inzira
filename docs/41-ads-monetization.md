@@ -395,6 +395,22 @@ rollback-in-transaction test.
       Android 1.4.6 (code 20, 44.6 MB APK) rebuilt with the same certificate
       and published on `/download/`; old 1.4.5 APK removed. Installed APKs
       <=1.4.5 expect `bundle-0.28.0-hd` and must update to 1.4.6.
+- [x] Enhancement round 1 QA (2026-12-25, returns in
+      `batch_2026-12-25_08-26-12`): 19 outputs audited against their
+      references. 1 ACCEPT: `2-003` -> `assets/q/268.png` (folded warning
+      triangle, faithful 1024x1024 256-colour PNG replacing the earlier
+      upscale). 18 REJECT (changed shapes, colours, symbols or composition;
+      e.g. `2-000` missing red slash, `2-010` triangle aspect 2.35 -> 1.32,
+      `2-012` 1.23 -> 1.00, `2-013` 1.32 -> 1.12) keep their previous
+      faithful upscales/redraws; verdicts in `enh_qa/verdicts_enh.csv`.
+      Bundle rotated to `bundle-0.30.0-hd` (key
+      `content-bundle-0.30.0-hd`, 30,180,704 bytes, iv
+      `dhlnrS5V/E/H24BN`), web SW `inzira-v100`; Android 1.4.7 (code 21,
+      44.8 MB APK) rebuilt with the same certificate and published on
+      `/download/` (1.4.6 APK removed). Installed APKs <=1.4.6 expect
+      `bundle-0.29.0-hd` and must update to 1.4.7. New enhancement-only
+      prompt pack for the 18 rejects (18 prompts `#3-000`...`#3-017`) at
+      `C:\Users\User\Downloads\Talse_312\Images\inzira-hd-enhance-2\`.
 - [x] Owner: AdSense publisher ID supplied (`pub-6633388352218563`) and wired
       as `ca-pub-6633388352218563` in `data/ads.config.js`; web `ads.txt` added.
 - [x] Owner: AdSense publisher ID, Home (`4429037730`) and Results
