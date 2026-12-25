@@ -382,6 +382,19 @@ rollback-in-transaction test.
       no AI additions); 18 clean SVG diagrams unchanged; free bundle images
       refreshed; Android 1.4.5 (code 19) rebuilt and signed with the same
       certificate.
+- [x] Mixed question-image integration (2026-12-25, bundle
+      `bundle-0.29.0-hd`, key `content-bundle-0.29.0-hd`, SW `inzira-v99`):
+      83 of the 102 generated question-image candidates were accepted after
+      side-by-side QA against their references (1024x1024 256-colour PNGs in
+      `assets/q/`, 17.8 MB total); 19 that changed shapes, colours, symbols,
+      text or road layout were rejected and keep the previous faithful
+      upscales/redraws; 18 clean SVGs unchanged. The 19 rejected references
+      have an enhancement-only Flow Automator prompt pack (sharpen/clean only,
+      no redesigns) at
+      `C:\Users\User\Downloads\Talse_312\Images\inzira-hd-enhance-1\`.
+      Android 1.4.6 (code 20, 44.6 MB APK) rebuilt with the same certificate
+      and published on `/download/`; old 1.4.5 APK removed. Installed APKs
+      <=1.4.5 expect `bundle-0.28.0-hd` and must update to 1.4.6.
 - [x] Owner: AdSense publisher ID supplied (`pub-6633388352218563`) and wired
       as `ca-pub-6633388352218563` in `data/ads.config.js`; web `ads.txt` added.
 - [x] Owner: AdSense publisher ID, Home (`4429037730`) and Results

@@ -94,6 +94,12 @@ links to all four guides; the home `<noscript>` also links to them.
   (`Inzira-Android-App/dist/Inzira-1.4.5-*`) and published on `/download/`;
   SW cache is `inzira-v98` and the premium bundle was rebuilt as
   `bundle-0.28.0-hd`.
+- Mixed question-image follow-up (2026-12-25): 83 of 102 generated question
+  images accepted as faithful to their references and wired in; 19 rejected
+  keep the previous faithful upscales/redraws; bundle rebuilt as
+  `bundle-0.29.0-hd`, SW cache `inzira-v99`; Android 1.4.6 (versionCode 20,
+  44.6 MB) rebuilt (`Inzira-Android-App/dist/Inzira-1.4.6-*`) and published
+  on `/download/`.
 - `node tools/test_signs.js`: 258 checks (SVG validity, original PNGs, meaning
   quality, guide images, runtime wiring).
 - Note: `assets/q/` is excluded from Vercel; guide images must live under
