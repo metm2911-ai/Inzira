@@ -511,3 +511,16 @@ rollback-in-transaction test.
       SW `inzira-v106`; Android 1.4.13 (code 27, 42.5 MB APK, SHA-256
       90819FDB...71CC86) rebuilt with the same certificate and published on
       `/download/` (1.4.12 APK removed). Audit files: `temp/opencode/ai_audit/`.
+- [x] Image fidelity pass 2 (2026-12-26): owner retry batches 19-55-04 (enhance-5)
+      and 19-58-53 (signs-2) QA'd -> 11 ACCEPTED as faithful enhancement-only HD
+      (1024x1024 P PNGs): question images 246, 258, 274 (white padding trimmed +
+      full-height refit), 288 (+ assets/free/288.png updated), 312, 318, 408, 423,
+      424, 428 and sign 421. Still on faithful original scans (9): 214, 271, 276,
+      395, 429 (retry pack `inzira-hd-enhance-6`, tags 10-000..10-004) and signs
+      254, 255, 371, 414 (retry pack `inzira-hd-signs-3`, tags 9-000..9-003).
+      Bundle rotated to `bundle-0.35.0-hd` (30,596,076 bytes, iv bDcZ752Q11kgr850,
+      sha256 4b1fa349...215f156; 394 q / 24 lessons / 69 signs / 148 images, 0
+      missing, 0 embedded!=disk); SW `inzira-v107`; Android 1.4.14 (code 28, 45.1 MB
+      APK SHA-256 501993B9...EA4C75C; AAB 44.8 MB) rebuilt with same certificate
+      and published on `/download/` (1.4.13 APK removed). QA files:
+      `temp/opencode/qa_retry2/`.

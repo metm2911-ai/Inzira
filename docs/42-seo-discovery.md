@@ -244,3 +244,7 @@ Next content wins:
   pre-AI originals (bundle `bundle-0.34.0-hd`, SW `inzira-v106`); Android
   1.4.13 (versionCode 27, 42.5 MB) rebuilt (`Inzira-Android-App/dist/Inzira-1.4.13-*`)
   and published on `/download/`.
+- Image fidelity pass 2 (2026-12-26): 11 more faithful HD images promoted (question
+  images 246, 258, 274, 288, 312, 318, 408, 423, 424, 428 and sign 421), bundle
+  `bundle-0.35.0-hd`, SW `inzira-v107`; Android 1.4.14 (versionCode 28, 45.1 MB)
+  rebuilt and published on `/download/`.
