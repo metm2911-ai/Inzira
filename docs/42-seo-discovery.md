@@ -131,6 +131,10 @@ links to all four guides; the home `<noscript>` also links to them.
   review cards). Bundle stays `bundle-0.32.0-hd`, SW cache `inzira-v104`;
   Android 1.4.11 (versionCode 25, 45.7 MB) rebuilt
   (`Inzira-Android-App/dist/Inzira-1.4.11-*`) and published on `/download/`.
+- Signs HD pass 1 (2026-12-26): 5 accepted exam sign images (229, 253,
+  369, 374, 420) integrated; bundle `bundle-0.33.0-hd`, SW cache
+  `inzira-v105`; Android 1.4.12 (versionCode 26, 46.5 MB) rebuilt
+  (`Inzira-Android-App/dist/Inzira-1.4.12-*`) and published on `/download/`.
 - `node tools/test_signs.js`: 258 checks (SVG validity, original PNGs, meaning
   quality, guide images, runtime wiring).
 - Note: `assets/q/` is excluded from Vercel; guide images must live under

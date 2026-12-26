@@ -475,6 +475,21 @@ rollback-in-transaction test.
       (code 25, 45.7 MB APK) rebuilt with the same certificate and
       published on `/download/` (1.4.10 APK removed); bundle unchanged
       `bundle-0.32.0-hd`.
+- [x] Signs HD pass 1 (2026-12-26): owner reported that some ibyapa/signs
+      still looked unsharp. Audit: all 20 teaching cards were already
+      1024x1024 HD; 10 of the 49 exam signs were old 103-260 px scans
+      (`229,253,254,255,369,371,374,414,420,421.png`). Enhancement-only
+      pack `inzira-hd-signs-1` (tags `6-000`..`6-009`), QA
+      `temp/opencode/signs_qa1/verdicts_signs1.csv`: 5 ACCEPT
+      (229, 253, 369, 374, 420 -> 1024x1024 256-colour PNGs) and 5
+      REJECT kept on the old scans (254 housing corners rounded + amber
+      lamp drift; 255 housing 40% wider; 371 triangle 30% wider/rounded;
+      414 added black outer ring outline; 421 added thin black outline).
+      Bundle rotated to `bundle-0.33.0-hd` (31,889,088 bytes, iv
+      PHDwxh36Cb/0PEMr; 148 images, 0 missing, 0 embedded!=disk);
+      SW `inzira-v105`; Android 1.4.12 (code 26, 46.5 MB APK, SHA-256
+      52DE9954...A36C674) rebuilt with the same certificate and published
+      on `/download/` (1.4.11 APK removed).
 - [x] Owner: AdSense publisher ID supplied (`pub-6633388352218563`) and wired
       as `ca-pub-6633388352218563` in `data/ads.config.js`; web `ads.txt` added.
 - [x] Owner: AdSense publisher ID, Home (`4429037730`) and Results
