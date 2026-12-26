@@ -432,6 +432,22 @@ rollback-in-transaction test.
       `bundle-0.30.0-hd` and must update to 1.4.8. New enhancement-only
       prompt pack for the 8 rejects at
       `C:\Users\User\Downloads\Talse_312\Images\inzira-hd-enhance-3\`.
+- [x] Enhancement round 3 QA (2026-12-26, returns in
+      `batch_2026-12-26_11-57-48`): 8 outputs audited against their
+      references. 7 ACCEPT: `4-001` -> `assets/q/279.png`, `4-002` ->
+      `assets/q/286.png`, `4-003` -> `assets/q/423.png`, `4-004` ->
+      `assets/q/430.png`, `4-005` -> `assets/q/431.png`, `4-006` ->
+      `assets/q/432.png`, `4-007` -> `assets/q/433.png` (all faithful
+      1024x1024 256-colour PNGs). 1 REJECT (`4-000` junction scene
+      re-rendered full-bleed square again, near-identical to rejected
+      `3-002`) keeps its previous faithful upscale `261.png`; verdicts
+      in `enh_qa3/verdicts_enh3.csv`. Bundle rotated to
+      `bundle-0.32.0-hd` (key `content-bundle-0.32.0-hd`, 31,054,536
+      bytes, iv `+FUVpIoWeozBkP+G`), web SW `inzira-v102`; Android 1.4.9
+      (code 23, 45.7 MB APK) rebuilt with the same certificate and
+      published on `/download/` (1.4.8 APK removed). Installed APKs
+      <=1.4.8 expect earlier bundles and must update to 1.4.9.
+
 - [x] Owner: AdSense publisher ID supplied (`pub-6633388352218563`) and wired
       as `ca-pub-6633388352218563` in `data/ads.config.js`; web `ads.txt` added.
 - [x] Owner: AdSense publisher ID, Home (`4429037730`) and Results

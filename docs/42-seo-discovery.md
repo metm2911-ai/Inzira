@@ -113,6 +113,13 @@ links to all four guides; the home `<noscript>` also links to them.
   Bundle `bundle-0.31.0-hd`, SW cache `inzira-v101`; Android 1.4.8
   (versionCode 22, 45.5 MB) rebuilt (`Inzira-Android-App/dist/Inzira-1.4.8-*`)
   and published on `/download/`.
+- Enhancement round 3 (2026-12-26): 7 of 8 returned outputs accepted
+  (`4-001`-`4-007` -> `assets/q/279,286,423,430,431,432,433.png`,
+  1024x1024 256-colour PNGs); `4-000` rejected (junction scene re-rendered
+  full-bleed square again) and kept on its faithful upscale `261.png`.
+  Bundle `bundle-0.32.0-hd`, SW cache `inzira-v102`; Android 1.4.9
+  (versionCode 23, 45.7 MB) rebuilt (`Inzira-Android-App/dist/Inzira-1.4.9-*`)
+  and published on `/download/`.
 - `node tools/test_signs.js`: 258 checks (SVG validity, original PNGs, meaning
   quality, guide images, runtime wiring).
 - Note: `assets/q/` is excluded from Vercel; guide images must live under
