@@ -446,8 +446,10 @@ rollback-in-transaction test.
       bytes, iv `+FUVpIoWeozBkP+G`), web SW `inzira-v102`; Android 1.4.9
       (code 23, 45.7 MB APK) rebuilt with the same certificate and
       published on `/download/` (1.4.8 APK removed). Installed APKs
-      <=1.4.8 expect earlier bundles and must update to 1.4.9.
-
+      <=1.4.8 expect earlier bundles and must update to 1.4.9. New
+      enhancement-only prompt pack for the remaining reject (`4-000`) at
+      `C:\Users\User\Downloads\Talse_312\Images\inzira-hd-enhance-4\`
+      (`#5-000` @ref-261 -> `assets/q/261.png`).
 - [x] Owner: AdSense publisher ID supplied (`pub-6633388352218563`) and wired
       as `ca-pub-6633388352218563` in `data/ads.config.js`; web `ads.txt` added.
 - [x] Owner: AdSense publisher ID, Home (`4429037730`) and Results
