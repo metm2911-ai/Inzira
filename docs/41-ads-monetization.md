@@ -497,3 +497,17 @@ rollback-in-transaction test.
       review requested.
 - [ ] Owner: AdSense site approval and published Google CMP message; then set
       `web.enabled: true`, test and deploy.
+- [x] AI image fidelity audit (2026-12-26): all 101 AI question images
+      compared against pre-AI originals; 86 accepted unchanged, 15 REJECTED
+      and restored to faithful pre-AI originals (`214,246,258,271,274,276,
+      288,312,318,395,408,423,424,428,429.png`; `assets/free/288.png` copy
+      updated). Rejects: colourised B/W photo (288), cleared night glare/haze
+      (312), recoloured/desaturated signs (246,258,271,274,276,408,423,424,
+      428,429), lime->dark green blocks (318), vector redraw (395), added 4th
+      lamp/portrait redraw (214). Retry packs: `inzira-hd-enhance-5`
+      (8-000..8-014) and signs `inzira-hd-signs-2` (7-000..7-004). Bundle
+      rotated to `bundle-0.34.0-hd` (28,343,844 bytes, iv 5uiLsbDmQJL1aqKq;
+      394 q / 24 lessons / 69 signs / 148 images, 0 missing, 0 embedded!=disk);
+      SW `inzira-v106`; Android 1.4.13 (code 27, 42.5 MB APK, SHA-256
+      90819FDB...71CC86) rebuilt with the same certificate and published on
+      `/download/` (1.4.12 APK removed). Audit files: `temp/opencode/ai_audit/`.

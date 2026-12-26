@@ -240,3 +240,7 @@ Next content wins:
   `ikizamini-cya-provisoire/index.html`, `ibibazo-by-ikizamini/index.html`
 - `privacy/index.html`
 - `tools/build_seo_guides.js`, `tools/test_seo.js`
+- AI fidelity audit (2026-12-26): 15 altered AI question images restored to
+  pre-AI originals (bundle `bundle-0.34.0-hd`, SW `inzira-v106`); Android
+  1.4.13 (versionCode 27, 42.5 MB) rebuilt (`Inzira-Android-App/dist/Inzira-1.4.13-*`)
+  and published on `/download/`.
