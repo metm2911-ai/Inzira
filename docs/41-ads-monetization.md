@@ -524,3 +524,17 @@ rollback-in-transaction test.
       APK SHA-256 501993B9...EA4C75C; AAB 44.8 MB) rebuilt with same certificate
       and published on `/download/` (1.4.13 APK removed). QA files:
       `temp/opencode/qa_retry2/`.
+- [x] Image fidelity pass 3 (2026-12-26): owner batch 20-26-15 (enhance-6, 5 question
+      images) QA'd -> 3 ACCEPTED as faithful enhancement-only HD (1024x1024 P PNGs):
+      214 (3 lamps / yellow arrow; aspect 1.772 vs 1.685 +5.2%), 276 (ring
+      thickness/outer 0.149 exact, red dE 0.8; outer padding trimmed + full-frame
+      refit, no redraw), 429 (pure ultramarine blue 0,5,244 vs 0,0,254). Still on
+      faithful original scans (2): 271 (near-square rounded diamond + double outline)
+      and 395 (still zoomed-out/recomposed, aspect 1.482 vs 2.023); no new retry pack
+      issued per owner's 'use them as they are'. Bundle rotated to
+      `bundle-0.36.0-hd` (31,202,204 bytes, iv fdYHhtvyPIcJrnSs, sha256
+      98e4fca5...b3244; 394 q / 24 lessons / 69 signs / 148 images, 0 missing,
+      0 embedded!=disk); SW `inzira-v108`; Android 1.4.15 (code 29, 45.7 MB APK
+      SHA-256 EC253474...F09E23D; AAB 45.4 MB) rebuilt with same certificate and
+      published on `/download/` (1.4.14 APK removed). QA files:
+      `temp/opencode/qa_retry3/`.
