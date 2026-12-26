@@ -57,10 +57,10 @@
       ]
     },
     {
-      "source": "/download/Inzira-1.4.10.apk",
+      "source": "/download/Inzira-1.4.11.apk",
       "headers": [
         { "key": "Content-Type", "value": "application/vnd.android.package-archive" },
-        { "key": "Content-Disposition", "value": "attachment; filename=\"Inzira-1.4.10.apk\"" },
+        { "key": "Content-Disposition", "value": "attachment; filename=\"Inzira-1.4.11.apk\"" },
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]
     },

@@ -126,6 +126,11 @@ links to all four guides; the home `<noscript>` also links to them.
   Bundle stays `bundle-0.32.0-hd`, SW cache `inzira-v103`; Android 1.4.10
   (versionCode 24, 45.7 MB) rebuilt (`Inzira-Android-App/dist/Inzira-1.4.10-*`)
   and published on `/download/`.
+- Larger question images (2026-12-26): responsive CSS caps in `styles.css`
+  and `theme-v3.css` (`min(62vh, 520px)` questions, `min(38vh, 300px)`
+  review cards). Bundle stays `bundle-0.32.0-hd`, SW cache `inzira-v104`;
+  Android 1.4.11 (versionCode 25, 45.7 MB) rebuilt
+  (`Inzira-Android-App/dist/Inzira-1.4.11-*`) and published on `/download/`.
 - `node tools/test_signs.js`: 258 checks (SVG validity, original PNGs, meaning
   quality, guide images, runtime wiring).
 - Note: `assets/q/` is excluded from Vercel; guide images must live under

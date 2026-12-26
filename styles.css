@@ -264,13 +264,16 @@ button { cursor: pointer; border: 0; background: none; }
 .qimg { margin: 0 0 18px; display: flex; justify-content: center; }
 .qimg img {
   max-width: 100%;
-  max-height: 320px;
+  max-height: 440px;
+  max-height: min(62vh, 520px);
+  width: auto;
+  height: auto;
   border-radius: var(--r-md);
   border: 1px solid var(--line);
   background: #fff;
   padding: 10px;
 }
-.qimg.small img { max-height: 180px; padding: 8px; }
+.qimg.small img { max-height: 240px; max-height: min(38vh, 300px); padding: 8px; }
 
 .options { display: grid; gap: 10px; }
 .option {

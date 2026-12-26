@@ -39,7 +39,7 @@ has(webHtml, 'src="ads.js"', "web index loads ads.js");
 has(webSw, '"ads.css"', "web SW precaches ads.css");
 has(webSw, '"ads.js"', "web SW precaches ads.js");
 has(webSw, '"data/ads.config.js"', "web SW precaches ads config");
-has(webSw, 'const CACHE = "inzira-v103";', "web SW cache bumped to v103");
+has(webSw, 'const CACHE = "inzira-v104";', "web SW cache bumped to v104");
 
 has(webCfg, "window.INZIRA_ADS_CONFIG", "web config global present");
 check("web AdSense disabled by default", /web:\s*\{\s*enabled:\s*false/m.test(webCfg));
@@ -134,8 +134,8 @@ if (fs.existsSync(ANDROID)) {
   check("no Google test ad unit IDs remain", !admob.includes("ca-app-pub-3940256099942544"));
 
   const gradle = read("android/app/build.gradle", ANDROID);
-  has(gradle, "versionCode 24", "Android versionCode 24");
-  has(gradle, 'versionName "1.4.10"', "Android versionName 1.4.10");
+  has(gradle, "versionCode 25", "Android versionCode 25");
+  has(gradle, 'versionName "1.4.11"', "Android versionName 1.4.11");
   has(gradle, "com.google.android.gms:play-services-ads:25.6.0", "Play Services Ads dependency");
   has(gradle, "com.google.android.ump:user-messaging-platform:4.0.0", "UMP dependency");
 

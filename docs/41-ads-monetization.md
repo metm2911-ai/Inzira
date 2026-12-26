@@ -464,6 +464,17 @@ rollback-in-transaction test.
       1.4.10 (code 24, 45.7 MB APK) rebuilt with the same certificate and
       published on `/download/` (1.4.9 APK removed); bundle unchanged
       `bundle-0.32.0-hd`.
+- [x] Larger question images (2026-12-26): owner reported the images
+      looked small in the live walkthrough. Cause: fixed CSS caps
+      (`max-height: 300px`/`320px` for `.qimg img`, `170px`/`180px` for
+      `.qimg.small img`) kept 1024x1024 images at ~278 px on desktop.
+      Updated `styles.css` and `theme-v3.css` to responsive caps
+      (`min(62vh, 520px)` in questions, `min(38vh, 300px)` in review
+      cards, with 440/240 px fallbacks; width/height auto so small legacy
+      images are never upscaled). SW `inzira-v104`; Android 1.4.11
+      (code 25, 45.7 MB APK) rebuilt with the same certificate and
+      published on `/download/` (1.4.10 APK removed); bundle unchanged
+      `bundle-0.32.0-hd`.
 - [x] Owner: AdSense publisher ID supplied (`pub-6633388352218563`) and wired
       as `ca-pub-6633388352218563` in `data/ads.config.js`; web `ads.txt` added.
 - [x] Owner: AdSense publisher ID, Home (`4429037730`) and Results
