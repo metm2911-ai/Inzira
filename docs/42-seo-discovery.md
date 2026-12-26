@@ -252,3 +252,7 @@ Next content wins:
   429), bundle `bundle-0.36.0-hd`, SW `inzira-v108`; Android 1.4.15 (versionCode 29,
   45.7 MB) rebuilt and published on `/download/`; 271 and 395 remain faithful
   original scans (retry outputs still differed from reference).
+- Image fidelity pass 4 (2026-12-26): 3 more faithful HD signs promoted (254, 255,
+  414), bundle `bundle-0.37.0-hd`, SW `inzira-v109`; Android 1.4.16 (versionCode 30,
+  46.1 MB) rebuilt and published on `/download/`; 371 remains a faithful original
+  scan (retry still 21% too wide).
