@@ -109,7 +109,7 @@ check("licence-inactive UI wired for learner and staff",
 // 8. Updated copy + cache bump.
 check("pilot note updated", has(app, "The free plan is limited. Request a school seat with your school's code, or choose a plan.") && !has(app, "Join your school with its code") && !has(app, "A school code unlocks everything"));
 check("roster/period copy updated for seat model", has(app, "Results cover activity from after the seat was approved") && has(app, "Reporting period: since the seat was approved"));
-check("SW cache bumped past v77", /const CACHE = "inzira-v7[8-9]"/.test(sw) || /const CACHE = "inzira-v[89]/.test(sw));
+check("SW cache bumped past v77", (() => { const m = /const CACHE = "inzira-v(\d+)"/.exec(sw); return !!m && Number(m[1]) >= 78; })());
 
 const failures = results.filter(r => r[1] === "FAIL");
 for (const [n, s] of results) console.log(n.padEnd(66), s);

@@ -80,7 +80,7 @@ check("app applies sign fixes after premium load", (app.match(/INZIRA_APPLY_SIGN
 const sw = read("sw.js");
 check("SW precaches signs.fixes.js", sw.includes('"data/signs.fixes.js"'));
 check("SW precaches all 20 teaching sign images", teachingImageKeys.every((k) => sw.includes(`"assets/signs/teaching/${k}.png"`)));
-check("SW cache is v100", sw.includes('const CACHE = "inzira-v100";'));
+check("SW cache is v101", sw.includes('const CACHE = "inzira-v101";'));
 
 if (failed) { console.error(`\nSign checks: ${passed} passed, ${failed} failed`); process.exit(1); }
 console.log(`Sign checks: ${passed} passed, ${failed} failed`);
