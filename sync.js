@@ -26,8 +26,33 @@
     if (withAuth && s && s.accessToken) h["Authorization"] = "Bearer " + s.accessToken;
     return h;
   }
-  async function api(path, opts) {
-    const res = await fetch(base + path, opts);
+  async function api(path, opts, retried) {
+    opts = opts || {};
+    const withAuth = !!(opts.headers && opts.headers.Authorization);
+    // Exchange an expired access token (refresh token) before the call so a
+    // reopened PWA keeps syncing and can refresh its paid content key.
+    let sessionOk = true;
+    if (withAuth && auth() && auth().ensureSession) {
+      try { sessionOk = (await auth().ensureSession(120)) !== false; } catch (e) { sessionOk = true; }
+    }
+    let reqOpts = opts;
+    if (withAuth) {
+      const s = auth() && auth().session && auth().session();
+      if (s && s.accessToken) {
+        reqOpts = Object.assign({}, opts, { headers: Object.assign({}, opts.headers, { "Authorization": "Bearer " + s.accessToken }) });
+      }
+    }
+    const res = await fetch(base + path, reqOpts);
+    if (res.status === 401 && withAuth && !retried && sessionOk && auth() && auth().refreshSession) {
+      // The token was rejected mid-flight (clock skew or rotation in another
+      // tab): refresh once and replay the same request with the new token.
+      let ok = false;
+      try { ok = await auth().refreshSession(); } catch (e) { ok = false; }
+      const s2 = ok && auth().session && auth().session();
+      if (s2 && s2.accessToken) {
+        return api(path, Object.assign({}, opts, { headers: Object.assign({}, opts.headers, { "Authorization": "Bearer " + s2.accessToken }) }), true);
+      }
+    }
     const text = await res.text();
     let data = null;
     try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
@@ -51,6 +76,11 @@
         return rows && rows[0] ? rows[0] : null;
       } catch (e) {
         if (n === 3) throw e;
+        // Only a missing column justifies asking for fewer columns; auth,
+        // network and server errors must surface (and never re-trigger a
+        // token refresh) instead of being retried three times.
+        const msg = String((e && e.message) || e || "");
+        if (!/column|schema cache|does not exist|42703|PGRST204/i.test(msg)) throw e;
       }
     }
     return null;

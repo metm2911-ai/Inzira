@@ -450,6 +450,20 @@ rollback-in-transaction test.
       enhancement-only prompt pack for the remaining reject (`4-000`) at
       `C:\Users\User\Downloads\Talse_312\Images\inzira-hd-enhance-4\`
       (`#5-000` @ref-261 -> `assets/q/261.png`).
+- [x] Real-device live test (2026-12-26): round-3 images verified on the
+      live site in Mock exams and result review cards, byte-identical
+      (SHA-256) to the integrated PNGs. The test exposed a session bug:
+      after the 1-hour Supabase access token expired, a reloaded PWA kept
+      the stale session and every cloud call failed with `JWT expired`,
+      so the cached lease (older bundle) could not refresh and paid mocks
+      showed "premium content has not loaded yet". Fixed in `auth.js`
+      (`refreshSession`/`ensureSession` via `grant_type=refresh_token`)
+      and `sync.js` (refresh before authenticated calls, single 401
+      replay, missing-column-only profile step-down); covered by
+      `tools/test_auth_refresh.js` (16 checks). SW `inzira-v103`; Android
+      1.4.10 (code 24, 45.7 MB APK) rebuilt with the same certificate and
+      published on `/download/` (1.4.9 APK removed); bundle unchanged
+      `bundle-0.32.0-hd`.
 - [x] Owner: AdSense publisher ID supplied (`pub-6633388352218563`) and wired
       as `ca-pub-6633388352218563` in `data/ads.config.js`; web `ads.txt` added.
 - [x] Owner: AdSense publisher ID, Home (`4429037730`) and Results

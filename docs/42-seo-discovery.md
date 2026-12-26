@@ -120,6 +120,12 @@ links to all four guides; the home `<noscript>` also links to them.
   Bundle `bundle-0.32.0-hd`, SW cache `inzira-v102`; Android 1.4.9
   (versionCode 23, 45.7 MB) rebuilt (`Inzira-Android-App/dist/Inzira-1.4.9-*`)
   and published on `/download/`.
+- Live verification + auth fix (2026-12-26): round-3 images confirmed in
+  Mock exams and review cards on the production site; automatic Supabase
+  token refresh added (`auth.js`, `sync.js`, `tools/test_auth_refresh.js`).
+  Bundle stays `bundle-0.32.0-hd`, SW cache `inzira-v103`; Android 1.4.10
+  (versionCode 24, 45.7 MB) rebuilt (`Inzira-Android-App/dist/Inzira-1.4.10-*`)
+  and published on `/download/`.
 - `node tools/test_signs.js`: 258 checks (SVG validity, original PNGs, meaning
   quality, guide images, runtime wiring).
 - Note: `assets/q/` is excluded from Vercel; guide images must live under

@@ -17,7 +17,7 @@
       heroLede: "Inzira igufasha kwiga amategeko y'umuhanda n'ibyapa, kwimenyereza ibibazo 394 by'imyitozo no gukora ibizamini 19 by'imyitozo — kugira ngo witegure ikizamini cya provisoire kugira ngo ubone uruhushya rw'agateganyo rwo gutwara (permis provisoire). Si ikizamini cyemewe, kandi ikora nta murongo.",
       heroDownload: "Pakura kuri Android",
       heroWeb: "Fungura kuri interineti",
-      heroDownloadMeta: "APK ya v1.4.9 · Android 8.0+ · 45.7 MB",
+      heroDownloadMeta: "APK ya v1.4.10 · Android 8.0+ · 45.7 MB",
       heroNote: "Ntabwo turi kuri Play Store kuri ubu: pakura APK uyishyire muri telefoni.",
       phoneAlt: "Urugero rw'ipaji y'intangiriro ya Inzira",
       floatSigns: "ibyapa",
@@ -64,9 +64,9 @@
       dlEyebrow: "Pakura",
       dlTitle: "Inzira kuri telefoni yawe",
       dlBody: "Porogaramu yose iri muri APK imwe: amasomo, ibizamini by'imyitozo, ibyapa n'uko ukomeza kwiga utaronse interineti. Iyi ni yo verisiyo nshya.",
-      dlBtn: "Pakura APK (v1.4.9)",
+      dlBtn: "Pakura APK (v1.4.10)",
       dlWeb: "Fungura kuri interineti",
-      dlChip3: "Verisiyo 1.4.9",
+      dlChip3: "Verisiyo 1.4.10",
       dlChip2: "APK · 45.7 MB",
       dlPanelTitle: "Icyo ukenera mbere yo gukanda Install",
       dlReq1: "Telefoni cyangwa tablet ya Android 8.0 cyangwa hejuru.",
@@ -127,10 +127,10 @@
       footDisclaimer: "Inzira ni igikoresho cyigenga cyo kwiga no kwimenyereza ibizamini by'imyitozo ku kizamini cya provisoire cyo gutwara mu Rwanda. Ntabwo ni ikizamini cyemewe cyangwa ikizamini gitangwa na Polisi, ntabwo itanga uruhushya rwo gutwara (harimo uruhushya rw'agateganyo rwo gutwara — permis provisoire), kandi ntabwo igisha gutwara ku muhanda. Ntabwo yemewe na Polisi y'Igihugu (RNP) cyangwa Leta y'u Rwanda.",
       footWeb: "Fungura porogaramu",
       footPrivacy: "Politiki y'ibanga",
-      footDownload: "Pakura APK (v1.4.9)",
+      footDownload: "Pakura APK (v1.4.10)",
       footCommunity: "Umuryango kuri WhatsApp",
       footCopy: "© 2026 Inzira · Rwanda",
-      footVersion: "Verisiyo 1.4.9 · APK ya Android"
+      footVersion: "Verisiyo 1.4.10 · APK ya Android"
     },
     en: {
       metaTitle: "Inzira | Rwanda driving theory practice & provisional test prep",
@@ -145,7 +145,7 @@
       heroLede: "Inzira helps you study road rules and signs, practise 394 questions and take 19 mock exams — to prepare for Rwanda's driving theory exam and provisional driving licence. It is not the official exam, and it works offline.",
       heroDownload: "Download for Android",
       heroWeb: "Open the web app",
-      heroDownloadMeta: "APK v1.4.9 · Android 8.0+ · 45.7 MB",
+      heroDownloadMeta: "APK v1.4.10 · Android 8.0+ · 45.7 MB",
       heroNote: "Not on Google Play yet: download the APK and install it on your phone.",
       phoneAlt: "Inzira home screen preview",
       floatSigns: "road signs",
@@ -192,9 +192,9 @@
       dlEyebrow: "Download",
       dlTitle: "Inzira on your phone",
       dlBody: "The full app is in one APK: lessons, mock exams, signs and offline study. This is the latest version.",
-      dlBtn: "Download APK (v1.4.9)",
+      dlBtn: "Download APK (v1.4.10)",
       dlWeb: "Open the web app",
-      dlChip3: "Version 1.4.9",
+      dlChip3: "Version 1.4.10",
       dlChip2: "APK · 45.7 MB",
       dlPanelTitle: "Before you tap Install",
       dlReq1: "An Android phone or tablet on 8.0 or newer.",
@@ -255,10 +255,10 @@
       footDisclaimer: "Inzira is an independent study and mock-exam aid for Rwanda's driving theory exam. It is not the official exam, does not issue a driving licence (including a provisional licence), and does not provide practical driving instruction. It is not endorsed by the Rwanda National Police (RNP) or the Government of Rwanda.",
       footWeb: "Open the app",
       footPrivacy: "Privacy notice",
-      footDownload: "Download APK (v1.4.9)",
+      footDownload: "Download APK (v1.4.10)",
       footCommunity: "WhatsApp community",
       footCopy: "© 2026 Inzira · Rwanda",
-      footVersion: "Version 1.4.9 · Android APK"
+      footVersion: "Version 1.4.10 · Android APK"
     },
     fr: {
       metaTitle: "Inzira | Examen théorique du permis provisoire au Rwanda",
@@ -273,7 +273,7 @@
       heroLede: "Inzira vous aide à étudier le code de la route et les panneaux, à vous entraîner sur 394 questions et à faire 19 examens blancs — pour préparer l'examen théorique du permis de conduire provisoire. Ce n'est pas l'examen officiel, et elle fonctionne hors ligne.",
       heroDownload: "Télécharger pour Android",
       heroWeb: "Ouvrir l'application web",
-      heroDownloadMeta: "APK v1.4.9 · Android 8.0+ · 45,7 Mo",
+      heroDownloadMeta: "APK v1.4.10 · Android 8.0+ · 45,7 Mo",
       heroNote: "Pas encore sur Google Play : téléchargez l'APK et installez-le sur votre téléphone.",
       phoneAlt: "Aperçu de l'écran d'accueil d'Inzira",
       floatSigns: "panneaux",
@@ -320,9 +320,9 @@
       dlEyebrow: "Téléchargement",
       dlTitle: "Inzira sur votre téléphone",
       dlBody: "L'application complète tient dans un APK : leçons, examens blancs, panneaux et étude hors ligne. Ceci est la dernière version.",
-      dlBtn: "Télécharger l'APK (v1.4.9)",
+      dlBtn: "Télécharger l'APK (v1.4.10)",
       dlWeb: "Ouvrir l'application web",
-      dlChip3: "Version 1.4.9",
+      dlChip3: "Version 1.4.10",
       dlChip2: "APK · 45,7 Mo",
       dlPanelTitle: "Avant de toucher Installer",
       dlReq1: "Un téléphone ou une tablette Android 8.0 ou plus récent.",
@@ -383,10 +383,10 @@
       footDisclaimer: "Inzira est un outil indépendant d'étude et d'examens blancs pour l'examen théorique de la conduite au Rwanda. Ce n'est pas l'examen officiel, elle ne délivre aucun permis de conduire (y compris le permis provisoire) et ne dispense pas de cours de conduite pratique. Elle n'est ni approuvée par la Police nationale du Rwanda (RNP) ni par le gouvernement rwandais.",
       footWeb: "Ouvrir l'application",
       footPrivacy: "Politique de confidentialité",
-      footDownload: "Télécharger l'APK (v1.4.9)",
+      footDownload: "Télécharger l'APK (v1.4.10)",
       footCommunity: "Communauté WhatsApp",
       footCopy: "© 2026 Inzira · Rwanda",
-      footVersion: "Version 1.4.9 · APK Android"
+      footVersion: "Version 1.4.10 · APK Android"
     }
   };
 

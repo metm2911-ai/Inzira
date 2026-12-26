@@ -132,6 +132,59 @@
     };
   }
 
+  // Access tokens expire after about an hour. Exchange the stored refresh
+  // token for a fresh pair before it lapses, so a long-lived or reopened app
+  // (PWA / Android WebView) keeps cloud sync and paid-entitlement refresh
+  // working without asking the learner to sign in again.
+  let refreshPromise = null;
+  function jwtExpMs(token) {
+    try {
+      const part = String(token || "").split(".")[1];
+      if (!part) return 0;
+      const b = part.replace(/-/g, "+").replace(/_/g, "/");
+      const p = JSON.parse(atob(b + "===".slice((b.length + 3) % 4)));
+      return (Number(p.exp) || 0) * 1000;
+    } catch (e) { return 0; }
+  }
+  function refreshSession() {
+    if (!cloudOn) return Promise.resolve(false);
+    if (refreshPromise) return refreshPromise;
+    const s = readSession();
+    if (!s || !s.refreshToken) return Promise.resolve(false);
+    refreshPromise = (async () => {
+      try {
+        const data = await cloudFetch("/auth/v1/token?grant_type=refresh_token", {
+          method: "POST", headers: cloudHeaders(false),
+          body: JSON.stringify({ refresh_token: s.refreshToken })
+        });
+        if (!data || !data.access_token) return false;
+        const prof = data.user ? await cloudProfile(data.access_token, data.user) : (s.user || null);
+        writeSession({ accessToken: data.access_token, refreshToken: data.refresh_token || s.refreshToken, user: prof });
+        emit();
+        return true;
+      } catch (e) { return false; }
+      finally { refreshPromise = null; }
+    })();
+    return refreshPromise;
+  }
+  // True when the session can be used right now; refreshes first when the
+  // access token is missing, expired or within marginSec of expiry. The
+  // shared promise means parallel REST calls trigger a single refresh.
+  async function ensureSession(marginSec) {
+    if (!cloudOn) return true;
+    const s = readSession();
+    if (!s) return false;
+    const margin = (Number(marginSec) || 0) * 1000;
+    const exp = jwtExpMs(s.accessToken);
+    if (s.user && exp && Date.now() + margin < exp) return true;
+    if (s.refreshToken) {
+      const ok = await refreshSession();
+      if (ok) return true;
+    }
+    if (!s.user) return false;
+    return !exp || Date.now() < exp;
+  }
+
   /* -------------------------------------------------------------- public */
   function mode() { return cloudOn ? "cloud" : "local"; }
 
@@ -260,6 +313,7 @@
     const s = readSession();
     if (!s || !s.accessToken) return { ok: false, error: "no_session" };
     try {
+      await ensureSession(30);
       await cloudFetch("/auth/v1/user", {
         method: "PUT", headers: cloudHeaders(true), body: JSON.stringify({ password })
       });
@@ -372,5 +426,6 @@
   }
 
   window.INZIRA_AUTH = { mode, current, signUp, signIn, signOut, update, onChange, session,
+    refreshSession, ensureSession,
     requestPasswordReset, updatePassword, recoveryPending, signInWithGoogle, consumeOAuth };
 })();
