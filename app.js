@@ -10688,24 +10688,9 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     if (current === "admin") renderAdmin();
   }
 
-  function copyText(value) {
+  function copyWithPayToast(value) {
     if (!value) return;
-    const done = () => toast.success(t("payCopied"));
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(value).then(done, () => {});
-        return;
-      }
-    } catch (e) { /* fall through */ }
-    try {
-      const ta = document.createElement("textarea");
-      ta.value = value;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      done();
-    } catch (e) { /* nothing more we can do */ }
+    copyText(value).then((ok) => { if (ok) toast.success(t("payCopied")); });
   }
 
   function unlockReviewer() {
@@ -10879,7 +10864,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     if (planBtn) { pay.plan = planBtn.dataset.plan; state.renew = true; renderPay(); return; }
 
     const copy = e.target.closest("[data-copy]");
-    if (copy) { copyText(copy.dataset.copy); return; }
+    if (copy) { copyWithPayToast(copy.dataset.copy); return; }
 
     const sOpen = e.target.closest("[data-admin-school-open]");
     if (sOpen) { adminSchoolId = sOpen.dataset.adminSchoolOpen; adminSchool = null; adminSchoolError = false; renderAdmin(); return; }

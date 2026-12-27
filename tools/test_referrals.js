@@ -130,6 +130,7 @@ check("mock completion refreshes referral status via server", /recordMockAttempt
 check("sign-out and auth-loss clear referral session", /function signOut\(\)[\s\S]{0,260}?clearReferralLocal\(\);/.test(app) && /clearReferralLocal\(\);\s*\n\s*clearEntitlement\(\);\s*\n\s*clearPremiumCache\(\);\s*\n\s*resetCorrections\(\);/.test(app));
 check("data reset clears pending ref", /clearReferralLocal\(\);\s*\n\s*setPendingRef\(null\);/.test(app));
 check("copy buttons use clipboard helper with fallback", /async function copyText\(/.test(app) && app.includes('case "ref-copy-code"') && app.includes('case "ref-copy-link"'));
+check("referral copy helper is not shadowed by a duplicate copyText", (app.match(/function copyText\(/g) || []).length === 1 && !/function copyText\(value\)/.test(app) && app.includes("function copyWithPayToast(") && app.includes("copyWithPayToast(copy.dataset.copy)"));
 check("whatsapp share anchor uses encoded share text", app.includes('"https://wa.me/?text=" + encodeURIComponent(refShareText(st.code))') && app.includes('href="${esc(wa)}"') && app.includes('rel="noopener noreferrer"'));
 check("card handles paused, trials paused, paid, school, active, no pass blocks", ["paused", "trials_paused", "paid", "school", "active", "no_pass"].every((k) => app.includes(`${k}: "ref`) || app.includes(`"${k}"`)));
 check("terminal redeem blocks clear pending ref", /br === "already" \|\| br === "mock_done" \|\| br === "age"/.test(app));
@@ -167,7 +168,7 @@ for (const cls of [".trial-banner", ".trial-banner.hide", ".trial-banner-clock",
 }
 
 /* ---------------------------------------------------------------- sw.js */
-has(sw, 'const CACHE = "inzira-v110";', "web SW cache bumped to v110");
+has(sw, 'const CACHE = "inzira-v111";', "web SW cache bumped to v111");
 check("SW keeps trial guard cache across activate", /k !== CACHE && k !== GUARD_CACHE/.test(sw) && sw.includes('const GUARD_CACHE = "inzira-trial";'));
 check("SW guard URL resolves against worker scope", /new URL\(GUARD_PATH, scope\)\.href/.test(sw));
 check("SW checks guard on activate", /expireGuardIfDue\(\)/.test(sw) && /async function expireGuardIfDue/.test(sw));
@@ -178,7 +179,7 @@ check("SW purge deletes guard and stray premium.enc cache entries", /clearTrialG
 check("SW schedules a timer at exact expiry", /function scheduleTrialGuard\(expiresAt\)/.test(sw) && /setTimeout\(\(\) => \{[\s\S]{0,220}?checkTrialGuard\(true\)/.test(sw));
 check("SW message protocol complete", ["trial-guard", "trial-guard-clear", "trial-purge", "trial-guard-state"].every((m) => sw.includes(`data.type === "${m}"`)));
 check("SW does not cache premium.enc in generic path", sw.indexOf('endsWith("/data/premium.enc")') < sw.indexOf("caches.match(req).then"));
-check("referral tests pin updated SW cache in existing suites", adsTest.includes('const CACHE = "inzira-v110";') && signsTest.includes('const CACHE = "inzira-v110";'));
+check("referral tests pin updated SW cache in existing suites", adsTest.includes('const CACHE = "inzira-v111";') && signsTest.includes('const CACHE = "inzira-v111";'));
 lacks(adsTest, "inzira-v109", "test_ads no longer pins v109");
 lacks(signsTest, "inzira-v109", "test_signs no longer pins v109");
 

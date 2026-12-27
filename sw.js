@@ -1,7 +1,7 @@
 /* Inzira service worker - offline first.
  * Bump CACHE when you change any file in CORE or the question bank/images.
  */
-const CACHE = "inzira-v110";
+const CACHE = "inzira-v111";
 // Referral-trial guard (Phase 13): a tiny JSON record written by the page and
 // read by this worker. When the 40-minute pass is over (or was revoked) the
 // worker removes the decrypted premium database and refuses premium.enc.
