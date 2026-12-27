@@ -1,8 +1,8 @@
 # Referral programme and time-limited premium trials (Phase 13)
 
-Date: 2026-12-27. Status: server applied, client/worker in this release
-(SW `inzira-v110`), Android shell unchanged by this phase (the native WebView
-loads the same web client on next sync/rebuild).
+Date: 2026-12-27. Status: server applied, client/worker live (SW
+`inzira-v111`), Android shell rebuilt as 1.4.17 (versionCode 31) with the
+Phase 13 client and worker packaged in `www/`.
 
 ## What the learner sees
 
@@ -103,7 +103,7 @@ cache.
 
 ## Offline enforcement and what a service worker can and cannot do
 
-The worker (`sw.js`, cache `inzira-v110`) keeps a separate Cache Storage
+The worker (`sw.js`, cache `inzira-v111`) keeps a separate Cache Storage
 entry `inzira-trial` at `__inzira-trial-guard` containing
 `{v, uid, expiresAt, bundle, wroteAt}`. The page writes it with `caches.put`
 and also posts `{type:"trial-guard", guard}`. The worker:
@@ -159,40 +159,102 @@ worker wakes for fetches/navigation/activate and applies the check then).
   `INZIRA_PG` set to the Postgres DSN.
 - `tools/test_referrals.js` — static/contract checks across migration,
   `sync.js`, `app.js`, `sw.js`, `index.html`, CSS, i18n parity of every new
-  string in RW/EN/FR, privacy disclosure and the v110 cache pin.
+  string in RW/EN/FR, privacy disclosure, the single `copyText` helper and the
+  v111 cache pin.
 
 ## Verification (2026-12-27)
 
 - DB: migration applied live; `tools/referral_db_tests.py` **80 passed, 0
   failed** (transaction rolled back).
 - Static/contract suites: 11/11 green, including `tools/test_referrals.js`
-  (234 checks) and all earlier suites.
-- Live deploy (commit `c70368f`): `sw.js` serves `inzira-v110`; `index.html`
-  contains `#trialBanner`; `app.js`/`sync.js` include the referral client;
-  privacy policy carries the referral disclosure in RW/EN/FR.
-- Live browser (signed-in paid admin, Chromium): Profile card rendered the
-  lazy invite code, banked passes 0/200, disabled Start button with the
-  paid-plan note, redeem-blocked note (no redeem box), stats and rules; the
-  Kinyarwanda switch re-rendered the whole card and banner title in RW.
-  Admin → System rendered both switches with KPIs 0/0/0/0/200/0/0, the
-  reward/cap/age summary and empty recent list. Console had no errors.
-- Live RPC shapes from the page matched the client: `referral_status()`
-  returned `blockReason:"paid"`, `isPaid:true`, `redeemBlockReason:"mock_done"`,
-  8-char code, `eligibleToStart:false`; `referral_admin_state()` returned
-  `enabled:true, trialsEnabled:true, rewardMinutes:40, maxBankedMinutes:200,
-  maxBankedPasses:5, redeemMaxAgeDays:30` and `recent:[]`.
-- Worker: after the update check, Cache Storage held only `inzira-v110`, the
-  page was controlled by `sw.js`, and no `inzira-trial` guard existed (no
-  active trial).
-- Clipboard write is blocked in the headless test browser; the Copy button
-  showed its error toast (“Could not copy.”) instead of silently failing. Not
-  reproduced in a normal user-gesture browser session.
+  (235 checks) and all earlier suites (after the clipboard fix and SW v111).
+- Live deploy (`c70368f`, `cae539b`, then fix `3a8c652`): `sw.js` serves
+  `inzira-v111`; `index.html` contains `#trialBanner`; `app.js`/`sync.js`
+  include the referral client and the fixed copy helper; privacy policy
+  carries the referral disclosure in RW/EN/FR. Owner browser updated to the
+  new worker: Cache Storage held only `inzira-v111`, no `inzira-trial` guard
+  remained, page controlled, console error list empty.
+- Live paid-admin browser check: Profile card rendered the lazy invite code,
+  banked passes 0/200, disabled Start button with the paid-plan note, redeem-
+  blocked note (no redeem box), stats and rules; the Kinyarwanda switch
+  re-rendered the whole card and banner title in RW. Admin → System rendered
+  both switches with KPIs and the reward/cap/age summary. `referral_status()`
+  returned `blockReason:"paid"`, `isPaid:true`, `redeemBlockReason:"mock_done"`;
+  `referral_admin_state()` returned the expected flags and limits.
+- Live non-paid walkthrough with transient accounts created after programme
+  start (all test auth rows, events and settings references deleted after the
+  run; flags left ON):
+  - Referrer Profile card generated code `M3DPPACQ`; Start was disabled with
+    the no-pass note before any friend qualified.
+  - Friend opened `https://menyamategeko.vercel.app/?ref=M3DPPACQ` while signed
+    out: startup captured the pending code and stripped `?ref=` from the URL;
+    sign-in auto-redeemed it, the card showed “Code accepted. Finish your
+    first mock exam…” and status `pending`.
+  - Friend completed Mock 01 through the exam UI (4/20, below pass mark but a
+    real non-drill mock). Server referral became `qualified`, both wallets
+    gained 40 minutes, both `referral_rewards` rows existed (referrer and
+    referred, 40 each), and the friend card refreshed to 1 pass / 40 min with
+    Start enabled.
+  - Friend tapped Start 40 min → confirmation dialog → banner countdown
+    `39:53`, guard cache `inzira-trial` written at
+    `https://menyamategeko.vercel.app/__inzira-trial-guard`, entitlement lease
+    `full:true, source:"referral", offlineUntil === trialEndsAt`, premium
+    bundle cached in IndexedDB, ad-free true, and Mocks 02+ listed as
+    Unlocked.
+  - Expiry purge: database `ends_at`/wallet `trial_ends_at` shortened to 30 s
+    ahead; countdown reached `00:00`, the client purged automatically. After
+    the purge: banner hidden, `adFree:false`, entitlement cleared, Cache
+    Storage guard deleted, IndexedDB `inzira-content` deleted, Mocks 03 locked
+    again, referral status `no_pass`.
+  - Referrer signed in: stats showed Invited 1 / Completed first mock 1 /
+    Pending 0 and 1 banked pass; Start 40 min started a new trial with guard
+    uid of the referrer, premium cached, plan card “Referral trial”.
+  - Kill switch: `referral_trials_enabled` set false (admin RPC); the running
+    referrer page saw it on its 30 s heartbeat within ~6 s, purged access and
+    showed “The referral trial was stopped. Premium content was removed from
+    this device.” Guard and IndexedDB were removed, banner hidden, ad-free
+    false, `blockReason:"trials_paused"`. DB showed the trial ended with
+    `ended_reason:"revoked"` and events `settings` + `trials_revoked`. The
+    throwaway admin then re-enabled 40-min trials through Admin → System (both
+    switches showed ON); DB flags `referrals_enabled=true`,
+    `referral_trials_enabled=true`.
+- Clipboard (real browser): headed desktop Chrome with a fresh profile,
+  throwaway account and trusted mouse clicks against the live site. Before
+  the fix, the OS clipboard correctly received the code and link, but the UI
+  showed both “Could not copy.” and the success toast: a later generic
+  `function copyText(value)` (payment copy) was hoisted over the referral
+  `copyText`, so the referral handler saw `undefined` and the fallback was
+  unreachable after an async rejection.
+  - Fixed in `3a8c652`: payment copy is now `copyWithPayToast()` and delegates
+    to the single robust `copyText()` (Clipboard API then textarea fallback).
+  - Live re-test after deploy: Copy code → one “Byakopowe!” toast and Windows
+    clipboard exactly `REG9LHPG`; Copy link → one success toast and Windows
+    clipboard exactly `https://menyamategeko.vercel.app/?ref=REG9LHPG`.
+    Screenshot evidence shows the Kinyarwanda referral card and single success
+    toast.
+
+## Android shell (1.4.17)
+
+- `www/` synced from the live web client and worker (`sw.js` cache
+  `inzira-v111`, guard logic, referral UI, fixed copy helper, `irembo-adapters.js`
+  added so the packaged index resolves every script).
+- `android/app/build.gradle`: versionCode 31, versionName 1.4.17.
+- Release build verified: signed with the same certificate
+  `1aa185c5740e212e23587bbd1c13a1784055ad5121b16bfe206cebcfd5a46acb`;
+  APK 46,076,493 bytes
+  SHA-256 `FBE5D0ADA9ED9E2D8D9BB504D01F365CD2C8532B54D73C3F1963DBEFA5D8381A`;
+  AAB 45,744,059 bytes
+  SHA-256 `B48546E4CFC9B1B6AF077DFC4FE4D014F1A1281539E3F807066E57A13B3E3D85`.
+  Packaged `assets/public/sw.js` reports `inzira-v111` with `GUARD_CACHE` and
+  all trial-guard messages; packaged `app.js` has the referral client and
+  `copyWithPayToast`, with no duplicate `copyText(value)`.
+- `/download/` pages, `download/landing.js`, `vercel.json` and
+  `Inzira-Android-App/dist/READ-ME-1.4.17.txt` updated to 1.4.17; old 1.4.16
+  artifacts remain in `dist/` and `download/` for history.
 
 ## Open items
 
-- Live non-paid UI walkthrough (redeem a code, first mock qualifies, start a
-  pass, countdown, expiry purge, admin kill switch). The server logic for all
-  of these is covered by the 80 rolled-back DB checks; doing it live needs a
-  throwaway non-paid account and test data the owner approves.
-- Optional Android re-sync so the packaged WebView carries the referral
-  client (native `www/sw.js` label remains `inzira-v89` until rebuilt).
+- No open Phase 13 functional items from this verification. The five service
+  worker limits in the section above remain platform constraints and are the
+  items to discuss with the owner; Play/AdMob/Irembo/content/legal open items
+  are tracked in their own docs.

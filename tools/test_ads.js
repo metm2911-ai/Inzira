@@ -134,8 +134,8 @@ if (fs.existsSync(ANDROID)) {
   check("no Google test ad unit IDs remain", !admob.includes("ca-app-pub-3940256099942544"));
 
   const gradle = read("android/app/build.gradle", ANDROID);
-  has(gradle, "versionCode 30", "Android versionCode 30");
-  has(gradle, 'versionName "1.4.16"', "Android versionName 1.4.16");
+  has(gradle, "versionCode 31", "Android versionCode 31");
+  has(gradle, 'versionName "1.4.17"', "Android versionName 1.4.17");
   has(gradle, "com.google.android.gms:play-services-ads:25.6.0", "Play Services Ads dependency");
   has(gradle, "com.google.android.ump:user-messaging-platform:4.0.0", "UMP dependency");
 
@@ -172,7 +172,7 @@ if (fs.existsSync(ANDROID)) {
   const wwwCfg = read("www/data/ads.config.js", ANDROID);
   check("Android www web AdSense disabled", /web:\s*\{\s*enabled:\s*false/m.test(wwwCfg));
   const wwwSw = read("www/sw.js", ANDROID);
-  has(wwwSw, 'const CACHE = "inzira-v89";', "Android www SW cache bumped to v89");
+  has(wwwSw, 'const CACHE = "inzira-v111";', "Android www SW cache bumped to v111");
   has(wwwSw, '"ads.js"', "Android www SW precaches ads.js");
   const wwwApp = read("www/app.js", ANDROID);
   has(wwwApp, "adFree() { return entitlementActive(); }", "Android app exposes entitlement to ads");
