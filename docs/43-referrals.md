@@ -161,9 +161,38 @@ worker wakes for fetches/navigation/activate and applies the check then).
   `sync.js`, `app.js`, `sw.js`, `index.html`, CSS, i18n parity of every new
   string in RW/EN/FR, privacy disclosure and the v110 cache pin.
 
+## Verification (2026-12-27)
+
+- DB: migration applied live; `tools/referral_db_tests.py` **80 passed, 0
+  failed** (transaction rolled back).
+- Static/contract suites: 11/11 green, including `tools/test_referrals.js`
+  (234 checks) and all earlier suites.
+- Live deploy (commit `c70368f`): `sw.js` serves `inzira-v110`; `index.html`
+  contains `#trialBanner`; `app.js`/`sync.js` include the referral client;
+  privacy policy carries the referral disclosure in RW/EN/FR.
+- Live browser (signed-in paid admin, Chromium): Profile card rendered the
+  lazy invite code, banked passes 0/200, disabled Start button with the
+  paid-plan note, redeem-blocked note (no redeem box), stats and rules; the
+  Kinyarwanda switch re-rendered the whole card and banner title in RW.
+  Admin → System rendered both switches with KPIs 0/0/0/0/200/0/0, the
+  reward/cap/age summary and empty recent list. Console had no errors.
+- Live RPC shapes from the page matched the client: `referral_status()`
+  returned `blockReason:"paid"`, `isPaid:true`, `redeemBlockReason:"mock_done"`,
+  8-char code, `eligibleToStart:false`; `referral_admin_state()` returned
+  `enabled:true, trialsEnabled:true, rewardMinutes:40, maxBankedMinutes:200,
+  maxBankedPasses:5, redeemMaxAgeDays:30` and `recent:[]`.
+- Worker: after the update check, Cache Storage held only `inzira-v110`, the
+  page was controlled by `sw.js`, and no `inzira-trial` guard existed (no
+  active trial).
+- Clipboard write is blocked in the headless test browser; the Copy button
+  showed its error toast (“Could not copy.”) instead of silently failing. Not
+  reproduced in a normal user-gesture browser session.
+
 ## Open items
 
-- Live UI walkthrough with a non-paid account (start pass, watch countdown,
-  expiry purge, admin toggles) once the owner confirms production test data.
+- Live non-paid UI walkthrough (redeem a code, first mock qualifies, start a
+  pass, countdown, expiry purge, admin kill switch). The server logic for all
+  of these is covered by the 80 rolled-back DB checks; doing it live needs a
+  throwaway non-paid account and test data the owner approves.
 - Optional Android re-sync so the packaged WebView carries the referral
   client (native `www/sw.js` label remains `inzira-v89` until rebuilt).
