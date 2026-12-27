@@ -43,6 +43,7 @@ with the code, the code wins — then fix the document in the same commit.
 | 16 | [Operations](16-operations.md) | Daily, weekly, and when something breaks |
 | 17 | [QA and release](17-qa-and-release.md) | What to test before shipping |
 | 42 | [SEO and discoverability](42-seo-discovery.md) | Crawl/index setup, structured data, target queries, Search Console steps |
+| 43 | [Referrals and trial passes](43-referrals.md) | Server-authoritative invite codes, 40-minute banked passes, kill switches, worker purge and limits |
 
 ## Historical
 

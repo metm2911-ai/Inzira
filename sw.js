@@ -1,7 +1,16 @@
 /* Inzira service worker - offline first.
  * Bump CACHE when you change any file in CORE or the question bank/images.
  */
-const CACHE = "inzira-v109";
+const CACHE = "inzira-v110";
+// Referral-trial guard (Phase 13): a tiny JSON record written by the page and
+// read by this worker. When the 40-minute pass is over (or was revoked) the
+// worker removes the decrypted premium database and refuses premium.enc.
+const GUARD_CACHE = "inzira-trial";
+const GUARD_PATH = "__inzira-trial-guard";
+const GUARD_MAX_TIMEOUT = 2147480000;
+let guardMemo;
+let guardMemoAt = 0;
+let guardTimer = null;
 const CORE = [
   "./",
   "index.html",
@@ -99,21 +108,26 @@ self.addEventListener("install", (event) => {
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    // Keep the live app cache and the trial guard (it must survive updates).
+    await Promise.all(keys.filter((k) => k !== CACHE && k !== GUARD_CACHE).map((k) => caches.delete(k)));
+    guardMemo = undefined;
+    await expireGuardIfDue();
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
+  const url = new URL(req.url);
 
   // Navigations: serve the cached shell for the app itself, and let every
   // other page (e.g. tools/review.html) reach the network normally.
   if (req.mode === "navigate") {
-    const path = new URL(req.url).pathname;
+    if (url.origin === location.origin) event.waitUntil(checkTrialGuard());
+    const path = url.pathname;
     if (path === "/" || path.endsWith("/index.html")) {
       event.respondWith(
         caches.match("index.html").then((hit) => hit || fetch(req))
@@ -124,11 +138,22 @@ self.addEventListener("fetch", (event) => {
 
   // Premium ciphertext is fetched only after a server-issued entitlement. Do
   // not let the service worker keep a second copy; the app stores decrypted
-  // content in IndexedDB after authorization.
-  if (new URL(req.url).pathname.endsWith("/data/premium.enc")) {
-    event.respondWith(fetch(req));
+  // content in IndexedDB after authorization. When a referral-trial guard is
+  // present the worker enforces it: once expired, premium.enc is refused and
+  // the decrypted copy is purged.
+  if (url.pathname.endsWith("/data/premium.enc")) {
+    event.respondWith((async () => {
+      const g = await loadTrialGuard();
+      if (g && Date.now() >= g.expiresAt) {
+        await purgeTrialContent();
+        return new Response("", { status: 410, statusText: "Gone" });
+      }
+      return fetch(req);
+    })());
     return;
   }
+
+  event.waitUntil(checkTrialGuard());
 
   event.respondWith(
     caches.match(req).then((hit) => {
@@ -140,7 +165,7 @@ self.addEventListener("fetch", (event) => {
         return hit;
       }
       return fetch(req).then((res) => {
-        if (res && res.ok && new URL(req.url).origin === location.origin) {
+        if (res && res.ok && url.origin === location.origin) {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put(req, copy));
         }
@@ -148,4 +173,149 @@ self.addEventListener("fetch", (event) => {
       });
     })
   );
+});
+
+/* ------------------------------------------------- referral-trial guard */
+// The page stores { v, uid, expiresAt, bundle } under GUARD_CACHE. The worker
+// cannot read localStorage, so this Cache Storage record is the shared switch.
+// It is checked on activate, on every fetch (memoised), by a timer set for the
+// exact expiry moment, and on messages from the page. If the browser was fully
+// closed at expiry, the first wake (fetch/navigation/activate) enforces it.
+function trialGuardUrl() {
+  try {
+    const scope = self.registration && self.registration.scope ? self.registration.scope : self.location.href;
+    return new URL(GUARD_PATH, scope).href;
+  } catch (e) { return GUARD_PATH; }
+}
+
+async function readTrialGuard() {
+  try {
+    if (!(await caches.has(GUARD_CACHE))) return null;
+    const c = await caches.open(GUARD_CACHE);
+    const hit = await c.match(trialGuardUrl());
+    if (!hit) return null;
+    const g = await hit.json();
+    if (!g || typeof g.expiresAt !== "number") return null;
+    return g;
+  } catch (e) { return null; }
+}
+
+async function writeTrialGuard(g) {
+  try {
+    const c = await caches.open(GUARD_CACHE);
+    await c.put(trialGuardUrl(), new Response(JSON.stringify(g), { headers: { "Content-Type": "application/json" } }));
+  } catch (e) { /* storage unavailable */ }
+}
+
+async function clearTrialGuard() {
+  try { await caches.delete(GUARD_CACHE); } catch (e) { /* ignore */ }
+}
+
+function scheduleTrialGuard(expiresAt) {
+  if (guardTimer) { clearTimeout(guardTimer); guardTimer = null; }
+  const ms = Number(expiresAt) || 0;
+  if (!ms) return;
+  const delay = Math.max(0, Math.min(GUARD_MAX_TIMEOUT, ms - Date.now() + 25));
+  guardTimer = setTimeout(() => {
+    guardTimer = null;
+    checkTrialGuard(true).then(async () => {
+      const g = await loadTrialGuard();
+      if (g) scheduleTrialGuard(g.expiresAt);
+    }).catch(() => {});
+  }, delay);
+}
+
+async function loadTrialGuard(force) {
+  // An active guard is re-read at most every 5 s (to notice a clear from
+  // another tab); "no guard" is trusted for 30 s before re-checking storage.
+  if (!force && guardMemo !== undefined) {
+    const age = Date.now() - guardMemoAt;
+    if (guardMemo ? age < 5000 : age < 30000) return guardMemo;
+  }
+  guardMemo = await readTrialGuard();
+  guardMemoAt = Date.now();
+  if (guardMemo) scheduleTrialGuard(guardMemo.expiresAt);
+  else if (guardTimer) { clearTimeout(guardTimer); guardTimer = null; }
+  return guardMemo;
+}
+
+async function deleteContentDb() {
+  try {
+    await new Promise((resolve) => {
+      let settled = false;
+      const done = () => { if (!settled) { settled = true; resolve(); } };
+      let req;
+      try { req = indexedDB.deleteDatabase("inzira-content"); } catch (e) { done(); return; }
+      req.onsuccess = done;
+      req.onerror = done;
+      req.onblocked = () => {
+        // Another tab still holds a connection; retry once after it closes.
+        setTimeout(() => {
+          try {
+            const r2 = indexedDB.deleteDatabase("inzira-content");
+            r2.onsuccess = done; r2.onerror = done;
+          } catch (e) { done(); }
+        }, 400);
+      };
+      setTimeout(done, 2500);
+    });
+  } catch (e) { /* ignore */ }
+}
+
+async function purgeTrialContent() {
+  if (guardTimer) { clearTimeout(guardTimer); guardTimer = null; }
+  guardMemo = null;
+  guardMemoAt = Date.now();
+  await clearTrialGuard();
+  await deleteContentDb();
+  // Belt and braces: drop any stray premium.enc response from older caches.
+  try {
+    const keys = await caches.keys();
+    for (const k of keys) {
+      if (k === GUARD_CACHE) continue;
+      const c = await caches.open(k);
+      const reqs = await c.keys();
+      for (const r of reqs) {
+        try {
+          if (new URL(r.url).pathname.endsWith("/data/premium.enc")) await c.delete(r);
+        } catch (e) { /* ignore */ }
+      }
+    }
+  } catch (e) { /* ignore */ }
+}
+
+async function checkTrialGuard(force) {
+  const g = await loadTrialGuard(force);
+  if (!g) return false;
+  if (Date.now() < g.expiresAt) return false;
+  await purgeTrialContent();
+  return true;
+}
+
+async function expireGuardIfDue() {
+  return checkTrialGuard(true);
+}
+
+self.addEventListener("message", (event) => {
+  const data = event.data;
+  if (!data || typeof data !== "object" || !data.type) return;
+  const reply = (msg) => { try { if (event.ports && event.ports[0]) event.ports[0].postMessage(msg); } catch (e) { /* ignore */ } };
+  if (data.type === "trial-guard" && data.guard && Number(data.guard.expiresAt) > 0) {
+    const g = { v: 1, uid: String(data.guard.uid || ""), expiresAt: Number(data.guard.expiresAt) || 0, bundle: data.guard.bundle || null, wroteAt: Date.now() };
+    event.waitUntil((async () => {
+      await writeTrialGuard(g);
+      await loadTrialGuard(true);
+      await checkTrialGuard(true);
+      reply({ ok: true });
+    })());
+  } else if (data.type === "trial-guard-clear") {
+    guardMemo = null;
+    guardMemoAt = Date.now();
+    if (guardTimer) { clearTimeout(guardTimer); guardTimer = null; }
+    event.waitUntil((async () => { await clearTrialGuard(); reply({ ok: true }); })());
+  } else if (data.type === "trial-purge") {
+    event.waitUntil((async () => { await purgeTrialContent(); reply({ ok: true }); })());
+  } else if (data.type === "trial-guard-state") {
+    event.waitUntil((async () => { reply({ ok: true, guard: await loadTrialGuard(true) }); })());
+  }
 });

@@ -2245,3 +2245,99 @@ body[data-screen="auth"] .staff-note-main p.tiny { color: rgba(200, 219, 240, .7
   .tour-card-title { font-size: 15.5px; }
   .tour-card-btns .btn { height: 40px; min-height: 40px; }
 }
+
+/* Phase 13 ? referral trials */
+.trial-banner {
+  position: sticky; top: 0; z-index: 45;
+  display: flex; align-items: center; gap: 10px;
+  margin: 0 0 4px; padding: 9px 14px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 30%, var(--card)), var(--card));
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line));
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+@media (min-width: 1024px) {
+  .trial-banner { margin: 0 40px 4px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line)); }
+}
+.trial-banner.hide { display: none !important; }
+.trial-banner-ico { display: inline-flex; color: var(--brand); flex: 0 0 auto; }
+.trial-banner-ico .ico { width: 19px; height: 19px; }
+.trial-banner-main { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; line-height: 1.25; }
+.trial-banner-main strong { font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; }
+.trial-banner-sub { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.trial-banner-clock {
+  flex: 0 0 auto; font-variant-numeric: tabular-nums; font-weight: 800; font-size: 17px;
+  padding: 4px 10px; border-radius: 999px; background: var(--navy); color: #fff; letter-spacing: .02em;
+}
+.ref-card {
+  margin: 16px calc(-1 * var(--gutter)) 0;
+  padding: 16px var(--gutter) 14px;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: grid; gap: 12px;
+}
+.ref-head { display: flex; align-items: flex-start; gap: 12px; }
+.ref-ico { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--brand) 12%, var(--card)); color: var(--brand); }
+.ref-ico .ico { width: 21px; height: 21px; }
+.ref-head-main h2 { margin: 0 0 3px; font-size: 16px; font-weight: 800; letter-spacing: -.01em; }
+.ref-head-main p { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.ref-body { display: grid; gap: 10px; }
+.ref-balance {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 12px 13px; border-radius: var(--r-md);
+  border: 1px solid var(--line); background: color-mix(in srgb, var(--brand) 4%, var(--card));
+}
+.ref-bal-num { display: flex; align-items: baseline; gap: 4px; flex: 0 0 auto; }
+.ref-bal-num b { font-size: 28px; line-height: 1; font-weight: 800; color: var(--brand); letter-spacing: -.02em; }
+.ref-bal-num span { font-size: 12px; color: var(--muted); font-weight: 700; }
+.ref-bal-main { display: flex; flex-direction: column; gap: 2px; flex: 1 1 140px; min-width: 0; }
+.ref-bal-main strong { font-size: 13px; font-weight: 800; }
+.ref-bal-main small { font-size: 12px; color: var(--muted); }
+.ref-balance .btn { margin-left: auto; flex: 0 0 auto; }
+.ref-balance .btn .ico { width: 15px; height: 15px; }
+.ref-balance .btn[disabled] { opacity: .55; cursor: not-allowed; }
+.ref-note {
+  display: flex; align-items: flex-start; gap: 7px;
+  padding: 9px 11px; border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--warn-soft) 70%, var(--card)); color: var(--ink);
+  font-size: 12.5px; line-height: 1.45; font-weight: 600;
+}
+.ref-note.ok { background: var(--ok-soft); color: var(--ok); }
+.ref-note.warn { background: var(--warn-soft); color: #8a6d00; }
+.ref-note .ico { width: 16px; height: 16px; flex: 0 0 auto; margin-top: 1px; }
+.ref-note b { font-variant-numeric: tabular-nums; }
+.ref-label { display: block; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.ref-code-box { padding: 12px 13px; border-radius: var(--r-md); border: 1px dashed color-mix(in srgb, var(--brand) 35%, var(--line)); background: color-mix(in srgb, var(--brand) 3%, var(--card)); }
+.ref-code-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.ref-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 25px; font-weight: 800; letter-spacing: .16em; color: var(--brand); line-height: 1.1; }
+.ref-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.ref-actions .btn { width: auto; margin: 0; text-decoration: none; }
+.ref-actions .btn .ico { width: 15px; height: 15px; }
+.ref-stats { font-size: 12px; color: var(--muted); line-height: 1.45; }
+.ref-stats b { color: var(--ink); }
+.ref-redeem { padding: 12px 13px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--card); }
+.ref-redeem-row { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; }
+.ref-input { flex: 1 1 150px; min-height: 44px; padding: 0 12px; border-radius: var(--r-sm); border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); font: inherit; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.ref-input:focus { outline: 2px solid color-mix(in srgb, var(--brand) 45%, transparent); outline-offset: 1px; }
+.ref-redeem-row .btn { flex: 0 0 auto; }
+.ref-redeem p { margin: 8px 0 0; }
+.ref-rules { margin: 0; line-height: 1.5; }
+.ref-wait { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 13px; color: var(--muted); }
+.ref-wait .spinner { width: 18px; height: 18px; }
+.ref-invite-note {
+  display: flex; gap: 11px; align-items: flex-start; margin: 0 0 12px;
+  padding: 12px 13px; border-radius: var(--r-md);
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line));
+  background: color-mix(in srgb, var(--accent) 14%, var(--card));
+}
+.ref-invite-note > .ico { width: 19px; height: 19px; flex: 0 0 auto; color: var(--brand); margin-top: 1px; }
+.ref-invite-note strong { font-size: 13.5px; }
+.ref-invite-note p { margin: 3px 0 0; line-height: 1.45; }
+.ref-invite-note .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .08em; }
+@media (max-width: 420px) {
+  .trial-banner-main strong { font-size: 12.5px; }
+  .trial-banner-clock { font-size: 15px; padding: 3px 8px; }
+  .ref-code { font-size: 22px; }
+  .ref-balance .btn { margin-left: 0; width: 100%; }
+}

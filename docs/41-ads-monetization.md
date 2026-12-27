@@ -15,6 +15,7 @@ Date: 2026-12-24.
 | Free | Banner on Home, Mocks, Stats, Results (Android/web where enabled); optional rewarded ad (online only) to unlock **one attempt at one chosen locked mock** after AdMob SSV | Mock 01, free sample, free lessons/signs |
 | Paid plan (day/week/month/quarter) | **None** | Full bank, all mocks, all lessons/signs |
 | Active school seat | **None** | School-seat access |
+| Active referral trial (banked 40-min pass) | **None** (ad-free like paid) | Full bank, all mocks, all lessons/signs for the trial window only |
 | Any learner on exam, exam intro, paywall/pay, Irembo, auth/welcome, lessons, sign detail, settings | **None** | - |
 | Offline | **None** (ads never block learning) | Offline learning works |
 

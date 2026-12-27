@@ -626,6 +626,52 @@
       welcomeRoleNote: "Konti za admin n'iz'ishuri ntizishobora kwiyandikisha ubwawe.",
       welcomeStaffToast: "Konti z'ishuri zitangwa na Inzira. Injira ukoresheje konti wahawe n'ishuri.",
       navigator: "Indanganturo y'ibibazo", examHistory: "Amateka y'ibizamini",
+      trialBannerTitle: "Iminota 40 y'ubuhamya: Inzira yose ifunguye", trialBannerSub: "Igihe gisigaye", trialBannerAria: "Igihe gisigaye mu minota y'ubuhamya",
+      trialEndedToast: "Iminota 40 byarangiye. Ibikubiye mu bufasha byakuweho kuri iki gikoresho.",
+      trialRevokedToast: "Iminota 40 byahagaritswe. Ibikubiye mu bufasha byakuweho kuri iki gikoresho.",
+      profPlanTrial: "Iminota 40 y'ubuhamya", trialPlanTitle: "Inzira yose iminota 40", trialPlanSub: "Igihe gisigaye", trialKeep: "Komeza ubone byose",
+      refTitle: "Tumira inshuti, mubone iminota 40",
+      refSub: "Inshuti yawe iyo irangiza ikizamini cyayo cya mbere cy'imyitozo, mwembi muhabwa iminota 40 yo gukoresha Inzira yose.",
+      refPaused: "Gahunda y'ubuhamya irahagaritswe.",
+      refTrialsPaused: "Gutangira iminota 40 byahagaritswe; urashobora kubika iminota.",
+      refBlockPaid: "Ufite gahunda yishyuwe ikora. Uzayikoresha nyuma.",
+      refBlockSchool: "Ufite umwanya w'ishuri ukora. Uzayikoresha nyuma.",
+      refBlockActive: "Iminota yawe iri gukora.",
+      refBlockNoPass: "Nta minota 40 ubikawe. Tumira inshuti cyangwa wemeze kode.",
+      refPassesLabel: "Iminota 40 ubikawe", refMinUnit: "iminota",
+      refStart: "Tangira iminota 40",
+      refStartConfirmTitle: "Gutangira iminota 40?",
+      refStartConfirmMsg: "Igihe gitangira ako kanya. Iminota 40 ikoreshwa rimwe, ntushobora kuyihagarika, kandi ibikubiye mu bufasha bizasibwa kuri iki gikoresho igihe kirangiye.",
+      refTrialStarted: "Iminota 40 byatangiye! Inzira yose irafunguye.",
+      refTrialErr: "Ntibyashobotse gutangira iminota. Ongera ugerageze.",
+      refYourCode: "Kode yawe yo gutumira", refCopyCode: "Koporora kode", refCopyLink: "Koporora umurongo",
+      refCopied: "Byakopowe!", refCopyErr: "Ntibyashobotse gukoporora.", refWaShare: "Sangiza kuri WhatsApp",
+      refShareText: "Injira kuri Inzira ukoreshe kode {code} ubone iminota 40 nyuma y'ikizamini cyawe cya mbere:",
+      refStatInvited: "Abo watumiriye", refStatQualified: "Bakora ikizamini cya mbere", refStatPending: "Bategereje",
+      refReferredPending: "Kode yemejwe. Rangiza ikizamini cyawe cya mbere cy'imyitozo ubone iminota 40.",
+      refReferredQualified: "Kode yawe yemejwe: wabonye iminota 40!",
+      refRedeemTitle: "Ufite kode y'ubuhamya?", refRedeemHint: "Andika kode wahawe n'inshuti utaranakora ikizamini cya mbere.",
+      refRedeemPlaceholder: "Kode y'ubuhamya", refRedeemBtn: "Emeza kode",
+      refRedeemDone: "Kode yemejwe! Ubona iminota 40 urangije ikizamini cyawe cya mbere cy'imyitozo.",
+      refEarnedToast: "Ubuhamya bwagenze! Ufite iminota 40 ubikawe. Yatangira mu iporofili yawe.",
+      refErrInvalid: "Kode ntiyemewe.", refErrSelf: "Ntushobora kwemeza kode yawe bwite.", refErrAlready: "Wamaze kwemezwa kode y'ubuhamya.",
+      refErrNotNew: "Iyi kode ikoreshwa gusa abatarakora ikizamini cya mbere.", refErrAge: "Konti yawe ntiyemerewe iyi kode.",
+      refErrPaused: "Gahunda y'ubuhamya irahagaritswe.", refErrNet: "Ntibyashobotse. Reba interineti.",
+      refRedeemMockDone: "Wamaze gukora ikizamini cya mbere; ntushobora kwemeza kode.",
+      refRedeemAge: "Kode y'ubuhamya yemewe gusa kuri konti nshya (iminsi 30).",
+      refRules: "Iminota 40 kuri wembi wese iyo inshuti irangije ikizamini cyayo cya mbere; ibikizwa ntibikoreshwa byikora; ntushobora gutangira ufite gahunda yishyuwe cyangwa umwanya w'ishuri; iminota imwe icyarimwe; ntibisubizwa.",
+      refLoad: "Ongera ugerageze", refLoadErr: "Ntibyashobotse kubona amakuru y'ubuhamya.", refWait: "Tegereza...",
+      refInvitePending: "Waherewe kode y'ubuhamya",
+      refInviteNote: "Iyandikishe cyangwa winjire, hanyuma ukande kode yoherejwe ubone iminota 40 nyuma y'ikizamini cyawe cya mbere.",
+      adminReferrals: "Ubuhamya", adminRefTitle: "Gahunda y'ubuhamya",
+      adminRefHint: "Iminota 40 kuri buri wembi iyo inshuti irangije ikizamini cya mbere. Aya mahinduka akora ako kanya.",
+      adminRefMasterOn: "Gahunda irakora", adminRefMasterOff: "Gahunda yahagaritswe", adminRefTrialsOn: "Iminota 40 irakora", adminRefTrialsOff: "Iminota 40 yahagaritswe",
+      adminRefToggleMaster: "Hindura gahunda", adminRefToggleTrials: "Hindura iminota 40",
+      adminRefOffWarn: "Kuzimya gahunda cyangwa iminota 40 bihagarika ako kanya iminota iri gukora, kandi ntizisubira.",
+      adminRefKpiPending: "Abategereje", adminRefKpiQualified: "Bemejwe", adminRefKpiActive: "Iri gukora", adminRefKpiBanked: "Ibikawe", adminRefKpiCredited: "Byatanzwe", adminRefKpiTrialMin: "Byakoreshejwe",
+      adminRefReward: "Igihembo", adminRefCap: "Umupaka w'ububiko", adminRefAge: "Iminsi kode yemewe", adminRefRecent: "Abavuye vuba", adminRefNoRecent: "Nta buhamya buhari.",
+      adminRefStatusPending: "Itegereje", adminRefStatusQualified: "Byemejwe", adminRefToastSaved: "Byabitswe.", adminRefToastErr: "Ntibyashobotse.",
+      adminRefConfirmOffTitle: "Guhagarika iminota 40?", adminRefConfirmOffMsg: "Iminota yose iri gukora izahagarikwa ako kanya kandi ntizisubira.",
       menu: "Menu", closeMenu: "Funga menu",
     },
     en: {
@@ -1223,6 +1269,52 @@
       welcomeRoleNote: "Admin and school staff accounts cannot be self-registered.",
       welcomeStaffToast: "School accounts are created by Inzira. Sign in with the account your school gave you.",
       navigator: "Question navigator", examHistory: "Exam history",
+      trialBannerTitle: "Referral trial: full access", trialBannerSub: "Time left", trialBannerAria: "Referral trial time remaining",
+      trialEndedToast: "Your 40 minutes are over. Premium content was removed from this device.",
+      trialRevokedToast: "The referral trial was stopped. Premium content was removed from this device.",
+      profPlanTrial: "Referral trial", trialPlanTitle: "40 minutes of full access", trialPlanSub: "Time left", trialKeep: "Keep full access",
+      refTitle: "Invite a friend, both get 40 minutes",
+      refSub: "When your friend finishes their first mock exam, you both earn 40 minutes of full Inzira access.",
+      refPaused: "The referral programme is paused.",
+      refTrialsPaused: "Starting a 40-minute pass is paused; you can still bank minutes.",
+      refBlockPaid: "You have an active paid plan. Your pass will wait until it ends.",
+      refBlockSchool: "You have an active school seat. Your pass will wait until it ends.",
+      refBlockActive: "Your 40-minute pass is running.",
+      refBlockNoPass: "No 40-minute pass banked yet. Invite a friend or redeem a code.",
+      refPassesLabel: "40-min passes banked", refMinUnit: "min",
+      refStart: "Start 40 min",
+      refStartConfirmTitle: "Start your 40 minutes?",
+      refStartConfirmMsg: "The countdown starts right away. One pass is used, it cannot be paused, and premium content is removed from this device when time is up.",
+      refTrialStarted: "Your 40 minutes have started! Full access is unlocked.",
+      refTrialErr: "Could not start the pass. Please try again.",
+      refYourCode: "Your invite code", refCopyCode: "Copy code", refCopyLink: "Copy link",
+      refCopied: "Copied!", refCopyErr: "Could not copy.", refWaShare: "Share on WhatsApp",
+      refShareText: "Join me on Inzira and use code {code} to get 40 minutes after your first mock:",
+      refStatInvited: "Invited", refStatQualified: "Completed first mock", refStatPending: "Pending",
+      refReferredPending: "Code accepted. Finish your first mock exam to get 40 minutes.",
+      refReferredQualified: "Your code qualified: you earned 40 minutes!",
+      refRedeemTitle: "Have an invite code?", refRedeemHint: "Enter the code from a friend before you take your first mock exam.",
+      refRedeemPlaceholder: "Invite code", refRedeemBtn: "Redeem code",
+      refRedeemDone: "Code accepted! Finish your first mock exam to earn 40 minutes.",
+      refEarnedToast: "Referral confirmed! You have 40 minutes banked. Start it from your profile.",
+      refErrInvalid: "That code is not valid.", refErrSelf: "You cannot redeem your own code.", refErrAlready: "You have already redeemed an invite code.",
+      refErrNotNew: "This code only works before your first mock exam.", refErrAge: "This account cannot use this code.",
+      refErrPaused: "The referral programme is paused.", refErrNet: "Could not connect. Check your internet.",
+      refRedeemMockDone: "You have already taken a mock exam, so an invite code cannot be redeemed.",
+      refRedeemAge: "Invite codes only work on new accounts (first 30 days).",
+      refRules: "40 minutes each when your friend finishes their first mock; passes are banked, not auto-started; you cannot start one during a paid plan or school seat; one trial at a time; used passes are not refunded.",
+      refLoad: "Try again", refLoadErr: "Could not load referral details.", refWait: "Loading...",
+      refInvitePending: "You were invited",
+      refInviteNote: "Sign up or sign in, then redeem the code you were sent to earn 40 minutes after your first mock.",
+      adminReferrals: "Referrals", adminRefTitle: "Referral programme",
+      adminRefHint: "Both sides bank 40 minutes when a friend finishes their first mock. These switches take effect immediately.",
+      adminRefMasterOn: "Programme is ON", adminRefMasterOff: "Programme is OFF", adminRefTrialsOn: "40-min trials are ON", adminRefTrialsOff: "40-min trials are OFF",
+      adminRefToggleMaster: "Toggle programme", adminRefToggleTrials: "Toggle 40-min trials",
+      adminRefOffWarn: "Switching the programme or trials off immediately ends running passes (they cannot resume).",
+      adminRefKpiPending: "Pending", adminRefKpiQualified: "Qualified", adminRefKpiActive: "Running trials", adminRefKpiBanked: "Banked minutes", adminRefKpiCredited: "Credited minutes", adminRefKpiTrialMin: "Minutes used",
+      adminRefReward: "Reward", adminRefCap: "Bank cap", adminRefAge: "Code max age (days)", adminRefRecent: "Recent referrals", adminRefNoRecent: "No referrals yet.",
+      adminRefStatusPending: "Pending", adminRefStatusQualified: "Qualified", adminRefToastSaved: "Saved.", adminRefToastErr: "Could not save.",
+      adminRefConfirmOffTitle: "Turn off 40-min trials?", adminRefConfirmOffMsg: "Every running trial ends immediately and cannot resume.",
       menu: "Menu", closeMenu: "Close menu",
     },
     fr: {
@@ -1819,6 +1911,52 @@
       welcomeRoleNote: "Les comptes admin et école ne peuvent pas être auto-enregistrés.",
       welcomeStaffToast: "Les comptes école sont créés par Inzira. Connectez-vous avec le compte fourni par votre école.",
       navigator: "Navigateur de questions", examHistory: "Historique des examens",
+      trialBannerTitle: "Essai parrainage : accès complet", trialBannerSub: "Temps restant", trialBannerAria: "Temps restant de l'essai parrainage",
+      trialEndedToast: "Vos 40 minutes sont terminées. Le contenu premium a été supprimé de cet appareil.",
+      trialRevokedToast: "L'essai parrainage a été arrêté. Le contenu premium a été supprimé de cet appareil.",
+      profPlanTrial: "Essai parrainage", trialPlanTitle: "40 minutes d'accès complet", trialPlanSub: "Temps restant", trialKeep: "Garder l'accès complet",
+      refTitle: "Invitez un ami, 40 minutes chacun",
+      refSub: "Quand votre ami termine son premier examen blanc, vous gagnez tous les deux 40 minutes d'accès complet à Inzira.",
+      refPaused: "Le programme de parrainage est en pause.",
+      refTrialsPaused: "Le démarrage d'un pass de 40 minutes est en pause ; vous pouvez toujours cumuler des minutes.",
+      refBlockPaid: "Vous avez un forfait payant actif. Votre pass attendra la fin.",
+      refBlockSchool: "Vous avez une place scolaire active. Votre pass attendra la fin.",
+      refBlockActive: "Vos 40 minutes sont en cours.",
+      refBlockNoPass: "Aucun pass de 40 minutes en réserve. Invitez un ami ou utilisez un code.",
+      refPassesLabel: "Pass de 40 min en réserve", refMinUnit: "min",
+      refStart: "Démarrer 40 min",
+      refStartConfirmTitle: "Démarrer vos 40 minutes ?",
+      refStartConfirmMsg: "Le compte à rebours démarre immédiatement. Un pass est utilisé, il ne peut pas être mis en pause, et le contenu premium est supprimé de cet appareil à la fin.",
+      refTrialStarted: "Vos 40 minutes ont commencé ! L'accès complet est débloqué.",
+      refTrialErr: "Impossible de démarrer le pass. Réessayez.",
+      refYourCode: "Votre code d'invitation", refCopyCode: "Copier le code", refCopyLink: "Copier le lien",
+      refCopied: "Copié !", refCopyErr: "Copie impossible.", refWaShare: "Partager sur WhatsApp",
+      refShareText: "Rejoins-moi sur Inzira avec le code {code} pour gagner 40 minutes après ton premier examen blanc :",
+      refStatInvited: "Invités", refStatQualified: "Premier examen fait", refStatPending: "En attente",
+      refReferredPending: "Code accepté. Terminez votre premier examen blanc pour obtenir 40 minutes.",
+      refReferredQualified: "Votre code est validé : vous avez gagné 40 minutes !",
+      refRedeemTitle: "Vous avez un code d'invitation ?", refRedeemHint: "Saisissez le code d'un ami avant de passer votre premier examen blanc.",
+      refRedeemPlaceholder: "Code d'invitation", refRedeemBtn: "Valider le code",
+      refRedeemDone: "Code accepté ! Terminez votre premier examen blanc pour gagner 40 minutes.",
+      refEarnedToast: "Parrainage validé ! Vous avez 40 minutes en réserve. Lancez-les depuis votre profil.",
+      refErrInvalid: "Ce code n'est pas valide.", refErrSelf: "Vous ne pouvez pas utiliser votre propre code.", refErrAlready: "Vous avez déjà utilisé un code d'invitation.",
+      refErrNotNew: "Ce code ne fonctionne qu'avant votre premier examen blanc.", refErrAge: "Ce compte ne peut pas utiliser ce code.",
+      refErrPaused: "Le programme de parrainage est en pause.", refErrNet: "Connexion impossible. Vérifiez votre internet.",
+      refRedeemMockDone: "Vous avez déjà passé un examen blanc ; un code d'invitation ne peut plus être utilisé.",
+      refRedeemAge: "Les codes d'invitation ne valent que pour les nouveaux comptes (30 premiers jours).",
+      refRules: "40 minutes chacun quand votre ami termine son premier examen blanc ; les pass sont cumulés, pas lancés automatiquement ; impossible d'en démarrer un pendant un forfait payant ou une place scolaire ; un essai à la fois ; les pass utilisés ne sont pas remboursés.",
+      refLoad: "Réessayer", refLoadErr: "Impossible de charger les détails du parrainage.", refWait: "Chargement...",
+      refInvitePending: "Vous avez été invité",
+      refInviteNote: "Inscrivez-vous ou connectez-vous, puis validez le code reçu pour gagner 40 minutes après votre premier examen blanc.",
+      adminReferrals: "Parrainage", adminRefTitle: "Programme de parrainage",
+      adminRefHint: "Les deux côtés cumulent 40 minutes quand un ami termine son premier examen blanc. Ces interrupteurs s'appliquent immédiatement.",
+      adminRefMasterOn: "Programme ACTIVÉ", adminRefMasterOff: "Programme DÉSACTIVÉ", adminRefTrialsOn: "Essais de 40 min ACTIVÉS", adminRefTrialsOff: "Essais de 40 min DÉSACTIVÉS",
+      adminRefToggleMaster: "Basculer le programme", adminRefToggleTrials: "Basculer les essais de 40 min",
+      adminRefOffWarn: "Désactiver le programme ou les essais met immédiatement fin aux essais en cours (sans reprise).",
+      adminRefKpiPending: "En attente", adminRefKpiQualified: "Validés", adminRefKpiActive: "Essais en cours", adminRefKpiBanked: "Minutes en réserve", adminRefKpiCredited: "Minutes créditées", adminRefKpiTrialMin: "Minutes utilisées",
+      adminRefReward: "Récompense", adminRefCap: "Plafond de réserve", adminRefAge: "Âge max du code (jours)", adminRefRecent: "Parrainages récents", adminRefNoRecent: "Aucun parrainage.",
+      adminRefStatusPending: "En attente", adminRefStatusQualified: "Validé", adminRefToastSaved: "Enregistré.", adminRefToastErr: "Échec de l'enregistrement.",
+      adminRefConfirmOffTitle: "Désactiver les essais de 40 min ?", adminRefConfirmOffMsg: "Tous les essais en cours prennent fin immédiatement et ne reprennent pas.",
       menu: "Menu", closeMenu: "Fermer le menu",
     }
   };
@@ -2022,6 +2160,7 @@
       if (p) applyRole(p.role);
       await refreshEntitlement();
       await refreshSchoolContext();
+      if (pendingRefCode && authUser() && cloudReady()) loadReferralStatus(true);
       if (pendingSchoolCode && authUser()) {
         const code = pendingSchoolCode;
         setPendingSchool(null);
@@ -2047,6 +2186,7 @@
     return {
       full: false, verified: false, source: "free", plan: "free", planExpires: 0,
       school: null, schoolName: null, schoolExpires: 0,
+      referralTrial: false, trialStartedAt: 0, trialEndsAt: 0,
       offlineUntil: 0, serverTime: 0, bundle: null, contentKeyId: null, contentKey: null
     };
   }
@@ -2060,6 +2200,28 @@
   let premiumRetryBusy = false;
   let premiumPendingReason = "premiumPendingBody";
   let IMG_BLOBS = {};
+
+  // Referral trials (Phase 13). All balances, codes and windows come from the
+  // server; these are UI caches plus the short-lived worker guard record.
+  const REF_PENDING_KEY = "inzira.pendingRef.v1";
+  const REF_TRIAL_GUARD_CACHE = "inzira-trial";
+  const REF_TRIAL_GUARD_PATH = "__inzira-trial-guard";
+  const REF_SHARE_BASE = "https://menyamategeko.vercel.app/";
+  let pendingRefCode = null;
+  let pendingRefAutoAt = 0;
+  let referralState = null;
+  let referralUserId = null;
+  let referralLoading = false;
+  let referralLoadPromise = null;
+  let referralLoadedAt = 0;
+  let referralError = false;
+  let referralBusy = false;
+  let referralRedeeming = false;
+  let trialTickerId = null;
+  let trialRefreshBusy = false;
+  let trialRefreshAt = 0;
+  let trialGuardOn = false;
+  let trialEnding = false;
 
   function msOf(value) {
     if (!value) return 0;
@@ -2125,6 +2287,9 @@
       school: claims.school || null,
       schoolName: claims.schoolName || null,
       schoolExpires: msOf(claims.schoolExpires),
+      referralTrial: !!claims.referralTrial,
+      trialStartedAt: msOf(claims.trialStartedAt),
+      trialEndsAt: msOf(claims.trialEndsAt),
       offlineUntil: msOf(claims.offlineUntil),
       serverTime: msOf(claims.serverTime),
       bundle: claims.bundle || null,
@@ -2185,7 +2350,517 @@
     try { pendingSchoolCode = localStorage.getItem("inzira.pendingSchool.v1") || null; } catch (e) { pendingSchoolCode = null; }
   }
 
+  /* ------------------------------------------------- referral trials (Phase 13) */
+  // Server-authoritative: codes, banked minutes, windows and kill switches live
+  // in Postgres. This block renders them, mirrors a running trial into a
+  // short-lived worker guard and purges local premium content when it ends.
+  function normalizeRefCode(v) {
+    return String(v || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+  }
+  function refLink(code) {
+    return REF_SHARE_BASE + "?ref=" + encodeURIComponent(String(code || ""));
+  }
+  function refShareText(code) {
+    return t("refShareText").replace("{code}", String(code || "")) + " " + refLink(code);
+  }
+  function setPendingRef(code) {
+    let code2 = code ? normalizeRefCode(code) : null;
+    if (code2 && code2.length < 4) code2 = null;
+    pendingRefCode = code2;
+    try {
+      if (code2) localStorage.setItem(REF_PENDING_KEY, code2);
+      else localStorage.removeItem(REF_PENDING_KEY);
+    } catch (e) { /* ignore */ }
+  }
+  function capturePendingRef() {
+    try {
+      const url = new URL(location.href);
+      const raw = url.searchParams.get("ref");
+      if (raw) {
+        const code = normalizeRefCode(raw);
+        if (code.length >= 4) setPendingRef(code);
+        url.searchParams.delete("ref");
+        const qs = url.searchParams.toString();
+        try { history.replaceState(null, "", url.pathname + (qs ? "?" + qs : "") + url.hash); } catch (e) { /* ignore */ }
+      } else {
+        const saved = localStorage.getItem(REF_PENDING_KEY);
+        if (saved) pendingRefCode = normalizeRefCode(saved) || null;
+      }
+    } catch (e) {
+      try {
+        const saved = localStorage.getItem(REF_PENDING_KEY);
+        if (saved) pendingRefCode = normalizeRefCode(saved) || null;
+      } catch (e2) { /* ignore */ }
+    }
+  }
+  function refErrKey(err) {
+    const m = String((err && err.message) || err || "").toLowerCase();
+    if (m.indexOf("referral_disabled") >= 0) return "refErrPaused";
+    if (m.indexOf("referral_code_invalid") >= 0) return "refErrInvalid";
+    if (m.indexOf("referral_self") >= 0) return "refErrSelf";
+    if (m.indexOf("referral_already_referred") >= 0) return "refErrAlready";
+    if (m.indexOf("referral_not_new") >= 0) return "refErrNotNew";
+    if (m.indexOf("referral_account_age") >= 0) return "refErrAge";
+    return "refErrNet";
+  }
+  const REF_BLOCK_KEYS = {
+    paused: "refPaused", trials_paused: "refTrialsPaused", paid: "refBlockPaid",
+    school: "refBlockSchool", active: "refBlockActive", no_pass: "refBlockNoPass"
+  };
+  function refTrialErrKey(err) {
+    const m = String((err && err.message) || err || "").toLowerCase();
+    if (m.indexOf("referral_disabled") >= 0) return "refPaused";
+    if (m.indexOf("referral_trials_disabled") >= 0) return "refTrialsPaused";
+    if (m.indexOf("referral_active_paid") >= 0) return "refBlockPaid";
+    if (m.indexOf("referral_active_school") >= 0) return "refBlockSchool";
+    if (m.indexOf("referral_trial_active") >= 0) return "refBlockActive";
+    if (m.indexOf("referral_no_pass") >= 0) return "refBlockNoPass";
+    return "refTrialErr";
+  }
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (e) { /* fall through to the legacy path */ }
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      return !!ok;
+    } catch (e) { return false; }
+  }
+
+  /* ----- worker guard: shared Cache Storage record + messages to sw.js ----- */
+  function trialGuardUrl() {
+    // Must resolve against the worker scope so page and sw.js agree even if
+    // the app is hosted under a sub-path.
+    try {
+      const sw = navigator.serviceWorker;
+      const ctrl = sw && sw.controller;
+      if (ctrl && ctrl.scriptURL) return new URL(REF_TRIAL_GUARD_PATH, ctrl.scriptURL).href;
+    } catch (e) { /* ignore */ }
+    try { return new URL(REF_TRIAL_GUARD_PATH, location.href).href; }
+    catch (e) { return location.origin + "/" + REF_TRIAL_GUARD_PATH; }
+  }
+  function postToSw(msg) {
+    try {
+      const sw = navigator.serviceWorker;
+      const ctrl = sw && sw.controller;
+      if (ctrl) { ctrl.postMessage(msg); return true; }
+    } catch (e) { /* ignore */ }
+    return false;
+  }
+  async function readTrialGuardCache() {
+    try {
+      if (!window.caches || !(await caches.has(REF_TRIAL_GUARD_CACHE))) return null;
+      const c = await caches.open(REF_TRIAL_GUARD_CACHE);
+      const hit = await c.match(trialGuardUrl());
+      if (!hit) return null;
+      const g = await hit.json();
+      return g && typeof g.expiresAt === "number" ? g : null;
+    } catch (e) { return null; }
+  }
+  async function writeTrialGuardCache(guard) {
+    try {
+      const c = await caches.open(REF_TRIAL_GUARD_CACHE);
+      await c.put(trialGuardUrl(), new Response(JSON.stringify(guard), { headers: { "Content-Type": "application/json" } }));
+    } catch (e) { /* storage unavailable */ }
+    postToSw({ type: "trial-guard", guard });
+  }
+  async function clearTrialGuardCache() {
+    try { if (window.caches) await caches.delete(REF_TRIAL_GUARD_CACHE); } catch (e) { /* ignore */ }
+    postToSw({ type: "trial-guard-clear" });
+  }
+
+  /* ---------------------- countdown banner + 30 s server heartbeat ------- */
+  function trialEndAt() {
+    if (!entitlement || entitlement.source !== "referral") return 0;
+    return Number(entitlement.trialEndsAt || entitlement.offlineUntil || 0);
+  }
+  function trialRunning() {
+    return entitlementActive() && entitlement.source === "referral" && trialEndAt() > Date.now();
+  }
+  function updateTrialBanner() {
+    const el = document.getElementById("trialBanner");
+    if (!el) return;
+    const on = trialRunning();
+    el.classList.toggle("hide", !on);
+    el.setAttribute("aria-hidden", on ? "false" : "true");
+    if (!on) return;
+    const left = Math.max(0, trialEndAt() - Date.now());
+    const txt = fmtTime(left);
+    const title = document.getElementById("trialBannerTitle");
+    const sub = document.getElementById("trialBannerSub");
+    const clock = document.getElementById("trialBannerClock");
+    if (title) title.textContent = t("trialBannerTitle");
+    if (sub) sub.textContent = t("trialBannerSub");
+    if (clock) clock.textContent = txt;
+    el.setAttribute("aria-label", t("trialBannerAria") + ": " + txt);
+  }
+  function startReferralTicker() {
+    if (trialTickerId) return;
+    trialTickerId = setInterval(referralTick, 1000);
+  }
+  function stopReferralTicker() {
+    if (trialTickerId) { clearInterval(trialTickerId); trialTickerId = null; }
+  }
+  function referralTick() {
+    if (!trialRunning()) {
+      stopReferralTicker();
+      updateTrialBanner();
+      const expiredLease = !!(entitlement && (entitlement.source === "referral" || entitlement.referralTrial)
+        && trialEndAt() && Date.now() >= trialEndAt());
+      if (expiredLease) endReferralTrialByClock();
+      return;
+    }
+    updateTrialBanner();
+    // Heartbeat while the pass runs, so a kill switch or a payment made on
+    // another device is seen within about half a minute.
+    if (!trialRefreshBusy && Date.now() - trialRefreshAt >= 30000) {
+      trialRefreshAt = Date.now();
+      trialRefreshBusy = true;
+      const done = () => { trialRefreshBusy = false; };
+      refreshEntitlement().then(done, done);
+    }
+  }
+  function practiceUsesPremium() {
+    try {
+      if (!practice || !Array.isArray(practice.pool)) return false;
+      return practice.pool.some((q) => q && FREE_BUNDLE_BANK.indexOf(q) < 0);
+    } catch (e) { return false; }
+  }
+  async function purgeTrialAccess(reason, opts) {
+    opts = opts || {};
+    stopReferralTicker();
+    trialGuardOn = false;
+    if (exam) { stopTimer(); exam = null; }
+    // A live practice drill may hold premium questions from the trial; drop it.
+    if (practice && practiceUsesPremium()) practice = null;
+    restoreFree();
+    clearEntitlement();
+    try { await idbDelete(); } catch (e) { /* ignore */ }
+    await clearTrialGuardCache();
+    postToSw({ type: "trial-purge" });
+    updateTrialBanner();
+    if (opts.toast) toast.warning(reason === "revoked" ? t("trialRevokedToast") : t("trialEndedToast"));
+    if (!opts.noRender) {
+      if (current === "exam") { try { nav("home"); } catch (e) { /* ignore */ } }
+      else {
+        try { render(); }
+        catch (e) { try { nav("home"); } catch (e2) { /* ignore */ } }
+      }
+    }
+  }
+  async function endReferralTrialByClock() {
+    if (trialEnding) return;
+    trialEnding = true;
+    try {
+      await purgeTrialAccess("expired", { toast: false, noRender: true });
+      // Ask the server: its end may be a few seconds away, or the trial may
+      // have been revoked. Only a server-verified active pass resumes.
+      try { await refreshEntitlement(); } catch (e) { /* offline: stay locked */ }
+      if (!trialRunning()) {
+        toast.warning(t("trialEndedToast"));
+        try { loadReferralStatus(true); } catch (e) { /* ignore */ }
+        try { render(); } catch (e) { /* ignore */ }
+      }
+    } catch (e) { /* ignore */ }
+    trialEnding = false;
+  }
+  async function reconcileReferralAccess(prev) {
+    if (trialRunning()) {
+      await writeTrialGuardCache({
+        v: 1,
+        uid: (authUser() && authUser().id) || "",
+        expiresAt: trialEndAt(),
+        bundle: entitlement.bundle || (window.INZIRA_PREMIUM && window.INZIRA_PREMIUM.bundle) || null
+      });
+      trialGuardOn = true;
+      startReferralTicker();
+      updateTrialBanner();
+      return;
+    }
+    const g = await readTrialGuardCache();
+    const prevWasRef = !!(prev && (prev.source === "referral" || prev.referralTrial));
+    if (entitlementActive()) {
+      // Paid or school access won: keep the downloaded content, drop the guard.
+      if (trialGuardOn || g) await clearTrialGuardCache();
+      stopReferralTicker();
+      trialGuardOn = false;
+      updateTrialBanner();
+      return;
+    }
+    if (trialGuardOn || g || prevWasRef) {
+      const endAt = (g && Number(g.expiresAt)) || (prev && Number(prev.trialEndsAt || prev.offlineUntil)) || 0;
+      const reason = endAt && Date.now() >= endAt ? "expired" : "revoked";
+      await purgeTrialAccess(reason, { toast: true });
+      try { loadReferralStatus(true); } catch (e) { /* ignore */ }
+      return;
+    }
+    stopReferralTicker();
+    updateTrialBanner();
+  }
+  async function bootReferralSweep() {
+    const g = await readTrialGuardCache();
+    const leaseTrial = !!(entitlement && (entitlement.source === "referral" || entitlement.referralTrial));
+    if (trialRunning()) { await reconcileReferralAccess(null); return; }
+    if (!g && !leaseTrial) return;
+    if (entitlementActive()) {
+      // Paid or school access outlives a leftover guard.
+      await clearTrialGuardCache();
+      return;
+    }
+    const endAt = (g && Number(g.expiresAt)) || (leaseTrial ? trialEndAt() : 0) || 0;
+    const reason = endAt && Date.now() >= endAt ? "expired" : "revoked";
+    await purgeTrialAccess(reason, { toast: true, noRender: true });
+  }
+  function clearReferralLocal() {
+    stopReferralTicker();
+    referralState = null;
+    referralUserId = null;
+    referralLoading = false;
+    referralLoadPromise = null;
+    referralError = false;
+    referralLoadedAt = 0;
+    referralBusy = false;
+    referralRedeeming = false;
+    trialGuardOn = false;
+    trialEnding = false;
+    // Fire and forget: drop any leftover worker guard for the signed-out user.
+    clearTrialGuardCache();
+    updateTrialBanner();
+  }
+
+  /* ----------------------------- status, redeem, start, copy, share ------ */
+  function refInputBusy() {
+    try {
+      const a = document.activeElement;
+      const i = document.getElementById("refCodeInput");
+      return !!(i && (a === i || String(i.value || "").trim().length > 0));
+    } catch (e) { return false; }
+  }
+  function loadReferralStatus(force) {
+    const u = authUser();
+    if (!u || !cloudReady() || !window.INZIRA_SYNC.referralStatus) {
+      referralState = null; referralLoading = false; updateTrialBanner(); return Promise.resolve(null);
+    }
+    if (referralLoading && referralLoadPromise) {
+      // A forced reload (e.g. right after starting a pass) must not join a
+      // request that was sent before the change; queue one fresh read.
+      if (!force) return referralLoadPromise;
+      return referralLoadPromise.then(() => loadReferralStatus(true));
+    }
+    if (!force && referralLoadedAt && Date.now() - referralLoadedAt < 15000) return Promise.resolve(referralState);
+    if (referralUserId && referralUserId !== u.id) { referralState = null; referralLoadedAt = 0; referralError = false; }
+    referralUserId = u.id;
+    referralLoading = true;
+    const p = (async () => {
+      let st = null;
+      try {
+        st = await window.INZIRA_SYNC.referralStatus();
+        referralState = st || null;
+        referralError = !st;
+      } catch (e) { referralError = true; }
+      referralLoading = false;
+      referralLoadPromise = null;
+      referralLoadedAt = Date.now();
+      if (referralState && pendingRefCode) {
+        const br = referralState.redeemBlockReason;
+        // Terminal states can never become redeemable for this account.
+        if (br === "already" || br === "mock_done" || br === "age") setPendingRef(null);
+        else if (referralState.canRedeem) redeemPendingRef(true);
+      }
+      // Another tab/device may have started or stopped the pass: sync the
+      // server-issued window instead of trusting only the local countdown.
+      try {
+        if (referralState && referralState.active && referralState.active.running) {
+          const ends = msOf(referralState.active.endsAt);
+          if (!trialRefreshBusy && (!trialRunning() || Math.abs(trialEndAt() - ends) > 1500)) {
+            trialRefreshBusy = true;
+            const done = () => {
+              trialRefreshBusy = false;
+              if (current === "account" && !profileEditing && !refInputBusy()) { try { render(); } catch (e) { /* ignore */ } }
+            };
+            refreshEntitlement().then(done, done);
+          }
+        }
+      } catch (e) { /* ignore */ }
+      if (current === "account" && !profileEditing && !refInputBusy()) { try { render(); } catch (e) { /* ignore */ } }
+      return referralState;
+    })();
+    referralLoadPromise = p;
+    return p;
+  }
+  async function redeemPendingRef(auto) {
+    if (!pendingRefCode || referralRedeeming) return false;
+    if (!authUser() || !cloudReady()) return false;
+    if (auto && Date.now() - pendingRefAutoAt < 45000) return false;
+    const code = pendingRefCode;
+    referralRedeeming = true;
+    if (auto) pendingRefAutoAt = Date.now();
+    try {
+      await window.INZIRA_SYNC.referralRedeem(code);
+      setPendingRef(null);
+      pendingRefAutoAt = 0;
+      referralRedeeming = false;
+      toast.success(t("refRedeemDone"));
+      await loadReferralStatus(true);
+      if (current === "account" && !profileEditing) render();
+      return true;
+    } catch (e) {
+      const key = refErrKey(e);
+      const terminal = key !== "refErrNet" && key !== "refErrPaused";
+      if (terminal) setPendingRef(null);
+      pendingRefAutoAt = Date.now();
+      if (!auto || terminal) toast.warning(t(key));
+      referralRedeeming = false;
+      if (terminal) {
+        await loadReferralStatus(true);
+        if (current === "account" && !profileEditing) render();
+      }
+      return false;
+    }
+  }
+  async function refRedeemHandler() {
+    if (referralRedeeming || referralBusy) return;
+    const input = document.getElementById("refCodeInput");
+    const code = normalizeRefCode(input && input.value);
+    if (code.length < 4) { toast.warning(t("refErrInvalid")); return; }
+    if (pendingRefCode !== code) setPendingRef(code);
+    await redeemPendingRef(false);
+    if (current === "account" && !profileEditing) render();
+  }
+  async function refCopyHandler(kind) {
+    const st = referralState;
+    if (!st || !st.code) { toast.error(t("refCopyErr")); return; }
+    const ok = await copyText(kind === "code" ? st.code : refLink(st.code));
+    if (ok) toast.success(t("refCopied")); else toast.error(t("refCopyErr"));
+  }
+  async function startReferralTrialHandler() {
+    if (referralBusy || referralRedeeming) return;
+    const st = referralState;
+    if (!st) return;
+    if (!st.eligibleToStart) {
+      const k = REF_BLOCK_KEYS[st.blockReason];
+      toast.warning(t(k || "refTrialErr"));
+      return;
+    }
+    const ok = await confirmDialog({
+      title: t("refStartConfirmTitle"), message: t("refStartConfirmMsg"),
+      confirmText: t("refStart"), cancelText: t("cancel"), danger: false
+    });
+    if (!ok) return;
+    referralBusy = true;
+    if (current === "account") render();
+    let good = false;
+    try {
+      await window.INZIRA_SYNC.startReferralTrial();
+      let okLease = false;
+      try { okLease = await refreshEntitlement(); } catch (e) { okLease = false; }
+      if (!okLease) { try { okLease = await refreshEntitlement(); } catch (e) { okLease = false; } }
+      if (okLease && trialRunning()) {
+        await ensurePremium();
+        good = true;
+        toast.success(t("refTrialStarted"));
+      } else {
+        toast.warning(t("refTrialErr"));
+      }
+    } catch (e) {
+      const k = refTrialErrKey(e);
+      if (k === "refTrialErr") toast.error(t(k)); else toast.warning(t(k));
+    }
+    referralBusy = false;
+    try { await loadReferralStatus(true); } catch (e) { /* ignore */ }
+    if (current === "account" || current === "home" || current === "mocks") render();
+  }
+  function renderReferralCard() {
+    if (!authUser() || !cloudReady() || !window.INZIRA_SYNC || !window.INZIRA_SYNC.referralStatus) return "";
+    const st = referralState;
+    const head = `<div class="ref-head">
+      <span class="ref-ico">${ico("user-plus", "ico")}</span>
+      <div class="ref-head-main"><h2>${esc(t("refTitle"))}</h2><p>${esc(t("refSub"))}</p></div>
+    </div>`;
+    if (!st) {
+      if (referralError) {
+        return `<section class="ref-card" id="refCard">${head}
+          <div class="ref-note warn">${ico("alert-triangle", "ico")}<span>${esc(t("refLoadErr"))}</span></div>
+          <button class="btn btn-ghost btn-sm" style="width:auto" data-act="ref-retry">${ico("refresh-cw", "ico")} ${esc(t("refLoad"))}</button>
+        </section>`;
+      }
+      return `<section class="ref-card" id="refCard">${head}
+        <div class="ref-wait"><span class="spinner"></span><span>${esc(t("refWait"))}</span></div>
+      </section>`;
+    }
+    const reward = Number(st.rewardMinutes) || 40;
+    const banked = Number(st.bankedMinutes) || 0;
+    const passes = Number(st.bankedPasses) || 0;
+    const cap = Number(st.maxBankedMinutes) || reward * 5;
+    const stats = st.stats || { joined: 0, qualified: 0, pending: 0 };
+    let body = "";
+    if (!st.enabled) {
+      body += `<div class="ref-note warn">${ico("info", "ico")}<span>${esc(t("refPaused"))}</span></div>`;
+    } else if (!st.trialsEnabled) {
+      body += `<div class="ref-note warn">${ico("info", "ico")}<span>${esc(t("refTrialsPaused"))}</span></div>`;
+    }
+    if (st.referral) {
+      const okRef = st.referral.status === "qualified";
+      body += `<div class="ref-note ${okRef ? "ok" : ""}">${ico(okRef ? "circle-check" : "clock", "ico")}<span>${esc(t(okRef ? "refReferredQualified" : "refReferredPending"))}</span></div>`;
+    }
+    const activeRun = !!(st.active && st.active.running);
+    let balanceSub = `${esc(String(banked))} / ${esc(String(cap))} ${esc(t("refMinUnit"))}`;
+    if (activeRun) {
+      const left = Math.max(0, msOf(st.active.endsAt) - Date.now());
+      balanceSub = `${esc(t("refBlockActive"))} · ${esc(fmtTime(left))}`;
+    }
+    const startDisabled = !st.eligibleToStart || referralBusy || referralRedeeming;
+    body += `<div class="ref-balance">
+        <div class="ref-bal-num"><b>${esc(String(passes))}</b><span>${esc(t("refPassesLabel"))}</span></div>
+        <div class="ref-bal-main"><strong>${balanceSub}</strong><small>${esc(t("adminRefReward"))}: ${esc(String(reward))} ${esc(t("refMinUnit"))}</small></div>
+        <button class="btn btn-primary btn-sm" data-act="ref-start" ${startDisabled ? "disabled" : ""}>${ico("play", "ico")} ${esc(referralBusy ? t("refWait") : t("refStart"))}</button>
+      </div>`;
+    if (!activeRun && st.blockReason && st.enabled && st.blockReason !== "trials_paused" && REF_BLOCK_KEYS[st.blockReason]) {
+      body += `<div class="ref-note">${ico("info", "ico")}<span>${esc(t(REF_BLOCK_KEYS[st.blockReason]))}</span></div>`;
+    }
+    if (st.enabled && st.code) {
+      const wa = "https://wa.me/?text=" + encodeURIComponent(refShareText(st.code));
+      body += `<div class="ref-code-box">
+        <span class="ref-label">${esc(t("refYourCode"))}</span>
+        <div class="ref-code-row"><span class="ref-code" id="refCodeText">${esc(st.code)}</span></div>
+        <div class="ref-actions">
+          <button class="btn btn-soft btn-sm" data-act="ref-copy-code">${ico("copy", "ico")} ${esc(t("refCopyCode"))}</button>
+          <button class="btn btn-ghost btn-sm" data-act="ref-copy-link">${ico("copy", "ico")} ${esc(t("refCopyLink"))}</button>
+          <a class="btn btn-ghost btn-sm" href="${esc(wa)}" target="_blank" rel="noopener noreferrer">${ico("whatsapp", "ico")} ${esc(t("refWaShare"))}</a>
+        </div>
+        <div class="ref-stats">${esc(t("refStatInvited"))}: <b>${esc(String(stats.joined || 0))}</b> · ${esc(t("refStatQualified"))}: <b>${esc(String(stats.qualified || 0))}</b> · ${esc(t("refStatPending"))}: <b>${esc(String(stats.pending || 0))}</b></div>
+      </div>`;
+    }
+    if (!st.referral) {
+      if (st.canRedeem) {
+        body += `<div class="ref-redeem">
+          <span class="ref-label">${esc(t("refRedeemTitle"))}</span>
+          <div class="ref-redeem-row">
+            <input class="ref-input" id="refCodeInput" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" placeholder="${esc(t("refRedeemPlaceholder"))}" aria-label="${esc(t("refRedeemPlaceholder"))}">
+            <button class="btn btn-ghost" data-act="ref-redeem" ${referralBusy || referralRedeeming ? "disabled" : ""}>${esc(t("refRedeemBtn"))}</button>
+          </div>
+          <p class="tiny muted">${esc(t("refRedeemHint"))}</p>
+        </div>`;
+      } else if (st.redeemBlockReason === "mock_done" || st.redeemBlockReason === "age") {
+        body += `<div class="ref-note">${ico("info", "ico")}<span>${esc(t(st.redeemBlockReason === "mock_done" ? "refRedeemMockDone" : "refRedeemAge"))}</span></div>`;
+      }
+    }
+    body += `<p class="tiny muted ref-rules">${esc(t("refRules"))}</p>`;
+    return `<section class="ref-card" id="refCard">${head}<div class="ref-body">${body}</div></section>`;
+  }
+
   /* ------------------------------------------------- premium content cache */
+  // Every IndexedDB operation opens its own connection and closes it right
+  // away, so a later deleteDatabase("inzira-content") (service worker or the
+  // page's trial purge) is never blocked by a stale connection.
   function idbOpen() {
     return new Promise((resolve, reject) => {
       if (!window.indexedDB) { reject(new Error("no indexedDB")); return; }
@@ -2193,13 +2868,18 @@
       req.onupgradeneeded = () => {
         if (!req.result.objectStoreNames.contains("premium")) req.result.createObjectStore("premium");
       };
-      req.onsuccess = () => resolve(req.result);
+      req.onsuccess = () => {
+        const db = req.result;
+        db.onversionchange = () => { try { db.close(); } catch (e) {} };
+        resolve(db);
+      };
       req.onerror = () => reject(req.error || new Error("indexedDB error"));
     });
   }
   async function idbGet(key) {
+    let db = null;
     try {
-      const db = await idbOpen();
+      db = await idbOpen();
       return await new Promise((resolve, reject) => {
         const tx = db.transaction("premium", "readonly");
         const req = tx.objectStore("premium").get(key);
@@ -2207,10 +2887,12 @@
         req.onerror = () => reject(req.error);
       });
     } catch (e) { return null; }
+    finally { if (db) { try { db.close(); } catch (e) { /* ignore */ } } }
   }
   async function idbSet(key, value) {
+    let db = null;
     try {
-      const db = await idbOpen();
+      db = await idbOpen();
       await new Promise((resolve, reject) => {
         const tx = db.transaction("premium", "readwrite");
         tx.objectStore("premium").put(value, key);
@@ -2219,10 +2901,12 @@
       });
       return true;
     } catch (e) { return false; }
+    finally { if (db) { try { db.close(); } catch (e) { /* ignore */ } } }
   }
   async function idbClear() {
+    let db = null;
     try {
-      const db = await idbOpen();
+      db = await idbOpen();
       await new Promise((resolve, reject) => {
         const tx = db.transaction("premium", "readwrite");
         tx.objectStore("premium").clear();
@@ -2230,6 +2914,35 @@
         tx.onerror = () => reject(tx.error);
       });
     } catch (e) { /* ignore */ }
+    finally { if (db) { try { db.close(); } catch (e) { /* ignore */ } } }
+  }
+  // Hard remove: used when a referral trial ends so the decrypted premium copy
+  // cannot be read back by anything on the device.
+  function idbDelete() {
+    return new Promise((resolve) => {
+      if (!window.indexedDB) { resolve(false); return; }
+      let settled = false, tries = 0;
+      const done = (ok) => {
+        if (settled) return;
+        settled = true;
+        try { clearTimeout(guard); } catch (e) { /* ignore */ }
+        resolve(!!ok);
+      };
+      const attempt = () => {
+        tries++;
+        let req;
+        try { req = indexedDB.deleteDatabase("inzira-content"); }
+        catch (e) { done(false); return; }
+        req.onsuccess = () => done(true);
+        req.onerror = () => done(false);
+        req.onblocked = () => {
+          if (tries < 4) setTimeout(attempt, 350);
+          else done(false);
+        };
+      };
+      const guard = setTimeout(() => done(false), 4200);
+      attempt();
+    });
   }
   function revokeBlobs() {
     Object.keys(IMG_BLOBS).forEach((k) => { try { URL.revokeObjectURL(IMG_BLOBS[k]); } catch (e) {} });
@@ -2408,11 +3121,17 @@
   async function refreshEntitlement() {
     if (!cloudReady()) return false;
     try {
+      const prev = Object.assign({}, entitlement);
       const raw = await window.INZIRA_SYNC.entitlement(deviceId());
       const claims = await verifyLease(raw && raw.lease, true);
-      if (!claims) { clearEntitlement(); return false; }
+      if (!claims) {
+        clearEntitlement();
+        if (prev.source === "referral" || prev.referralTrial) await purgeTrialAccess("revoked", { toast: true });
+        return false;
+      }
       entitlement = claimsToEntitlement(claims, raw.content);
       saveEntitlementCache(raw.lease);
+      await reconcileReferralAccess(prev);
       if (entitlementActive()) await ensurePremium();
       else { premiumReady = false; }
       return true;
@@ -2949,6 +3668,7 @@
   }
   function accessLabel() {
     if (entitlement.source === "school" && entitlement.schoolName) return entitlement.schoolName;
+    if (entitlement.source === "referral") return t("profPlanTrial");
     const exp = paidExpiry();
     if (exp) return t("payUntil") + " " + fmtDate(exp);
     return t("planFull");
@@ -3022,6 +3742,10 @@
   let adminQuestionBankArr = null; // full 394-question bank for review
   let adminQuestionBusy = false;
   let adminQuestionEvents = [];
+  let adminReferralData = null;
+  let adminReferralLoading = false;
+  let adminReferralBusy = false;
+  let adminReferralError = false;
   let adminQSearch = "";
   let adminQTopicFilter = "all";
   let adminQStatusFilter = "all";
@@ -3137,6 +3861,8 @@
 
   function render() {
     view.dataset.screen = current;
+    // Keep the referral-trial countdown visible on every screen it unlocks.
+    try { updateTrialBanner(); } catch (e) { /* ignore */ }
     // Ads follow the active screen and entitlement; sync after the DOM updates.
     if (window.INZIRA_ADS) requestAnimationFrame(() => { try { window.INZIRA_ADS.sync(); } catch (e) {} });
     // Photo-backed surfaces (welcome, sign-in) are keyed on the body so the
@@ -4591,11 +5317,18 @@
     if (cloudReady() && window.INZIRA_SYNC && window.INZIRA_SYNC.recordMockAttempt) {
       const topics = {};
       Object.keys(byTopic).forEach((k) => { topics[k] = { a: byTopic[k].total, c: byTopic[k].correct }; });
+      const refBefore = referralState ? (Number(referralState.bankedPasses) || 0) : null;
       window.INZIRA_SYNC.recordMockAttempt({
         p_mock_id: String(record.mock || "drill"),
         p_total: record.total, p_score: record.score, p_topics: topics,
         p_answers: answerRows.map((a) => ({ qid: a.qid, topic: a.topic, chosen: a.chosen, correct: a.correct, ok: a.ok, hash: a.hash }))
-      }).then(() => { learnerSchoolData = null; }).catch(() => {});
+      }).then(() => { learnerSchoolData = null; }).then(() => {
+        // The first recorded mock can qualify this learner's invite (and,
+        // for a referrer, a friend's pending invite) server-side.
+        return loadReferralStatus(true);
+      }).then((st) => {
+        if (st && refBefore !== null && (Number(st.bankedPasses) || 0) > refBefore) toast.success(t("refEarnedToast"));
+      }).catch(() => {});
     }
     save();
     resultReviewOpen = true;
@@ -6328,6 +7061,14 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
         <button data-atab="register" class="${isRegister ? "active" : ""}">${esc(t("register"))}</button>
       </div>
 
+      ${pendingRefCode && cloudReady() ? `<div class="ref-invite-note" id="refInviteNote">
+        ${ico("user-plus", "ico")}
+        <div>
+          <strong>${esc(t("refInvitePending"))}</strong>
+          <p class="small muted"><span class="mono">${esc(pendingRefCode)}</span> — ${esc(t("refInviteNote"))}</p>
+        </div>
+      </div>` : ""}
+
       <div class="panel">
         ${isRegister ? `
           <div class="field-col"><label>${esc(t("name"))}</label><input id="a_name" autocomplete="name"></div>` : ""}
@@ -6438,6 +7179,10 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     const parts = name.split(/\s+/).filter(Boolean);
     const initials = (parts.length > 1 ? parts[0].charAt(0) + parts[parts.length - 1].charAt(0) : display.slice(0, 2)).toUpperCase();
     const unread = Number(notifUnread) || 0;
+    if (cloudReady() && window.INZIRA_SYNC && window.INZIRA_SYNC.referralStatus) {
+      if (referralUserId && referralUserId !== u.id) { referralState = null; referralLoadedAt = 0; referralError = false; }
+      if (!referralLoading && Date.now() - referralLoadedAt > 15000) loadReferralStatus(true);
+    }
 
     // Plan block: driven only by the verified entitlement (never by local flags).
     let planTag = t("planFree");
@@ -6452,6 +7197,12 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
         planTag = t("profPlanSchool");
         planTitle = entitlement.schoolName || t("planFull");
         planSub = entitlement.schoolExpires ? t("profExpires") + ": " + fmtDate(entitlement.schoolExpires) : t("planFull");
+      } else if (entitlement.source === "referral") {
+        planIcon = "clock";
+        planTag = t("profPlanTrial");
+        planTitle = t("trialPlanTitle");
+        planSub = t("trialPlanSub") + ": " + fmtTime(Math.max(0, trialEndAt() - Date.now()));
+        planCta = t("trialKeep");
       } else {
         planTag = t("profPlanPremium");
         const pid = entitlement.plan === "day" ? "planTitleDay" : entitlement.plan === "week" ? "planTitleWeek" : "planTitleMonth";
@@ -6502,6 +7253,8 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
             ${active && !full ? `<button class="link prof-refresh" data-act="refresh-access">${esc(t("refreshAccess"))}</button>` : ""}
           </section>
         </div>
+
+        ${renderReferralCard()}
 
         <div class="prof-band-label">${esc(t("profDocs"))}</div>
         <div class="prof-group">
@@ -6593,6 +7346,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
   function signOut() {
     if (window.INZIRA_AUTH) window.INZIRA_AUTH.signOut();
     applyRole(null);
+    clearReferralLocal();
     clearEntitlement();
     clearPremiumCache();
     schoolContext = null;
@@ -6865,6 +7619,27 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     adminIremboLoading = false;
     adminIremboError = false;
     adminIremboFilter = "pending";
+    adminReferralData = null;
+    adminReferralLoading = false;
+    adminReferralBusy = false;
+    adminReferralError = false;
+  }
+
+  async function loadAdminReferrals(force) {
+    if (!cloudReady() || !window.INZIRA_SYNC.referralAdminState) {
+      adminReferralData = null; adminReferralError = true; adminReferralLoading = false; return;
+    }
+    if (adminReferralLoading) return;
+    if (adminReferralData && !force) return;
+    adminReferralLoading = true;
+    adminReferralError = false;
+    try {
+      adminReferralData = await window.INZIRA_SYNC.referralAdminState();
+    } catch (e) {
+      adminReferralError = true;
+      if (!adminReferralData) adminReferralData = null;
+    }
+    adminReferralLoading = false;
   }
 
   async function loadAdmin(force) {
@@ -8451,6 +9226,78 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     if (empty) empty.hidden = vis > 0;
   }
 
+  function renderAdminReferrals() {
+    if (!cloudReady()) return "";
+    const d = adminReferralData;
+    const head = `<div class="admin-block-head"><h2>${esc(t("adminRefTitle"))}</h2>
+      <div class="admin-actions">
+        ${d ? `<button class="btn btn-sm ${d.enabled ? "btn-primary" : "btn-ghost"}" data-act="admin-ref-toggle-master" ${adminReferralBusy ? "disabled" : ""}>${ico(d.enabled ? "circle-check" : "circle-x", "ico")} ${esc(d.enabled ? t("adminRefMasterOn") : t("adminRefMasterOff"))}</button>
+        <button class="btn btn-sm ${d.trialsEnabled ? "btn-primary" : "btn-ghost"}" data-act="admin-ref-toggle-trials" ${adminReferralBusy ? "disabled" : ""}>${ico(d.trialsEnabled ? "clock" : "x", "ico")} ${esc(d.trialsEnabled ? t("adminRefTrialsOn") : t("adminRefTrialsOff"))}</button>` : ""}
+      </div></div>`;
+    if (!d) {
+      return `<div class="admin-block">${head}
+        <div class="tiny muted" style="margin-bottom:10px">${esc(t("adminRefHint"))}</div>
+        ${adminReferralError
+          ? adminNote(t("refLoadErr"), true) + `<div class="admin-actions" style="margin-top:10px"><button class="btn btn-ghost btn-sm" data-act="admin-ref-retry">${ico("refresh-cw", "ico")} ${esc(t("refLoad"))}</button></div>`
+          : adminLoadingCard()}
+      </div>`;
+    }
+    const st = d.stats || {};
+    const rows = d.recent || [];
+    const recent = rows.length ? rows.map((r) => {
+      const done = r.status === "qualified";
+      return `<div class="admin-recent-row">
+        <div style="flex:1;min-width:0"><b>${esc(r.referrer || "—")} → ${esc(r.referred || "—")}</b><small>${esc(shortTime(msOf(r.createdAt))) || "—"}</small></div>
+        <span class="pchip ${done ? "ok" : "wait"}">${esc(t(done ? "adminRefStatusQualified" : "adminRefStatusPending"))}</span>
+      </div>`;
+    }).join("") : `<div class="tiny muted">${esc(t("adminRefNoRecent"))}</div>`;
+    const warn = !d.enabled ? t("adminRefMasterOff") : !d.trialsEnabled ? t("adminRefTrialsOff") : "";
+    return `<div class="admin-block" id="adminRefBlock">
+      ${head}
+      <div class="tiny muted" style="margin-bottom:10px">${esc(t("adminRefHint"))}</div>
+      ${warn ? adminNote(warn + " — " + t("adminRefOffWarn"), true) : ""}
+      <div class="admin-kpis" style="margin-top:10px">
+        ${kpiCard("user-plus", Number(st.pending) || 0, t("adminRefKpiPending"), null, "")}
+        ${kpiCard("circle-check", Number(st.qualified) || 0, t("adminRefKpiQualified"), null, "brand")}
+        ${kpiCard("clock", Number(st.trialsActive) || 0, t("adminRefKpiActive"), null, Number(st.trialsActive) ? "warn" : "")}
+        ${kpiCard("layers", Number(st.bankedMinutes) || 0, t("adminRefKpiBanked"), "/ " + (Number(d.maxBankedMinutes) || 0) + " " + t("refMinUnit"), "")}
+        ${kpiCard("credit-card", Number(st.creditedMinutes) || 0, t("adminRefKpiCredited"), null, "accent")}
+        ${kpiCard("gauge", Number(st.trialMinutes) || 0, t("adminRefKpiTrialMin"), null, "")}
+      </div>
+      <div class="tiny muted" style="margin-top:10px">${esc(t("adminRefReward"))}: ${esc(String(Number(d.rewardMinutes) || 0))} ${esc(t("refMinUnit"))} · ${esc(t("adminRefCap"))}: ${esc(String(Number(d.maxBankedMinutes) || 0))} ${esc(t("refMinUnit"))} (${esc(String(Number(d.maxBankedPasses) || 0))}) · ${esc(t("adminRefAge"))}: ${esc(String(Number(d.redeemMaxAgeDays) || 0))}</div>
+      <div class="admin-block-head" style="margin:14px 0 4px"><h2>${esc(t("adminRefRecent"))}</h2></div>
+      <div class="admin-recent-list">${recent}</div>
+    </div>`;
+  }
+
+  async function adminReferralToggleHandler(which) {
+    if (adminReferralBusy) return;
+    const d = adminReferralData;
+    if (!d) return;
+    const isMaster = which === "master";
+    const next = isMaster ? !d.enabled : !d.trialsEnabled;
+    if (!next) {
+      const ok = await confirmDialog({
+        title: t("adminRefConfirmOffTitle"),
+        message: t("adminRefOffWarn") + " " + t("adminRefConfirmOffMsg"),
+        confirmText: t(isMaster ? "adminRefToggleMaster" : "adminRefToggleTrials"),
+        cancelText: t("cancel"), danger: true
+      });
+      if (!ok) return;
+    }
+    adminReferralBusy = true;
+    if (current === "admin") renderAdmin();
+    try {
+      await window.INZIRA_SYNC.adminReferralsSet(isMaster ? next : null, isMaster ? null : next);
+      adminReferralData = await window.INZIRA_SYNC.referralAdminState();
+      toast.success(t("adminRefToastSaved"));
+      // Apply a kill switch to this device's own session immediately too.
+      refreshEntitlement().catch(() => {});
+    } catch (e) { toast.error(t("adminRefToastErr")); }
+    adminReferralBusy = false;
+    if (current === "admin") renderAdmin();
+  }
+
   function renderAdminSystem() {
     if (adminCacheKeys === null) {
       loadAdminSystem().then(() => { if (current === "admin" && adminTab === "system") renderAdmin(); });
@@ -8479,6 +9326,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
         </div>
         <div class="admin-kv">${rows.map(([k, v]) => `<div class="admin-kv-row"><span>${esc(k)}</span><b>${esc(String(v))}</b></div>`).join("")}</div>
       </div>
+      ${renderAdminReferrals()}
       ${adminNote(t("adminSecurityNote"))}
       ${adminNote(t("adminNeedsNote"))}
     </div>`;
@@ -9700,6 +10548,9 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     if (cloudReady() && adminTab === "irembo" && adminIremboRows === null && !adminIremboLoading) {
       loadAdminIrembo().then(() => { if (current === "admin" && adminTab === "irembo") renderAdmin(); });
     }
+    if (cloudReady() && adminTab === "system" && adminReferralData === null && !adminReferralLoading && !adminReferralError) {
+      loadAdminReferrals().then(() => { if (current === "admin" && adminTab === "system") renderAdmin(); });
+    }
     let body;
     if (adminTab === "insights") body = renderAdminInsights();
     else if (adminTab === "notifications") body = renderAdminNotifications();
@@ -10185,6 +11036,21 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       case "pay-submit": submitPay(); break;
       case "toggle-renew": state.renew = true; renderPay(); break;
       case "go-admin": nav("admin"); break;
+      case "ref-copy-code": refCopyHandler("code"); break;
+      case "ref-copy-link": refCopyHandler("link"); break;
+      case "ref-redeem": refRedeemHandler(); break;
+      case "ref-start": startReferralTrialHandler(); break;
+      case "ref-retry":
+        referralError = false;
+        loadReferralStatus(true).then(() => { if (current === "account") render(); });
+        break;
+      case "admin-ref-toggle-master": adminReferralToggleHandler("master"); break;
+      case "admin-ref-toggle-trials": adminReferralToggleHandler("trials"); break;
+      case "admin-ref-retry":
+        adminReferralError = false;
+        adminReferralData = null;
+        loadAdminReferrals(true).then(() => { if (current === "admin" && adminTab === "system") renderAdmin(); });
+        break;
       case "admin-refresh":
         resetAdminCache();
         if (current === "admin") renderAdmin();
@@ -10310,6 +11176,8 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
           if (!ok) return;
           state = defaults();
           save();
+          clearReferralLocal();
+          setPendingRef(null);
           clearEntitlement();
           clearPremiumCache();
           resetCorrections();
@@ -10329,6 +11197,13 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
     }
   });
 
+  view.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && e.target && e.target.id === "refCodeInput") {
+      e.preventDefault();
+      refRedeemHandler();
+    }
+  });
+
   view.addEventListener("input", (e) => {
     if (e.target.id === "adminPaySearch") filterAdminRows(e.target, "adminPayNoMatch");
     else if (e.target.id === "adminLearnerSearch") filterAdminRows(e.target, "adminLearnerNoMatch");
@@ -10342,16 +11217,28 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
   }, { passive: true });
 
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") touchSchoolPresence();
+    if (document.visibilityState === "visible") {
+      touchSchoolPresence();
+      if (authUser() && cloudReady()) {
+        if (trialGuardOn || trialRunning() || (entitlement && entitlement.referralTrial)) refreshEntitlement().catch(() => {});
+        if (current === "account" && !refInputBusy() && Date.now() - referralLoadedAt > 10000) loadReferralStatus(true);
+      }
+      updateTrialBanner();
+    }
   });
   window.addEventListener("online", () => {
-    if (authUser() && cloudReady()) touchSchoolPresence();
+    if (authUser() && cloudReady()) {
+      touchSchoolPresence();
+      if (trialGuardOn || trialRunning() || (entitlement && entitlement.referralTrial)) refreshEntitlement().catch(() => {});
+      if (pendingRefCode || referralError) loadReferralStatus(true);
+    }
     if (current === "irembo") { iremboError = false; iremboServices = null; iremboRows = null; iremboJobs = null; render(); }
   });
 
   /* --------------------------------------------------------------- startup */
   load();
   loadPendingSchool();
+  capturePendingRef();
   if (!state.onboarded) current = "welcome";
   render();
   updateAccountBtn();
@@ -10409,6 +11296,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
         if (!authUser()) {
           const hadTour = tourOpen;
           if (hadTour) closeTour({ restore: false });
+          clearReferralLocal();
           clearEntitlement();
           clearPremiumCache();
           resetCorrections();
@@ -10441,6 +11329,9 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
 
   (async function bootEntitlement() {
     await loadEntitlementCache();
+    // A referral pass that ran out while the app was closed must be purged
+    // before any premium content can be read.
+    await bootReferralSweep();
     // Apply any cached approved corrections immediately (offline-safe),
     // then refresh from the server when online.
     const cachedOverlay = loadCorrectionsCache();
@@ -10518,6 +11409,7 @@ h1{color:#0b4f8a;margin:14px 0 2px;font-size:26px}.muted{color:#5d7085}
       } catch (e) { return false; }
     },
     refresh() { try { render(); } catch (e) {} },
+    referral() { return referralState; },
     oauthResult(r) {
       try {
         if (r && r.error) { toast.error(t("googleError")); render(); }

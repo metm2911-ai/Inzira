@@ -625,9 +625,39 @@
     });
   }
 
+  /* ------------------------------------------------ referrals (Phase 13) */
+  // Server-authoritative referral trials: invite code, redeem, banked 40-min
+  // passes and the explicit "Start 40 min" call. No client-side bookkeeping.
+  async function referralStatus() {
+    if (!available()) return null;
+    return api(`/rest/v1/rpc/referral_status`, { method: "POST", headers: headers(true), body: "{}" });
+  }
+  async function referralRedeem(code) {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/referral_redeem`, {
+      method: "POST", headers: headers(true), body: JSON.stringify({ p_code: String(code || "") })
+    });
+  }
+  async function startReferralTrial() {
+    if (!available()) throw new Error("offline");
+    return api(`/rest/v1/rpc/start_referral_trial`, { method: "POST", headers: headers(true), body: "{}" });
+  }
+  async function referralAdminState() {
+    if (!available()) return null;
+    return api(`/rest/v1/rpc/referral_admin_state`, { method: "POST", headers: headers(true), body: "{}" });
+  }
+  async function adminReferralsSet(enabled, trialsEnabled) {
+    if (!available()) throw new Error("offline");
+    const body = {};
+    if (typeof enabled === "boolean") body.p_enabled = enabled;
+    if (typeof trialsEnabled === "boolean") body.p_trials_enabled = trialsEnabled;
+    return api(`/rest/v1/rpc/admin_referrals_set`, { method: "POST", headers: headers(true), body: JSON.stringify(body) });
+  }
+
   window.INZIRA_SYNC = {
     available, pull, push, merge, loadProfile, updateProfile,
     entitlement,
+    referralStatus, referralRedeem, startReferralTrial, referralAdminState, adminReferralsSet,
     submitPayment, listPayments, approvePayment, rejectPayment, listProfiles,
     listIremboServices, submitIremboRequest, listIremboRequests, listIremboJobs,
     adminDecideIremboRequest, adminRequeueIremboJob,
