@@ -256,3 +256,28 @@ Next content wins:
   414), bundle `bundle-0.37.0-hd`, SW `inzira-v109`; Android 1.4.16 (versionCode 30,
   46.1 MB) rebuilt and published on `/download/`; 371 remains a faithful original
   scan (retry still 21% too wide).
+
+## Indexing check (2026-12-27)
+
+- Google `site:menyamategeko.vercel.app` (browser, Rwanda, hl=en) returns the
+  homepage only: title `Inzira | Ikizamini cya provisoire n'amategeko y'umuhanda`,
+  display URL `https://menyamategeko.vercel.app`, Vercel site name, Kinyarwanda
+  description snippet. No sitelinks yet.
+- `site:menyamategeko.vercel.app/download`,
+  `site:menyamategeko.vercel.app/ibyapa-by-umuhanda` and a
+  `site:` + `ikizamini` filter return no documents. The four guide pages and
+  `/privacy/` are not yet showing in `site:` results (indexing is partial / just
+  starting; `site:` counts also vary by Google data centre).
+- Live crawl files and tags re-verified: `robots.txt` 200, `sitemap.xml` 200
+  (`application/xml`, 7 URLs), verification file
+  `google8f25fb0773afe311.html` 200, all 7 sitemap URLs 200 with
+  `index, follow` and self-canonical URLs, no `X-Robots-Tag: noindex`.
+  `Content-Type: text/html; charset=utf-8`; Vercel cache HIT.
+- Search Console could not be inspected from the automation browser (Google
+  session redirects to the signed-out `/search-console/about` page). In the
+  owner's GSC session: confirm Sitemaps shows Success, use URL Inspection ->
+  Request indexing for the six non-home URLs, then review Pages/Performance
+  after a few days.
+- Ordinary query `ikizamini cya provisoire` still shows only third-party
+  YouTube results; Inzira does not rank on page 1 for it yet (normal for a new
+  site, not a guarantee of future ranking).
